@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Treino de Estrutura de Dados</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, system-ui, sans-serif; background: #f5f4f0; color: #1d2026; display: flex; min-height: 100vh; font-size: 15px; line-height: 1.5; }
+code, pre, textarea, kbd { font-family: "JetBrains Mono", ui-monospace, monospace; }
+code { background: #ecebe5; padding: 1px 5px; border-radius: 4px; font-size: 0.88em; }
+pre { background: #1e1f24; color: #e7e7e7; padding: 10px 12px; border-radius: 8px; overflow-x: auto; font-size: 13px; line-height: 1.5; }
+pre code { background: none; padding: 0; color: inherit; }
+
+aside { width: 270px; flex-shrink: 0; background: #1e1f24; color: #d9dae0; padding: 22px 16px; display: flex; flex-direction: column; gap: 16px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.marca { font-weight: 700; font-size: 18px; color: #fff; }
+.marca span { display: block; font-weight: 400; font-size: 12px; color: #8d909b; margin-top: 2px; }
+#progresso { font-size: 12px; color: #8d909b; }
+#progresso .barraP { height: 6px; background: #33353d; border-radius: 3px; margin-top: 6px; overflow: hidden; }
+#progresso .barraP div { height: 100%; background: #2fb39a; transition: width .3s; }
+nav { display: flex; flex-direction: column; gap: 2px; }
+nav .grupo { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: #7b7e89; margin: 10px 8px 4px; }
+nav button { all: unset; cursor: pointer; padding: 7px 10px; border-radius: 7px; font-size: 14px; display: flex; gap: 8px; align-items: center; color: #c9cad1; }
+nav button:hover { background: #2a2c33; }
+nav button.ativo { background: #2fb39a22; color: #fff; box-shadow: inset 3px 0 0 #2fb39a; }
+nav button .st { width: 16px; text-align: center; font-size: 12px; color: #5d606b; }
+nav button.feito .st { color: #2fb39a; }
+.toggle { font-size: 13px; color: #c9cad1; background: #2a2c33; padding: 10px 12px; border-radius: 8px; cursor: pointer; margin-top: auto; }
+.toggle small { color: #8d909b; font-size: 11.5px; }
+
+main { flex: 1; padding: 26px 30px 60px; min-width: 0; max-width: 1400px; }
+.chip { display: inline-block; font-size: 12px; font-weight: 600; color: #0f766e; background: #d6efe9; padding: 2px 9px; border-radius: 20px; }
+h1 { margin: 6px 0 14px; font-size: 24px; }
+.card { background: #fff; border: 1px solid #e3e1da; border-radius: 12px; padding: 16px 18px; }
+#enunciado p:first-child { margin-top: 0; }
+#enunciado p:last-child { margin-bottom: 0; }
+#enunciado ul { padding-left: 20px; margin: 6px 0; }
+#area { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; margin-top: 18px; align-items: start; }
+
+.editor { display: flex; background: #1e1f24; border-radius: 12px; overflow: hidden; height: 460px; border: 1px solid #15161a; }
+#gutter { background: #17181c; color: #5d606b; font-family: "JetBrains Mono", monospace; font-size: 13.5px; line-height: 21px; padding: 12px 8px 12px 10px; text-align: right; user-select: none; overflow: hidden; min-width: 42px; }
+#gutter div.erro { background: #d1432f; color: #fff; border-radius: 3px; margin-right: -4px; padding-right: 4px; }
+#codigo { flex: 1; background: transparent; color: #e7e7e7; border: 0; outline: 0; resize: none; font-size: 13.5px; line-height: 21px; padding: 12px 14px; tab-size: 4; white-space: pre; overflow: auto; caret-color: #2fb39a; }
+.barra { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+button.b { font: inherit; font-size: 14px; border: 1px solid #d5d3cb; background: #fff; padding: 8px 14px; border-radius: 8px; cursor: pointer; color: #1d2026; }
+button.b:hover { background: #f0efe9; }
+button.b.prim { background: #0f766e; border-color: #0f766e; color: #fff; font-weight: 600; }
+button.b.prim:hover { background: #0c625b; }
+button.b:disabled { opacity: .45; cursor: not-allowed; }
+button.b.fraco { margin-left: auto; color: #6b6e78; }
+kbd { font-size: 11px; opacity: .75; margin-left: 4px; }
+#dicas .dica { margin-top: 10px; background: #fff8e6; border: 1px solid #f0dca8; border-radius: 10px; padding: 10px 14px; font-size: 14px; }
+#dicas .dica b { color: #8a5a00; }
+#solucao .aviso-sol { margin-top: 10px; background: #fff; border: 1px dashed #c9c6bb; border-radius: 10px; padding: 12px 14px; font-size: 14px; }
+
+#resultado h3 { margin: 0 0 10px; font-size: 15px; }
+.item { display: flex; gap: 10px; padding: 6px 0; border-bottom: 1px solid #f0eee8; font-size: 14px; align-items: flex-start; }
+.item:last-child { border-bottom: 0; }
+.ic { width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; font-size: 12px; font-weight: 700; margin-top: 1px; }
+.ok .ic { background: #dcf3e4; color: #15803d; }
+.falha .ic, .erro .ic { background: #fde3dd; color: #b42318; }
+.pendente .ic { background: #efeee9; color: #8b8d95; }
+.aviso .ic { background: #fdf0d5; color: #b45309; }
+.pendente .nm { color: #8b8d95; }
+.item small { display: block; color: #8b8d95; font-size: 12.5px; }
+.explica { margin-top: 14px; border-radius: 10px; padding: 14px 16px; font-size: 14.5px; }
+.explica.vermelho { background: #fff4f1; border: 1px solid #f6cfc4; }
+.explica.amarelo { background: #fffaf0; border: 1px solid #f0dca8; }
+.explica.verde { background: #effaf4; border: 1px solid #bfe6cf; }
+.explica.cinza { background: #f7f6f2; border: 1px solid #e3e1da; }
+.explica h4 { margin: 0 0 6px; font-size: 15px; }
+.explica .bruto { font-size: 12.5px; color: #6b6e78; margin-top: 10px; }
+.explica ul { padding-left: 20px; margin: 6px 0; }
+.explica p { margin: 6px 0; }
+.vazio { color: #6b6e78; margin: 0; }
+#console { margin-top: 14px; }
+#console h3 { margin: 0 0 8px; font-size: 14px; }
+#console pre { margin: 0; max-height: 200px; }
+.placar { font-size: 13px; color: #6b6e78; margin-bottom: 8px; }
+
+@media (max-width: 1050px) { #area { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+  body { flex-direction: column; }
+  aside { width: 100%; height: auto; position: static; }
+  nav { flex-direction: row; flex-wrap: wrap; }
+  nav .grupo { width: 100%; }
+  main { padding: 18px 14px 40px; }
+  .editor { height: 380px; }
+}
+</style>
+</head>
+<body>
+<aside>
+  <div class="marca">Treino de ED<span>Pilha · Fila · Vetores · Algoritmos</span></div>
+  <div id="progresso"></div>
+  <nav id="lista"></nav>
+  <label class="toggle"><input type="checkbox" id="modoProva" checked> <b>Modo prova</b><br><small>Proíbe métodos prontos (push, pop, reverse, sort, indexOf…), como costuma ser na prova.</small></label>
+</aside>
+
+<main>
+  <span id="tema" class="chip"></span>
+  <h1 id="titulo"></h1>
+  <section id="enunciado" class="card"></section>
+
+  <div id="area">
+    <div>
+      <div class="editor">
+        <div id="gutter"></div>
+        <textarea id="codigo" spellcheck="false" wrap="off" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+      </div>
+      <div class="barra">
+        <button class="b prim" id="btnRodar">▶ Rodar testes <kbd>Ctrl+Enter</kbd></button>
+        <button class="b" id="btnDica">💡 Dica</button>
+        <button class="b" id="btnSolucao">Ver solução</button>
+        <button class="b fraco" id="btnReset">Recomeçar</button>
+      </div>
+      <div id="dicas"></div>
+      <div id="solucao"></div>
+    </div>
+    <div>
+      <div class="card" id="resultado"></div>
+      <div class="card" id="console" hidden></div>
+    </div>
+  </div>
+</main>
+
+<script>
+"use strict";
+
+/* ================== utilidades ================== */
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+function fmt(v) {
+  if (v === undefined) return "undefined";
+  if (typeof v === "number") return String(v);
+  if (typeof v === "function") return "[função]";
+  if (typeof v === "string") return JSON.stringify(v);
+  try {
+    return JSON.stringify(v, (k, x) => x === undefined ? "__U__" : (typeof x === "number" && isNaN(x)) ? "__NaN__" : x)
+      .replace(/"__U__"/g, "undefined").replace(/"__NaN__"/g, "NaN");
+  } catch (e) { return String(v); }
+}
+const cv = v => "<code>" + esc(fmt(v)) + "</code>";
+const c = s => "<code>" + esc(s) + "</code>";
+const igual = (a, b) => fmt(a) === fmt(b);
+
+class Falha { constructor(msg, aviso) { this.msg = msg; this.aviso = !!aviso; } }
+class LoopInfinito extends Error { constructor() { super("LOOP_INFINITO"); } }
+const falha = msg => { throw new Falha(msg); };
+const aviso = msg => { throw new Falha(msg, true); };
+
+const UNDEF = "Não veio nada (<code>undefined</code>). Faltou o <code>return</code>? Lembre: só o <code>return</code> devolve o valor para quem chamou — um <code>console.log</code> só mostra na tela.";
+
+function confere(obtido, esperado, contexto, causas) {
+  if (igual(obtido, esperado)) return;
+  let extra = "";
+  for (const [cond, msg] of (causas || [])) {
+    let bate = false;
+    try { bate = cond(obtido); } catch (e) {}
+    if (bate) { extra = msg; break; }
+  }
+  if (!extra && obtido === undefined) extra = UNDEF;
+  falha(`<p>${contexto}</p><p>Esperado: ${cv(esperado)} &nbsp;·&nbsp; Obtido: ${cv(obtido)}</p>` + (extra ? `<p>${extra}</p>` : ""));
+}
+
+// executa algo que pode lançar o "throw new Error" proposital; erros de código (TypeError etc.) sobem
+function lanca(fn) {
+  try { fn(); } catch (e) {
+    if (e instanceof Falha || e instanceof LoopInfinito) throw e;
+    if (e && e.constructor === Error) return { lancou: true, erro: e };
+    throw e;
+  }
+  return { lancou: false };
+}
+
+/* ======= remove comentários e conteúdo de strings (mantém quebras de linha) ======= */
+function semComentarios(s) {
+  let out = "", i = 0; const n = s.length;
+  while (i < n) {
+    const ch = s[i], nx = s[i + 1];
+    if (ch === "/" && nx === "/") { while (i < n && s[i] !== "\n") { out += " "; i++; } continue; }
+    if (ch === "/" && nx === "*") {
+      out += "  "; i += 2;
+      while (i < n && !(s[i] === "*" && s[i + 1] === "/")) { out += s[i] === "\n" ? "\n" : " "; i++; }
+      if (i < n) { out += "  "; i += 2; }
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === "`") {
+      const q = ch; out += q; i++;
+      while (i < n && s[i] !== q) {
+        if (s[i] === "\\") { out += "  "; i += 2; continue; }
+        if (s[i] === "\n" && q !== "`") break;
+        out += s[i] === "\n" ? "\n" : " "; i++;
+      }
+      if (i < n && s[i] === q) { out += q; i++; }
+      continue;
+    }
+    out += ch; i++;
+  }
+  return out;
+}
+const linhaDe = (s, idx) => s.slice(0, idx).split("\n").length;
+
+/* ================== classes de referência (as do seu Pilha.js) ================== */
+const PILHA_REF = `
+class Pilha {
+    #array; #topo;
+    constructor() { this.#array = []; this.#topo = -1; }
+    estaVazia() { return this.#topo === -1; }
+    obterTamanho() { return this.#topo + 1; }
+    empilhar(e) { this.#array[++this.#topo] = e; }
+    acessar() { if (this.estaVazia()) throw new Error("Pilha esta vazia"); return this.#array[this.#topo]; }
+    desempilhar() { if (this.estaVazia()) throw new Error("Pilha esta vazia"); return this.#array[this.#topo--]; }
+    limpar() { this.#topo = -1; }
+}`;
+const FILA_REF = `
+class Fila {
+    #array; #inicio; #fim;
+    constructor() { this.#array = []; this.#inicio = 0; this.#fim = -1; }
+    estaVazia() { return this.#inicio > this.#fim; }
+    obterTamanho() { return this.#fim - this.#inicio + 1; }
+    enfileirar(e) { this.#array[++this.#fim] = e; }
+    acessarInicio() { if (this.estaVazia()) throw new Error("Fila esta vazia"); return this.#array[this.#inicio]; }
+    desenfileirar() { if (this.estaVazia()) throw new Error("Fila esta vazia"); return this.#array[this.#inicio++]; }
+    limpar() { this.#inicio = 0; this.#fim = -1; }
+}`;
+
+/* ================== nomes faltando / parecidos ================== */
+let LIMPO_ATUAL = "";
+function sugestaoNome(nome) {
+  const re = /(?:function|class|const|let|var)\s+([A-Za-z_$][\w$]*)/g; let m;
+  while ((m = re.exec(LIMPO_ATUAL))) {
+    if (m[1] !== nome && m[1].toLowerCase() === nome.toLowerCase())
+      return ` <br>Encontrei ${c(m[1])} no seu código — o JavaScript diferencia maiúsculas de minúsculas, o nome esperado é ${c(nome)}.`;
+  }
+  return "";
+}
+function faltaFuncao(S, nome) {
+  if (typeof S[nome] === "function") return null;
+  return `Declare a função ${c(nome)}.` + sugestaoNome(nome);
+}
+function faltaClasse(S, nome) {
+  if (typeof S[nome] === "function") return null;
+  return `Declare a classe ${c("class " + nome)}.` + sugestaoNome(nome);
+}
+function faltaMetodos(S, nome, metodos) {
+  const f = faltaClasse(S, nome); if (f) return f;
+  const proto = S[nome].prototype;
+  const falt = metodos.filter(m => typeof proto[m] !== "function");
+  if (!falt.length) return null;
+  const existentes = Object.getOwnPropertyNames(proto).filter(x => x !== "constructor");
+  let msg = "Falta o método " + falt.map(m => c(m + "()")).join(", ") + ".";
+  for (const m of falt) {
+    const p = existentes.find(e => e.toLowerCase() === m.toLowerCase());
+    if (p) msg += ` Você escreveu ${c(p)} — maiúsculas importam, o nome esperado é ${c(m)}.`;
+  }
+  return msg;
+}
+
+/* ================== mensagens de métodos proibidos ================== */
+const PROIBIDO_MSG = {
+  push: "Controle a posição você mesma: <code>vetor[pos] = valor</code> (num for) ou, na pilha, <code>this.#array[++this.#topo] = elemento</code>.",
+  pop: "Na pilha quem remove é o seu <code>desempilhar()</code>, controlando o <code>#topo</code> — e não o <code>pop</code> do vetor.",
+  shift: "Na fila, controle o <code>#inicio</code> em vez de usar <code>shift</code>.",
+  unshift: "Escreva nas posições você mesma (<code>vetor[pos] = ...</code>).",
+  splice: "Mova os elementos com um <code>for</code> em vez de <code>splice</code>.",
+  reverse: "O objetivo é inverter <b>usando a pilha</b> (empilhar tudo e desempilhar), não com <code>reverse</code>.",
+  sort: "O objetivo é você implementar a ordenação (comparar e trocar), não usar <code>sort</code>.",
+  indexOf: "Percorra o vetor com um <code>for</code> comparando cada posição.",
+  includes: "Percorra o vetor com um <code>for</code> comparando cada posição.",
+  findIndex: "Percorra o vetor com um <code>for</code> comparando cada posição.",
+  find: "Percorra o vetor com um <code>for</code> comparando cada posição.",
+  "Math.max": "Compare você mesma: guarde o maior até agora numa variável e atualize no <code>for</code>.",
+  "Math.min": "Compare você mesma: guarde o menor até agora numa variável e atualize no <code>for</code>."
+};
+
+/* ================== tradutor de erros do JavaScript ================== */
+function explicarErro(e) {
+  const m = String((e && e.message) || e);
+  let r;
+  const ret = (titulo, html) => ({ titulo, html, bruto: e && e.name ? e.name + ": " + m : m });
+  if (e instanceof LoopInfinito) return { titulo: "Loop infinito", bruto: "", html:
+    "<p>Seu código repetiu mais de 200 mil vezes e eu parei a execução. Algum <code>while</code> ou <code>for</code> tem uma condição que nunca fica falsa.</p><ul>" +
+    "<li>No <code>for</code>: a variável está sendo incrementada (<code>pos++</code>)? A comparação faz sentido (<code>pos &lt; tamanho</code>, não <code>pos &gt; tamanho</code>)?</li>" +
+    "<li>Em <code>while (!pilha.estaVazia())</code>: dentro do laço você chama <code>desempilhar()</code>? O <code>acessar()</code> só <b>olha</b> o topo, não remove.</li>" +
+    "<li>Em <code>while (numero &gt; 0)</code>: o número diminui a cada volta?</li>" +
+    "<li>Dentro do <code>desempilhar()</code>: o <code>#topo</code> diminui? Se não, a pilha nunca fica vazia.</li></ul>" };
+  if (m === "__RETURN_TOPO__") return ret("return fora de função", "<p>Tem um <code>return</code> solto no seu código, fora de qualquer função. O <code>return</code> só faz sentido dentro de uma função ou método. Confira se as chaves estão fechando no lugar certo — às vezes o <code>}</code> da função fecha antes do <code>return</code>.</p>");
+  if ((r = m.match(/^Pilha esta vazia|^Fila esta vazia/)))
+    return ret("Removeu de uma estrutura vazia", "<p>O seu código chamou <code>desempilhar()</code>/<code>acessar()</code> (ou <code>desenfileirar()</code>) quando já não havia elementos.</p><ul><li>Conte: quantas vezes empilhou × quantas vezes desempilhou?</li><li>Para esvaziar, prefira <code>while (!pilha.estaVazia())</code> em vez de um <code>for</code> com número fixo.</li><li>Se usou <code>for</code> com <code>vetor.length</code>, confira <code>&lt;</code> × <code>&lt;=</code>.</li><li>Se chamou <code>desempilhar()</code> duas vezes na mesma volta (por ex. uma no <code>if</code> e outra para guardar), cada chamada remove um elemento! Guarde numa variável.</li></ul>");
+  if ((r = m.match(/^(\S+) is not defined/)) || (r = m.match(/^(\S+) is not defined$/))) {
+    const nome = r[1];
+    let extra = "";
+    if (/^(topo|array|inicio|fim)$/.test(nome)) extra = `<p>Dentro da classe, atributo se acessa com ${c("this.#" + nome)} — sem o <code>this.#</code> o JavaScript procura uma variável comum chamada ${c(nome)}.</p>`;
+    else if (/^[a-z]/.test(nome) && /^(pilha|fila)$/i.test(nome)) extra = `<p>Você criou a pilha/fila com esse nome? Lembre do <code>const pilha = new Pilha();</code> antes de usar.</p>`;
+    return ret(`${nome} não existe`, `<p>${c(nome)} não existe neste ponto do código.</p><ul><li>Erro de digitação ou de maiúscula (<code>Pilha</code> ≠ <code>pilha</code>, <code>tamanho</code> ≠ <code>tamnho</code>)?</li><li>Foi declarada dentro de outro bloco? <code>let</code>/<code>const</code> só valem dentro das chaves <code>{ }</code> onde nasceram.</li><li>Esqueceu de declarar (<code>let</code>/<code>const</code>)?</li></ul>${extra}`);
+  }
+  if ((r = m.match(/Cannot access '(.+?)' before initialization/)) || (r = m.match(/can't access lexical declaration '(.+?)' before initialization/)))
+    return ret("Usou antes de declarar", `<p>Você usou ${c(r[1])} numa linha <b>antes</b> da linha onde ele é criado com <code>let</code>/<code>const</code>/<code>class</code>. Mova a declaração para cima.</p>`);
+  if ((r = m.match(/^(.+?) is not a function/))) {
+    const expr = r[1];
+    const met = expr.includes(".") ? expr.split(".").pop() : expr;
+    return ret("Chamou algo que não é função", `<p>${c(expr + "()")} não é uma função.</p><ul><li>Confira o nome exato do método: ${c(met)} existe mesmo? (maiúsculas importam: <code>estaVazia</code>, <code>obterTamanho</code>, <code>desempilhar</code>.)</li><li>O objeto à esquerda do ponto é o que você imagina? Ex.: chamar <code>vetor.empilhar()</code> em vez de <code>pilha.empilhar()</code>.</li><li>Você usou o mesmo nome para uma variável e um método/função?</li></ul>`);
+  }
+  if ((r = m.match(/Cannot (read|set) propert(?:y|ies) of (undefined|null)(?: \((?:reading|setting) '(.+?)'\))?/)) || (r = m.match(/^(?:can't access property "(.+?)",)? ?(\S+) is (undefined|null)/))) {
+    let modo, alvo, prop;
+    if (m.startsWith("Cannot")) { modo = r[1]; alvo = r[2]; prop = r[3]; } else { modo = "read"; alvo = r[3]; prop = r[1]; }
+    const acao = modo === "set" ? "gravar" : "ler";
+    let html = `<p>Você tentou ${acao} ${prop ? c("." + prop) : "uma propriedade"} de algo que é ${c(alvo)}.</p>`;
+    if (alvo === "null") html += "<p>No DOM, isso quase sempre é <code>document.getElementById(...)</code> com um id que <b>não existe</b> no HTML (confira letra por letra, maiúsculas incluídas).</p>";
+    else html += "<ul><li>Uma variável que ainda não recebeu valor?</li><li>Posição fora do vetor? (<code>vetor[vetor.length]</code> é <code>undefined</code> — o último é <code>vetor[vetor.length - 1]</code>.)</li><li>Uma função sem <code>return</code> sendo usada como se devolvesse algo?</li></ul>";
+    return ret(`Acesso a ${alvo}`, html);
+  }
+  if ((r = m.match(/Class constructor (\w+) cannot be invoked without 'new'/)))
+    return ret("Faltou o new", `<p>Para criar um objeto da classe use ${c("new " + r[1] + "()")}. Sem o <code>new</code> a classe não pode ser chamada.</p>`);
+  if ((r = m.match(/^(.+?) is not a constructor/)))
+    return ret("new em algo que não é classe", `<p>${c("new " + r[1])}: isso não é uma classe. Confira o nome (<code>Pilha</code> com P maiúsculo) e se a classe foi declarada.</p>`);
+  if (/Assignment to constant variable|invalid assignment to const/.test(m))
+    return ret("Mudou o valor de um const", "<p>Você declarou com <code>const</code> e depois tentou mudar o valor. Clássico: <code>for (const pos = 0; ...; pos++)</code> — o contador do <code>for</code> precisa ser <code>let</code>.</p>");
+  if ((r = m.match(/Identifier '(.+?)' has already been declared|redeclaration of (?:let|const|class) (\S+)/)))
+    return ret("Declarou duas vezes", `<p>${c(r[1] || r[2])} foi declarado duas vezes no mesmo escopo. Tire o <code>let</code>/<code>const</code> da segunda vez (só atribua) ou use outro nome.</p>`);
+  if ((r = m.match(/Private field '(#\w+)' must be declared in an enclosing class|reference to undeclared private field or method (#\w+)/)))
+    return ret("Atributo privado não declarado", `<p>Você usou ${c(r[1] || r[2])}, mas ele não foi declarado no topo da classe.</p><ul><li>Declare antes do constructor: ${c((r[1] || r[2]) + ";")}</li><li>Ou é erro de digitação: <code>#Topo</code> ≠ <code>#topo</code>.</li><li>Atributo privado só pode ser usado <b>dentro</b> da classe.</li></ul>`);
+  if (/private member|private field/i.test(m))
+    return ret("Acesso a privado", `<p>Algo tentou acessar um atributo <code>#privado</code> por um objeto que não é dessa classe. Você está chamando o método pela instância (<code>pilha.empilhar(x)</code>)?</p>`);
+  if (/Maximum call stack size exceeded|too much recursion/.test(m))
+    return ret("Recursão sem fim", "<p>Uma função/método está chamando ela mesma sem parar. Ex.: dentro de <code>estaVazia()</code> você escreveu <code>return this.estaVazia()</code>, ou <code>obterTamanho()</code> chama <code>obterTamanho()</code>. Use o atributo (<code>this.#topo</code>) em vez do método.</p>");
+  if (/Unexpected end of input|missing \} /.test(m))
+    return ret("Faltou fechar", "<p>O código terminou com algo ainda aberto — quase sempre falta um <code>}</code>.</p>");
+  if (/missing \) after argument list/.test(m))
+    return ret("Faltou ) ou +", "<p>Numa chamada de função faltou fechar o <code>)</code>, ou faltou um <code>+</code> ao juntar texto com variável: <code>\"Vetor = [\" + conjunto.join(\" | \") + \"]\"</code>.</p>");
+  if (/Invalid or unexpected token|illegal character/.test(m))
+    return ret("Caractere inválido", "<p>Tem um caractere que o JavaScript não reconhece. Muito comum: aspas “curvas” copiadas de PDF/Word (<code>“ ”</code> ou <code>‘ ’</code>). Use aspas retas <code>\" \"</code>. Também pode ser uma string que não foi fechada na mesma linha.</p>");
+  if ((r = m.match(/Unexpected token '?(.+?)'?$/))) {
+    const t = r[1];
+    let dica = "";
+    if (t === "else") dica = "Um <code>else</code> sem <code>if</code> logo antes: tem um <code>;</code> depois do <code>if (...)</code> ou um <code>}</code> fechando no lugar errado?";
+    else if (t === "}") dica = "Sobrou um <code>}</code>, ou falta algo antes dele (um <code>)</code>, um valor depois do <code>=</code>).";
+    else if (t === ")") dica = "Sobrou um <code>)</code>, ou tem uma vírgula/operador sem nada depois.";
+    else if (t === "{") dica = "Um <code>{</code> num lugar estranho — dentro de uma condição, ou faltou o <code>)</code> do <code>if</code>/<code>for</code> antes dele.";
+    else if (t === "=") dica = "Atribuição num lugar inválido. Dentro da classe, os atributos se declaram sem <code>let</code> e se usam com <code>this.#</code>.";
+    else if (t === ".") dica = "Um ponto num lugar inesperado — <code>this .#topo</code> ou <code>.#topo</code> solto?";
+    else if (t === "#") dica = "Atributo privado em lugar errado. Use <code>this.#topo</code> dentro dos métodos.";
+    return ret("Símbolo inesperado", `<p>O JavaScript encontrou ${c(t)} onde não esperava.</p>` + (dica ? `<p>${dica}</p>` : ""));
+  }
+  if (/Unexpected identifier/.test(m))
+    return ret("Duas palavras sem ligação", "<p>Há duas palavras lado a lado sem nada entre elas. Falta uma vírgula, um operador, um parêntese ou um <code>;</code>?</p><p>Dentro de <code>class</code>, métodos <b>não</b> levam a palavra <code>function</code>: é <code>empilhar(elemento) { ... }</code>.</p>");
+  if (/Unexpected string/.test(m))
+    return ret("Texto sem +", "<p>Dois textos (ou texto e variável) colados sem <code>+</code> entre eles.</p>");
+  if (/Unexpected number/.test(m))
+    return ret("Número inesperado", "<p>Um número onde não cabe — faltou um operador (<code>+</code>, <code>*</code>, <code>,</code>) antes dele?</p>");
+  if (/Invalid left-hand side in assignment|invalid assignment left-hand side/.test(m))
+    return ret("= no lugar errado", "<p>O lado esquerdo do <code>=</code> precisa ser uma variável ou posição (<code>vetor[pos]</code>). Se você queria <b>comparar</b>, use <code>===</code>.</p>");
+  if (/Illegal break|Illegal continue|unlabeled break/.test(m))
+    return ret("break fora de laço", "<p><code>break</code>/<code>continue</code> só funcionam dentro de <code>for</code>/<code>while</code>.</p>");
+  return ret("Erro do JavaScript", `<p>${esc(m)}</p>`);
+}
+
+/* ================== diagnóstico extra para erro de sintaxe ================== */
+function verificarPares(limpo) {
+  const pilha = []; let linha = 1; const par = { ")": "(", "]": "[", "}": "{" };
+  for (let i = 0; i < limpo.length; i++) {
+    const ch = limpo[i];
+    if (ch === "\n") { linha++; continue; }
+    if ("([{".includes(ch)) pilha.push({ ch, linha });
+    else if (par[ch]) {
+      if (!pilha.length) return { linha, html: `Na linha ${linha} tem um ${c(ch)} fechando, mas não havia nada aberto antes. Sobrou um fechamento (ou um bloco foi fechado antes da hora).` };
+      const t = pilha.pop();
+      if (t.ch !== par[ch]) return { linha, html: `Na linha ${linha} você fechou com ${c(ch)}, mas o último aberto foi ${c(t.ch)} na linha ${t.linha}. Falta fechar o ${c(t.ch)} antes, ou o fechamento está trocado.` };
+    }
+  }
+  if (pilha.length) { const t = pilha[pilha.length - 1]; return { linha: t.linha, html: `O ${c(t.ch)} aberto na linha ${t.linha} nunca foi fechado. Cada <code>{</code> de classe, método, <code>if</code> e <code>for</code> precisa do seu <code>}</code>.` }; }
+  return null;
+}
+function diagnosticarSintaxe(codigo, limpo) {
+  const linhas = limpo.split("\n");
+  const orig = codigo.split("\n");
+  for (let i = 0; i < orig.length; i++)
+    if (/[“”‘’]/.test(orig[i])) return { linha: i + 1, html: `Linha ${i + 1}: aspas “curvas” (de Word/PDF). Troque por aspas retas <code>"</code>.` };
+  const p = verificarPares(limpo);
+  if (p) return { linha: p.linha, html: p.html + " <small>(Curiosidade: esse verificador funciona com uma pilha — é o exercício de parênteses balanceados.)</small>" };
+  // atributo privado usado sem declarar
+  const declarados = new Set(); let dm;
+  const reDecl = /(?:^|[;{\s])#(\w+)\s*(?=[;=])/gm;
+  for (const L of linhas) { if (/this\.#/.test(L)) continue; reDecl.lastIndex = 0; while ((dm = reDecl.exec(L))) declarados.add(dm[1]); }
+  for (let i = 0; i < linhas.length; i++) {
+    const re = /this\.#(\w+)/g; let um;
+    while ((um = re.exec(linhas[i]))) if (!declarados.has(um[1])) {
+      const par = [...declarados].find(d => d.toLowerCase() === um[1].toLowerCase());
+      return { linha: i + 1, html: `Linha ${i + 1}: você usou ${c("this.#" + um[1])}, mas ${c("#" + um[1])} não foi declarado no topo da classe.` + (par ? ` Você declarou ${c("#" + par)} — maiúsculas importam.` : ` Acrescente ${c("#" + um[1] + ";")} antes do constructor.`) };
+    }
+  }
+  for (let i = 0; i < linhas.length; i++) {
+    const L = linhas[i];
+    if (/\b(let|const|var)\s+#/.test(L)) return { linha: i + 1, html: `Linha ${i + 1}: atributo privado se declara <b>sem</b> <code>let</code>/<code>const</code>, direto no corpo da classe: <code>#topo;</code>` };
+    if (/\b(if|while|for)\s+[^\s(]/.test(L)) return { linha: i + 1, html: `Linha ${i + 1}: a condição do <code>if</code>/<code>while</code>/<code>for</code> precisa estar entre parênteses: <code>if (condicao) { ... }</code>` };
+    if (/(^|[^.\w$])#\w+/.test(L) && !/^\s*#\w+\s*(=[^=].*)?;?\s*$/.test(L)) return { linha: i + 1, html: `Linha ${i + 1}: dentro de um método, use ${c("this.#nome")} — o <code>#</code> sozinho só aparece na declaração no topo da classe.` };
+    if (/\belse\s+if\b/.test(L) === false && /\belse\s*\(/.test(L)) return { linha: i + 1, html: `Linha ${i + 1}: <code>else</code> não tem condição. Use <code>else if (condicao)</code> ou só <code>else { ... }</code>.` };
+  }
+  // function dentro de class
+  const reC = /\bclass\s+\w+[^{]*\{/g; let m;
+  while ((m = reC.exec(limpo))) {
+    let prof = 1, j = m.index + m[0].length;
+    for (; j < limpo.length && prof > 0; j++) {
+      if (limpo[j] === "{") prof++;
+      else if (limpo[j] === "}") prof--;
+      else if (prof === 1 && limpo.startsWith("function", j) && !/[\w$]/.test(limpo[j - 1] || " "))
+        return { linha: linhaDe(limpo, j), html: `Linha ${linhaDe(limpo, j)}: dentro de <code>class</code> os métodos <b>não</b> levam a palavra <code>function</code>. Escreva só <code>empilhar(elemento) { ... }</code>.` };
+    }
+  }
+  return null;
+}
+
+/* ================== compilação e execução ================== */
+const G = { n: 0 };
+const __g = () => { if (++G.n > 200000) throw new LoopInfinito(); return true; };
+let RND = Math.random;
+
+function instrumentar(codigo) {
+  return codigo
+    .replace(/\bwhile\s*\(/g, "while (__g() && ")
+    .replace(/\bfor\s*\(([^;{}()]*(?:\([^()]*\)[^;{}()]*)*);/g, (todo, ini) => `for (${ini}; __g() && `);
+}
+
+let OFF = null;
+(function calibrar() {
+  try { new Function("__g", "console", "document", "Math", "throw new Error('cal')")(); }
+  catch (e) { const l = linhasDoStack(e.stack || ""); if (l.length) OFF = l[0] - 1; }
+})();
+function linhasDoStack(st) {
+  const re = /(?:<anonymous>|> Function|> eval):(\d+):\d+/g; const out = []; let m;
+  while ((m = re.exec(st))) out.push(Number(m[1]));
+  return out;
+}
+function linhaDoErro(e, comp) {
+  if (OFF === null || !e || !e.stack) return null;
+  for (const n of linhasDoStack(e.stack)) { const l = n - OFF; if (l >= 1 && l <= comp.linhas) return l; }
+  return null;
+}
+
+function compilar(ex, codigo, limpo) {
+  let cod = codigo.replace(/^[ \t]*import\b[^\n]*$/gm, "").replace(/\bexport\s+(default\s+)?/g, "");
+  cod = instrumentar(cod);
+  let pre = "";
+  if (ex.usaPilha && !/\bclass\s+Pilha\b/.test(limpo)) pre += PILHA_REF;
+  if (ex.usaFila && !/\bclass\s+Fila\b/.test(limpo)) pre += FILA_REF;
+  const nomes = ex.nomes || [];
+  const corpo = cod + "\n" + pre + "\nreturn {" + nomes.map(n => `${n}: (typeof ${n} !== "undefined" ? ${n} : undefined)`).join(", ") + "};";
+  const fn = new Function("__g", "console", "document", "Math", corpo);
+  return { fn, linhas: codigo.split("\n").length };
+}
+
+function criarDOM(ids) {
+  const els = {};
+  for (const id of ids) {
+    els[id] = {
+      id, value: "", innerHTML: "", textContent: "", innerText: "", _h: {}, onclick: null, style: {},
+      addEventListener(t, f) { (this._h[t] = this._h[t] || []).push(f); },
+      click() {
+        const ev = { target: this, preventDefault() {} };
+        for (const f of (this._h.click || [])) if (typeof f === "function") f.call(this, ev);
+        if (typeof this.onclick === "function") this.onclick(ev);
+      }
+    };
+  }
+  return { els, document: {
+    getElementById: id => els[id] || null,
+    querySelector: s => (s[0] === "#" ? els[s.slice(1)] : null) || null
+  } };
+}
+const texto = el => String(el.innerHTML || el.textContent || el.innerText || "");
+function numerosDe(t) { const dentro = (t.match(/\[(.*)\]/) || [null, t])[1]; return (dentro.match(/-?\d+(\.\d+)?/g) || []).map(Number); }
+
+function instanciar(comp, ex) {
+  const logs = [];
+  const fmtLog = a => a.map(x => typeof x === "string" ? x : fmt(x)).join(" ");
+  const cons = { log: (...a) => logs.push(fmtLog(a)), error: (...a) => logs.push("⚠ " + fmtLog(a)), warn: (...a) => logs.push("⚠ " + fmtLog(a)), table: (...a) => logs.push(fmtLog(a)) };
+  const dom = criarDOM(ex.ids || []);
+  const M = Object.create(Math); M.random = () => RND();
+  G.n = 0; RND = Math.random;
+  const S = comp.fn(__g, cons, dom.document, M);
+  if (!S) throw new Error("__RETURN_TOPO__");
+  return { S, els: dom.els, logs };
+}
+
+/* ================== helpers específicos ================== */
+const P = S => new S.Pilha();
+const F = S => new S.Fila();
+const POS_INC = "Muito provável: você escreveu <code>this.#array[this.#topo++] = elemento</code>. O <code>++</code> <b>depois</b> da variável usa o valor <b>antigo</b> como índice: na 1ª vez grava em <code>array[-1]</code> e só depois o topo vira 0. Os elementos ficam uma posição atrás do topo, e <code>array[topo]</code> fica <code>undefined</code>. Use o <code>++</code> <b>antes</b> (<code>++this.#topo</code>): primeiro sobe o topo, depois grava. (Ou então o <code>acessar</code> está sem <code>return</code>.)";
+const PRE_DEC = "Você usou <code>--this.#topo</code> (decremento <b>antes</b>): ele desce o topo primeiro e depois lê, então pega o elemento de baixo e pula o topo. Aqui é o contrário do empilhar: primeiro <b>lê</b> o topo, depois desce → <code>this.#array[this.#topo--]</code>.";
+function exigeUsoPilha(H) {
+  if (!/new\s+Pilha\s*\(/.test(H.limpo)) falha("A ideia do exercício é usar a <b>pilha</b>. Crie uma com <code>const pilha = new Pilha();</code> e use <code>empilhar</code>/<code>desempilhar</code>.");
+}
+
+/* ================== EXERCÍCIOS ================== */
+const EXERCICIOS = [
+/* ---------------- 1. PILHA ---------------- */
+{
+  id: "pilha", grupo: "Base da prova", tema: "Pilha · classe", titulo: "1. Implementar a classe Pilha",
+  enunciado: `<p>Implemente a classe <code>Pilha</code> do jeito da aula: atributos privados <code>#array</code> e <code>#topo</code>, com o topo começando em <b>-1</b>.</p>
+<ul><li><code>estaVazia()</code> → <code>true</code>/<code>false</code></li><li><code>obterTamanho()</code> → quantos elementos tem</li><li><code>empilhar(elemento)</code> → coloca no topo</li><li><code>acessar()</code> → devolve o topo <b>sem remover</b>; lança <code>Error</code> se vazia</li><li><code>desempilhar()</code> → remove e devolve o topo; lança <code>Error</code> se vazia</li><li><code>limpar()</code> → deixa vazia</li></ul>
+<p>Vá método por método: rode os testes a cada passo — os que ainda não existem aparecem como pendentes.</p>`,
+  nomes: ["Pilha"], proibidos: ["push", "pop", "splice", "shift", "unshift"],
+  inicial: `export class Pilha {
+    // 1) declare os atributos privados
+
+
+    // 2) constructor: inicialize o vetor e o topo
+
+
+    // 3) métodos: estaVazia, obterTamanho, empilhar, acessar, desempilhar, limpar
+
+}
+`,
+  testes: [
+    { nome: "Classe Pilha declarada", fn: S => { if (typeof S.Pilha !== "function") falha("Não encontrei a classe <code>Pilha</code>. Comece com <code>class Pilha { }</code>." + sugestaoNome("Pilha")); new S.Pilha(); } },
+    { nome: "Atributos privados (#)", requer: S => faltaClasse(S, "Pilha"), fn: (S, H) => {
+      const pub = Object.keys(P(S));
+      if (pub.length) falha(`Sua pilha tem atributos <b>públicos</b>: ${pub.map(x => c("this." + x)).join(", ")}. No padrão da aula eles são privados: declare <code>#array;</code> e <code>#topo;</code> no topo da classe e use <code>this.#array</code> / <code>this.#topo</code>. Assim ninguém de fora consegue mexer no topo e quebrar a pilha.`);
+      if (!/#\w+/.test(H.limpo)) falha("Não encontrei atributos privados (<code>#array</code>, <code>#topo</code>).");
+    } },
+    { nome: "estaVazia() numa pilha nova → true", requer: S => faltaMetodos(S, "Pilha", ["estaVazia"]),
+      fn: S => confere(P(S).estaVazia(), true, "Criei <code>new Pilha()</code> e chamei <code>estaVazia()</code>.", [
+        [v => v === false, "Pilha recém-criada não tem nada. No padrão da aula, o <code>#topo</code> começa em <b>-1</b> (nenhuma posição válida) e <code>estaVazia()</code> testa <code>this.#topo === -1</code>. Confira o valor inicial no <code>constructor</code> e a comparação."],
+        [v => typeof v !== "boolean" && v !== undefined, "O retorno deveria ser booleano. Retorne a própria comparação: <code>return (this.#topo === -1);</code>"]]) },
+    { nome: "obterTamanho() numa pilha nova → 0", requer: S => faltaMetodos(S, "Pilha", ["obterTamanho"]),
+      fn: S => confere(P(S).obterTamanho(), 0, "Pilha nova, <code>obterTamanho()</code>.", [
+        [v => v === -1, "Você devolveu o <b>topo</b>. Topo é o <b>índice</b> do último (começa em -1); tamanho é a <b>quantidade</b> = <code>this.#topo + 1</code>."],
+        [v => Number.isNaN(v), "Deu <code>NaN</code>: o <code>#topo</code> não foi inicializado (<code>undefined + 1</code> = NaN). Faça <code>this.#topo = -1</code> no constructor."]]) },
+    { nome: "empilhar() + acessar() devolve o último que entrou", requer: S => faltaMetodos(S, "Pilha", ["empilhar", "acessar"]),
+      fn: S => {
+        const p = P(S); p.empilhar(10); p.empilhar(20); let r;
+        const t = lanca(() => { r = p.acessar(); });
+        if (t.lancou) falha(`Empilhei 10 e 20 e o <code>acessar()</code> lançou ${c(t.erro.message)}. Se foi o seu erro de "vazia", o <code>empilhar</code> não está subindo o <code>#topo</code> — ele continua em -1. Cada empilhar precisa somar 1 no topo.`);
+        confere(r, 20, "Empilhei <code>10</code> e depois <code>20</code>; <code>acessar()</code> deve devolver o do topo.", [
+          [v => v === undefined, POS_INC], [v => v === 10, "Você devolveu o <b>primeiro</b> (a base). O topo é o último: <code>this.#array[this.#topo]</code>."]]);
+      } },
+    { nome: "estaVazia() fica false depois de empilhar", requer: S => faltaMetodos(S, "Pilha", ["estaVazia", "empilhar"]),
+      fn: S => { const p = P(S); p.empilhar(5); confere(p.estaVazia(), false, "Empilhei 5 e chamei <code>estaVazia()</code>.", [[v => v === true, "O <code>empilhar</code> não está atualizando o <code>#topo</code>, ou o <code>estaVazia</code> não olha para o topo."]]); } },
+    { nome: "obterTamanho() depois de 3 empilhar → 3", requer: S => faltaMetodos(S, "Pilha", ["obterTamanho", "empilhar"]),
+      fn: S => { const p = P(S); p.empilhar("a"); p.empilhar("b"); p.empilhar("c"); confere(p.obterTamanho(), 3, "Empilhei 3 elementos.", [
+        [v => v === 2, "Deu 2 = o topo (índice do último). Tamanho = <code>this.#topo + 1</code>."],
+        [v => v === 0 || v === -1, "O topo não está mudando quando você empilha."]]); } },
+    { nome: "acessar() não remove", requer: S => faltaMetodos(S, "Pilha", ["obterTamanho", "empilhar", "acessar"]),
+      fn: S => { const p = P(S); p.empilhar(1); p.empilhar(2); p.acessar(); p.acessar(); confere(p.obterTamanho(), 2, "Empilhei 2, chamei <code>acessar()</code> duas vezes e conferi o tamanho.", [[v => v < 2, "O <code>acessar()</code> está mexendo no topo (removendo). Ele só <b>olha</b>: <code>return this.#array[this.#topo];</code> — sem <code>--</code>."]]); } },
+    { nome: "acessar() em pilha vazia lança erro", requer: S => faltaMetodos(S, "Pilha", ["acessar"]),
+      fn: S => { let r; const t = lanca(() => { r = P(S).acessar(); }); if (!t.lancou) falha(`Chamei <code>acessar()</code> numa pilha vazia e veio ${cv(r)}, sem erro. Antes de ler, confira: <code>if (this.estaVazia()) { throw new Error("Pilha esta vazia"); }</code>. É o <code>throw</code> que avisa quem chamou que deu problema.`); } },
+    { nome: "desempilhar() devolve o último (LIFO)", requer: S => faltaMetodos(S, "Pilha", ["empilhar", "desempilhar"]),
+      fn: S => { const p = P(S); p.empilhar(1); p.empilhar(2); p.empilhar(3); let r; const t = lanca(() => { r = p.desempilhar(); });
+        if (t.lancou) falha(`Empilhei 1, 2, 3 e o <code>desempilhar()</code> lançou ${c(t.erro.message)}. Seu <code>empilhar</code> está subindo o topo?`);
+        confere(r, 3, "Empilhei 1, 2, 3 e desempilhei uma vez. Pilha = LIFO: o último a entrar é o primeiro a sair.", [
+          [v => v === 2, PRE_DEC], [v => v === 1, "Você tirou da base (posição 0). Pilha tira do <b>topo</b>: <code>this.#array[this.#topo--]</code>."],
+          [v => v === undefined, "Veio <code>undefined</code>: faltou o <code>return</code>, ou o <code>empilhar</code> grava na posição errada (<code>this.#topo++</code> em vez de <code>++this.#topo</code>)."]]); } },
+    { nome: "desempilhar() diminui o tamanho", requer: S => faltaMetodos(S, "Pilha", ["empilhar", "desempilhar", "obterTamanho"]),
+      fn: S => { const p = P(S); p.empilhar(1); p.empilhar(2); p.empilhar(3); p.desempilhar(); confere(p.obterTamanho(), 2, "3 empilhados, 1 desempilhado → tamanho.", [[v => v === 3, "O <code>desempilhar</code> devolveu o valor mas não <b>desceu o topo</b>. Use <code>this.#topo--</code> dentro do índice (ou numa linha antes do return, guardando o valor numa variável)."]]); } },
+    { nome: "desempilhar() em pilha vazia lança erro", requer: S => faltaMetodos(S, "Pilha", ["desempilhar"]),
+      fn: S => { let r; const t = lanca(() => { r = P(S).desempilhar(); }); if (!t.lancou) falha(`Desempilhei uma pilha vazia e veio ${cv(r)} sem erro — e pior, o topo pode ter ido para -2, quebrando a pilha. Comece o método com <code>if (this.estaVazia()) throw new Error("Pilha esta vazia");</code>`); } },
+    { nome: "Sequência misturada", requer: S => faltaMetodos(S, "Pilha", ["empilhar", "desempilhar", "estaVazia"]),
+      fn: S => { const p = P(S); const saiu = []; p.empilhar("a"); p.empilhar("b"); saiu[0] = p.desempilhar(); p.empilhar("c"); saiu[1] = p.desempilhar(); saiu[2] = p.desempilhar();
+        confere(saiu, ["b", "c", "a"], "empilhar a, empilhar b, desempilhar, empilhar c, desempilhar, desempilhar."); confere(p.estaVazia(), true, "Depois disso tudo a pilha deve estar vazia."); } },
+    { nome: "limpar() esvazia e a pilha continua funcionando", requer: S => faltaMetodos(S, "Pilha", ["empilhar", "limpar", "estaVazia", "obterTamanho", "acessar"]),
+      fn: S => { const p = P(S); p.empilhar(1); p.empilhar(2); p.empilhar(3); p.limpar();
+        confere(p.estaVazia(), true, "Empilhei 3 e chamei <code>limpar()</code>.", [[v => v === false, "Para esvaziar basta voltar o topo ao início: <code>this.#topo = -1;</code>"]]);
+        p.empilhar(7); confere(p.acessar(), 7, "Depois de limpar, empilhei 7 e acessei."); confere(p.obterTamanho(), 1, "…e o tamanho deve ser 1."); } }
+  ],
+  dicas: [
+    "Comece só com os atributos e o constructor: <code>#array;</code> e <code>#topo;</code> no corpo da classe, e no <code>constructor()</code> inicialize <code>this.#array = []</code> e <code>this.#topo = -1</code>.",
+    "Pense no topo como \"índice do último elemento\". Vazia ⇔ topo é -1. Tamanho = topo + 1. Empilhar = subir o topo e gravar lá. Desempilhar = ler o topo e descer.",
+    "A diferença entre <code>++x</code> e <code>x++</code> é o ponto central: no empilhar você quer <b>subir primeiro</b> (<code>[++this.#topo]</code>); no desempilhar quer <b>ler primeiro</b> (<code>[this.#topo--]</code>)."
+  ],
+  solucao: `export class Pilha {
+    #array;
+    #topo;
+
+    constructor() {
+        this.#array = [];
+        this.#topo = -1;
+    }
+
+    estaVazia() {
+        return (this.#topo === -1);
+    }
+
+    obterTamanho() {
+        return (this.#topo + 1);
+    }
+
+    empilhar(elemento) {
+        this.#array[++this.#topo] = elemento;
+    }
+
+    acessar() {
+        if (this.estaVazia()) {
+            throw new Error("Pilha esta vazia");
+        }
+        return this.#array[this.#topo];
+    }
+
+    desempilhar() {
+        if (this.estaVazia()) {
+            throw new Error("Pilha esta vazia");
+        }
+        return this.#array[this.#topo--];
+    }
+
+    limpar() {
+        this.#topo = -1;
+    }
+}`
+},
+/* ---------------- 2. CRIAR CONJUNTO ---------------- */
+{
+  id: "conjunto", grupo: "Base da prova", tema: "Vetor · aleatório", titulo: "2. CriarConjunto (vetor aleatório 0–100)",
+  enunciado: `<p>Escreva <code>CriarConjunto(array, tamanho)</code>: ela <b>preenche o vetor recebido</b> com <code>tamanho</code> números inteiros aleatórios de <b>0 a 100</b> (incluindo o 0 e o 100). Não retorna nada.</p>
+<p>Atenção: no seu <code>app.js</code> o vetor <code>conjunto</code> é global e é reaproveitado a cada clique. Se ele já tinha 10 números e você cria de novo com tamanho 3, <b>não podem sobrar</b> números antigos.</p>`,
+  nomes: ["CriarConjunto"], proibidos: ["push", "splice", "unshift"],
+  inicial: `function CriarConjunto(array, tamanho) {
+
+}
+`,
+  testes: [
+    { nome: "Função CriarConjunto declarada", fn: S => { const f = faltaFuncao(S, "CriarConjunto"); if (f) falha(f); } },
+    { nome: "Preenche o vetor recebido com 10 números", requer: S => faltaFuncao(S, "CriarConjunto"), fn: S => {
+      const a = []; const r = S.CriarConjunto(a, 10);
+      if (a.length === 0 && Array.isArray(r) && r.length) falha("Você criou um vetor <b>novo</b> e retornou. Aqui a função recebe o vetor e deve <b>preencher ele mesmo</b>: <code>array[pos] = numero</code>. (Vetores são passados por referência: mexer em <code>array</code> dentro da função muda o <code>conjunto</code> lá fora.)");
+      if (a.length === 0) falha("O vetor que eu passei continuou vazio. Dentro do <code>for</code>, grave cada número em <code>array[pos]</code>.");
+      confere(a.length, 10, "Chamei <code>CriarConjunto(vetor, 10)</code> e contei os elementos.", [[v => v === 11, "Um a mais: o <code>for</code> está com <code>pos &lt;= tamanho</code>. Começando do 0, as posições vão até <code>tamanho - 1</code> → use <code>pos &lt; tamanho</code>."], [v => v === 9, "Um a menos: confira se o <code>for</code> começa em 0 e vai com <code>pos &lt; tamanho</code>."]]);
+    } },
+    { nome: "Só números inteiros", requer: S => faltaFuncao(S, "CriarConjunto"), fn: S => {
+      const a = []; S.CriarConjunto(a, 15);
+      if (a.some(x => Number.isNaN(x))) falha("Saiu <code>NaN</code>. Provável: <code>Math.random</code> sem parênteses (é uma função: <code>Math.random()</code>).");
+      if (a.some(x => typeof x !== "number")) falha(`Algum elemento não é número: ${cv(a)}.`);
+      if (a.some(x => !Number.isInteger(x))) falha(`Vieram números com vírgula, ex.: ${cv(a.find(x => !Number.isInteger(x)))}. <code>Math.random()</code> dá um decimal entre 0 e 1; multiplique e arredonde para baixo: <code>Math.floor(Math.random() * 101)</code>.`);
+    } },
+    { nome: "Consegue sortear o 100", requer: S => faltaFuncao(S, "CriarConjunto"), fn: S => {
+      RND = () => 0.99999999; const a = []; S.CriarConjunto(a, 3);
+      confere(a[0], 100, "Forcei o <code>Math.random()</code> a devolver o maior valor possível (0,99999…).", [
+        [v => v === 99, "Você usou <code>* 100</code>. <code>Math.random()</code> nunca chega a 1, então <code>Math.random() * 100</code> vai até 99,999… e o <code>floor</code> dá no máximo <b>99</b>. Para incluir o 100: <code>* 101</code>."],
+        [v => v === 101, "Passou de 100: você somou 1 (<code>+ 1</code>). Isso desloca o intervalo para 1–101. Tire o <code>+ 1</code>."],
+        [v => v > 100, "Passou de 100 — revise a multiplicação."]]);
+    } },
+    { nome: "Consegue sortear o 0", requer: S => faltaFuncao(S, "CriarConjunto"), fn: S => {
+      RND = () => 0; const a = []; S.CriarConjunto(a, 3);
+      confere(a[0], 0, "Forcei o <code>Math.random()</code> a devolver 0.", [[v => v === 1, "Você somou 1: o 0 nunca sai. Tire o <code>+ 1</code>."]]);
+    } },
+    { nome: "Sorteia um número diferente para cada posição", requer: S => faltaFuncao(S, "CriarConjunto"), fn: S => {
+      const a = []; S.CriarConjunto(a, 25);
+      if (a.length && a.every(x => x === a[0])) falha(`Todos os elementos são iguais (${cv(a[0])}). Você sorteou <b>uma vez só</b>, fora do <code>for</code>. O <code>Math.random()</code> precisa ser chamado <b>dentro</b> do laço, a cada volta.`);
+    } },
+    { nome: "tamanho 0 não coloca nada", requer: S => faltaFuncao(S, "CriarConjunto"), fn: S => { const a = []; S.CriarConjunto(a, 0); confere(a.length, 0, "<code>CriarConjunto(vetor, 0)</code>."); } },
+    { nome: "Reaproveitar o vetor com tamanho menor", requer: S => faltaFuncao(S, "CriarConjunto"), fn: S => {
+      const a = []; S.CriarConjunto(a, 10); S.CriarConjunto(a, 3);
+      confere(a.length, 3, "Chamei com tamanho 10 e depois, <b>no mesmo vetor</b>, com tamanho 3 (igual a clicar duas vezes em Criar).", [[v => v === 10, "Sobraram as posições 3 a 9 da primeira vez! O seu <code>for</code> só sobrescreve 0, 1, 2. <b>Esse bug existe no seu app.js atual.</b> Antes do <code>for</code>, zere o vetor: <code>array.length = 0;</code> (isso não é método pronto, é só mudar o tamanho)."]]);
+    } }
+  ],
+  dicas: [
+    "Estrutura: um <code>for (let pos = 0; pos &lt; tamanho; pos++)</code> e, dentro, <code>array[pos] = ...</code>.",
+    "<code>Math.random()</code> → decimal em [0, 1). Vezes N → [0, N). <code>Math.floor</code> → inteiros de 0 a N-1. Quantos valores existem de 0 a 100?",
+    "Para não sobrar lixo de uma chamada anterior, ajuste o tamanho do vetor antes de começar (a propriedade <code>length</code> pode ser atribuída)."
+  ],
+  solucao: `function CriarConjunto(array, tamanho) {
+    array.length = 0; // apaga o que tinha antes
+    for (let pos = 0; pos < tamanho; pos++) {
+        let numeroAleatorio = Math.floor(Math.random() * 101);
+        array[pos] = numeroAleatorio;
+    }
+}`
+},
+/* ---------------- 3. INVERTER COM PILHA ---------------- */
+{
+  id: "inverter", grupo: "Base da prova", tema: "Pilha · aplicação", titulo: "3. Inverter um vetor usando Pilha",
+  enunciado: `<p>Escreva <code>inverterComPilha(vetor)</code>: devolve um <b>vetor novo</b> com os elementos na ordem inversa, usando uma <code>Pilha</code>. O vetor original <b>não</b> pode mudar.</p>
+<p>A classe <code>Pilha</code> já está disponível (é a do seu <code>Pilha.js</code>). Exemplo: <code>[1, 2, 3]</code> → <code>[3, 2, 1]</code>.</p>`,
+  nomes: ["inverterComPilha"], usaPilha: true, proibidos: ["push", "pop", "reverse", "unshift", "splice"],
+  inicial: `import { Pilha } from "./Pilha.js";
+
+function inverterComPilha(vetor) {
+
+}
+`,
+  testes: [
+    { nome: "Função inverterComPilha declarada", fn: S => { const f = faltaFuncao(S, "inverterComPilha"); if (f) falha(f); } },
+    { nome: "Usa a classe Pilha", requer: S => faltaFuncao(S, "inverterComPilha"), fn: (S, H) => exigeUsoPilha(H) },
+    { nome: "[1, 2, 3] → [3, 2, 1]", requer: S => faltaFuncao(S, "inverterComPilha"), fn: S => {
+      const r = S.inverterComPilha([1, 2, 3]);
+      confere(r, [3, 2, 1], "<code>inverterComPilha([1, 2, 3])</code>", [
+        [v => igual(v, [1, 2, 3]), "Saiu na mesma ordem. A inversão acontece em dois tempos: <b>primeiro</b> empilha tudo (um <code>for</code>), <b>depois</b> desempilha tudo (um <code>while</code>). Se você empilha e desempilha na mesma volta, cada elemento entra e sai na hora e nada inverte."],
+        [v => Array.isArray(v) && v[0] === undefined && v.length === 4, "Apareceu um <code>undefined</code> na frente: o <code>for</code> que empilha está com <code>&lt;= vetor.length</code>, empilhando <code>vetor[3]</code> (que não existe). Use <code>&lt;</code>."],
+        [v => Array.isArray(v) && v.length === 0, "Voltou vazio. Você está gravando no vetor de saída o que desempilha? <code>invertido[pos] = pilha.desempilhar(); pos++;</code>"],
+        [v => typeof v === "number", "Você retornou um número (o tamanho?). Retorne o vetor invertido."]]);
+    } },
+    { nome: "Não altera o vetor original", requer: S => faltaFuncao(S, "inverterComPilha"), fn: S => {
+      const v = [4, 5, 6]; S.inverterComPilha(v);
+      confere(v, [4, 5, 6], "Depois de chamar a função, olhei o vetor que passei.", [[x => true, "Você escreveu no próprio vetor recebido. Crie um vetor novo (<code>const invertido = [];</code>) e grave nele."]]);
+    } },
+    { nome: "Vetor vazio e de 1 elemento", requer: S => faltaFuncao(S, "inverterComPilha"), fn: S => {
+      confere(S.inverterComPilha([]), [], "<code>inverterComPilha([])</code>");
+      confere(S.inverterComPilha([7]), [7], "<code>inverterComPilha([7])</code>");
+    } },
+    { nome: "Vetor maior", requer: S => faltaFuncao(S, "inverterComPilha"), fn: S => {
+      const v = []; for (let i = 0; i < 12; i++) v[i] = i * 3; const esp = v.slice().reverse();
+      confere(S.inverterComPilha(v), esp, "Vetor de 12 elementos.");
+    } }
+  ],
+  dicas: [
+    "Dois laços. O primeiro percorre o vetor e empilha cada elemento.",
+    "O segundo laço roda <b>enquanto a pilha não estiver vazia</b> e grava o que sai num vetor novo, numa posição que você controla (<code>pos</code> começando em 0).",
+    "Por que inverte? O primeiro elemento do vetor fica no fundo da pilha, então é o último a sair."
+  ],
+  solucao: `import { Pilha } from "./Pilha.js";
+
+function inverterComPilha(vetor) {
+    const pilha = new Pilha();
+
+    for (let pos = 0; pos < vetor.length; pos++) {
+        pilha.empilhar(vetor[pos]);
+    }
+
+    const invertido = [];
+    let pos = 0;
+    while (!pilha.estaVazia()) {
+        invertido[pos] = pilha.desempilhar();
+        pos++;
+    }
+    return invertido;
+}`
+},
+/* ---------------- 4. APP COMPLETO ---------------- */
+{
+  id: "app", grupo: "Base da prova", tema: "Simulado da prova · DOM", titulo: "4. app.js completo (igual à prova)",
+  enunciado: `<p>Escreva o <code>app.js</code> inteiro, do zero, para este HTML (a <code>Pilha</code> já existe, importada de <code>./Pilha.js</code>):</p>
+<ul><li><code>inTamanhoConjunto</code> — input do tamanho</li><li><code>btnCriarConjunto</code> — ao clicar, cria o vetor aleatório (0–100) e mostra em <code>onSaidaConjunto</code> no formato <code>Vetor = [12 | 7 | 99]</code></li><li><code>btnTransferir</code> — ao clicar, inverte o vetor usando a pilha e mostra em <code>onSaidaVetor2</code> no formato <code>Invertido = [99 | 7 | 12]</code></li></ul>
+<p>Eu simulo os cliques: preencho o input, clico nos botões e leio o <code>innerHTML</code>.</p>`,
+  nomes: [], usaPilha: true, ids: ["inTamanhoConjunto", "btnCriarConjunto", "onSaidaConjunto", "btnTransferir", "onSaidaVetor2"],
+  proibidos: ["push", "pop", "reverse", "unshift", "splice"],
+  inicial: `import { Pilha } from "./Pilha.js";
+
+// 1) pegue os elementos do HTML pelos ids
+
+// 2) vetor global
+
+// 3) funções
+
+// 4) eventos de clique
+`,
+  testes: [
+    { nome: "Usa os ids certos do HTML", fn: (S, H) => {
+      const ids = ["inTamanhoConjunto", "btnCriarConjunto", "onSaidaConjunto", "btnTransferir", "onSaidaVetor2"];
+      const falt = ids.filter(id => !H.codigo.includes('"' + id + '"') && !H.codigo.includes("'" + id + "'"));
+      if (falt.length) falha("Não encontrei no código: " + falt.map(c).join(", ") + ". Use <code>document.getElementById(\"id\")</code> com o id exatamente igual ao HTML (maiúsculas importam).");
+    } },
+    { nome: "Botão Criar tem evento de clique", fn: (S, H, ctx) => checarClique(ctx.els.btnCriarConjunto, "eventoCriarConjunto") },
+    { nome: "Criar com tamanho 5 mostra 5 números", requer: (S, ctx) => temClique(ctx.els.btnCriarConjunto) ? null : "Primeiro registre o clique do botão Criar.", fn: (S, H, ctx) => {
+      const e = ctx.els; e.inTamanhoConjunto.value = "5"; e.btnCriarConjunto.click();
+      const t = texto(e.onSaidaConjunto);
+      if (!t) {
+        if (texto(e.onSaidaVetor2)) falha("A saída foi para <code>onSaidaVetor2</code>. O vetor criado vai em <code>onSaidaConjunto</code>.");
+        falha("Cliquei em Criar e <code>onSaidaConjunto</code> continuou vazio. Causas comuns:<ul><li>Você leu <code>tamanhoConjunto.value</code> <b>fora</b> da função (no carregamento da página, quando o campo ainda estava vazio). Leia <b>dentro</b> do evento.</li><li>Esqueceu de escrever na tela: <code>saidaDeDados.innerHTML = saida;</code></li><li>Usou o elemento em vez do valor: <code>Number(tamanhoConjunto)</code> em vez de <code>Number(tamanhoConjunto.value)</code> (vira NaN e o for não roda).</li></ul>");
+      }
+      const n = numerosDe(t);
+      confere(n.length, 5, `Digitei 5 e cliquei em Criar. Saiu: ${c(t)}`, [[v => v === 0, "Não apareceu nenhum número. O <code>for</code> rodou? Confira se você converteu o valor do input: <code>Number(tamanhoConjunto.value)</code>, lido <b>dentro</b> da função do evento."]]);
+      if (n.some(x => x < 0 || x > 100 || !Number.isInteger(x))) falha(`Algum número está fora de 0–100 ou não é inteiro: ${c(t)}.`);
+    } },
+    { nome: "Formato: Vetor = [a | b | c]", requer: (S, ctx) => temClique(ctx.els.btnCriarConjunto) ? null : "Depende do botão Criar.", fn: (S, H, ctx) => {
+      const e = ctx.els; e.inTamanhoConjunto.value = "3"; e.btnCriarConjunto.click(); const t = texto(e.onSaidaConjunto).trim();
+      if (!/^Vetor = \[\d+( \| \d+)*\]$/.test(t)) aviso(`Saiu ${c(t)}. Funciona, mas o formato do seu projeto é <code>Vetor = [12 | 7 | 99]</code>: <code>"Vetor = [" + conjunto.join(" | ") + "]"</code>. Se a prova pede formato, isso conta.`);
+    } },
+    { nome: "Criar de novo com tamanho menor mostra só os novos", requer: (S, ctx) => temClique(ctx.els.btnCriarConjunto) ? null : "Depende do botão Criar.", fn: (S, H, ctx) => {
+      const e = ctx.els; e.inTamanhoConjunto.value = "6"; e.btnCriarConjunto.click(); e.inTamanhoConjunto.value = "2"; e.btnCriarConjunto.click();
+      const n = numerosDe(texto(e.onSaidaConjunto));
+      confere(n.length, 2, "Criei com 6, depois com 2.", [[v => v === 6, "Sobraram números da primeira vez — o vetor global é reaproveitado e o <code>for</code> só sobrescreve as 2 primeiras posições. Zere antes de preencher: <code>conjunto.length = 0;</code> (ou crie o vetor dentro da função)."]]);
+    } },
+    { nome: "Botão Transferir tem evento de clique", fn: (S, H, ctx) => checarClique(ctx.els.btnTransferir, "eventoTransferirVetor") },
+    { nome: "Transferir mostra o vetor invertido", requer: (S, ctx) => temClique(ctx.els.btnCriarConjunto) && temClique(ctx.els.btnTransferir) ? null : "Depende dos dois botões.", fn: (S, H, ctx) => {
+      const e = ctx.els; e.inTamanhoConjunto.value = "6"; e.btnCriarConjunto.click();
+      const a = numerosDe(texto(e.onSaidaConjunto)); e.btnTransferir.click(); const t = texto(e.onSaidaVetor2);
+      if (!t) falha("Cliquei em Transferir e <code>onSaidaVetor2</code> ficou vazio. Escreveu no elemento certo com <code>innerHTML</code>?");
+      const b = numerosDe(t);
+      confere(b, a.slice().reverse(), `Vetor criado: ${cv(a)}. Saída do Transferir: ${c(t)}`, [
+        [v => igual(v, a), "Saiu na mesma ordem: você mostrou o vetor original, ou desempilhou na mesma volta em que empilhou. Empilhe <b>tudo</b> primeiro, depois desempilhe <b>tudo</b>."],
+        [v => v.length === 0, "Não saiu nenhum número. Sua função usa o <b>mesmo</b> vetor global que o Criar preencheu?"]]);
+    } },
+    { nome: "Transferir duas vezes dá o mesmo resultado", requer: (S, ctx) => temClique(ctx.els.btnCriarConjunto) && temClique(ctx.els.btnTransferir) ? null : "Depende dos dois botões.", fn: (S, H, ctx) => {
+      const e = ctx.els; e.inTamanhoConjunto.value = "4"; e.btnCriarConjunto.click(); e.btnTransferir.click(); const t1 = texto(e.onSaidaVetor2); e.btnTransferir.click(); const t2 = texto(e.onSaidaVetor2);
+      confere(numerosDe(t2), numerosDe(t1), "Cliquei em Transferir duas vezes seguidas.", [[v => v.length > numerosDe(t1).length, "O resultado foi crescendo: a pilha ou o vetor invertido são <b>globais</b> e acumulam entre cliques. Crie <code>new Pilha()</code> e <code>const invertido = []</code> <b>dentro</b> da função."]]);
+    } },
+    { nome: "Usa a classe Pilha", fn: (S, H) => exigeUsoPilha(H) }
+  ],
+  dicas: [
+    "Topo do arquivo: <code>const algo = document.getElementById(\"id\");</code> para cada um dos 5 ids, e <code>const conjunto = [];</code>.",
+    "Cada botão: <code>botao.addEventListener(\"click\", nomeDaFuncao);</code> — sem parênteses no nome. O <code>.value</code> do input se lê <b>dentro</b> da função.",
+    "Transferir = exercício 3 + mostrar: empilha o <code>conjunto</code>, desempilha num vetor novo e monta o texto com <code>\"Invertido = [\" + invertido.join(\" | \") + \"]\"</code>."
+  ],
+  solucao: `import { Pilha } from "./Pilha.js";
+
+const tamanhoConjunto = document.getElementById("inTamanhoConjunto");
+const btnCriarConjunto = document.getElementById("btnCriarConjunto");
+const saidaDeDados = document.getElementById("onSaidaConjunto");
+const btnTransferir = document.getElementById("btnTransferir");
+const saidaVetor2 = document.getElementById("onSaidaVetor2");
+
+const conjunto = [];
+
+function CriarConjunto(array, tamanho) {
+    array.length = 0;
+    for (let pos = 0; pos < tamanho; pos++) {
+        array[pos] = Math.floor(Math.random() * 101);
+    }
+}
+
+function eventoCriarConjunto() {
+    const tamanho = Number(tamanhoConjunto.value);
+    CriarConjunto(conjunto, tamanho);
+    saidaDeDados.innerHTML = "Vetor = [" + conjunto.join(" | ") + "]";
+}
+
+function eventoTransferirVetor() {
+    const pilha = new Pilha();
+    for (let pos = 0; pos < conjunto.length; pos++) {
+        pilha.empilhar(conjunto[pos]);
+    }
+    const invertido = [];
+    let pos = 0;
+    while (!pilha.estaVazia()) {
+        invertido[pos] = pilha.desempilhar();
+        pos++;
+    }
+    saidaVetor2.innerHTML = "Invertido = [" + invertido.join(" | ") + "]";
+}
+
+btnCriarConjunto.addEventListener("click", eventoCriarConjunto);
+btnTransferir.addEventListener("click", eventoTransferirVetor);`
+},
+/* ---------------- 5. BINÁRIO ---------------- */
+{
+  id: "binario", grupo: "Pilha · aplicações", tema: "Pilha · aplicação", titulo: "5. Decimal para binário com Pilha",
+  enunciado: `<p>Escreva <code>paraBinario(numero)</code> que devolve uma <b>string</b> com o número em binário, usando uma pilha.</p>
+<p>Método das divisões sucessivas: divide por 2, guarda o resto, repete com o quociente até chegar a 0. Os bits saem do <b>último resto para o primeiro</b> — por isso a pilha.</p>
+<p>Exemplos: <code>paraBinario(10)</code> → <code>"1010"</code> · <code>paraBinario(0)</code> → <code>"0"</code>.</p>`,
+  nomes: ["paraBinario"], usaPilha: true, proibidos: ["push", "pop", "reverse"],
+  inicial: `function paraBinario(numero) {
+
+}
+`,
+  testes: [
+    { nome: "Função paraBinario declarada", fn: S => { const f = faltaFuncao(S, "paraBinario"); if (f) falha(f); } },
+    { nome: "Usa a classe Pilha", requer: S => faltaFuncao(S, "paraBinario"), fn: (S, H) => exigeUsoPilha(H) },
+    { nome: "Devolve texto (string)", requer: S => faltaFuncao(S, "paraBinario"), fn: S => { const r = S.paraBinario(5);
+      if (r === undefined) falha(UNDEF);
+      if (typeof r !== "string") falha(`Veio ${cv(r)} do tipo <code>${typeof r}</code>. Monte o resultado numa variável texto: <code>let binario = "";</code> e vá concatenando <code>binario += pilha.desempilhar();</code>.`); } },
+    { nome: "10 → \"1010\"", requer: S => faltaFuncao(S, "paraBinario"), fn: S => confere(S.paraBinario(10), "1010", "<code>paraBinario(10)</code>. Restos: 10%2=0, 5%2=1, 2%2=0, 1%2=1.", [
+      [v => v === "0101", "Saiu ao contrário: você montou o texto na ordem em que os restos <b>saíram</b>. O primeiro resto é o bit da direita. Empilhe os restos e só depois desempilhe para montar o texto."],
+      [v => typeof v === "string" && v.includes("."), "Apareceram casas decimais: faltou <code>Math.floor</code> na divisão. <code>numero = Math.floor(numero / 2);</code>"],
+      [v => v === "", "Voltou vazio: o <code>while</code> que desempilha monta o texto? E você retorna a variável certa?"]]) },
+    { nome: "Outros números: 1, 2, 5, 255", requer: S => faltaFuncao(S, "paraBinario"), fn: S => {
+      for (const [n, b] of [[1, "1"], [2, "10"], [5, "101"], [255, "11111111"], [37, "100101"]]) confere(S.paraBinario(n), b, `<code>paraBinario(${n})</code>`);
+    } },
+    { nome: "0 → \"0\"", requer: S => faltaFuncao(S, "paraBinario"), fn: S => confere(S.paraBinario(0), "0", "<code>paraBinario(0)</code>", [[v => v === "", "Com 0 o <code>while (numero &gt; 0)</code> nem roda e a pilha fica vazia. Trate esse caso: <code>if (numero === 0) return \"0\";</code>"]]) }
+  ],
+  dicas: [
+    "Laço 1: <code>while (numero &gt; 0)</code> → empilha <code>numero % 2</code> e atualiza <code>numero</code> para o quociente inteiro.",
+    "Laço 2: <code>while (!pilha.estaVazia())</code> → concatena o que desempilhar num texto.",
+    "Quociente inteiro em JS: <code>Math.floor(numero / 2)</code>. E o 0 precisa de um <code>if</code> no começo."
+  ],
+  solucao: `function paraBinario(numero) {
+    if (numero === 0) {
+        return "0";
+    }
+    const pilha = new Pilha();
+    while (numero > 0) {
+        pilha.empilhar(numero % 2);
+        numero = Math.floor(numero / 2);
+    }
+    let binario = "";
+    while (!pilha.estaVazia()) {
+        binario += pilha.desempilhar();
+    }
+    return binario;
+}`
+},
+/* ---------------- 6. PALÍNDROMO ---------------- */
+{
+  id: "palindromo", grupo: "Pilha · aplicações", tema: "Pilha · aplicação", titulo: "6. Palíndromo com Pilha",
+  enunciado: `<p>Escreva <code>ehPalindromo(texto)</code> que devolve <code>true</code> se o texto é igual de trás para frente, usando uma pilha para inverter.</p>
+<p>Ignore <b>maiúsculas</b> e <b>espaços</b>: <code>"Arara"</code> → true, <code>"socorram me subi no onibus em marrocos"</code> → true, <code>"casa"</code> → false.</p>
+<p>Lembrete: dá para acessar cada letra com <code>texto[i]</code> e o tamanho com <code>texto.length</code>.</p>`,
+  nomes: ["ehPalindromo"], usaPilha: true, proibidos: ["push", "pop", "reverse"],
+  inicial: `function ehPalindromo(texto) {
+
+}
+`,
+  testes: [
+    { nome: "Função ehPalindromo declarada", fn: S => { const f = faltaFuncao(S, "ehPalindromo"); if (f) falha(f); } },
+    { nome: "Usa a classe Pilha", requer: S => faltaFuncao(S, "ehPalindromo"), fn: (S, H) => exigeUsoPilha(H) },
+    { nome: "\"arara\" e \"ovo\" → true", requer: S => faltaFuncao(S, "ehPalindromo"), fn: S => {
+      for (const t of ["arara", "ovo"]) confere(S.ehPalindromo(t), true, `<code>ehPalindromo("${t}")</code>`, [[v => v === "true", "Você retornou o <b>texto</b> \"true\". Retorne o booleano: <code>return original === invertido;</code>"], [v => typeof v === "string", "Você retornou o texto invertido. A função deve retornar a <b>comparação</b> (true/false)."]]);
+    } },
+    { nome: "\"casa\" → false", requer: S => faltaFuncao(S, "ehPalindromo"), fn: S => confere(S.ehPalindromo("casa"), false, "<code>ehPalindromo(\"casa\")</code>", [[v => v === true, "Deu true para algo que não é palíndromo. Prováveis: você comparou o texto com <b>ele mesmo</b> (antes de inverter), ou retornou <code>true</code> dentro do laço logo na primeira comparação. Decida só no fim, comparando o texto limpo com o invertido."]]) },
+    { nome: "Ignora maiúsculas: \"Arara\" → true", requer: S => faltaFuncao(S, "ehPalindromo"), fn: S => confere(S.ehPalindromo("Arara"), true, "<code>ehPalindromo(\"Arara\")</code>", [[v => v === false, "\"A\" ≠ \"a\" para o JavaScript. Converta antes: <code>texto = texto.toLowerCase();</code>"]]) },
+    { nome: "Ignora espaços", requer: S => faltaFuncao(S, "ehPalindromo"), fn: S => confere(S.ehPalindromo("Socorram me subi no onibus em Marrocos"), true, "<code>\"Socorram me subi no onibus em Marrocos\"</code>", [[v => v === false, "Os espaços estão atrapalhando (eles caem em posições diferentes quando inverte). Monte um texto só com as letras: percorra e concatene apenas quando <code>texto[i] !== \" \"</code>."]]) },
+    { nome: "Casos de borda: \"\" e \"ab\"", requer: S => faltaFuncao(S, "ehPalindromo"), fn: S => { confere(S.ehPalindromo(""), true, "Texto vazio é palíndromo."); confere(S.ehPalindromo("ab"), false, "<code>\"ab\"</code>"); } }
+  ],
+  dicas: [
+    "Etapa 1: limpe o texto (minúsculas e sem espaços) numa variável nova.",
+    "Etapa 2: empilhe cada letra do texto limpo; etapa 3: desempilhe tudo concatenando num texto <code>invertido</code>.",
+    "Etapa 4: <code>return limpo === invertido;</code>"
+  ],
+  solucao: `function ehPalindromo(texto) {
+    texto = texto.toLowerCase();
+    let limpo = "";
+    for (let i = 0; i < texto.length; i++) {
+        if (texto[i] !== " ") {
+            limpo += texto[i];
+        }
+    }
+
+    const pilha = new Pilha();
+    for (let i = 0; i < limpo.length; i++) {
+        pilha.empilhar(limpo[i]);
+    }
+
+    let invertido = "";
+    while (!pilha.estaVazia()) {
+        invertido += pilha.desempilhar();
+    }
+    return limpo === invertido;
+}`
+},
+/* ---------------- 7. BALANCEAMENTO ---------------- */
+{
+  id: "balanceado", grupo: "Pilha · aplicações", tema: "Pilha · aplicação", titulo: "7. Parênteses balanceados",
+  enunciado: `<p>Escreva <code>estaBalanceado(expressao)</code> que devolve <code>true</code> se todos os <code>( ) [ ] { }</code> abrem e fecham na ordem certa. Os outros caracteres são ignorados.</p>
+<p><code>"{[(a+b)]}"</code> → true · <code>"(a+b))"</code> → false · <code>"[(])"</code> → false · <code>"(("</code> → false</p>`,
+  nomes: ["estaBalanceado"], usaPilha: true, proibidos: ["push", "pop", "includes", "indexOf"],
+  inicial: `function estaBalanceado(expressao) {
+
+}
+`,
+  testes: [
+    { nome: "Função estaBalanceado declarada", fn: S => { const f = faltaFuncao(S, "estaBalanceado"); if (f) falha(f); } },
+    { nome: "Usa a classe Pilha", requer: S => faltaFuncao(S, "estaBalanceado"), fn: (S, H) => exigeUsoPilha(H) },
+    { nome: "Casos corretos → true", requer: S => faltaFuncao(S, "estaBalanceado"), fn: S => {
+      for (const t of ["(a+b)", "{[()]}", "a+b", "", "([]{})"]) confere(S.estaBalanceado(t), true, `<code>estaBalanceado(${JSON.stringify(t)})</code>`, [[v => v === false && t === "", "Expressão vazia é balanceada: no fim a pilha está vazia → true."], [v => v === false && t === "a+b", "Letras e operadores devem ser <b>ignorados</b>. Só empilhe/compare quando for um dos 6 símbolos."]]);
+    } },
+    { nome: "Sobrou fechamento: \"(a+b))\" → false", requer: S => faltaFuncao(S, "estaBalanceado"), fn: S => {
+      let r; const t = lanca(() => { r = S.estaBalanceado("(a+b))"); });
+      if (t.lancou) falha("Sua função quebrou com \"" + esc(t.erro.message) + "\": ao encontrar o segundo <code>)</code> você desempilhou uma pilha vazia. Antes de desempilhar, confira: <code>if (pilha.estaVazia()) return false;</code> — um fechamento sem ninguém aberto já é desbalanceado.");
+      confere(r, false, "<code>estaBalanceado(\"(a+b))\")</code>");
+      confere(S.estaBalanceado(")("), false, "<code>estaBalanceado(\")(\")</code>");
+    } },
+    { nome: "Sobrou abertura: \"((a)\" → false", requer: S => faltaFuncao(S, "estaBalanceado"), fn: S => confere(S.estaBalanceado("((a)"), false, "<code>estaBalanceado(\"((a)\")</code>", [[v => v === true, "Depois de percorrer tudo, ainda tem <code>(</code> na pilha esperando fechar. O retorno final deve ser <code>return pilha.estaVazia();</code>, e não <code>return true</code>."]]) },
+    { nome: "Ordem trocada: \"[(])\" → false", requer: S => faltaFuncao(S, "estaBalanceado"), fn: S => confere(S.estaBalanceado("[(])"), false, "<code>estaBalanceado(\"[(])\")</code>: as quantidades batem, mas a ordem não.", [[v => v === true, "Você está só <b>contando</b> aberturas e fechamentos. Cada fechamento tem que corresponder ao <b>último</b> aberto (o topo): desempilhe e confira se <code>)</code> casa com <code>(</code>, <code>]</code> com <code>[</code>, <code>}</code> com <code>{</code>."]]) }
+  ],
+  dicas: [
+    "Percorra a expressão. Se o caractere é de abertura, empilhe.",
+    "Se é de fechamento: pilha vazia → <code>false</code>. Senão, desempilhe e veja se é o par certo; se não for, <code>false</code>.",
+    "No fim, quem decide é a pilha: balanceado se não sobrou nada."
+  ],
+  solucao: `function estaBalanceado(expressao) {
+    const pilha = new Pilha();
+    for (let i = 0; i < expressao.length; i++) {
+        const c = expressao[i];
+        if (c === "(" || c === "[" || c === "{") {
+            pilha.empilhar(c);
+        } else if (c === ")" || c === "]" || c === "}") {
+            if (pilha.estaVazia()) {
+                return false;
+            }
+            const topo = pilha.desempilhar();
+            if ((c === ")" && topo !== "(") ||
+                (c === "]" && topo !== "[") ||
+                (c === "}" && topo !== "{")) {
+                return false;
+            }
+        }
+    }
+    return pilha.estaVazia();
+}`
+},
+/* ---------------- 8. FILA ---------------- */
+{
+  id: "fila", grupo: "Fila", tema: "Fila · classe", titulo: "8. Implementar a classe Fila",
+  enunciado: `<p>Implemente <code>Fila</code> (FIFO: o primeiro que entra é o primeiro que sai) no mesmo estilo da Pilha: <code>#array</code>, <code>#inicio</code> (começa em 0) e <code>#fim</code> (começa em -1).</p>
+<ul><li><code>estaVazia()</code>, <code>obterTamanho()</code></li><li><code>enfileirar(elemento)</code> → entra no fim</li><li><code>acessarInicio()</code> → olha o primeiro sem remover; erro se vazia</li><li><code>desenfileirar()</code> → remove e devolve o primeiro; erro se vazia</li><li><code>limpar()</code></li></ul>
+<p><small>Se o seu professor usa outros nomes de método, me avise que eu ajusto.</small></p>`,
+  nomes: ["Fila"], proibidos: ["push", "pop", "shift", "unshift", "splice"],
+  inicial: `export class Fila {
+    // atributos privados: #array, #inicio, #fim
+
+}
+`,
+  testes: [
+    { nome: "Classe Fila declarada", fn: S => { if (typeof S.Fila !== "function") falha("Não encontrei a classe <code>Fila</code>." + sugestaoNome("Fila")); new S.Fila(); } },
+    { nome: "Atributos privados (#)", requer: S => faltaClasse(S, "Fila"), fn: S => { const pub = Object.keys(F(S)); if (pub.length) falha(`Atributos públicos: ${pub.map(x => c("this." + x)).join(", ")}. Use <code>#array</code>, <code>#inicio</code>, <code>#fim</code>.`); } },
+    { nome: "estaVazia() numa fila nova → true", requer: S => faltaMetodos(S, "Fila", ["estaVazia"]), fn: S => confere(F(S).estaVazia(), true, "Fila nova.", [[v => v === false, "Com <code>#inicio = 0</code> e <code>#fim = -1</code>, a fila está vazia quando <b>o início passou do fim</b>: <code>this.#inicio &gt; this.#fim</code>."]]) },
+    { nome: "obterTamanho() numa fila nova → 0", requer: S => faltaMetodos(S, "Fila", ["obterTamanho"]), fn: S => confere(F(S).obterTamanho(), 0, "Fila nova.", [[v => typeof v === "number", "Quantos elementos há entre <code>#inicio</code> e <code>#fim</code>, contando os dois? <code>fim - inicio + 1</code>."]]) },
+    { nome: "enfileirar 3 → tamanho 3", requer: S => faltaMetodos(S, "Fila", ["enfileirar", "obterTamanho"]), fn: S => { const f = F(S); f.enfileirar(1); f.enfileirar(2); f.enfileirar(3); confere(f.obterTamanho(), 3, "Enfileirei 3 elementos.", [[v => v === 0, "O <code>enfileirar</code> não está avançando o <code>#fim</code>."], [v => v === 2, "Um a menos: tamanho = <code>fim - inicio + 1</code>."]]); } },
+    { nome: "acessarInicio() devolve o primeiro que entrou", requer: S => faltaMetodos(S, "Fila", ["enfileirar", "acessarInicio"]), fn: S => { const f = F(S); f.enfileirar(10); f.enfileirar(20); f.enfileirar(30); confere(f.acessarInicio(), 10, "Enfileirei 10, 20, 30.", [
+      [v => v === 30, "Você devolveu o <b>fim</b>. Na fila quem está na vez é o do <b>início</b>: <code>this.#array[this.#inicio]</code>."],
+      [v => v === 20, "Os elementos estão uma posição atrás: no <code>enfileirar</code> use <code>++this.#fim</code> (sobe antes de gravar), igual ao empilhar."]]); } },
+    { nome: "desenfileirar() segue a ordem de chegada (FIFO)", requer: S => faltaMetodos(S, "Fila", ["enfileirar", "desenfileirar"]), fn: S => { const f = F(S); f.enfileirar(10); f.enfileirar(20); f.enfileirar(30); const a = f.desenfileirar(), b = f.desenfileirar();
+      confere([a, b], [10, 20], "Enfileirei 10, 20, 30 e desenfileirei duas vezes.", [
+        [v => v[0] === 30, "Saiu o último: isso é comportamento de <b>pilha</b> (LIFO). A fila tira do <b>início</b>."],
+        [v => v[0] === 20, "Pulou o primeiro: você usou <code>++this.#inicio</code>. Primeiro lê, depois avança: <code>this.#array[this.#inicio++]</code>."],
+        [v => v[0] === v[1], "Saiu o mesmo elemento duas vezes: o <code>#inicio</code> não está avançando."]]); } },
+    { nome: "desenfileirar() diminui o tamanho", requer: S => faltaMetodos(S, "Fila", ["enfileirar", "desenfileirar", "obterTamanho"]), fn: S => { const f = F(S); f.enfileirar(1); f.enfileirar(2); f.desenfileirar(); confere(f.obterTamanho(), 1, "2 enfileirados, 1 removido."); } },
+    { nome: "Fica vazia depois de tirar todos", requer: S => faltaMetodos(S, "Fila", ["enfileirar", "desenfileirar", "estaVazia"]), fn: S => { const f = F(S); f.enfileirar(1); f.enfileirar(2); f.desenfileirar(); f.desenfileirar(); confere(f.estaVazia(), true, "Enfileirei 2 e desenfileirei 2.", [[v => v === false, "Depois de tirar tudo, <code>#inicio</code> = 2 e <code>#fim</code> = 1. Sua condição de vazia precisa ser <code>inicio &gt; fim</code> (e não <code>fim === -1</code>, que só vale para a fila nova)."]]); } },
+    { nome: "desenfileirar() e acessarInicio() em fila vazia lançam erro", requer: S => faltaMetodos(S, "Fila", ["desenfileirar", "acessarInicio"]), fn: S => {
+      let r; let t = lanca(() => { r = F(S).desenfileirar(); }); if (!t.lancou) falha(`<code>desenfileirar()</code> em fila vazia devolveu ${cv(r)} sem erro. Comece com <code>if (this.estaVazia()) throw new Error("Fila esta vazia");</code>`);
+      t = lanca(() => { r = F(S).acessarInicio(); }); if (!t.lancou) falha(`<code>acessarInicio()</code> em fila vazia devolveu ${cv(r)} sem erro.`);
+    } },
+    { nome: "Sequência misturada", requer: S => faltaMetodos(S, "Fila", ["enfileirar", "desenfileirar", "estaVazia"]), fn: S => { const f = F(S); const s = []; f.enfileirar("a"); f.enfileirar("b"); s[0] = f.desenfileirar(); f.enfileirar("c"); s[1] = f.desenfileirar(); s[2] = f.desenfileirar(); confere(s, ["a", "b", "c"], "enfileirar a, b · tirar · enfileirar c · tirar · tirar."); confere(f.estaVazia(), true, "No fim deve estar vazia."); } },
+    { nome: "limpar()", requer: S => faltaMetodos(S, "Fila", ["enfileirar", "limpar", "estaVazia", "acessarInicio"]), fn: S => { const f = F(S); f.enfileirar(1); f.enfileirar(2); f.limpar(); confere(f.estaVazia(), true, "Enfileirei 2 e limpei.", [[v => v === false, "Volte os dois índices ao começo: <code>this.#inicio = 0; this.#fim = -1;</code>"]]); f.enfileirar(9); confere(f.acessarInicio(), 9, "Depois de limpar, enfileirei 9."); } }
+  ],
+  dicas: [
+    "Dois índices: <code>#inicio</code> aponta para quem vai sair; <code>#fim</code> para o último que entrou.",
+    "Enfileirar mexe só no <code>#fim</code> (igual ao empilhar). Desenfileirar mexe só no <code>#inicio</code>.",
+    "Vazia: <code>inicio &gt; fim</code>. Tamanho: <code>fim - inicio + 1</code>. Desenfileirar: <code>return this.#array[this.#inicio++];</code>"
+  ],
+  solucao: `export class Fila {
+    #array;
+    #inicio;
+    #fim;
+
+    constructor() {
+        this.#array = [];
+        this.#inicio = 0;
+        this.#fim = -1;
+    }
+
+    estaVazia() {
+        return (this.#inicio > this.#fim);
+    }
+
+    obterTamanho() {
+        return (this.#fim - this.#inicio + 1);
+    }
+
+    enfileirar(elemento) {
+        this.#array[++this.#fim] = elemento;
+    }
+
+    acessarInicio() {
+        if (this.estaVazia()) {
+            throw new Error("Fila esta vazia");
+        }
+        return this.#array[this.#inicio];
+    }
+
+    desenfileirar() {
+        if (this.estaVazia()) {
+            throw new Error("Fila esta vazia");
+        }
+        return this.#array[this.#inicio++];
+    }
+
+    limpar() {
+        this.#inicio = 0;
+        this.#fim = -1;
+    }
+}`
+},
+/* ---------------- 9. INVERTER FILA ---------------- */
+{
+  id: "inverterFila", grupo: "Fila", tema: "Fila + Pilha", titulo: "9. Inverter uma Fila usando Pilha",
+  enunciado: `<p>Escreva <code>inverterFila(fila)</code>, que <b>altera a própria fila</b> recebida deixando os elementos na ordem inversa. Use uma <code>Pilha</code> como auxiliar. As classes <code>Pilha</code> e <code>Fila</code> já estão disponíveis.</p>
+<p>Fila com 1, 2, 3, 4 (o 1 na frente) → depois da função, desenfileirando sai 4, 3, 2, 1.</p>`,
+  nomes: ["inverterFila", "Fila"], usaPilha: true, usaFila: true, proibidos: ["push", "pop", "reverse", "shift"],
+  inicial: `import { Pilha } from "./Pilha.js";
+import { Fila } from "./Fila.js";
+
+function inverterFila(fila) {
+
+}
+`,
+  testes: [
+    { nome: "Função inverterFila declarada", fn: S => { const f = faltaFuncao(S, "inverterFila"); if (f) falha(f); } },
+    { nome: "Usa a classe Pilha", requer: S => faltaFuncao(S, "inverterFila"), fn: (S, H) => exigeUsoPilha(H) },
+    { nome: "Fila 1,2,3,4 vira 4,3,2,1", requer: S => faltaFuncao(S, "inverterFila"), fn: S => {
+      const f = F(S); for (const x of [1, 2, 3, 4]) f.enfileirar(x);
+      const r = S.inverterFila(f); const saiu = [];
+      while (!f.estaVazia()) saiu[saiu.length] = f.desenfileirar();
+      if (!saiu.length && r && typeof r.desenfileirar === "function") falha("A fila original ficou vazia e você retornou <b>outra</b> fila. O exercício pede para alterar a fila recebida: devolva os elementos para ela mesma com <code>fila.enfileirar(...)</code>.");
+      confere(saiu, [4, 3, 2, 1], "Enfileirei 1, 2, 3, 4, chamei <code>inverterFila(fila)</code> e desenfileirei tudo.", [
+        [v => v.length === 0, "A fila ficou vazia: você tirou tudo para a pilha, mas não devolveu. Segunda etapa: <code>while (!pilha.estaVazia()) fila.enfileirar(pilha.desempilhar());</code>"],
+        [v => igual(v, [1, 2, 3, 4]), "Mesma ordem. Se você usou outra <b>fila</b> como auxiliar, ela preserva a ordem — é a <b>pilha</b> que inverte."]]);
+    } },
+    { nome: "Fila vazia e com 1 elemento", requer: S => faltaFuncao(S, "inverterFila"), fn: S => {
+      const f = F(S); S.inverterFila(f); confere(f.estaVazia(), true, "Fila vazia continua vazia.");
+      const g = F(S); g.enfileirar("x"); S.inverterFila(g); confere(g.desenfileirar(), "x", "Fila com um só elemento.");
+    } }
+  ],
+  dicas: [
+    "Duas etapas, dois <code>while</code>.",
+    "Etapa 1: enquanto a fila não estiver vazia, desenfileire e empilhe. Etapa 2: enquanto a pilha não estiver vazia, desempilhe e enfileire.",
+    "O primeiro da fila vai pro fundo da pilha → é o último a voltar → fica no fim da fila."
+  ],
+  solucao: `function inverterFila(fila) {
+    const pilha = new Pilha();
+    while (!fila.estaVazia()) {
+        pilha.empilhar(fila.desenfileirar());
+    }
+    while (!pilha.estaVazia()) {
+        fila.enfileirar(pilha.desempilhar());
+    }
+}`
+},
+/* ---------------- 10. MAIOR E MENOR ---------------- */
+{
+  id: "maiorMenor", grupo: "Algoritmos em vetor", tema: "Vetor · percurso", titulo: "10. Maior e menor do vetor",
+  enunciado: `<p>Escreva <code>maiorEMenor(vetor)</code> que devolve um objeto <code>{ maior: ..., menor: ... }</code>, percorrendo o vetor com um laço (sem <code>Math.max</code>/<code>Math.min</code>/<code>sort</code>).</p>
+<p><code>maiorEMenor([3, 9, 1, 7])</code> → <code>{ maior: 9, menor: 1 }</code></p>`,
+  nomes: ["maiorEMenor"], proibidos: ["sort", "Math.max", "Math.min"],
+  inicial: `function maiorEMenor(vetor) {
+
+}
+`,
+  testes: [
+    { nome: "Função maiorEMenor declarada", fn: S => { const f = faltaFuncao(S, "maiorEMenor"); if (f) falha(f); } },
+    { nome: "Devolve objeto { maior, menor }", requer: S => faltaFuncao(S, "maiorEMenor"), fn: S => { const r = S.maiorEMenor([3, 9, 1, 7]);
+      if (r === undefined) falha(UNDEF);
+      if (Array.isArray(r)) falha(`Você retornou um vetor ${cv(r)}. Retorne um objeto com nomes: <code>return { maior: maior, menor: menor };</code>`);
+      if (typeof r !== "object" || !("maior" in r) || !("menor" in r)) falha(`Veio ${cv(r)}. Esperava um objeto com as chaves <code>maior</code> e <code>menor</code>.`); } },
+    { nome: "[3, 9, 1, 7] → maior 9, menor 1", requer: S => faltaFuncao(S, "maiorEMenor"), fn: S => confere(S.maiorEMenor([3, 9, 1, 7]), { maior: 9, menor: 1 }, "<code>maiorEMenor([3, 9, 1, 7])</code>", [[v => v.maior === 1 && v.menor === 9, "Trocou os sinais: para o maior é <code>vetor[pos] &gt; maior</code>."]]) },
+    { nome: "Todos negativos", requer: S => faltaFuncao(S, "maiorEMenor"), fn: S => confere(S.maiorEMenor([-5, -2, -9]), { maior: -2, menor: -9 }, "<code>maiorEMenor([-5, -2, -9])</code>", [[v => v.maior === 0, "Deu maior = 0, que nem está no vetor! Você começou com <code>let maior = 0</code>; com todos negativos nenhum é maior que 0. Comece com o primeiro elemento: <code>let maior = vetor[0];</code>"]]) },
+    { nome: "Todos positivos grandes", requer: S => faltaFuncao(S, "maiorEMenor"), fn: S => confere(S.maiorEMenor([40, 15, 80]), { maior: 80, menor: 15 }, "<code>maiorEMenor([40, 15, 80])</code>", [[v => v.menor === 0, "Deu menor = 0: você começou com <code>let menor = 0</code>, e nenhum número positivo é menor que 0. Comece com <code>vetor[0]</code>."]]) },
+    { nome: "Extremos nas pontas", requer: S => faltaFuncao(S, "maiorEMenor"), fn: S => confere(S.maiorEMenor([1, 5, 3, 10]), { maior: 10, menor: 1 }, "<code>maiorEMenor([1, 5, 3, 10])</code> (o maior é o último).", [[v => v.maior === 5, "O último elemento não foi olhado: o <code>for</code> está com <code>pos &lt; vetor.length - 1</code>. Use <code>pos &lt; vetor.length</code>."]]) },
+    { nome: "Um elemento só", requer: S => faltaFuncao(S, "maiorEMenor"), fn: S => confere(S.maiorEMenor([7]), { maior: 7, menor: 7 }, "<code>maiorEMenor([7])</code>") }
+  ],
+  dicas: [
+    "Duas variáveis, as duas começando com <code>vetor[0]</code> (nunca com 0 — por quê?).",
+    "Um único <code>for</code> a partir da posição 1: se o atual é maior que <code>maior</code>, atualiza; mesma coisa para o menor.",
+    "Retorno: <code>return { maior: maior, menor: menor };</code>"
+  ],
+  solucao: `function maiorEMenor(vetor) {
+    let maior = vetor[0];
+    let menor = vetor[0];
+    for (let pos = 1; pos < vetor.length; pos++) {
+        if (vetor[pos] > maior) {
+            maior = vetor[pos];
+        }
+        if (vetor[pos] < menor) {
+            menor = vetor[pos];
+        }
+    }
+    return { maior: maior, menor: menor };
+}`
+},
+/* ---------------- 11. BUSCA ---------------- */
+{
+  id: "busca", grupo: "Algoritmos em vetor", tema: "Algoritmo · busca linear", titulo: "11. Busca linear",
+  enunciado: `<p>Escreva <code>buscar(vetor, valor)</code> que devolve a <b>posição</b> da primeira ocorrência de <code>valor</code>, ou <code>-1</code> se não existir. Sem <code>indexOf</code>/<code>includes</code>.</p>
+<p><code>buscar([4, 8, 15], 8)</code> → <code>1</code> · <code>buscar([4, 8, 15], 99)</code> → <code>-1</code></p>`,
+  nomes: ["buscar"], proibidos: ["indexOf", "includes", "findIndex", "find"],
+  inicial: `function buscar(vetor, valor) {
+
+}
+`,
+  testes: [
+    { nome: "Função buscar declarada", fn: S => { const f = faltaFuncao(S, "buscar"); if (f) falha(f); } },
+    { nome: "Encontra no meio", requer: S => faltaFuncao(S, "buscar"), fn: S => confere(S.buscar([4, 8, 15, 16], 15), 2, "<code>buscar([4, 8, 15, 16], 15)</code>", [
+      [v => v === true, "Você retornou <code>true</code>. A função deve dizer <b>onde</b> está: retorne a posição (<code>return pos;</code>)."],
+      [v => v === 15, "Você retornou o <b>valor</b>. Retorne a <b>posição</b> (<code>pos</code>)."],
+      [v => v === -1, "Retornou -1 mesmo existindo. Provável: <code>else { return -1; }</code> <b>dentro</b> do for — aí a função encerra já na primeira comparação diferente. O <code>return -1</code> vai <b>depois</b> do for, quando já olhou todos."]]) },
+    { nome: "Encontra na primeira e na última posição", requer: S => faltaFuncao(S, "buscar"), fn: S => { confere(S.buscar([4, 8, 15], 4), 0, "<code>buscar([4, 8, 15], 4)</code>"); confere(S.buscar([4, 8, 15], 15), 2, "<code>buscar([4, 8, 15], 15)</code> (último).", [[v => v === -1, "Não olhou o último: <code>pos &lt; vetor.length - 1</code>? Use <code>pos &lt; vetor.length</code>."]]); } },
+    { nome: "Não encontrado → -1", requer: S => faltaFuncao(S, "buscar"), fn: S => confere(S.buscar([4, 8, 15], 99), -1, "<code>buscar([4, 8, 15], 99)</code>", [[v => v === undefined, "Veio <code>undefined</code>: quando o for termina sem achar, falta um <code>return -1;</code> depois do laço."], [v => v === false, "Retorne <code>-1</code> (convenção para \"não achei\"), não <code>false</code>."]]) },
+    { nome: "Repetidos: devolve a primeira ocorrência", requer: S => faltaFuncao(S, "buscar"), fn: S => confere(S.buscar([7, 3, 7, 3], 3), 1, "<code>buscar([7, 3, 7, 3], 3)</code>", [[v => v === 3, "Deu a <b>última</b> ocorrência: você guardou a posição numa variável e continuou o laço. Dê <code>return pos;</code> assim que achar."]]) },
+    { nome: "Vetor vazio → -1", requer: S => faltaFuncao(S, "buscar"), fn: S => confere(S.buscar([], 1), -1, "<code>buscar([], 1)</code>") }
+  ],
+  dicas: [
+    "Um <code>for</code> por todas as posições comparando <code>vetor[pos] === valor</code>.",
+    "Achou? <code>return pos;</code> na hora.",
+    "O <code>return -1</code> só pode acontecer depois de olhar todos — ou seja, depois do <code>for</code>."
+  ],
+  solucao: `function buscar(vetor, valor) {
+    for (let pos = 0; pos < vetor.length; pos++) {
+        if (vetor[pos] === valor) {
+            return pos;
+        }
+    }
+    return -1;
+}`
+},
+/* ---------------- 12. BUBBLE SORT ---------------- */
+{
+  id: "bubble", grupo: "Algoritmos em vetor", tema: "Algoritmo · ordenação", titulo: "12. Bubble Sort",
+  enunciado: `<p>Escreva <code>ordenar(vetor)</code> que ordena o <b>próprio vetor</b> em ordem crescente usando Bubble Sort (comparar vizinhos e trocar), sem <code>sort</code>.</p>
+<p><code>const v = [5, 3, 8, 1]; ordenar(v);</code> → <code>v</code> fica <code>[1, 3, 5, 8]</code></p>`,
+  nomes: ["ordenar"], proibidos: ["sort", "push", "pop", "splice"],
+  inicial: `function ordenar(vetor) {
+
+}
+`,
+  testes: [
+    { nome: "Função ordenar declarada", fn: S => { const f = faltaFuncao(S, "ordenar"); if (f) falha(f); } },
+    { nome: "[5, 3, 8, 1] → [1, 3, 5, 8]", requer: S => faltaFuncao(S, "ordenar"), fn: S => {
+      const v = [5, 3, 8, 1]; const r = S.ordenar(v);
+      if (igual(v, [5, 3, 8, 1]) && igual(r, [1, 3, 5, 8])) falha("Você ordenou uma <b>cópia</b> e retornou. Aqui é para ordenar o próprio vetor recebido (trocando as posições dele).");
+      const umaPassada = [3, 5, 1, 8];
+      confere(v, [1, 3, 5, 8], "Ordenei <code>[5, 3, 8, 1]</code> e olhei o vetor.", [
+        [x => igual(x, [8, 5, 3, 1]), "Ficou decrescente: o sinal da comparação está invertido. Troque quando <code>vetor[j] &gt; vetor[j + 1]</code>."],
+        [x => igual(x, umaPassada), "Fez só <b>uma passada</b>: o maior foi para o fim, mas o resto não. Precisa de um laço externo repetindo as passadas (<code>for i</code> por fora, <code>for j</code> por dentro)."],
+        [x => fmt(x.slice().sort((a, b) => a - b)) !== fmt([1, 3, 5, 8]), "Os valores mudaram (apareceu repetido ou sumiu algum)! A troca está perdendo valor: <code>vetor[j] = vetor[j+1]; vetor[j+1] = vetor[j];</code> não funciona, porque na segunda linha o <code>vetor[j]</code> já foi sobrescrito. Guarde numa auxiliar: <code>const aux = vetor[j]; vetor[j] = vetor[j+1]; vetor[j+1] = aux;</code>"]]);
+    } },
+    { nome: "Já ordenado, invertido e repetidos", requer: S => faltaFuncao(S, "ordenar"), fn: S => {
+      for (const v of [[1, 2, 3, 4], [9, 7, 5, 3, 1], [4, 1, 4, 2, 1]]) { const ori = fmt(v); const esp = v.slice().sort((a, b) => a - b); S.ordenar(v); confere(v, esp, `<code>ordenar(${esc(ori)})</code>`); }
+    } },
+    { nome: "Vetor vazio e de 1 elemento", requer: S => faltaFuncao(S, "ordenar"), fn: S => { const a = []; S.ordenar(a); confere(a, [], "<code>ordenar([])</code>", [[x => x.length > 0, "Apareceram elementos num vetor vazio: algum índice saiu do limite (<code>j + 1</code> passou do fim)."]]); const b = [5]; S.ordenar(b); confere(b, [5], "<code>ordenar([5])</code>"); } },
+    { nome: "Vetor aleatório com 30 elementos", requer: S => faltaFuncao(S, "ordenar"), fn: S => { const v = []; for (let i = 0; i < 30; i++) v[i] = Math.floor(Math.random() * 101); const esp = v.slice().sort((a, b) => a - b); S.ordenar(v); confere(v, esp, "30 números aleatórios de 0 a 100.", [[x => x.length !== 30, "O tamanho mudou: algum índice está passando do fim (<code>j &lt; vetor.length - 1</code>, porque você acessa <code>j + 1</code>)."]]); } }
+  ],
+  dicas: [
+    "Uma passada: <code>for j</code> comparando <code>vetor[j]</code> com <code>vetor[j + 1]</code> e trocando se estiverem fora de ordem. Cuidado: <code>j + 1</code> não pode passar do fim.",
+    "Uma passada leva o maior para o fim. Repita as passadas com um <code>for i</code> por fora (<code>vetor.length - 1</code> vezes).",
+    "Troca precisa de variável auxiliar. Otimização (opcional): a cada passada o fim já está pronto, então o <code>j</code> pode ir até <code>vetor.length - 1 - i</code>."
+  ],
+  solucao: `function ordenar(vetor) {
+    for (let i = 0; i < vetor.length - 1; i++) {
+        for (let j = 0; j < vetor.length - 1 - i; j++) {
+            if (vetor[j] > vetor[j + 1]) {
+                const aux = vetor[j];
+                vetor[j] = vetor[j + 1];
+                vetor[j + 1] = aux;
+            }
+        }
+    }
+}`
+}
+];
+
+/* helpers do exercício de DOM */
+function temClique(el) { return (el._h.click || []).some(f => typeof f === "function") || typeof el.onclick === "function"; }
+function checarClique(el, sugestao) {
+  if (temClique(el)) return;
+  const hs = el._h.click || [];
+  if (hs.length) falha(`Você registrou o clique, mas o que foi passado não é uma função. Quase sempre é isto: <code>addEventListener("click", ${sugestao}())</code> <b>com parênteses</b>. Com parênteses a função roda na hora (quando a página carrega) e o que vai para o evento é o retorno dela (<code>undefined</code>). Passe só o nome: <code>addEventListener("click", ${sugestao})</code>.`);
+  const outros = Object.keys(el._h);
+  if (outros.length) falha(`Você registrou o evento ${c(outros[0])}. O nome do evento é <code>"click"</code>, tudo minúsculo.`);
+  falha(`Não encontrei evento de clique em ${c(el.id)}. Use <code>botao.addEventListener("click", ${sugestao});</code> — e confira se a variável pegou o elemento com o id certo.`);
+}
+
+/* ================== estado e UI ================== */
+const $ = id => document.getElementById(id);
+const ed = $("codigo"), gutter = $("gutter");
+let estado = { codigo: {}, feito: {}, tentativas: {}, dicas: {}, atual: EXERCICIOS[0].id, modoProva: true };
+try { const s = JSON.parse(localStorage.getItem("treino-ed-v1")); if (s) estado = Object.assign(estado, s); } catch (e) {}
+function salvar() { try { localStorage.setItem("treino-ed-v1", JSON.stringify(estado)); } catch (e) {} }
+const exAtual = () => EXERCICIOS.find(e => e.id === estado.atual) || EXERCICIOS[0];
+
+function renderLista() {
+  const nav = $("lista"); nav.innerHTML = ""; let grupo = null;
+  for (const ex of EXERCICIOS) {
+    if (ex.grupo !== grupo) { grupo = ex.grupo; const g = document.createElement("div"); g.className = "grupo"; g.textContent = grupo; nav.appendChild(g); }
+    const b = document.createElement("button");
+    b.className = (ex.id === estado.atual ? "ativo " : "") + (estado.feito[ex.id] ? "feito" : "");
+    b.innerHTML = `<span class="st">${estado.feito[ex.id] ? "✓" : "○"}</span>${esc(ex.titulo.replace(/^\d+\.\s*/, ""))}`;
+    b.onclick = () => abrir(ex.id);
+    nav.appendChild(b);
+  }
+  const n = EXERCICIOS.filter(e => estado.feito[e.id]).length;
+  $("progresso").innerHTML = `${n} de ${EXERCICIOS.length} concluídos<div class="barraP"><div style="width:${100 * n / EXERCICIOS.length}%"></div></div>`;
+}
+
+function abrir(id) {
+  estado.atual = id; salvar();
+  const ex = exAtual();
+  $("tema").textContent = ex.tema; $("titulo").textContent = ex.titulo; $("enunciado").innerHTML = ex.enunciado;
+  ed.value = estado.codigo[ex.id] != null ? estado.codigo[ex.id] : ex.inicial;
+  atualizarGutter(); marcarLinha(null);
+  $("resultado").innerHTML = `<p class="vazio">Escreva seu código e clique em <b>Rodar testes</b> (ou <kbd>Ctrl+Enter</kbd>). Rode a cada passo — não precisa terminar tudo para testar.</p>`;
+  $("console").hidden = true;
+  renderDicas(); $("solucao").innerHTML = ""; atualizarBotaoSolucao(); renderLista();
+  window.scrollTo({ top: 0 });
+}
+
+function renderDicas() {
+  const ex = exAtual(); const n = estado.dicas[ex.id] || 0;
+  $("dicas").innerHTML = ex.dicas.slice(0, n).map((d, i) => `<div class="dica"><b>Dica ${i + 1}/${ex.dicas.length}:</b> ${d}</div>`).join("");
+  $("btnDica").disabled = n >= ex.dicas.length;
+  $("btnDica").textContent = n >= ex.dicas.length ? "💡 Sem mais dicas" : `💡 Dica (${n}/${ex.dicas.length})`;
+}
+function atualizarBotaoSolucao() {
+  const t = estado.tentativas[exAtual().id] || 0;
+  const b = $("btnSolucao");
+  b.disabled = t < 3 && !estado.feito[exAtual().id];
+  b.textContent = b.disabled ? `Ver solução (libera em ${3 - t})` : "Ver solução";
+  b.title = "Libera depois de 3 tentativas com erro";
+}
+
+/* --- editor --- */
+function atualizarGutter() {
+  const n = ed.value.split("\n").length; let h = "";
+  for (let i = 1; i <= n; i++) h += `<div data-l="${i}">${i}</div>`;
+  gutter.innerHTML = h; gutter.scrollTop = ed.scrollTop;
+}
+function marcarLinha(l) {
+  gutter.querySelectorAll(".erro").forEach(d => d.classList.remove("erro"));
+  if (l) { const d = gutter.querySelector(`[data-l="${l}"]`); if (d) d.classList.add("erro"); }
+}
+function inserir(txt) {
+  ed.focus();
+  if (!document.execCommand || !document.execCommand("insertText", false, txt)) ed.setRangeText(txt, ed.selectionStart, ed.selectionEnd, "end");
+}
+ed.addEventListener("input", () => { atualizarGutter(); estado.codigo[exAtual().id] = ed.value; salvar(); });
+ed.addEventListener("scroll", () => { gutter.scrollTop = ed.scrollTop; });
+ed.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); rodar(); return; }
+  if (e.key === "Tab") { e.preventDefault(); inserir("    "); return; }
+  if (e.key === "Enter") {
+    const ini = ed.selectionStart, antes = ed.value.slice(0, ini);
+    const linha = antes.slice(antes.lastIndexOf("\n") + 1);
+    let ind = (linha.match(/^\s*/) || [""])[0];
+    const ult = antes.trimEnd().slice(-1), prox = ed.value[ed.selectionEnd];
+    e.preventDefault();
+    if ("{([".includes(ult) && linha.trim()) {
+      if ("})]".includes(prox)) { inserir("\n" + ind + "    \n" + ind); const p = ed.selectionStart - ind.length - 1; ed.setSelectionRange(p, p); }
+      else inserir("\n" + ind + "    ");
+    } else inserir("\n" + ind);
+    return;
+  }
+  if (e.key === "}") {
+    const ini = ed.selectionStart, antes = ed.value.slice(0, ini);
+    const linha = antes.slice(antes.lastIndexOf("\n") + 1);
+    if (/^\s{4,}$/.test(linha) && ed.selectionStart === ed.selectionEnd) { e.preventDefault(); ed.setSelectionRange(ini - 4, ini); inserir("}"); }
+  }
+});
+
+/* --- execução --- */
+function checarRegras(ex, codigo, limpo) {
+  if (!estado.modoProva) return null;
+  for (const p of (ex.proibidos || [])) {
+    const re = p.includes(".") ? new RegExp(p.replace(".", "\\.") + "\\s*\\(") : new RegExp("\\.\\s*" + p + "\\s*\\(");
+    const m = re.exec(limpo);
+    if (m) return { linha: linhaDe(limpo, m.index), html: `<p>Linha ${linhaDe(limpo, m.index)}: você usou ${c(p.includes(".") ? p + "()" : "." + p + "()")}, que normalmente não vale na prova.</p><p>${PROIBIDO_MSG[p] || ""}</p><p><small>Para treinar livre, desmarque “Modo prova” no menu.</small></p>` };
+  }
+  return null;
+}
+
+function rodar() {
+  const ex = exAtual(); const codigo = ed.value; estado.codigo[ex.id] = codigo;
+  const limpo = semComentarios(codigo); LIMPO_ATUAL = limpo;
+  marcarLinha(null);
+  const res = $("resultado"), cons = $("console");
+  let comp;
+  try { comp = compilar(ex, codigo, limpo); }
+  catch (e) {
+    const diag = diagnosticarSintaxe(codigo, limpo); const ex2 = explicarErro(e);
+    marcarLinha(diag && diag.linha);
+    res.innerHTML = `<h3>O código nem chegou a rodar</h3><div class="explica vermelho"><h4>Erro de sintaxe${diag ? " — linha " + diag.linha : ""}</h4>${diag ? `<p>${diag.html}</p>` : ex2.html}<div class="bruto">Mensagem original: ${esc(ex2.bruto)}</div></div>`;
+    cons.hidden = true; contarTentativa(ex); return;
+  }
+
+  const H = { codigo, limpo };
+  // execução "solta" do código (para o console e erros de carregamento)
+  let base;
+  try { base = instanciar(comp, ex); }
+  catch (e) {
+    const x = explicarErro(e); const l = linhaDoErro(e, comp); marcarLinha(l);
+    res.innerHTML = `<h3>Erro ao carregar o código</h3><div class="explica vermelho"><h4>${esc(x.titulo)}${l ? " — linha " + l : ""}</h4>${x.html}${x.bruto ? `<div class="bruto">Mensagem original: ${esc(x.bruto)}</div>` : ""}</div>`;
+    cons.hidden = true; contarTentativa(ex); return;
+  }
+
+  const itens = [];
+  const regra = checarRegras(ex, codigo, limpo);
+  if (regra) itens.push({ nome: "Regras da prova", status: "falha", msg: regra.html, linha: regra.linha });
+
+  let logsFalha = null, primeira = regra ? itens[0] : null;
+  for (const t of ex.testes) {
+    let ctx;
+    try { ctx = instanciar(comp, ex); } catch (e) { ctx = base; }
+    if (t.requer) {
+      let p = null; try { p = t.requer(ctx.S, ctx); } catch (e) { p = "—"; }
+      if (p) { itens.push({ nome: t.nome, status: "pendente", msg: p }); continue; }
+    }
+    try {
+      t.fn(ctx.S, H, ctx);
+      itens.push({ nome: t.nome, status: "ok" });
+    } catch (e) {
+      if (e instanceof Falha) itens.push({ nome: t.nome, status: e.aviso ? "aviso" : "falha", msg: e.msg });
+      else {
+        const x = explicarErro(e); const l = linhaDoErro(e, comp);
+        itens.push({ nome: t.nome, status: "erro", titulo: x.titulo, msg: `<p>Durante este teste o seu código lançou um erro${l ? " na <b>linha " + l + "</b>" : ""}.</p>` + x.html + (x.bruto ? `<div class="bruto">Mensagem original: ${esc(x.bruto)}</div>` : ""), linha: l });
+      }
+    } finally { RND = Math.random; }
+    const ult = itens[itens.length - 1];
+    if (!primeira && (ult.status === "falha" || ult.status === "erro")) { primeira = ult; logsFalha = ctx.logs; }
+  }
+  if (!primeira && regra) primeira = itens[0];
+
+  const ok = itens.filter(i => i.status === "ok" || i.status === "aviso").length;
+  const total = itens.length;
+  const falhou = itens.some(i => i.status === "falha" || i.status === "erro");
+  const pend = itens.find(i => i.status === "pendente");
+  const icone = { ok: "✓", falha: "✗", erro: "!", pendente: "·", aviso: "!" };
+
+  let html = `<h3>Testes</h3><div class="placar">${ok} de ${total} passando</div>`;
+  html += itens.map(i => `<div class="item ${i.status}"><span class="ic">${icone[i.status]}</span><div class="nm">${esc(i.nome)}${i.status === "pendente" ? `<small>${i.msg}</small>` : ""}</div></div>`).join("");
+
+  if (primeira) {
+    marcarLinha(primeira.linha);
+    html += `<div class="explica vermelho"><h4>${primeira.status === "erro" ? "Erro: " + esc(primeira.titulo) : "Por que falhou: " + esc(primeira.nome)}</h4>${primeira.msg}</div>`;
+    const avisos = itens.filter(i => i.status === "aviso");
+    contarTentativa(ex);
+  } else if (pend) {
+    html += `<div class="explica cinza"><h4>Próximo passo</h4><p>${pend.msg}</p><p>Tudo o que já existe está certo. Continue construindo.</p></div>`;
+  } else {
+    const av = itens.find(i => i.status === "aviso");
+    if (av) html += `<div class="explica amarelo"><h4>Atenção: ${esc(av.nome)}</h4>${av.msg}</div>`;
+    const idx = EXERCICIOS.indexOf(ex); const prox = EXERCICIOS[idx + 1];
+    html += `<div class="explica verde"><h4>Tudo certo! 🎉</h4><p>Agora tente reescrever do zero sem olhar (botão Recomeçar) — é isso que fixa para a prova.</p>${prox ? `<p><button class="b prim" id="btnProx">Próximo: ${esc(prox.titulo)}</button></p>` : ""}</div>`;
+    estado.feito[ex.id] = true; salvar(); renderLista(); atualizarBotaoSolucao();
+  }
+  res.innerHTML = html;
+  const bp = $("btnProx"); if (bp) bp.onclick = () => abrir(EXERCICIOS[EXERCICIOS.indexOf(ex) + 1].id);
+
+  const linhas = [];
+  for (const l of base.logs) linhas.push(l);
+  if (logsFalha && logsFalha.length) { linhas.push("— durante o teste que falhou —"); for (const l of logsFalha) linhas.push(l); }
+  if (linhas.length) { cons.hidden = false; cons.innerHTML = `<h3>console.log</h3><pre>${esc(linhas.slice(0, 80).join("\n"))}</pre>`; }
+  else cons.hidden = true;
+  salvar();
+}
+function contarTentativa(ex) { estado.tentativas[ex.id] = (estado.tentativas[ex.id] || 0) + 1; salvar(); atualizarBotaoSolucao(); }
+
+/* --- botões --- */
+$("btnRodar").onclick = rodar;
+$("btnDica").onclick = () => { const ex = exAtual(); estado.dicas[ex.id] = Math.min((estado.dicas[ex.id] || 0) + 1, ex.dicas.length); salvar(); renderDicas(); };
+$("btnSolucao").onclick = () => {
+  const box = $("solucao");
+  box.innerHTML = `<div class="aviso-sol">Olhar a solução agora atrapalha a fixação. Já usou todas as dicas? <button class="b" id="btnSim">Mostrar mesmo assim</button> <button class="b" id="btnNao">Voltar a tentar</button></div>`;
+  $("btnNao").onclick = () => box.innerHTML = "";
+  $("btnSim").onclick = () => { box.innerHTML = `<div class="aviso-sol"><b>Solução de referência</b> — leia, entenda, feche e reescreva sozinha.<pre><code>${esc(exAtual().solucao)}</code></pre><button class="b" id="btnFechar">Esconder</button></div>`; $("btnFechar").onclick = () => box.innerHTML = ""; };
+};
+let confirmaReset = false;
+$("btnReset").onclick = () => {
+  const b = $("btnReset");
+  if (!confirmaReset) { confirmaReset = true; b.textContent = "Apagar meu código?"; setTimeout(() => { confirmaReset = false; b.textContent = "Recomeçar"; }, 3000); return; }
+  confirmaReset = false; b.textContent = "Recomeçar";
+  const ex = exAtual(); delete estado.codigo[ex.id]; estado.dicas[ex.id] = 0; estado.tentativas[ex.id] = 0; salvar(); abrir(ex.id);
+};
+$("modoProva").checked = estado.modoProva;
+$("modoProva").onchange = e => { estado.modoProva = e.target.checked; salvar(); };
+
+abrir(estado.atual);
+</script>
+</body>
+</html>
