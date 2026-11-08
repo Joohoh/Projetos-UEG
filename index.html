@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projetos UEG</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class' }
+    </script>
+    <script src="https://unpkg.com/lucide@0.475.0/dist/umd/lucide.min.js" integrity="sha384-prOTt12iGU6/k2uoXJ3az4BWS2qoxykgxJb6pjfmRK7MYOMnMe7bWWBMPZqxwVks" crossorigin="anonymous"></script>
+</head>
+
+<body class="min-h-screen bg-stone-50 dark:bg-neutral-950 transition-colors duration-300">
+    <main class="p-6 md:p-12">
+        <div class="max-w-5xl mx-auto">
+
+            <!-- Cabeçalho -->
+            <header class="flex justify-between items-start mb-10">
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold text-stone-900 dark:text-neutral-100 mb-2">
+                        Projetos UEG
+                    </h1>
+                    <p class="text-stone-600 dark:text-neutral-400 max-w-2xl leading-relaxed">
+                        Projetos desenvolvidos nas atividades acadêmicas do curso de Sistemas para Internet – UEG Itaberaí.
+                    </p>
+                </div>
+                <button id="theme-toggle" aria-label="Alternar modo de cores" class="p-2 rounded-lg bg-white dark:bg-neutral-900 border border-stone-300 dark:border-neutral-700 hover:bg-stone-100 dark:hover:bg-neutral-800 transition-colors shrink-0 ml-4">
+                    <i data-lucide="sun" class="hidden dark:block w-5 h-5 text-neutral-300"></i>
+                    <i data-lucide="moon" class="dark:hidden w-5 h-5 text-stone-600"></i>
+                </button>
+            </header>
+
+            <!-- Projetos -->
+            <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <a href="web-interfaces/portal-projetos/" class="flex flex-col bg-white dark:bg-neutral-900 p-6 rounded-2xl border border-stone-200 dark:border-neutral-800 shadow-sm hover:shadow-lg transition-shadow">
+                    <div class="flex items-center gap-2 mb-2 text-stone-900 dark:text-neutral-100">
+                        <i data-lucide="folder-kanban" class="w-5 h-5"></i>
+                        <h2 class="font-bold text-lg">Portal de Projetos</h2>
+                    </div>
+                    <p class="text-sm text-stone-600 dark:text-neutral-400 mb-4">
+                        Oportunidades de pesquisa, extensão e projetos externos para os estudantes do curso.
+                    </p>
+                    <div class="flex gap-2 mt-auto flex-wrap">
+                        <span class="px-3 py-1 bg-stone-100 dark:bg-neutral-800 text-stone-600 dark:text-neutral-400 text-xs font-medium rounded-full">HTML</span>
+                        <span class="px-3 py-1 bg-stone-100 dark:bg-neutral-800 text-stone-600 dark:text-neutral-400 text-xs font-medium rounded-full">Tailwind</span>
+                        <span class="px-3 py-1 bg-stone-100 dark:bg-neutral-800 text-stone-600 dark:text-neutral-400 text-xs font-medium rounded-full">JavaScript</span>
+                    </div>
+                </a>
+
+                <a href="treino-ed/" class="flex flex-col bg-white dark:bg-neutral-900 p-6 rounded-2xl border border-stone-200 dark:border-neutral-800 shadow-sm hover:shadow-lg transition-shadow">
+                    <div class="flex items-center gap-2 mb-2 text-stone-900 dark:text-neutral-100">
+                        <i data-lucide="code" class="w-5 h-5"></i>
+                        <h2 class="font-bold text-lg">Treino de Estrutura de Dados</h2>
+                    </div>
+                    <p class="text-sm text-stone-600 dark:text-neutral-400 mb-4">
+                        Exercícios de Pilha, Fila e vetores em JavaScript com correção automática e explicação de cada erro.
+                    </p>
+                    <div class="flex gap-2 mt-auto flex-wrap">
+                        <span class="px-3 py-1 bg-stone-100 dark:bg-neutral-800 text-stone-600 dark:text-neutral-400 text-xs font-medium rounded-full">JavaScript</span>
+                        <span class="px-3 py-1 bg-stone-100 dark:bg-neutral-800 text-stone-600 dark:text-neutral-400 text-xs font-medium rounded-full">Estudo</span>
+                    </div>
+                </a>
+
+                <a href="https://github.com/Joohoh/Projetos-UEG/tree/main/botIATelegram-01" class="flex flex-col bg-white dark:bg-neutral-900 p-6 rounded-2xl border border-stone-200 dark:border-neutral-800 shadow-sm hover:shadow-lg transition-shadow">
+                    <div class="flex items-center gap-2 mb-2 text-stone-900 dark:text-neutral-100">
+                        <i data-lucide="bot" class="w-5 h-5"></i>
+                        <h2 class="font-bold text-lg">Assistente de Edital UEG</h2>
+                    </div>
+                    <p class="text-sm text-stone-600 dark:text-neutral-400 mb-4">
+                        Bot de Telegram que responde dúvidas sobre o edital do vestibular usando IA e busca em PDF (RAG).
+                    </p>
+                    <div class="flex gap-2 mt-auto flex-wrap">
+                        <span class="px-3 py-1 bg-stone-100 dark:bg-neutral-800 text-stone-600 dark:text-neutral-400 text-xs font-medium rounded-full">Python</span>
+                        <span class="px-3 py-1 bg-stone-100 dark:bg-neutral-800 text-stone-600 dark:text-neutral-400 text-xs font-medium rounded-full">Gemini API</span>
+                        <span class="px-3 py-1 bg-stone-100 dark:bg-neutral-800 text-stone-600 dark:text-neutral-400 text-xs font-medium rounded-full">ChromaDB</span>
+                        <span class="px-3 py-1 bg-stone-100 dark:bg-neutral-800 text-stone-600 dark:text-neutral-400 text-xs font-medium rounded-full">Código no GitHub</span>
+                    </div>
+                </a>
+
+                <a href="https://github.com/Joohoh/Projetos-UEG/tree/main/chatbot-01" class="flex flex-col bg-white dark:bg-neutral-900 p-6 rounded-2xl border border-stone-200 dark:border-neutral-800 shadow-sm hover:shadow-lg transition-shadow">
+                    <div class="flex items-center gap-2 mb-2 text-stone-900 dark:text-neutral-100">
+                        <i data-lucide="cloud-rain" class="w-5 h-5"></i>
+                        <h2 class="font-bold text-lg">Chuvisco Bot</h2>
+                    </div>
+                    <p class="text-sm text-stone-600 dark:text-neutral-400 mb-4">
+                        Bot de Telegram com informações sobre o clima.
+                    </p>
+                    <div class="flex gap-2 mt-auto flex-wrap">
+                        <span class="px-3 py-1 bg-stone-100 dark:bg-neutral-800 text-stone-600 dark:text-neutral-400 text-xs font-medium rounded-full">Python</span>
+                        <span class="px-3 py-1 bg-stone-100 dark:bg-neutral-800 text-stone-600 dark:text-neutral-400 text-xs font-medium rounded-full">Telegram API</span>
+                        <span class="px-3 py-1 bg-stone-100 dark:bg-neutral-800 text-stone-600 dark:text-neutral-400 text-xs font-medium rounded-full">Código no GitHub</span>
+                    </div>
+                </a>
+
+            </section>
+
+            <footer class="mt-12 pt-6 border-t border-stone-200 dark:border-neutral-800 text-center text-xs text-stone-400 dark:text-neutral-600">
+                <p>© <span id="footer-year"></span> J. M. B. — Universidade Estadual de Goiás - Polo Itaberaí</p>
+            </footer>
+
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+        document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+        // Mantém o tema escolhido (mesma chave usada no Portal)
+        if (localStorage.getItem('tema') === 'dark') {
+            document.documentElement.classList.add('dark');
+        }
+
+        const btn = document.getElementById('theme-toggle');
+        btn.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            if (document.documentElement.classList.contains('dark')) {
+                localStorage.setItem('tema', 'dark');
+            } else {
+                localStorage.setItem('tema', 'light');
+            }
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
