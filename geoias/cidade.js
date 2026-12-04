@@ -1,0 +1,265 @@
+// ============================================
+// SOBRE A CIDADE: mapa, lugares visitados e check-in com foto
+//
+// Como funciona o check-in:
+// 1. A pessoa clica em "Estou aqui" num lugar.
+// 2. O navegador pega a posição do GPS e mede a distância até o lugar.
+// 3. Se estiver perto (RAIO_CHECKIN, no config.js), abre a câmera.
+// 4. A foto é diminuída (pra ficar leve) e fica guardada naquele lugar.
+//
+// O lugar precisa ter lat e lng no dados.js. Sem isso não dá pra conferir o GPS.
+// Para funcionar no celular, o site precisa estar em https (o GitHub Pages já é).
+// ============================================
+
+var mapaCidade = null;
+var camadaMarcadores = null;
+var visitas = {};          // { "Nome do lugar": { foto, data } }
+var lugarDoCheckin = null; // lugar esperando a foto
+
+// distância em metros entre dois pontos (fórmula de Haversine)
+function distanciaEmMetros(lat1, lng1, lat2, lng2) {
+  var R = 6371000; // raio da Terra em metros
+  var rad = Math.PI / 180;
+  var dLat = (lat2 - lat1) * rad;
+  var dLng = (lng2 - lng1) * rad;
+  var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+          Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+  return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function temCoordenada(lugar) {
+  return typeof lugar.lat === "number" && typeof lugar.lng === "number";
+}
+
+function avisarCheckin(texto) {
+  pegar("msg-checkin").textContent = texto;
+}
+
+
+// ---------- Abrir a tela ----------
+
+function abrirCidade() {
+  mostrarTela("tela-cidade");
+  avisarCheckin("");
+  Servidor.lerVisitas(usuarioAtual.uid)
+    .then(function (lista) {
+      visitas = {};
+      lista.forEach(function (v) { visitas[v.lugar] = v; });
+      desenharCidade();
+    })
+    .catch(function (erro) {
+      avisarCheckin(traduzirErro(erro));
+      desenharCidade();
+    });
+}
+
+function desenharCidade() {
+  var total = lugares.length;
+  var feitas = lugares.filter(function (l) { return visitas[l.nome]; }).length;
+  pegar("progresso-visitas").textContent = "Você visitou " + feitas + " de " + total + " lugares";
+  pegar("barra-visitas-cheia").style.width = Math.round((feitas / total) * 100) + "%";
+  desenharLista();
+  desenharMapa();
+}
+
+
+// ---------- Lista de lugares ----------
+
+function desenharLista() {
+  var lista = pegar("lista-lugares");
+  lista.innerHTML = "";
+
+  lugares.forEach(function (lugar) {
+    var visita = visitas[lugar.nome];
+    var item = document.createElement("li");
+    item.className = "cartao-lugar" + (visita ? " visitado" : "");
+
+    // foto: a sua (se já visitou), a do jogo ou o desenho da cidade
+    var img = document.createElement("img");
+    img.alt = "";
+    img.src = visita ? visita.foto : (lugar.foto || "img/vitrine-cidade.svg");
+    if (!visita && !lugar.foto) img.className = "sem-foto";
+
+    var texto = document.createElement("div");
+    texto.className = "texto-lugar";
+    var nome = document.createElement("strong");
+    nome.textContent = lugar.nome;
+    var situacao = document.createElement("span");
+    situacao.className = "situacao";
+    if (visita) {
+      situacao.textContent = "✓ Visitado em " + visita.data.toLocaleDateString("pt-BR");
+    } else if (!temCoordenada(lugar)) {
+      situacao.textContent = "Coordenada ainda não cadastrada";
+    } else {
+      situacao.textContent = "Ainda não visitado";
+    }
+    texto.appendChild(nome);
+    texto.appendChild(situacao);
+
+    var botao = document.createElement("button");
+    botao.className = visita ? "botao-leve" : "botao";
+    botao.textContent = visita ? "Trocar foto" : "Estou aqui";
+    botao.addEventListener("click", function () { comecarCheckin(lugar, false); });
+    texto.appendChild(botao);
+
+    // no modo de teste dá pra simular que está no lugar (pra testar sem viajar)
+    if (MODO_LOCAL) {
+      var simular = document.createElement("button");
+      simular.className = "link";
+      simular.textContent = "Simular que estou aqui (teste)";
+      simular.addEventListener("click", function () { comecarCheckin(lugar, true); });
+      texto.appendChild(simular);
+    }
+
+    item.appendChild(img);
+    item.appendChild(texto);
+    lista.appendChild(item);
+  });
+}
+
+
+// ---------- Mapa ----------
+
+function desenharMapa() {
+  if (typeof L === "undefined") {
+    esconder("mapa-cidade");
+    pegar("aviso-mapa-cidade").textContent = "(Não foi possível carregar o mapa)";
+    return;
+  }
+
+  if (!mapaCidade) {
+    mapaCidade = L.map("mapa-cidade", { minZoom: 14, maxZoom: 18 }).setView(CENTRO, 16);
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+      attribution: "&copy; OpenStreetMap &copy; CARTO",
+      subdomains: "abcd"
+    }).addTo(mapaCidade);
+    camadaMarcadores = L.layerGroup().addTo(mapaCidade);
+  }
+  mapaCidade.invalidateSize(); // o mapa estava escondido
+  camadaMarcadores.clearLayers();
+
+  var semCoordenada = 0;
+  lugares.forEach(function (lugar) {
+    if (!temCoordenada(lugar)) {
+      semCoordenada++;
+      return;
+    }
+    var visita = visitas[lugar.nome];
+
+    // marcador: com a sua foto redondinha se já visitou, ou um pino se não
+    var html = visita
+      ? '<span class="pino-foto"><img src="' + visita.foto + '" alt=""></span>'
+      : '<span class="pino"></span>';
+    var icone = L.divIcon({ className: "marcador-lugar", html: html, iconSize: [40, 40], iconAnchor: [20, 40] });
+
+    var marcador = L.marker([lugar.lat, lugar.lng], { icon: icone }).addTo(camadaMarcadores);
+    var balao = document.createElement("div");
+    var titulo = document.createElement("strong");
+    titulo.textContent = lugar.nome;
+    var linha = document.createElement("p");
+    linha.textContent = visita ? "Você já esteve aqui!" : "Ainda não visitado";
+    balao.appendChild(titulo);
+    balao.appendChild(linha);
+    marcador.bindPopup(balao);
+  });
+
+  pegar("aviso-mapa-cidade").textContent = semCoordenada > 0
+    ? semCoordenada + " de " + lugares.length + " lugares ainda não têm coordenada no dados.js, então não aparecem no mapa."
+    : "";
+}
+
+
+// ---------- Check-in ----------
+
+function comecarCheckin(lugar, simulado) {
+  lugarDoCheckin = lugar;
+
+  if (simulado) {
+    avisarCheckin("Modo de teste: fingindo que você está em " + lugar.nome + ". Escolha uma foto.");
+    pegar("foto-checkin").click();
+    return;
+  }
+  if (!temCoordenada(lugar)) {
+    avisarCheckin("Este lugar ainda não tem coordenada cadastrada, então não dá pra conferir pelo GPS.");
+    return;
+  }
+  if (!navigator.geolocation) {
+    avisarCheckin("Este navegador não consegue usar o GPS.");
+    return;
+  }
+
+  avisarCheckin("Procurando sua localização...");
+  navigator.geolocation.getCurrentPosition(
+    function (posicao) {
+      var metros = distanciaEmMetros(posicao.coords.latitude, posicao.coords.longitude, lugar.lat, lugar.lng);
+      if (metros <= RAIO_CHECKIN) {
+        avisarCheckin("Você está em " + lugar.nome + "! Tire uma foto para guardar.");
+        pegar("foto-checkin").click();
+      } else {
+        avisarCheckin("Você está a " + formatarDistancia(metros) + " de " + lugar.nome + ". Chegue mais perto e tente de novo.");
+      }
+    },
+    function (erro) {
+      if (erro.code === 1) {
+        avisarCheckin("Para fazer o check-in, permita que o site veja sua localização.");
+      } else {
+        avisarCheckin("Não foi possível achar sua localização. Tente de novo ao ar livre.");
+      }
+    },
+    { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+  );
+}
+
+function formatarDistancia(metros) {
+  return metros < 1000 ? Math.round(metros) + " metros" : (metros / 1000).toFixed(1).replace(".", ",") + " km";
+}
+
+// diminui a foto para no máximo 640 px e transforma em texto (JPEG), pra ficar leve
+function diminuirFoto(arquivo) {
+  return new Promise(function (resolve, reject) {
+    var leitor = new FileReader();
+    leitor.onerror = reject;
+    leitor.onload = function () {
+      var img = new Image();
+      img.onerror = reject;
+      img.onload = function () {
+        var escala = Math.min(1, 640 / Math.max(img.width, img.height));
+        var tela = document.createElement("canvas");
+        tela.width = Math.round(img.width * escala);
+        tela.height = Math.round(img.height * escala);
+        tela.getContext("2d").drawImage(img, 0, 0, tela.width, tela.height);
+        resolve(tela.toDataURL("image/jpeg", 0.7));
+      };
+      img.src = leitor.result;
+    };
+    leitor.readAsDataURL(arquivo);
+  });
+}
+
+function quandoEscolherFoto() {
+  var campo = pegar("foto-checkin");
+  var arquivo = campo.files[0];
+  campo.value = ""; // permite escolher a mesma foto de novo depois
+  if (!arquivo || !lugarDoCheckin) return;
+
+  var lugar = lugarDoCheckin;
+  avisarCheckin("Salvando sua foto...");
+  diminuirFoto(arquivo)
+    .then(function (foto) {
+      return Servidor.salvarVisita(usuarioAtual.uid, lugar.nome, foto).then(function () {
+        visitas[lugar.nome] = { lugar: lugar.nome, foto: foto, data: new Date() };
+        desenharCidade();
+        avisarCheckin("Check-in feito em " + lugar.nome + "! 📸");
+      });
+    })
+    .catch(function (erro) {
+      avisarCheckin("Não foi possível salvar a foto: " + traduzirErro(erro));
+    });
+}
+
+
+// ---------- Ligando os botões ----------
+
+pegar("btn-cidade").addEventListener("click", abrirCidade);
+pegar("btn-voltar-cidade").addEventListener("click", function () { mostrarTela("tela-inicio"); });
+pegar("foto-checkin").addEventListener("change", quandoEscolherFoto);

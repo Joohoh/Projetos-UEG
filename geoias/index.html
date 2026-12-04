@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Geoiás - Percorrendo Goiás Velho</title>
+  <link rel="icon" href="img/logo-simbolo.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header id="topo" class="escondido">
+    <!-- clicar na marca leva de volta para o início -->
+    <a href="#" id="btn-home" class="marca-topo" title="Voltar ao início">
+      <img src="img/logo-simbolo.svg" alt="" class="logo-topo">
+      <h1>Geoiás</h1>
+      <p>Percorrendo Goiás Velho</p>
+    </a>
+    <nav class="nav-topo">
+      <button id="btn-inicio" class="link-topo">Início</button>
+    </nav>
+    <span id="placar"></span>
+    <span id="usuario">
+      <button id="btn-meu-perfil" class="botao-perfil" title="Meu perfil">
+        <span id="avatar-topo" class="avatar pequeno"></span>
+        <strong id="nome-usuario"></strong>
+      </button>
+      <button id="btn-cidade" class="botao-sair">Sobre a cidade</button>
+      <button id="btn-sair" class="botao-sair">Sair</button>
+    </span>
+  </header>
+
+  <!-- CARREGANDO (enquanto descobre se a pessoa já está logada) -->
+  <section id="tela-carregando">
+    <p>Carregando...</p>
+  </section>
+
+  <!-- TELA DE LOGIN -->
+  <section id="tela-login" class="tela-conta escondido">
+    <div class="vitrine">
+      <div class="marca">
+        <img class="simbolo" src="img/logo-simbolo.svg" alt="">
+        <div>
+          <p class="logo">Geoiás</p>
+          <p class="slogan">Percorrendo Goiás Velho</p>
+        </div>
+      </div>
+      <ul>
+        <li>Descubra os pontos turísticos pela foto</li>
+        <li>Use o mapa como ajuda quando travar</li>
+        <li>Suba no ranking do dia, da semana e do mês</li>
+      </ul>
+    </div>
+
+    <div class="cartao-conta">
+      <h2>Entrar</h2>
+      <p class="subtitulo">Que bom te ver de novo! Entre para jogar.</p>
+      <p id="aviso-config" class="aviso escondido"></p>
+
+      <form id="form-login" class="formulario">
+        <label for="login-email">E-mail</label>
+        <input type="email" id="login-email" placeholder="voce@email.com" autocomplete="email" required>
+
+        <label for="login-senha">Senha</label>
+        <span class="caixa-senha">
+          <input type="password" id="login-senha" placeholder="Sua senha" autocomplete="current-password" required>
+          <button type="button" class="ver-senha" aria-label="Mostrar senha">👁</button>
+        </span>
+        <button type="button" id="btn-esqueci" class="link link-pequeno">Esqueci minha senha</button>
+
+        <p id="erro-login" class="erro"></p>
+        <button type="submit" class="botao">Entrar</button>
+      </form>
+
+      <p class="troca">Ainda não tem conta? <button id="btn-ir-cadastro" class="link">Criar conta</button></p>
+    </div>
+  </section>
+
+  <!-- TELA DE CADASTRO -->
+  <section id="tela-cadastro" class="tela-conta escondido">
+    <div class="vitrine">
+      <div class="marca">
+        <img class="simbolo" src="img/logo-simbolo.svg" alt="">
+        <div>
+          <p class="logo">Geoiás</p>
+          <p class="slogan">Percorrendo Goiás Velho</p>
+        </div>
+      </div>
+      <ul>
+        <li>Seu apelido e sua foto aparecem no ranking</li>
+        <li>Nome, sobrenome e nascimento ficam só com você</li>
+        <li>Confirme o e-mail e já pode jogar</li>
+      </ul>
+    </div>
+
+    <div class="cartao-conta">
+      <h2>Criar conta</h2>
+      <p class="subtitulo">Leva menos de um minuto.</p>
+
+      <form id="form-cadastro" class="formulario">
+        <div class="linha">
+          <div>
+            <label for="cad-nome">Nome</label>
+            <input type="text" id="cad-nome" placeholder="Maria" autocomplete="given-name" maxlength="40" required>
+          </div>
+          <div>
+            <label for="cad-sobrenome">Sobrenome</label>
+            <input type="text" id="cad-sobrenome" placeholder="da Silva" autocomplete="family-name" maxlength="60" required>
+          </div>
+        </div>
+
+        <label for="cad-email">E-mail</label>
+        <input type="email" id="cad-email" placeholder="voce@email.com" autocomplete="email" required>
+
+        <label for="cad-apelido">Apelido</label>
+        <input type="text" id="cad-apelido" placeholder="Como quer ser chamado" autocomplete="nickname" minlength="2" maxlength="20" required>
+        <small>É o nome que aparece no ranking. Sugerimos um pelo seu e-mail.</small>
+
+        <div class="linha">
+          <div>
+            <label for="cad-nascimento">Data de nascimento</label>
+            <input type="date" id="cad-nascimento" required>
+          </div>
+          <div>
+            <label for="cad-cidade">Cidade <span class="opcional">(opcional)</span></label>
+            <input type="text" id="cad-cidade" placeholder="Cidade de Goiás" autocomplete="address-level2" maxlength="60">
+          </div>
+        </div>
+
+        <span class="rotulo">Escolha sua foto de perfil</span>
+        <div id="cad-avatares" class="avatares"></div>
+
+        <div class="linha">
+          <div>
+            <label for="cad-senha">Senha</label>
+            <span class="caixa-senha">
+              <input type="password" id="cad-senha" placeholder="Mínimo 8 caracteres" autocomplete="new-password" minlength="8" required>
+              <button type="button" class="ver-senha" aria-label="Mostrar senha">👁</button>
+            </span>
+          </div>
+          <div>
+            <label for="cad-senha2">Confirme a senha</label>
+            <span class="caixa-senha">
+              <input type="password" id="cad-senha2" placeholder="Repita a senha" autocomplete="new-password" minlength="8" required>
+              <button type="button" class="ver-senha" aria-label="Mostrar senha">👁</button>
+            </span>
+          </div>
+        </div>
+        <small>Use letras e números.</small>
+
+        <label id="linha-responsavel" class="check escondido">
+          <input type="checkbox" id="cad-responsavel">
+          Tenho autorização do meu pai, mãe ou responsável para criar esta conta.
+        </label>
+        <label class="check">
+          <input type="checkbox" id="cad-termos">
+          Concordo que meu apelido, avatar, cidade e pontuação apareçam para outros jogadores.
+        </label>
+
+        <p id="erro-cadastro" class="erro"></p>
+        <button type="submit" class="botao">Criar conta</button>
+      </form>
+
+      <p class="troca">Já tem conta? <button id="btn-ir-login" class="link">Entrar</button></p>
+    </div>
+  </section>
+
+  <!-- TELA DE CONFIRMAR E-MAIL -->
+  <section id="tela-verificar" class="tela-conta escondido">
+    <div class="cartao-conta">
+      <h2>Confirme seu e-mail</h2>
+      <p class="subtitulo">Enviamos um link de confirmação para <strong id="verificar-email"></strong>. Abra o e-mail, clique no link e depois volte aqui. Se não encontrar, olhe na caixa de spam.</p>
+      <p id="msg-verificar" class="erro"></p>
+      <button id="btn-ja-confirmei" class="botao">Já confirmei</button>
+      <button id="btn-reenviar" class="botao-leve">Reenviar e-mail</button>
+      <p class="troca"><button id="btn-outra-conta" class="link">Entrar com outra conta</button></p>
+    </div>
+  </section>
+
+  <!-- TELA INICIAL -->
+  <section id="tela-inicio" class="cartao-grande escondido">
+    <div id="faixa-inicio" class="faixa-cidade">
+      <div class="faixa-texto">
+        <h2 id="saudacao">Que lugar é esse?</h2>
+        <p>Veja a foto e descubra qual ponto turístico da Cidade de Goiás aparece nela.</p>
+        <ul class="destaques">
+          <li><strong>10</strong> rodadas</li>
+          <li><strong>2</strong> rodadas em 360°</li>
+          <li><strong>2x</strong> pontos no 360°</li>
+        </ul>
+        <a href="#modos-de-jogo" id="btn-jogar" class="botao botao-amarelo">Começar a jogar</a>
+      </div>
+
+      <!-- CARROSSEL: eventos do ano (montado pelo carrossel.js a partir do eventos.js) -->
+      <div class="coluna-carrossel">
+      <p class="rotulo-carrossel">Agenda da cidade</p>
+      <div id="carrossel" class="carrossel escondido" aria-roledescription="carrossel" aria-label="Eventos do ano na cidade">
+        <div id="carrossel-trilho" class="carrossel-trilho" tabindex="0"></div>
+        <button id="carrossel-anterior" class="carrossel-seta anterior" aria-label="Foto anterior">‹</button>
+        <button id="carrossel-proxima" class="carrossel-seta proxima" aria-label="Próxima foto">›</button>
+        <div id="carrossel-pontos" class="carrossel-pontos"></div>
+      </div>
+      </div>
+    </div>
+    <div class="conteudo">
+      <p id="aviso-dados"></p>
+      <h3 id="modos-de-jogo">Modo de jogo</h3>
+      <div class="modos">
+        <button id="btn-opcoes" class="modo">
+          <img src="img/modos/passeio.svg" alt="" class="icone-modo">
+          <span class="texto-modo">
+            <strong>Passeio Turístico</strong>
+            <span>Quatro alternativas por rodada. Bom pra começar.</span>
+          </span>
+        </button>
+        <button id="btn-digitar" class="modo">
+          <img src="img/modos/desafio.svg" alt="" class="icone-modo">
+          <span class="texto-modo">
+            <strong>Desafio Vilaboense</strong>
+            <span>Sem alternativas: você escreve o nome do lugar, como quem é da terra.</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- CURIOSIDADES (textos em curiosidades.js) -->
+      <div class="caixa-curiosidade">
+        <h3>Você sabia?</h3>
+        <p id="texto-curiosidade"></p>
+        <button id="btn-outra-curiosidade" class="botao-leve" type="button">Outra curiosidade</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TELA DO JOGO -->
+  <main id="tela-jogo" class="escondido">
+    <figure>
+      <div id="moldura">
+        <img id="foto" src="" alt="Ponto turístico da Cidade de Goiás">
+        <div id="panorama" class="escondido"></div>
+        <p id="sem-foto" class="escondido">[Foto deste lugar ainda não cadastrada]</p>
+      </div>
+      <figcaption id="credito"></figcaption>
+    </figure>
+
+    <section id="painel">
+      <h2>Que lugar é esse?</h2>
+      <p id="aviso-360" class="escondido">Rodada especial 360°: arraste a imagem para olhar em volta. Pontos em dobro!</p>
+
+      <div id="opcoes"></div>
+
+      <form id="form-digitar" class="escondido">
+        <label for="campo">Nome do lugar</label>
+        <input type="text" id="campo" placeholder="Ex.: Casa de Cora Coralina" autocomplete="off">
+        <button type="submit" class="botao">Responder</button>
+      </form>
+
+      <p id="ajudas">
+        <button id="btn-zoom" class="botao-leve">Afastar o zoom</button>
+        <button id="btn-mapa" class="botao-leve">Ver no mapa</button>
+      </p>
+      <div id="mapa" class="escondido"></div>
+
+      <p id="mensagem"></p>
+
+      <button id="btn-info" class="escondido" aria-label="Saber mais sobre o lugar">i</button>
+      <p id="info" class="escondido"></p>
+
+      <button id="btn-proximo" class="botao escondido">Próximo lugar</button>
+    </section>
+  </main>
+
+  <!-- TELA FINAL -->
+  <section id="tela-fim" class="cartao-grande escondido">
+    <div class="faixa-cidade sem-desenho">
+      <h2>Fim da partida!</h2>
+      <p class="placar-final"><strong id="pontos-final">0</strong> pontos</p>
+    </div>
+    <div class="conteudo">
+      <p id="resultado"></p>
+      <p class="curiosidade-fim"><strong>Você sabia?</strong> <span id="curiosidade-fim"></span></p>
+      <p id="salvando"></p>
+      <button id="btn-novamente" class="botao">Jogar de novo</button>
+    </div>
+  </section>
+
+  <!-- RANKING (aparece na tela inicial e na final) -->
+  <section id="ranking" class="cartao-grande escondido">
+    <h2>Ranking <span id="ranking-top"></span></h2>
+    <div id="modos-ranking">
+      <button class="modo-ranking ativo" data-modo="opcoes">Passeio Turístico</button>
+      <button class="modo-ranking" data-modo="digitar">Desafio Vilaboense</button>
+    </div>
+    <div id="abas-ranking">
+      <button class="aba ativa" data-periodo="dia">Diário</button>
+      <button class="aba" data-periodo="semana">Semanal</button>
+      <button class="aba" data-periodo="mes">Mensal</button>
+      <button class="aba" data-periodo="total">Total</button>
+    </div>
+    <ol id="lista-ranking"></ol>
+    <p id="ranking-status"></p>
+  </section>
+
+  <!-- TELA SOBRE A CIDADE: mapa, lugares visitados e check-in com foto (cidade.js) -->
+  <section id="tela-cidade" class="cartao-grande escondido">
+    <div class="faixa-cidade faixa-panorama">
+      <div class="faixa-texto">
+        <h2>Sobre a Cidade de Goiás</h2>
+        <p>Fundada em 1727 com o nome de Vila Boa, foi a capital do estado até 1937. Hoje o centro histórico é Patrimônio Mundial da UNESCO, com ruas de pedra, igrejas e casarões coloniais à beira do Rio Vermelho.</p>
+      </div>
+      <!-- panorama da cidade: Boa Morte, Chafariz de Cauda, Ponte da Lapa, Cruz do Anhanguera, Museu das Bandeiras e Coreto -->
+      <div class="panorama-cidade" role="img" aria-label="Desenho da Cidade de Goiás com a Igreja da Boa Morte, o Chafariz de Cauda, a Ponte da Lapa sobre o Rio Vermelho, a Cruz do Anhanguera, o Museu das Bandeiras e o Coreto"></div>
+    </div>
+
+    <div class="conteudo">
+      <div class="cidade-topo">
+        <h3>Seu passaporte de Goiás Velho</h3>
+        <p id="progresso-visitas" class="progresso-visitas"></p>
+      </div>
+      <div class="barra-visitas"><div id="barra-visitas-cheia"></div></div>
+      <p class="dica-checkin">Quando estiver num dos lugares, clique em <strong>Estou aqui</strong>. O jogo confere pelo GPS se você está mesmo no local e pede uma foto. Sua foto fica guardada no lugar.</p>
+
+      <div id="mapa-cidade"></div>
+      <p id="aviso-mapa-cidade" class="aviso-mapa"></p>
+
+      <p id="msg-checkin" class="msg-checkin" role="status"></p>
+      <ul id="lista-lugares" class="lista-lugares"></ul>
+
+      <!-- campo escondido que abre a câmera do celular (ou a galeria, no computador) -->
+      <input type="file" id="foto-checkin" accept="image/*" capture="environment" class="escondido">
+
+      <button id="btn-voltar-cidade" class="botao">Voltar ao jogo</button>
+    </div>
+  </section>
+
+  <!-- TELA DE PERFIL -->
+  <section id="tela-perfil" class="cartao-grande escondido">
+    <div id="perfil-topo" class="faixa-cidade sem-desenho">
+      <button id="perfil-avatar" class="avatar grande" type="button" disabled></button>
+      <div>
+        <h2 id="perfil-apelido"></h2>
+        <p id="perfil-cidade"></p>
+        <p id="perfil-desde"></p>
+      </div>
+    </div>
+
+    <div class="conteudo">
+
+    <div id="perfil-numeros">
+      <div><strong id="num-partidas">0</strong><span>partidas</span></div>
+      <div><strong id="num-melhor">0</strong><span>melhor pontuação</span></div>
+      <div><strong id="num-selos">0</strong><span>selos</span></div>
+    </div>
+
+    <!-- SELOS: um para cada lugar onde a pessoa fez check-in de verdade (selos.js) -->
+    <div id="area-selos" class="escondido">
+      <div class="selos-topo">
+        <h3>Selos de viagem</h3>
+        <p class="selos-dica">Ganhe um selo fazendo check-in no lugar, em <strong>Sobre a cidade</strong>.</p>
+        <span id="selos-contagem" class="selos-contagem"></span>
+      </div>
+      <ul id="lista-selos" class="lista-selos"></ul>
+    </div>
+
+    <h3 class="titulo-partidas">Últimas partidas</h3>
+    <ol id="perfil-partidas"></ol>
+    <p id="perfil-status"></p>
+
+    <div id="area-editar" class="escondido">
+      <button id="btn-editar" class="botao-leve">Editar perfil</button>
+      <form id="form-editar" class="formulario escondido">
+        <label for="edit-apelido">Apelido</label>
+        <input type="text" id="edit-apelido" minlength="2" maxlength="20" required>
+
+        <label for="edit-cidade">Cidade <span class="opcional">(opcional)</span></label>
+        <input type="text" id="edit-cidade" maxlength="60">
+
+        <span class="rotulo">Foto de perfil</span>
+        <div id="edit-avatares" class="avatares"></div>
+
+        <div class="linha">
+          <div>
+            <label for="edit-nome">Nome <span class="opcional">(só você vê)</span></label>
+            <input type="text" id="edit-nome" autocomplete="given-name" maxlength="40" required>
+          </div>
+          <div>
+            <label for="edit-sobrenome">Sobrenome <span class="opcional">(só você vê)</span></label>
+            <input type="text" id="edit-sobrenome" autocomplete="family-name" maxlength="60" required>
+          </div>
+        </div>
+
+        <p id="erro-editar" class="erro"></p>
+        <button type="submit" class="botao">Salvar</button>
+        <button type="button" id="btn-cancelar-editar" class="link">Cancelar</button>
+      </form>
+    </div>
+
+    </div>
+  </section>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="config.js"></script>
+  <script src="avatares.js"></script>
+  <script src="filtro.js"></script>
+  <script src="dados.js"></script>
+  <script src="servidor.js"></script>
+  <script src="script.js"></script>
+  <script src="eventos.js"></script>
+  <script src="carrossel.js"></script>
+  <script src="curiosidades.js"></script>
+  <script src="cidade.js"></script>
+  <script src="selos.js"></script>
+  <script src="ranking.js"></script>
+  <script src="perfil.js"></script>
+  <script src="conta.js"></script>
+</body>
+</html>

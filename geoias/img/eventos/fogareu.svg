@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <radialGradient id="luz" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffb347" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#ffb347" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#140f1f"/>
+      <stop offset="1" stop-color="#3a2230"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#ceu)"/>
+  <g fill="#fffaf2" opacity="0.8">
+    <circle cx="40" cy="30" r="1.5"/><circle cx="120" cy="18" r="1"/><circle cx="200" cy="40" r="1.3"/>
+    <circle cx="300" cy="22" r="1.5"/><circle cx="360" cy="55" r="1"/><circle cx="250" cy="70" r="1"/>
+  </g>
+  <circle cx="330" cy="50" r="18" fill="#f4ebdd" opacity="0.9"/>
+  <!-- igreja da Boa Morte -->
+  <path d="M120 120 L200 70 L280 120 Z" fill="#2a1f2c"/>
+  <rect x="120" y="120" width="160" height="110" fill="#2a1f2c"/>
+  <rect x="198" y="48" width="4" height="22" fill="#2a1f2c"/><rect x="191" y="55" width="18" height="4" fill="#2a1f2c"/>
+  <path d="M184 230 L184 180 Q200 164 216 180 L216 230 Z" fill="#ffb347" opacity="0.55"/>
+  <rect x="140" y="140" width="16" height="22" fill="#ffb347" opacity="0.35"/><rect x="244" y="140" width="16" height="22" fill="#ffb347" opacity="0.35"/>
+  <!-- casario -->
+  <rect x="0" y="170" width="110" height="60" fill="#241a26"/><path d="M-5 170 L115 170 L100 155 L10 155 Z" fill="#1c141e"/>
+  <rect x="290" y="165" width="110" height="65" fill="#241a26"/><path d="M285 165 L405 165 L392 150 L300 150 Z" fill="#1c141e"/>
+  <!-- rua de pedra -->
+  <rect x="0" y="230" width="400" height="70" fill="#2b2028"/>
+  <g fill="#3a2c34"><ellipse cx="30" cy="270" rx="16" ry="5"/><ellipse cx="90" cy="285" rx="18" ry="5"/><ellipse cx="170" cy="275" rx="15" ry="5"/><ellipse cx="260" cy="288" rx="18" ry="5"/><ellipse cx="340" cy="272" rx="16" ry="5"/></g>
+  <!-- farricocos com tochas -->
+  <defs><g id="f">
+    <circle cx="0" cy="-72" r="34" fill="url(#luz)"/>
+    <path d="M0 -40 L16 10 L18 40 L-18 40 L-16 10 Z" fill="#7a2a7f"/>
+    <path d="M-16 10 L16 10 L18 40 L-18 40 Z" fill="#a8442a"/>
+    <ellipse cx="-5" cy="-12" rx="2.5" ry="3.5" fill="#fffaf2"/><ellipse cx="5" cy="-12" rx="2.5" ry="3.5" fill="#fffaf2"/>
+    <rect x="20" y="-62" width="3" height="76" fill="#6b4a2b"/>
+    <path d="M21.5 -88 Q30 -76 25 -66 Q21.5 -60 18 -66 Q13 -76 21.5 -88 Z" fill="#f08a24"/>
+    <path d="M21.5 -80 Q25 -74 23 -69 Q21.5 -67 20 -69 Q18 -74 21.5 -80 Z" fill="#ffd84a"/>
+  </g></defs>
+  <use href="#f" x="60" y="250"/>
+  <use href="#f" x="130" y="262"/>
+  <use href="#f" x="200" y="252"/>
+  <use href="#f" x="270" y="264"/>
+  <use href="#f" x="340" y="250"/>
+</svg>

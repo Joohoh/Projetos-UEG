@@ -1,0 +1,125 @@
+// ============================================
+// RANKING: diário, semanal, mensal e total
+// ============================================
+
+var periodoRanking = "dia"; // aba aberta
+var modoRanking = "opcoes"; // "opcoes" = Passeio Turístico, "digitar" = Desafio Vilaboense
+var pedidoRanking = 0;      // ignora respostas atrasadas quando a aba muda rápido
+
+// data a partir da qual uma partida conta no período escolhido
+function inicioDoPeriodo(periodo) {
+  var hoje = new Date();
+  hoje.setHours(0, 0, 0, 0);
+  if (periodo === "dia") {
+    return hoje;
+  }
+  if (periodo === "semana") {
+    var diasDesdeSegunda = (hoje.getDay() + 6) % 7; // semana começa na segunda
+    hoje.setDate(hoje.getDate() - diasDesdeSegunda);
+    return hoje;
+  }
+  if (periodo === "mes") {
+    hoje.setDate(1);
+    return hoje;
+  }
+  return null; // total: desde sempre
+}
+
+// melhor pontuação de cada jogador, do maior para o menor (empate: quem fez antes)
+function montarRanking(resultados) {
+  var melhores = {};
+  resultados.forEach(function (r) {
+    var atual = melhores[r.uid];
+    if (!atual || r.pontos > atual.pontos) {
+      melhores[r.uid] = r;
+    }
+  });
+  return Object.keys(melhores)
+    .map(function (uid) { return melhores[uid]; })
+    .sort(function (a, b) {
+      return b.pontos - a.pontos || a.data - b.data;
+    });
+}
+
+// tamanho do pódio: Top 10 com 10 ou mais jogadores, Top 5 com 5 a 9, Top 3 com menos de 5
+function tamanhoDoTop(quantos) {
+  if (quantos >= 10) return 10;
+  if (quantos >= 5) return 5;
+  return 3;
+}
+
+function desenharRanking(ranking) {
+  var lista = pegar("lista-ranking");
+  lista.innerHTML = "";
+
+  ranking.forEach(function (r) {
+    var item = document.createElement("li");
+    if (usuarioAtual && r.uid === usuarioAtual.uid) {
+      item.classList.add("eu");
+    }
+    item.title = "Ver perfil";
+    item.addEventListener("click", function () { abrirPerfil(r.uid); });
+
+    var avatar = document.createElement("span");
+    avatar.className = "avatar pequeno";
+    desenharAvatar(avatar, r.avatar);
+    var nome = document.createElement("span");
+    nome.className = "nome-ranking";
+    nome.textContent = r.apelido;
+    var pts = document.createElement("span");
+    pts.className = "pontos-ranking";
+    pts.textContent = r.pontos + " pts";
+
+    item.appendChild(avatar);
+    item.appendChild(nome);
+    item.appendChild(pts);
+    lista.appendChild(item);
+  });
+
+  pegar("ranking-status").textContent = ranking.length === 0
+    ? "Ninguém jogou nesse período ainda. Seja o primeiro!"
+    : "";
+}
+
+function mostrarRanking() {
+  mostrar("ranking");
+  document.querySelectorAll(".aba").forEach(function (aba) {
+    aba.classList.toggle("ativa", aba.dataset.periodo === periodoRanking);
+  });
+  document.querySelectorAll(".modo-ranking").forEach(function (botao) {
+    botao.classList.toggle("ativo", botao.dataset.modo === modoRanking);
+  });
+
+  var meuPedido = ++pedidoRanking;
+  pegar("lista-ranking").innerHTML = "";
+  pegar("ranking-status").textContent = "Carregando...";
+
+  Servidor.lerResultados(inicioDoPeriodo(periodoRanking))
+    .then(function (resultados) {
+      if (meuPedido !== pedidoRanking) return;
+      // cada modo tem o seu ranking, porque a dificuldade é diferente
+      var doModo = resultados.filter(function (r) { return r.modo === modoRanking; });
+      var todos = montarRanking(doModo);
+      var top = tamanhoDoTop(todos.length);
+      pegar("ranking-top").textContent = todos.length > 0 ? "· Top " + top : "";
+      desenharRanking(todos.slice(0, top));
+    })
+    .catch(function (erro) {
+      if (meuPedido !== pedidoRanking) return;
+      pegar("ranking-status").textContent = traduzirErro(erro);
+    });
+}
+
+document.querySelectorAll(".aba").forEach(function (aba) {
+  aba.addEventListener("click", function () {
+    periodoRanking = aba.dataset.periodo;
+    mostrarRanking();
+  });
+});
+
+document.querySelectorAll(".modo-ranking").forEach(function (botao) {
+  botao.addEventListener("click", function () {
+    modoRanking = botao.dataset.modo;
+    mostrarRanking();
+  });
+});

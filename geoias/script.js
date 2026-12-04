@@ -1,0 +1,631 @@
+// ============================================
+// GEOIÁS - Percorrendo Goiás Velho
+// ============================================
+
+var TOTAL_RODADAS = 10;
+var CENTRO = [-15.9339, -50.1400]; // centro histórico da Cidade de Goiás
+var PONTOS_ZOOM = [10, 7, 4];      // pontos conforme a etapa do zoom
+
+var modo = "";          // "opcoes" ou "digitar"
+var partida = [];       // os 10 lugares sorteados
+var rodada = 0;         // índice da rodada atual (0 a 9)
+var pontos = 0;
+var etapaZoom = 0;
+var zoomInicial = 4;
+var usouMapa = false;
+var respondeu = false;
+var eh360 = false;
+
+var mapa = null;
+var boneco = null;     // o bonequinho no mapa
+var animacaoBoneco = null;
+var visor360 = null;
+
+
+// ---------- Funções de apoio ----------
+
+var TELAS = ["tela-carregando", "tela-login", "tela-cadastro", "tela-verificar",
+             "tela-inicio", "tela-jogo", "tela-fim", "tela-perfil", "tela-cidade"];
+var TELAS_CONTA = ["tela-carregando", "tela-login", "tela-cadastro", "tela-verificar"];
+
+function pegar(id) {
+  return document.querySelector("#" + id);
+}
+
+function mostrar(id) {
+  pegar(id).classList.remove("escondido");
+}
+
+function esconder(id) {
+  pegar(id).classList.add("escondido");
+}
+
+// esconde todas as telas e mostra só uma
+function mostrarTela(id) {
+  TELAS.forEach(esconder);
+  mostrar(id);
+
+  // o cabeçalho só aparece depois do login
+  if (TELAS_CONTA.indexOf(id) !== -1) {
+    esconder("topo");
+  } else {
+    mostrar("topo");
+  }
+
+  // o ranking aparece junto com a tela inicial e a final
+  if (id === "tela-inicio" || id === "tela-fim") {
+    mostrarRanking();
+  } else {
+    esconder("ranking");
+  }
+
+  // "Início" fica destacado no menu quando a tela inicial está aberta
+  pegar("btn-inicio").classList.toggle("ativo", id === "tela-inicio");
+
+  if (id !== "tela-jogo") {
+    pegar("placar").textContent = "";
+  }
+  window.scrollTo(0, 0);
+}
+
+// número aleatório entre min e max
+function sortear(min, max) {
+  return min + Math.random() * (max - min);
+}
+
+// embaralha uma lista sem mexer na original (Fisher-Yates)
+function embaralhar(lista) {
+  var copia = lista.slice();
+  for (var i = copia.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var temp = copia[i];
+    copia[i] = copia[j];
+    copia[j] = temp;
+  }
+  return copia;
+}
+
+// tira acentos, maiúsculas e espaços extras: "Praça Cívica" -> "praca civica"
+function normalizar(texto) {
+  return texto
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .trim();
+}
+
+
+// ---------- Montar a partida ----------
+
+function verificarDados() {
+  var com360 = lugares.filter(function (l) { return l.rodada360; });
+  if (lugares.length < TOTAL_RODADAS) {
+    return "Cadastre pelo menos " + TOTAL_RODADAS + " lugares em dados.js.";
+  }
+  if (com360.length < 2) {
+    return "Marque pelo menos 2 lugares com rodada360: true em dados.js.";
+  }
+  return "";
+}
+
+function montarPartida() {
+  // 1. sorteia os dois lugares das rodadas 360°
+  var especiais = embaralhar(lugares.filter(function (l) {
+    return l.rodada360;
+  })).slice(0, 2);
+
+  // 2. sorteia 8 lugares normais, sem repetir os especiais
+  var normais = embaralhar(lugares.filter(function (l) {
+    return especiais.indexOf(l) === -1;
+  })).slice(0, 8);
+
+  // 3. encaixa os especiais nas rodadas 5 e 10
+  normais.splice(4, 0, especiais[0]);
+  normais.push(especiais[1]);
+  return normais;
+}
+
+function iniciarPartida(modoEscolhido) {
+  modo = modoEscolhido;
+  partida = montarPartida();
+  rodada = 0;
+  pontos = 0;
+
+  mostrarTela("tela-jogo");
+  mostrarRodada();
+}
+
+
+// ---------- Uma rodada ----------
+
+function atualizarPlacar() {
+  pegar("placar").textContent = "Rodada " + (rodada + 1) + " de " + TOTAL_RODADAS + " · " + pontos + " pontos";
+}
+
+function mostrarRodada() {
+  var lugar = partida[rodada];
+  respondeu = false;
+  usouMapa = false;
+  etapaZoom = 0;
+
+  // rodadas 5 e 10 (índices 4 e 9) são 360°, se o lugar tiver a foto panorâmica
+  eh360 = (rodada === 4 || rodada === 9) && lugar.foto360 !== "";
+
+  atualizarPlacar();
+
+  // limpa a rodada anterior
+  pegar("mensagem").textContent = "";
+  pegar("campo").value = "";
+  esconder("btn-info");
+  esconder("info");
+  esconder("btn-proximo");
+  esconder("mapa");
+  pegar("btn-mapa").disabled = false;
+  pegar("btn-zoom").disabled = false;
+
+  // foto ou panorama
+  if (eh360) {
+    esconder("foto");
+    esconder("sem-foto");
+    esconder("btn-zoom");
+    mostrar("panorama");
+    mostrar("aviso-360");
+    abrirPanorama(lugar);
+  } else {
+    esconder("panorama");
+    esconder("aviso-360");
+    mostrar("btn-zoom");
+    if (lugar.foto === "") {
+      esconder("foto");
+      mostrar("sem-foto");
+      pegar("btn-zoom").disabled = true;
+    } else {
+      esconder("sem-foto");
+      mostrar("foto");
+      pegar("foto").src = lugar.foto;
+      iniciarZoom(lugar);
+    }
+  }
+
+  pegar("credito").textContent = lugar.credito;
+
+  // área de resposta
+  if (modo === "opcoes") {
+    esconder("form-digitar");
+    mostrar("opcoes");
+    montarOpcoes(lugar);
+  } else {
+    esconder("opcoes");
+    mostrar("form-digitar");
+    pegar("campo").focus();
+  }
+}
+
+function montarOpcoes(lugar) {
+  var caixa = pegar("opcoes");
+  caixa.innerHTML = "";
+
+  // 3 nomes errados sorteados + o certo, tudo embaralhado
+  var erradas = embaralhar(lugares.filter(function (l) {
+    return l !== lugar;
+  })).slice(0, 3);
+  var todas = embaralhar(erradas.concat([lugar]));
+
+  todas.forEach(function (opcao) {
+    var botao = document.createElement("button");
+    botao.textContent = opcao.nome;
+    botao.addEventListener("click", function () {
+      if (respondeu) return;
+      var acertou = opcao === lugar;
+      botao.classList.add(acertou ? "certa" : "errada");
+      marcarCerta(lugar);
+      responder(acertou);
+    });
+    caixa.appendChild(botao);
+  });
+}
+
+// pinta de verde a opção certa (pra quem errou ver qual era)
+function marcarCerta(lugar) {
+  var botoes = pegar("opcoes").querySelectorAll("button");
+  botoes.forEach(function (b) {
+    if (b.textContent === lugar.nome) {
+      b.classList.add("certa");
+    }
+  });
+}
+
+function conferirDigitado(evento) {
+  evento.preventDefault(); // não deixa o formulário recarregar a página
+  if (respondeu) return;
+
+  var lugar = partida[rodada];
+  var digitado = normalizar(pegar("campo").value);
+  if (digitado === "") return;
+
+  var nomesAceitos = [lugar.nome].concat(lugar.apelidos);
+  var acertou = nomesAceitos.some(function (n) {
+    return normalizar(n) === digitado;
+  });
+  responder(acertou);
+}
+
+function calcularPontos() {
+  var valor = eh360 ? PONTOS_ZOOM[0] : PONTOS_ZOOM[etapaZoom];
+  if (usouMapa) {
+    valor = Math.ceil(valor / 2);
+  }
+  if (eh360) {
+    valor = valor * 2;
+  }
+  return valor;
+}
+
+function responder(acertou) {
+  var lugar = partida[rodada];
+  respondeu = true;
+
+  if (acertou) {
+    var ganhou = calcularPontos();
+    pontos = pontos + ganhou;
+    pegar("mensagem").textContent = "Acertou! +" + ganhou + " pontos";
+  } else {
+    pegar("mensagem").textContent = "Não foi dessa vez. Era: " + lugar.nome;
+  }
+
+  // mostra a foto inteira no fim da rodada
+  pegar("foto").style.transform = "scale(1)";
+  pegar("btn-zoom").disabled = true;
+
+  pegar("info").textContent = lugar.info;
+  mostrar("btn-info");
+
+  pegar("btn-proximo").textContent = rodada === TOTAL_RODADAS - 1 ? "Ver resultado" : "Próximo lugar";
+  mostrar("btn-proximo");
+  atualizarPlacar();
+}
+
+function proximaRodada() {
+  rodada = rodada + 1;
+  if (rodada < TOTAL_RODADAS) {
+    mostrarRodada();
+  } else {
+    terminarPartida();
+  }
+}
+
+function terminarPartida() {
+  var maximo = 8 * PONTOS_ZOOM[0] + 2 * PONTOS_ZOOM[0] * 2;
+  pegar("resultado").textContent = usuarioAtual.apelido + ", você fez " + pontos + " de " + maximo + " pontos possíveis. Agora é ir conhecer esses lugares de perto!";
+  pegar("pontos-final").textContent = pontos;
+  pegar("curiosidade-fim").textContent = sortearCuriosidade();
+  pegar("salvando").textContent = "Salvando no ranking...";
+  modoRanking = modo; // o ranking abre no modo que acabou de ser jogado
+  mostrarTela("tela-fim");
+
+  Servidor.salvarResultado({
+    uid: usuarioAtual.uid,
+    apelido: usuarioAtual.apelido,
+    avatar: usuarioAtual.avatar,
+    pontos: pontos,
+    modo: modo
+  })
+    .then(function () {
+      pegar("salvando").textContent = "";
+      mostrarRanking();
+    })
+    .catch(function (erro) {
+      pegar("salvando").textContent = "Não foi possível salvar no ranking: " + traduzirErro(erro);
+    });
+}
+
+
+// ---------- Zoom aleatório ----------
+
+function iniciarZoom(lugar) {
+  var foto = pegar("foto");
+  var x, y;
+
+  if (lugar.detalhes.length > 0) {
+    // sorteia um dos pontos de interesse marcados em dados.js
+    var d = lugar.detalhes[Math.floor(Math.random() * lugar.detalhes.length)];
+    x = d.x;
+    y = d.y;
+  } else {
+    // sorteia um ponto longe das bordas
+    x = sortear(20, 80);
+    y = sortear(20, 80);
+  }
+
+  zoomInicial = sortear(3, 5);
+  foto.style.transformOrigin = x + "% " + y + "%";
+  foto.style.transform = "scale(" + zoomInicial + ")";
+}
+
+function afastarZoom() {
+  if (respondeu || etapaZoom >= 2) return;
+  etapaZoom = etapaZoom + 1;
+
+  var foto = pegar("foto");
+  if (etapaZoom === 1) {
+    foto.style.transform = "scale(" + (zoomInicial + 1) / 2 + ")";
+  } else {
+    foto.style.transform = "scale(1)";
+    pegar("btn-zoom").disabled = true;
+  }
+}
+
+
+// ---------- Panorama 360° (Pannellum) ----------
+
+function abrirPanorama(lugar) {
+  if (visor360) {
+    visor360.destroy(); // apaga o panorama da rodada anterior
+  }
+  visor360 = pannellum.viewer("panorama", {
+    type: "equirectangular",
+    panorama: lugar.foto360,
+    autoLoad: true,
+    showControls: true
+  });
+}
+
+
+// ---------- Mapa (Google Maps ou, sem chave, Leaflet) ----------
+
+var LIMITES = { norte: -15.92, sul: -15.95, oeste: -50.16, leste: -50.12 };
+
+// Google Maps sem nomes de ruas, lugares nem ícones, nas cores do jogo
+var ESTILO_GOOGLE = [
+  { elementType: "labels", stylers: [{ visibility: "off" }] },
+  { featureType: "poi", stylers: [{ visibility: "off" }] },
+  { featureType: "transit", stylers: [{ visibility: "off" }] },
+  { featureType: "administrative", elementType: "geometry", stylers: [{ visibility: "off" }] },
+  { featureType: "landscape", elementType: "geometry", stylers: [{ color: "#efe4cf" }] },
+  { featureType: "landscape.man_made", elementType: "geometry", stylers: [{ color: "#e6d6bb" }] },
+  { featureType: "poi.park", elementType: "geometry", stylers: [{ visibility: "on" }, { color: "#c9dbb0" }] },
+  { featureType: "road", elementType: "geometry.fill", stylers: [{ color: "#fffaf2" }] },
+  { featureType: "road", elementType: "geometry.stroke", stylers: [{ color: "#d4bf9a" }] },
+  { featureType: "road.arterial", elementType: "geometry.fill", stylers: [{ color: "#f7e7a8" }] },
+  { featureType: "water", elementType: "geometry", stylers: [{ color: "#8fbcc4" }] }
+];
+
+var googlePronto = null; // promessa de carregamento do script do Google
+
+function carregarGoogle() {
+  if (!googlePronto) {
+    googlePronto = new Promise(function (resolve, reject) {
+      window.aoCarregarGoogle = resolve;
+      var script = document.createElement("script");
+      script.src = "https://maps.googleapis.com/maps/api/js?key=" + encodeURIComponent(CHAVE_GOOGLE) + "&callback=aoCarregarGoogle";
+      script.async = true;
+      script.onerror = reject;
+      document.head.appendChild(script);
+    });
+  }
+  return googlePronto;
+}
+
+function criarMapaGoogle() {
+  mapa = new google.maps.Map(pegar("mapa"), {
+    center: { lat: CENTRO[0], lng: CENTRO[1] },
+    zoom: 16,
+    minZoom: 15,
+    maxZoom: 18,
+    styles: ESTILO_GOOGLE,
+    disableDefaultUI: true,
+    zoomControl: true,
+    clickableIcons: false,
+    restriction: {
+      latLngBounds: { north: LIMITES.norte, south: LIMITES.sul, west: LIMITES.oeste, east: LIMITES.leste },
+      strictBounds: false
+    }
+  });
+}
+
+function criarMapaLeaflet() {
+  mapa = L.map("mapa", { minZoom: 15, maxZoom: 18 }).setView(CENTRO, 16);
+
+  // mapa colorido (Voyager) sem nomes de ruas e lugares, pra não entregar a resposta
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png", {
+    attribution: "&copy; OpenStreetMap &copy; CARTO",
+    subdomains: "abcd"
+  }).addTo(mapa);
+
+  mapa.setMaxBounds([[LIMITES.sul, LIMITES.oeste], [LIMITES.norte, LIMITES.leste]]);
+}
+
+// chama "depois" quando o mapa estiver pronto pra usar
+function prepararMapa(depois) {
+  if (mapa) {
+    if (!CHAVE_GOOGLE) mapa.invalidateSize(); // o mapa estava escondido
+    depois();
+    return;
+  }
+  if (CHAVE_GOOGLE) {
+    carregarGoogle().then(function () {
+      criarMapaGoogle();
+      depois();
+    }).catch(function () {
+      pegar("mensagem").textContent = "(Não foi possível carregar o Google Maps)";
+    });
+  } else {
+    criarMapaLeaflet();
+    depois();
+  }
+}
+
+function centralizar(posicao) {
+  if (CHAVE_GOOGLE) {
+    mapa.setCenter({ lat: posicao[0], lng: posicao[1] });
+    mapa.setZoom(16);
+  } else {
+    mapa.setView(posicao, 16);
+  }
+}
+
+// mostra o caminho inteiro, do centro histórico até o lugar
+function enquadrar(a, b) {
+  if (CHAVE_GOOGLE) {
+    var area = new google.maps.LatLngBounds();
+    area.extend({ lat: a[0], lng: a[1] });
+    area.extend({ lat: b[0], lng: b[1] });
+    mapa.fitBounds(area, 40);
+    google.maps.event.addListenerOnce(mapa, "idle", function () {
+      if (mapa.getZoom() > 17) mapa.setZoom(17);
+    });
+  } else {
+    mapa.fitBounds([a, b], { padding: [40, 40], maxZoom: 17 });
+  }
+}
+
+function mostrarMapa() {
+  var lugar = partida[rodada];
+  mostrar("mapa");
+  if (!respondeu) {
+    usouMapa = true;
+  }
+  pegar("btn-mapa").disabled = true;
+
+  prepararMapa(function () {
+    if (lugar.lat === null) {
+      centralizar(CENTRO);
+      colocarBoneco(CENTRO);
+      pegar("mensagem").textContent = "(Coordenada deste lugar ainda não cadastrada)";
+    } else {
+      enquadrar(CENTRO, [lugar.lat, lugar.lng]);
+      andarAte([lugar.lat, lugar.lng]);
+    }
+  });
+}
+
+
+// ---------- Bonequinho ----------
+// Os dois mapas devolvem o mesmo "jeito" de boneco: { el, mover(posicao), remover() }
+
+function criarBonecoLeaflet(posicao) {
+  var icone = L.divIcon({
+    className: "boneco",
+    html: "<span>🚶</span>",
+    iconSize: [32, 32],
+    iconAnchor: [16, 30]   // o "pé" do boneco fica em cima do ponto
+  });
+  var marcador = L.marker(posicao, { icon: icone, interactive: false }).addTo(mapa);
+  return {
+    el: marcador.getElement(),
+    mover: function (p) { marcador.setLatLng(p); },
+    remover: function () { mapa.removeLayer(marcador); }
+  };
+}
+
+function criarBonecoGoogle(posicao) {
+  var div = document.createElement("div");
+  div.className = "boneco boneco-google";
+  div.innerHTML = "<span>🚶</span>";
+
+  var camada = new google.maps.OverlayView();
+  camada.onAdd = function () {
+    this.getPanes().overlayLayer.appendChild(div);
+  };
+  camada.draw = function () {
+    var projecao = this.getProjection();
+    if (!projecao) return;
+    var ponto = projecao.fromLatLngToDivPixel(new google.maps.LatLng(posicao[0], posicao[1]));
+    div.style.left = (ponto.x - 16) + "px";
+    div.style.top = (ponto.y - 30) + "px";
+  };
+  camada.onRemove = function () {
+    div.remove();
+  };
+  camada.setMap(mapa);
+
+  return {
+    el: div,
+    mover: function (p) { posicao = p; camada.draw(); },
+    remover: function () { camada.setMap(null); }
+  };
+}
+
+function colocarBoneco(posicao) {
+  cancelAnimationFrame(animacaoBoneco);
+  if (boneco) {
+    boneco.remover();
+  }
+  boneco = CHAVE_GOOGLE ? criarBonecoGoogle(posicao) : criarBonecoLeaflet(posicao);
+  return boneco.el;
+}
+
+// o boneco sai do centro histórico e caminha até o destino
+function andarAte(destino) {
+  var el = colocarBoneco(CENTRO);
+  var duracao = 2200; // milissegundos
+  var comeco = null;
+
+  el.classList.add("andando");
+  if (destino[1] > CENTRO[1]) {
+    el.classList.add("virado"); // destino fica a leste: boneco olha pra direita
+  }
+
+  function passo(agora) {
+    if (comeco === null) comeco = agora;
+    var t = Math.min((agora - comeco) / duracao, 1);
+    var suave = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; // acelera e freia
+    boneco.mover([
+      CENTRO[0] + (destino[0] - CENTRO[0]) * suave,
+      CENTRO[1] + (destino[1] - CENTRO[1]) * suave
+    ]);
+    if (t < 1) {
+      animacaoBoneco = requestAnimationFrame(passo);
+    } else {
+      el.classList.remove("andando");
+      el.classList.add("chegou");
+    }
+  }
+  animacaoBoneco = requestAnimationFrame(passo);
+}
+
+
+// ---------- Botão "i" ----------
+
+function alternarInfo() {
+  pegar("info").classList.toggle("escondido");
+}
+
+
+// ---------- Ligando os botões ----------
+
+pegar("btn-opcoes").addEventListener("click", function () { iniciarPartida("opcoes"); });
+pegar("btn-digitar").addEventListener("click", function () { iniciarPartida("digitar"); });
+pegar("btn-novamente").addEventListener("click", function () { mostrarTela("tela-inicio"); });
+pegar("form-digitar").addEventListener("submit", conferirDigitado);
+pegar("btn-zoom").addEventListener("click", afastarZoom);
+pegar("btn-mapa").addEventListener("click", mostrarMapa);
+pegar("btn-info").addEventListener("click", alternarInfo);
+pegar("btn-proximo").addEventListener("click", proximaRodada);
+
+// "Início" no menu do topo
+pegar("btn-inicio").addEventListener("click", function () {
+  if (usuarioAtual) mostrarTela("tela-inicio");
+});
+
+// clicar no logo ou no nome "Geoiás" volta para o início
+pegar("btn-home").addEventListener("click", function (evento) {
+  evento.preventDefault(); // não deixa o link mudar o endereço da página
+  if (usuarioAtual) {
+    mostrarTela("tela-inicio");
+  }
+});
+
+// avisa na tela inicial se faltar lugar cadastrado
+var problema = verificarDados();
+if (problema !== "") {
+  pegar("aviso-dados").textContent = problema;
+  pegar("btn-opcoes").disabled = true;
+  pegar("btn-digitar").disabled = true;
+}
+
+// "Começar a jogar" desce até a escolha do modo de jogo
+pegar("btn-jogar").addEventListener("click", function (evento) {
+  evento.preventDefault();
+  pegar("modos-de-jogo").scrollIntoView({ behavior: "smooth", block: "start" });
+});

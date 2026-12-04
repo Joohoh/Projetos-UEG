@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#8fbcc4"/>
+  <circle cx="340" cy="60" r="26" fill="#f2c230"/>
+  <!-- bandeirinhas -->
+  <path d="M0 40 Q100 80 200 40 Q300 80 400 40" stroke="#5c4c3c" stroke-width="1.5" fill="none"/>
+  <g>
+    <path d="M20 48 L36 54 L24 68 Z" fill="#a8442a"/><path d="M55 58 L72 62 L60 77 Z" fill="#f2c230"/>
+    <path d="M92 62 L110 62 L100 78 Z" fill="#2f5a8a"/><path d="M130 58 L147 54 L141 71 Z" fill="#3f5e3a"/>
+    <path d="M165 48 L182 43 L178 60 Z" fill="#a8442a"/><path d="M220 48 L237 54 L225 66 Z" fill="#f2c230"/>
+    <path d="M255 58 L272 62 L260 77 Z" fill="#2f5a8a"/><path d="M292 62 L310 62 L300 78 Z" fill="#3f5e3a"/>
+    <path d="M330 58 L347 54 L341 71 Z" fill="#a8442a"/><path d="M365 48 L382 43 L378 60 Z" fill="#f2c230"/>
+  </g>
+  <!-- palácio -->
+  <rect x="60" y="120" width="280" height="120" fill="#fffaf2"/>
+  <rect x="60" y="110" width="280" height="12" fill="#e6d6bb"/>
+  <path d="M150 110 L200 82 L250 110 Z" fill="#fffaf2"/><path d="M150 110 L200 82 L250 110" stroke="#e6d6bb" stroke-width="3" fill="none"/>
+  <circle cx="200" cy="100" r="7" fill="#f2c230"/>
+  <g fill="#2f5a8a">
+    <rect x="80" y="138" width="20" height="30"/><rect x="120" y="138" width="20" height="30"/>
+    <rect x="260" y="138" width="20" height="30"/><rect x="300" y="138" width="20" height="30"/>
+    <rect x="80" y="190" width="20" height="30"/><rect x="120" y="190" width="20" height="30"/>
+    <rect x="260" y="190" width="20" height="30"/><rect x="300" y="190" width="20" height="30"/>
+    <path d="M180 240 L180 180 Q200 160 220 180 L220 240 Z"/>
+  </g>
+  <rect x="160" y="138" width="80" height="6" fill="#e6d6bb"/>
+  <!-- mastros e bandeiras -->
+  <rect x="30" y="90" width="4" height="150" fill="#5c4c3c"/>
+  <path d="M34 92 L74 92 L74 118 L34 118 Z" fill="#3f8a3a"/><path d="M38 105 L54 96 L70 105 L54 114 Z" fill="#f2c230"/><circle cx="54" cy="105" r="5" fill="#2f5a8a"/>
+  <rect x="366" y="90" width="4" height="150" fill="#5c4c3c"/>
+  <path d="M366 92 L326 92 L326 118 L366 118 Z" fill="#3f8a3a"/><path d="M326 92 L366 92 L326 118 Z" fill="#f2c230" opacity="0.0"/><rect x="326" y="100" width="40" height="5" fill="#f2c230"/><rect x="326" y="108" width="40" height="5" fill="#f2c230"/>
+  <!-- chão de pedra e confete -->
+  <rect x="0" y="240" width="400" height="60" fill="#c9a77a"/>
+  <g fill="#b08d60"><ellipse cx="40" cy="262" rx="18" ry="5"/><ellipse cx="120" cy="280" rx="20" ry="5"/><ellipse cx="210" cy="265" rx="18" ry="5"/><ellipse cx="300" cy="282" rx="20" ry="5"/><ellipse cx="370" cy="262" rx="16" ry="5"/></g>
+  <g>
+    <rect x="100" y="90" width="5" height="9" fill="#a8442a" transform="rotate(20 100 90)"/>
+    <rect x="270" y="96" width="5" height="9" fill="#2f5a8a" transform="rotate(-25 270 96)"/>
+    <rect x="180" y="70" width="5" height="9" fill="#3f5e3a" transform="rotate(40 180 70)"/>
+    <rect x="235" y="76" width="5" height="9" fill="#a8442a" transform="rotate(-10 235 76)"/>
+    <rect x="130" y="100" width="5" height="9" fill="#f2c230" transform="rotate(60 130 100)"/>
+  </g>
+</svg>

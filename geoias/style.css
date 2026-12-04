@@ -1,0 +1,1915 @@
+/* Cores do Cerrado
+   verde:    #3f5e3a
+   ipê:      #f2c230
+   terra:    #a8442a
+   bege:     #f4ebdd
+   azul:     #2f5a8a
+   texto:    #2b2118
+*/
+
+body {
+  margin: 0;
+  background-color: #f4ebdd;
+  background-image: url("img/padrao-azulejo.svg");
+  color: #2b2118;
+  font-family: "Nunito", Arial, Helvetica, sans-serif;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 900;
+}
+
+.escondido {
+  display: none !important;
+}
+
+/* =========================================
+   CABEÇALHO
+   ========================================= */
+
+header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 32px;
+  background-color: #3f5e3a;
+  color: #f4ebdd;
+}
+
+.logo-topo {
+  width: 24px;
+  height: auto;
+}
+
+header h1 {
+  color: #f2c230;
+  font-size: 30px;
+}
+
+header p {
+  margin: 0;
+}
+
+/* logo + nome do jogo: é um link que volta para o início */
+.marca-topo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.marca-topo:hover h1 {
+  color: #ffd84a;
+}
+
+.marca-topo:focus-visible {
+  outline: 3px solid #f2c230;
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+#usuario {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.botao-perfil {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 12px 3px 3px;
+  border: none;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #f2c230;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.botao-perfil:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.botao-sair {
+  min-height: 34px;
+  padding: 0 14px;
+  border: 2px solid #f4ebdd;
+  border-radius: 999px;
+  background-color: transparent;
+  color: #f4ebdd;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.botao-sair:hover {
+  background-color: #f4ebdd;
+  color: #3f5e3a;
+}
+
+/* =========================================
+   TELAS SIMPLES (carregando, início, fim, perfil)
+   ========================================= */
+
+#tela-carregando {
+  padding: 120px 24px;
+  color: #7a6a58;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* cartão grande: o mesmo jeito do login, usado no início, fim, ranking e perfil */
+.cartao-grande {
+  box-sizing: border-box;
+  width: 92%;
+  max-width: 960px;
+  margin: 32px auto;
+  border-radius: 24px;
+  background-color: #fffaf2;
+  box-shadow: 0 16px 40px rgba(43, 33, 24, 0.12);
+  overflow: hidden;
+}
+
+.cartao-grande .conteudo {
+  padding: 32px 40px 40px;
+}
+
+.cartao-grande h3 {
+  margin-bottom: 14px;
+  color: #3f5e3a;
+  font-size: 20px;
+}
+
+/* faixa verde com a cidade desenhada */
+.faixa-cidade {
+  min-height: 170px;
+  padding: 40px 440px 36px 40px;
+  background-color: #3f5e3a;
+  background-image: url("img/vitrine-cidade.svg");
+  background-repeat: no-repeat;
+  background-position: right 20px bottom;
+  background-size: auto 210px;
+  color: #f4ebdd;
+}
+
+.faixa-cidade h2 {
+  color: #f2c230;
+  font-size: 36px;
+  line-height: 1.1;
+}
+
+.faixa-cidade p {
+  max-width: 460px;
+  margin: 10px 0 0;
+  line-height: 1.5;
+}
+
+/* ----- Carrossel de fotos (tela inicial) ----- */
+
+/* quando tem foto, a faixa vira duas colunas: texto à esquerda, carrossel à direita */
+.faixa-cidade.com-fotos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+  align-items: center;
+  gap: 28px;
+  padding: 32px 40px;
+  background-image: none;
+}
+
+.carrossel {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: #2f4a2b;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* trilho que rola de lado, uma foto por vez */
+.carrossel-trilho {
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.carrossel-trilho::-webkit-scrollbar {
+  display: none;
+}
+
+.carrossel-foto {
+  position: relative;
+  flex: 0 0 100%;
+  min-width: 0;
+  margin: 0;
+  scroll-snap-align: start;
+}
+
+.carrossel-foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.carrossel-foto img.sem-foto {
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.carrossel-foto figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 48px 18px 30px;
+  background: linear-gradient(transparent, rgba(20, 15, 10, 0.85) 40%);
+  color: #ffffff;
+}
+
+.carrossel-foto figcaption strong {
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.carrossel-foto figcaption span {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.carrossel-foto figcaption small {
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+/* selo com o mês em que o evento normalmente acontece */
+.carrossel-mes {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background-color: #f2c230;
+  color: #2b2118;
+  font-size: 14px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.carrossel-seta {
+  position: absolute;
+  top: 38%;
+  width: 40px;
+  height: 40px;
+  margin-top: -20px;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgba(255, 250, 242, 0.9);
+  color: #3f5e3a;
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.carrossel-seta.anterior { left: 10px; }
+.carrossel-seta.proxima { right: 10px; }
+
+.carrossel-pontos {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.carrossel-pontos button {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+}
+
+.carrossel-pontos button.ativo {
+  background-color: #f2c230;
+}
+
+/* com uma foto só, não precisa de setas nem bolinhas */
+.carrossel.uma-foto .carrossel-seta,
+.carrossel.uma-foto .carrossel-pontos {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carrossel-trilho { scroll-behavior: auto; }
+}
+
+/* início: os dois jeitos de jogar */
+.modos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.modo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 110px;
+  padding: 20px 22px;
+  border: 2px solid #e2d4bc;
+  border-radius: 16px;
+  background-color: #ffffff;
+  color: #2b2118;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.modo strong {
+  color: #a8442a;
+  font-size: 19px;
+}
+
+.modo span {
+  color: #5c4c3c;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.modo:hover {
+  border-color: #a8442a;
+  transform: translateY(-2px);
+}
+
+.modo:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* fim: pontuação grande */
+.placar-final {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.placar-final strong {
+  color: #f2c230;
+  font-size: 56px;
+  line-height: 1;
+}
+
+#tela-fim .conteudo {
+  text-align: center;
+}
+
+#resultado {
+  margin: 0 0 8px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+#aviso-dados,
+#salvando {
+  color: #a8442a;
+  font-weight: 800;
+}
+
+/* =========================================
+   TELAS DE CONTA: login e cadastro
+   Carregar DEPOIS do style.css
+   ========================================= */
+
+#tela-login,
+#tela-cadastro,
+#tela-verificar {
+  display: flex;
+  flex-wrap: wrap;
+  width: 92%;
+  max-width: 960px;
+  margin: 40px auto;
+  padding: 0;
+  border-radius: 24px;
+  background-color: #fffaf2;
+  box-shadow: 0 16px 40px rgba(43, 33, 24, 0.12);
+  overflow: hidden;
+  text-align: left;
+}
+
+/* ----- Faixa verde da esquerda ----- */
+
+.vitrine {
+  flex: 1 1 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 420px;
+  padding: 56px 40px 230px;
+  background-color: #3f5e3a;
+  background-image: url("img/vitrine-cidade.svg");
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: 100% auto;
+  color: #f4ebdd;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.vitrine .simbolo {
+  width: 58px;
+  height: auto;
+}
+
+.vitrine .logo {
+  margin: 0;
+  color: #f2c230;
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.vitrine .slogan {
+  margin: 4px 0 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.vitrine ul {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vitrine li {
+  position: relative;
+  padding-left: 24px;
+  line-height: 1.4;
+}
+
+.vitrine li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #f2c230;
+}
+
+/* ----- Cartão do formulário ----- */
+
+.cartao-conta {
+  flex: 1 1 360px;
+  padding: 48px 40px;
+}
+
+.cartao-conta h2 {
+  margin: 0;
+  color: #2b2118;
+  font-size: 30px;
+}
+
+.subtitulo {
+  margin: 6px 0 0;
+  color: #7a6a58;
+}
+
+.cartao-conta .formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: none;
+  margin: 24px 0 0;
+  padding: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+}
+
+.cartao-conta label,
+.cartao-conta .rotulo {
+  margin-top: 12px;
+  color: #3f5e3a;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.cartao-conta small,
+.cartao-conta .opcional {
+  color: #7a6a58;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ----- Campos ----- */
+
+.cartao-conta input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 50px;
+  padding: 0 14px;
+  border: 2px solid #e2d4bc;
+  border-radius: 12px;
+  background-color: #ffffff;
+  color: #2b2118;
+  font-size: 16px;
+  font-family: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.cartao-conta input::placeholder {
+  color: #b3a28a;
+}
+
+.cartao-conta input:hover {
+  border-color: #cdb896;
+}
+
+.cartao-conta input:focus {
+  outline: none;
+  border-color: #3f5e3a;
+  box-shadow: 0 0 0 4px rgba(63, 94, 58, 0.15);
+}
+
+/* dois campos lado a lado (nascimento + cidade, senha + confirmar) */
+.linha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.linha div {
+  flex: 1 1 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ----- Senha com olhinho ----- */
+
+.caixa-senha {
+  position: relative;
+  display: block;
+}
+
+.caixa-senha input {
+  padding-right: 50px;
+}
+
+.ver-senha {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  font-size: 17px;
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+.ver-senha:hover {
+  opacity: 1;
+  background-color: #f4ebdd;
+}
+
+/* ----- Caixas de marcar ----- */
+
+.cartao-conta .check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 14px;
+  color: #2b2118;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.cartao-conta .check input {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  accent-color: #3f5e3a;
+  cursor: pointer;
+}
+
+/* ----- Botão e links ----- */
+
+.cartao-conta .botao {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 18px;
+  border: none;
+  border-radius: 12px;
+  background: #a8442a;
+  box-shadow: none;
+  color: #fffaf2;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+  filter: none;
+  transform: none;
+  transition: background-color 0.15s;
+}
+
+.cartao-conta .botao:hover {
+  background: #8f3a22;
+  box-shadow: none;
+  transform: none;
+}
+
+.cartao-conta .botao:active {
+  transform: translateY(1px);
+}
+
+.cartao-conta .botao:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cartao-conta .link {
+  padding: 2px;
+  border: none;
+  background: none;
+  color: #3f5e3a;
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.cartao-conta .link:hover {
+  color: #a8442a;
+}
+
+.cartao-conta .link-pequeno {
+  align-self: flex-end;
+  font-size: 13px;
+}
+
+.cartao-conta .erro {
+  margin: 8px 0 0;
+  color: #a8442a;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.troca {
+  margin: 28px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid #eadfcb;
+  color: #5c4c3c;
+  text-align: center;
+}
+
+#tela-verificar {
+  max-width: 520px;
+}
+
+#tela-verificar .botao-leve {
+  width: 100%;
+  margin-top: 12px;
+}
+
+/* aviso do modo de teste */
+.aviso {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border-left: 4px solid #f2c230;
+  border-radius: 10px;
+  background-color: #fbf0c9;
+  color: #5c4c3c;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* ----- Celular ----- */
+
+@media (max-width: 860px) {
+  .faixa-cidade {
+    padding: 28px 24px 170px;
+    background-position: center bottom;
+    background-size: auto 160px;
+  }
+
+  /* no celular o carrossel desce para baixo do texto */
+  .faixa-cidade.com-fotos {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 28px 24px;
+  }
+
+  .cartao-grande .conteudo,
+  #ranking {
+    padding: 24px;
+  }
+
+  .modos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #perfil-numeros {
+    flex-wrap: wrap;
+  }
+}
+
+
+@media (max-width: 700px) {
+  #tela-login,
+  #tela-cadastro,
+  #tela-verificar {
+    margin: 20px auto;
+  }
+
+  .vitrine {
+    min-height: 0;
+    padding: 28px 24px 130px;
+  }
+
+  .vitrine .logo {
+    font-size: 40px;
+  }
+
+  .vitrine .simbolo {
+    width: 42px;
+  }
+
+  .vitrine ul {
+    display: none;
+  }
+
+  .cartao-conta {
+    padding: 28px 24px;
+  }
+}
+
+
+/* =========================================
+   BOTÕES
+   ========================================= */
+
+.botao {
+  min-height: 50px;
+  padding: 0 26px;
+  border: none;
+  border-radius: 12px;
+  background-color: #a8442a;
+  color: #fffaf2;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.botao:hover {
+  background-color: #8f3a22;
+}
+
+.botao:active {
+  transform: translateY(1px);
+}
+
+.botao-leve {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 2px solid #3f5e3a;
+  border-radius: 999px;
+  background-color: #fffaf2;
+  color: #3f5e3a;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.botao-leve:hover {
+  background-color: #eaf1e4;
+}
+
+.botao:disabled,
+.botao-leve:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.link {
+  padding: 2px;
+  border: none;
+  background: none;
+  color: #3f5e3a;
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.link:hover {
+  color: #a8442a;
+}
+
+.erro {
+  margin: 0;
+  color: #a8442a;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* =========================================
+   AVATARES
+   ========================================= */
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #f2c230;
+  font-size: 24px;
+  line-height: 1;
+}
+
+/* avatar desenhado (ícone da região): o desenho já tem o próprio fundo */
+.avatar.com-desenho {
+  padding: 0;
+  overflow: hidden;
+  background-color: transparent;
+}
+
+.avatar.com-desenho img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar.pequeno {
+  width: 30px;
+  height: 30px;
+  font-size: 17px;
+}
+
+.avatar.grande {
+  width: 96px;
+  height: 96px;
+  border: 4px solid #a8442a;
+  font-size: 54px;
+}
+
+.avatares {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.opcao-avatar {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border: 3px solid transparent;
+  background-color: #f4ebdd;
+  cursor: pointer;
+}
+
+.opcao-avatar.escolhido {
+  border-color: #a8442a;
+  background-color: #f2c230;
+}
+
+/* =========================================
+   PERFIL
+   ========================================= */
+
+#perfil-topo {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+#perfil-topo p {
+  margin: 4px 0 0;
+  color: #f4ebdd;
+}
+
+#perfil-numeros {
+  display: flex;
+  gap: 12px;
+  margin: 0 0 28px;
+}
+
+#perfil-numeros div {
+  flex: 1;
+  padding: 14px 8px;
+  border: 2px solid #e2d4bc;
+  border-radius: 12px;
+  background-color: #fffaf2;
+  text-align: center;
+}
+
+#perfil-numeros strong {
+  display: block;
+  color: #a8442a;
+  font-size: 28px;
+}
+
+#perfil-numeros span {
+  font-size: 13px;
+}
+
+#tela-perfil h3 {
+  color: #3f5e3a;
+}
+
+#perfil-partidas {
+  padding-left: 20px;
+  line-height: 1.8;
+}
+
+#area-editar {
+  margin: 24px 0;
+}
+
+#form-editar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+#form-editar label,
+#form-editar .rotulo {
+  margin-top: 10px;
+  color: #3f5e3a;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+#form-editar input {
+  height: 48px;
+  padding: 0 14px;
+  border: 2px solid #e2d4bc;
+  border-radius: 12px;
+  background-color: #ffffff;
+  font-size: 16px;
+}
+
+#form-editar input:focus {
+  outline: none;
+  border-color: #3f5e3a;
+}
+
+.opcional {
+  color: #7a6a58;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* =========================================
+   RANKING
+   ========================================= */
+
+#ranking {
+  margin-top: 0;
+  margin-bottom: 48px;
+  padding: 28px 40px 32px;
+}
+
+#ranking h2 {
+  margin-bottom: 14px;
+  color: #a8442a;
+}
+
+#abas-ranking {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.aba {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 2px solid #3f5e3a;
+  border-radius: 999px;
+  background-color: transparent;
+  color: #3f5e3a;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.aba.ativa {
+  background-color: #3f5e3a;
+  color: #f4ebdd;
+}
+
+#lista-ranking {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: posicao;
+}
+
+#lista-ranking li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 4px;
+  border-bottom: 1px solid #e6dac6;
+  cursor: pointer;
+  counter-increment: posicao;
+}
+
+#lista-ranking li::before {
+  content: counter(posicao) "º";
+  width: 28px;
+  color: #a8442a;
+  font-weight: 800;
+}
+
+#lista-ranking li:hover {
+  background-color: #f4ebdd;
+}
+
+#lista-ranking .eu {
+  border-radius: 8px;
+  background-color: #f7e7a8;
+}
+
+.nome-ranking {
+  flex-grow: 1;
+}
+
+.pontos-ranking {
+  font-weight: 800;
+}
+
+#ranking-status {
+  color: #5c4c3c;
+}
+
+/* =========================================
+   JOGO
+   ========================================= */
+
+#tela-jogo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  padding: 24px 32px;
+}
+
+figure {
+  flex: 3 1 480px;
+  margin: 0;
+}
+
+#moldura {
+  position: relative;
+  overflow: hidden;
+  min-height: 300px;
+  border: 4px solid #a8442a;
+  border-radius: 16px;
+  background-color: #3a2e24;
+}
+
+#foto {
+  display: block;
+  width: 100%;
+  transition: transform 0.6s ease;
+}
+
+#panorama {
+  width: 100%;
+  height: 480px;
+}
+
+#sem-foto {
+  margin: 0;
+  padding: 140px 24px;
+  color: #f4ebdd;
+  text-align: center;
+}
+
+figcaption {
+  margin-top: 6px;
+  color: #5c4c3c;
+  font-size: 12px;
+}
+
+#painel {
+  flex: 2 1 320px;
+  display: flex;
+  flex-direction: column;
+  align-self: flex-start;
+  gap: 14px;
+  padding: 24px;
+  border-radius: 20px;
+  background-color: #fffaf2;
+  box-shadow: 0 12px 32px rgba(43, 33, 24, 0.1);
+}
+
+#painel h2 {
+  color: #a8442a;
+  font-size: 28px;
+}
+
+#aviso-360 {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background-color: #f2c230;
+  font-weight: 800;
+}
+
+#opcoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+#opcoes button {
+  min-height: 58px;
+  padding: 10px 14px;
+  border: 2px solid #e2d4bc;
+  border-radius: 12px;
+  background-color: #ffffff;
+  color: #2b2118;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+#opcoes button:hover {
+  border-color: #3f5e3a;
+}
+
+#opcoes .certa {
+  border-color: #3f5e3a;
+  background-color: #cfe3c4;
+}
+
+#opcoes .errada {
+  border-color: #a8442a;
+  background-color: #f3cfc4;
+}
+
+#form-digitar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#form-digitar label {
+  width: 100%;
+  color: #3f5e3a;
+  font-weight: 800;
+}
+
+#campo {
+  flex: 1 1 200px;
+  height: 50px;
+  padding: 0 14px;
+  border: 2px solid #e2d4bc;
+  border-radius: 12px;
+  background-color: #ffffff;
+  font-size: 16px;
+}
+
+#campo:focus {
+  outline: none;
+  border-color: #3f5e3a;
+}
+
+#ajudas {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+}
+
+#btn-proximo {
+  align-self: flex-end;
+}
+
+#mensagem {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+#btn-info {
+  width: 44px;
+  height: 44px;
+  border: 3px solid #2b2118;
+  border-radius: 50%;
+  background-color: #f2c230;
+  font-size: 20px;
+  font-weight: 900;
+  cursor: pointer;
+  animation: balanco 1.4s ease-in-out infinite;
+}
+
+@keyframes balanco {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(-14deg); }
+  75% { transform: rotate(14deg); }
+  100% { transform: rotate(0deg); }
+}
+
+#info {
+  margin: 0;
+  padding: 14px;
+  border: 2px solid #a8442a;
+  border-radius: 12px;
+  background-color: #fffaf2;
+  line-height: 1.5;
+}
+
+/* =========================================
+   MAPA E BONEQUINHO
+   ========================================= */
+
+#mapa {
+  height: 260px;
+  border: 3px solid #3f5e3a;
+  border-radius: 12px;
+  background-color: #efe4cf;
+}
+
+/* tom quente de Cerrado no mapa base (só no mapa, não no boneco) */
+#mapa .leaflet-tile-pane {
+  filter: sepia(0.35) saturate(1.3) hue-rotate(-8deg) brightness(1.03);
+}
+
+.boneco {
+  font-size: 30px;
+  line-height: 1;
+  text-align: center;
+  filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.35));
+}
+
+.boneco-google {
+  position: absolute;
+  width: 32px;
+}
+
+.boneco span {
+  display: inline-block;
+}
+
+.boneco.andando span {
+  animation: passo 0.35s ease-in-out infinite alternate;
+}
+
+/* o emoji olha pra esquerda; vira quando anda pra direita */
+.boneco.virado span {
+  transform: scaleX(-1);
+}
+
+.boneco.virado.andando span {
+  animation-name: passo-virado;
+}
+
+.boneco.chegou span {
+  animation: pulo 0.5s ease-out 2;
+}
+
+@keyframes passo {
+  from { transform: translateY(0) rotate(-6deg); }
+  to   { transform: translateY(-4px) rotate(6deg); }
+}
+
+@keyframes passo-virado {
+  from { transform: scaleX(-1) translateY(0) rotate(-6deg); }
+  to   { transform: scaleX(-1) translateY(-4px) rotate(6deg); }
+}
+
+@keyframes pulo {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+/* foto do perfil: no próprio perfil é um botão para trocar a foto */
+#perfil-avatar {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+#perfil-avatar:disabled {
+  cursor: default;
+}
+
+#perfil-avatar:not(:disabled):hover {
+  transform: scale(1.05);
+}
+
+/* ----- Você sabia? (tela inicial) ----- */
+
+.caixa-curiosidade {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin-top: 28px;
+  padding: 20px 24px;
+  border-radius: 16px;
+  background-color: #3f5e3a;
+  color: #f4ebdd;
+}
+
+.cartao-grande .caixa-curiosidade h3 {
+  flex: 1 1 100%;
+  margin: 0;
+  color: #f2c230;
+}
+
+.caixa-curiosidade p {
+  flex: 1 1 320px;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.curiosidade-fim {
+  padding: 14px 16px;
+  border-left: 4px solid #f2c230;
+  border-radius: 8px;
+  background-color: #f4ebdd;
+  line-height: 1.5;
+}
+
+
+/* no celular, a grade de fotos de perfil fica com 4 por linha */
+@media (max-width: 600px) {
+  .avatares {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ranking: um ranking para cada modo de jogo */
+#modos-ranking {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 12px;
+  padding: 4px;
+  border-radius: 14px;
+  background-color: #f4ebdd;
+}
+
+.modo-ranking {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background-color: transparent;
+  color: #5c4c3c;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.modo-ranking.ativo {
+  background-color: #a8442a;
+  color: #fffaf2;
+}
+
+/* carrossel de eventos: imagem em cima e texto embaixo, setas junto das bolinhas */
+.carrossel {
+  aspect-ratio: auto;
+  background-color: #2b2118;
+}
+
+.carrossel-trilho {
+  height: auto;
+}
+
+.carrossel-foto {
+  display: flex;
+  flex-direction: column;
+}
+
+.carrossel-foto img {
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.carrossel-foto figcaption {
+  position: static;
+  flex: 1;
+  padding: 14px 18px 52px;
+  background: #2b2118;
+}
+
+.carrossel-seta {
+  top: auto;
+  bottom: 8px;
+  width: 34px;
+  height: 34px;
+  margin-top: 0;
+  font-size: 22px;
+}
+
+.carrossel-pontos {
+  bottom: 20px;
+}
+
+/* =========================================
+   SOBRE A CIDADE
+   ========================================= */
+
+.cidade-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+
+.cidade-topo h3 {
+  margin: 0;
+}
+
+.progresso-visitas {
+  margin: 0;
+  color: #a8442a;
+  font-weight: 800;
+}
+
+.barra-visitas {
+  height: 12px;
+  margin: 10px 0 14px;
+  border-radius: 999px;
+  background-color: #f4ebdd;
+  overflow: hidden;
+}
+
+#barra-visitas-cheia {
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background-color: #f2c230;
+  transition: width 0.4s;
+}
+
+.dica-checkin {
+  margin: 0 0 16px;
+  color: #5c4c3c;
+  line-height: 1.5;
+}
+
+#mapa-cidade {
+  height: 320px;
+  border: 3px solid #3f5e3a;
+  border-radius: 14px;
+  background-color: #efe4cf;
+}
+
+.aviso-mapa {
+  margin: 8px 0 0;
+  color: #5c4c3c;
+  font-size: 14px;
+}
+
+.msg-checkin:empty {
+  display: none;
+}
+
+.msg-checkin {
+  margin: 16px 0 0;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background-color: #fbf0c9;
+  color: #2b2118;
+  font-weight: 700;
+}
+
+/* marcadores do mapa */
+.marcador-lugar {
+  background: none;
+  border: none;
+}
+
+.pino {
+  display: block;
+  width: 26px;
+  height: 26px;
+  margin: 6px auto 0;
+  border: 3px solid #fffaf2;
+  border-radius: 50% 50% 50% 0;
+  background-color: #a8442a;
+  transform: rotate(-45deg);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.pino-foto {
+  display: block;
+  width: 40px;
+  height: 40px;
+  border: 3px solid #f2c230;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.pino-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* lista de lugares */
+.lista-lugares {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 14px;
+  margin: 20px 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.cartao-lugar {
+  display: flex;
+  flex-direction: column;
+  border: 2px solid #e2d4bc;
+  border-radius: 16px;
+  background-color: #ffffff;
+  overflow: hidden;
+}
+
+.cartao-lugar.visitado {
+  border-color: #f2c230;
+}
+
+.cartao-lugar img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background-color: #3f5e3a;
+}
+
+.cartao-lugar img.sem-foto {
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.texto-lugar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 14px 16px 16px;
+}
+
+.texto-lugar strong {
+  color: #2b2118;
+  font-size: 17px;
+}
+
+.situacao {
+  color: #5c4c3c;
+  font-size: 14px;
+}
+
+.visitado .situacao {
+  color: #3f5e3a;
+  font-weight: 800;
+}
+
+.texto-lugar .botao,
+.texto-lugar .botao-leve {
+  width: auto;
+  margin: 4px 0 0;
+}
+
+
+/* ----- Início: faixa com chamada e agenda ----- */
+
+.faixa-cidade.com-fotos {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  gap: 36px;
+  padding: 40px;
+}
+
+.destaques {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 22px;
+  padding: 0;
+  list-style: none;
+}
+
+.destaques li {
+  padding: 6px 12px;
+  border: 1px solid rgba(244, 235, 221, 0.35);
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+.destaques strong {
+  color: #f2c230;
+  font-weight: 900;
+}
+
+.botao-amarelo {
+  display: inline-flex;
+  align-items: center;
+  background-color: #f2c230;
+  color: #2b2118;
+  text-decoration: none;
+}
+
+.botao-amarelo:hover {
+  background-color: #ffd84a;
+}
+
+.rotulo-carrossel {
+  margin: 0 0 10px;
+  color: #f2c230;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+/* cartões dos modos com ícone */
+.modo {
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+}
+
+.icone-modo {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+}
+
+.texto-modo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+@media (max-width: 860px) {
+  .faixa-cidade.com-fotos {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 28px 24px;
+  }
+}
+
+/* perfil: faixa verde sem desenho da cidade, só a foto e o nome */
+.faixa-cidade.sem-desenho {
+  min-height: 0;
+  padding: 32px 40px;
+  background-image: none;
+}
+
+@media (max-width: 860px) {
+  .faixa-cidade.sem-desenho {
+    padding: 28px 24px;
+  }
+}
+
+/* Sobre a cidade: texto em cima e o panorama da cidade embaixo, dentro da faixa verde */
+.faixa-cidade.faixa-panorama {
+  min-height: 0;
+  padding: 40px 40px 0;
+  background-image: none;
+}
+
+.faixa-panorama .faixa-texto p {
+  max-width: 680px;
+}
+
+.panorama-cidade {
+  aspect-ratio: 1600 / 380; /* mostra a cidade inteira, de ponta a ponta */
+  min-height: 150px;
+  margin: 20px -40px 0;
+  background-image: url("img/cenas/panorama-cidade.svg");
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: cover;
+}
+
+@media (max-width: 860px) {
+  .faixa-cidade.faixa-panorama {
+    padding: 28px 24px 0;
+  }
+
+  .panorama-cidade {
+    margin: 16px -24px 0;
+    background-position: 30% bottom;
+  }
+}
+
+/* =========================================
+   SELOS DE VIAGEM (perfil)
+   ========================================= */
+
+.selos-topo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 28px;
+}
+
+/* só aparece se der erro ao carregar os selos */
+.selos-contagem:empty {
+  display: none;
+}
+
+.selos-topo h3 {
+  margin: 0;
+}
+
+.selos-contagem {
+  color: #a8442a;
+  font-weight: 800;
+}
+
+.lista-selos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 18px 14px;
+  margin: 16px 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+/* o selo: papel com borda picotada, feita com bolinhas recortadas */
+.selo {
+  --cor-selo: #a8442a;
+  padding: 8px;
+  /* papel branco com furinhos: as bolinhas só aparecem na margem, porque o miolo cobre o resto */
+  background: radial-gradient(circle at 6px 6px, #efe4cf 3px, #ffffff 3.5px) -2px -2px / 12px 12px;
+  box-shadow: 0 2px 6px rgba(43, 33, 24, 0.18);
+  transform: rotate(var(--giro, 0deg));
+  transition: transform 0.2s;
+}
+
+.selo.ganho:hover {
+  transform: rotate(0deg) scale(1.06);
+}
+
+.selo-miolo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 3 / 4;
+  border: 2px solid var(--cor-selo);
+  background-color: var(--cor-selo);
+  overflow: hidden;
+}
+
+.selo-miolo img {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  object-fit: cover;
+}
+
+.selo-nome {
+  padding: 5px 4px 6px;
+  color: #fffaf2;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* carimbo redondo por cima da foto */
+.carimbo {
+  position: absolute;
+  top: 8px;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border: 2px solid rgba(255, 250, 242, 0.9);
+  border-radius: 50%;
+  color: #fffaf2;
+  font-size: 9px;
+  font-weight: 900;
+  line-height: 1.1;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  transform: rotate(-14deg);
+}
+
+/* selo ainda não ganho: apagadinho, só o contorno */
+.selo:not(.ganho) .selo-miolo {
+  border-style: dashed;
+  border-color: #d4bf9a;
+  background-color: #f4ebdd;
+}
+
+.selo:not(.ganho) .selo-nome {
+  color: #8a7a68;
+}
+
+.selo-vazio {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  color: #d4bf9a;
+  font-size: 34px;
+  font-weight: 900;
+}
+
+.selos-dica {
+  margin: 4px 0 0;
+  color: #5c4c3c;
+  font-size: 14px;
+}
+
+/* perfil: mais respiro entre os selos e as últimas partidas */
+#area-selos {
+  margin-bottom: 40px;
+}
+
+.titulo-partidas {
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 2px solid #efe4cf;
+}
+
+/* menu do topo: "Início" ao lado do "Percorrendo Goiás Velho" */
+.nav-topo {
+  display: flex;
+  flex-grow: 1;
+  align-items: center;
+  margin-left: 12px;
+  padding-left: 16px;
+  border-left: 1px solid rgba(244, 235, 221, 0.35);
+}
+
+.link-topo {
+  min-height: 34px;
+  padding: 0 4px;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: #f4ebdd;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.link-topo:hover,
+.link-topo.ativo {
+  border-bottom-color: #f2c230;
+  color: #f2c230;
+}
+
+@media (max-width: 700px) {
+  .nav-topo {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: none;
+  }
+}
