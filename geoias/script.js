@@ -509,23 +509,23 @@ function mostrarMapa() {
 // ---------- Bonequinho ----------
 // Os dois mapas devolvem o mesmo "jeito" de boneco: { el, mover(posicao), remover() }
 
-// o bonequinho: um "turistinha" de boné e mochila, sem roupa de menino ou menina.
-// As perninhas e o bracinho balançam quando ele anda (style.css)
+// o bonequinho: uma pessoinha de uma cor só (amarelo-ipê), sem roupa,
+// cabelo ou acessório que diga se é menino ou menina.
+// As perninhas e os bracinhos balançam quando ele anda (style.css)
 function htmlDoBoneco() {
+  var cor = "#f2c230";
   return '<span><svg viewBox="0 0 44 54" width="36" height="44">' +
-    '<g class="contorno">' +
-    '<rect class="perna perna-1" x="15" y="40" width="6" height="11" rx="3" fill="#3f5e3a"/>' +
-    '<rect class="perna perna-2" x="24" y="40" width="6" height="11" rx="3" fill="#3f5e3a"/>' +
-    '<rect x="4" y="25" width="10" height="14" rx="4" fill="#f2c230"/>' +          // mochila
-    '<rect x="10" y="24" width="25" height="20" rx="9" fill="#a8442a"/>' +         // corpo
-    '<rect class="braco braco-1" x="31" y="26" width="6" height="11" rx="3" fill="#a8442a"/>' +
-    '<circle cx="23" cy="14" r="12" fill="#f4d9a8"/>' +                            // cabeça
-    '<path d="M11 12 Q23 -2 35 12 Z" fill="#3f5e3a"/>' +                           // boné
-    '<rect x="9" y="10" width="28" height="4" rx="2" fill="#3f5e3a"/>' +           // aba do boné
+    '<g class="contorno" fill="' + cor + '">' +
+    '<rect class="perna perna-1" x="14" y="39" width="7" height="12" rx="3.5"/>' +
+    '<rect class="perna perna-2" x="23" y="39" width="7" height="12" rx="3.5"/>' +
+    '<rect class="braco braco-1" x="5" y="25" width="7" height="12" rx="3.5"/>' +
+    '<rect class="braco braco-2" x="32" y="25" width="7" height="12" rx="3.5"/>' +
+    '<rect x="10" y="22" width="24" height="21" rx="10"/>' +   // corpinho
+    '<circle cx="22" cy="14" r="12"/>' +                        // cabeça
     '</g>' +
-    '<circle cx="19" cy="17" r="2" fill="#2b2118"/><circle cx="28" cy="17" r="2" fill="#2b2118"/>' +
-    '<circle cx="16" cy="21" r="1.8" fill="#e8846b"/><circle cx="31" cy="21" r="1.8" fill="#e8846b"/>' +
-    '<path d="M21 21.5 Q23.5 24 26 21.5" fill="none" stroke="#2b2118" stroke-width="1.5" stroke-linecap="round"/>' +
+    '<circle cx="18" cy="14" r="2" fill="#2b2118"/><circle cx="26" cy="14" r="2" fill="#2b2118"/>' +
+    '<circle cx="15" cy="18.5" r="1.8" fill="#e8846b"/><circle cx="29" cy="18.5" r="1.8" fill="#e8846b"/>' +
+    '<path d="M19.5 18.5 Q22 21 24.5 18.5" fill="none" stroke="#2b2118" stroke-width="1.5" stroke-linecap="round"/>' +
     '</svg></span>';
 }
 

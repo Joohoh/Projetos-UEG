@@ -1341,7 +1341,8 @@ figcaption {
   animation: balanca 0.35s ease-in-out infinite alternate;
 }
 
-.boneco.andando .perna-2 {
+.boneco.andando .perna-2,
+.boneco.andando .braco-2 {
   animation: balanca 0.35s ease-in-out infinite alternate-reverse;
 }
 
