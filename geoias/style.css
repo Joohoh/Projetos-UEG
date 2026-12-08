@@ -1346,6 +1346,18 @@ figcaption {
   animation: balanca 0.35s ease-in-out infinite alternate-reverse;
 }
 
+/* o brotinho balança devagar, como planta no vento */
+.boneco .broto {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: brisa 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes brisa {
+  from { transform: rotate(-8deg); }
+  to   { transform: rotate(8deg); }
+}
+
 @keyframes balanca {
   from { transform: rotate(-20deg); }
   to   { transform: rotate(20deg); }

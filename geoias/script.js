@@ -509,12 +509,19 @@ function mostrarMapa() {
 // ---------- Bonequinho ----------
 // Os dois mapas devolvem o mesmo "jeito" de boneco: { el, mover(posicao), remover() }
 
-// o bonequinho: uma pessoinha de uma cor só (amarelo-ipê), sem roupa,
+// o bonequinho: uma pessoinha de uma cor só (amarelo-ipê) com um brotinho
+// na cabeça, sem roupa,
 // cabelo ou acessório que diga se é menino ou menina.
 // As perninhas e os bracinhos balançam quando ele anda (style.css)
 function htmlDoBoneco() {
   var cor = "#f2c230";
-  return '<span><svg viewBox="0 0 44 54" width="36" height="44">' +
+  return '<span><svg viewBox="0 -12 44 66" width="36" height="54">' +
+    // brotinho na cabeça (Goiás é natureza!)
+    '<g class="broto contorno" fill="#6b8f3e">' +
+    '<path d="M22 3 Q22 -3 22 -5" fill="none"/>' +
+    '<path d="M22 -4 Q14 -11 9 -6 Q15 -1 22 -4 Z"/>' +
+    '<path d="M22 -5 Q30 -12 35 -7 Q29 -2 22 -5 Z"/>' +
+    '</g>' +
     '<g class="contorno" fill="' + cor + '">' +
     '<rect class="perna perna-1" x="14" y="39" width="7" height="12" rx="3.5"/>' +
     '<rect class="perna perna-2" x="23" y="39" width="7" height="12" rx="3.5"/>' +
@@ -533,8 +540,8 @@ function criarBonecoLeaflet(posicao) {
   var icone = L.divIcon({
     className: "boneco",
     html: htmlDoBoneco(),
-    iconSize: [36, 44],
-    iconAnchor: [18, 43]   // os pés do boneco ficam em cima do ponto
+    iconSize: [36, 54],
+    iconAnchor: [18, 53]   // os pés do boneco ficam em cima do ponto
   });
   var marcador = L.marker(posicao, { icon: icone, interactive: false }).addTo(mapa);
   return {
@@ -558,7 +565,7 @@ function criarBonecoGoogle(posicao) {
     if (!projecao) return;
     var ponto = projecao.fromLatLngToDivPixel(new google.maps.LatLng(posicao[0], posicao[1]));
     div.style.left = (ponto.x - 18) + "px";
-    div.style.top = (ponto.y - 43) + "px";
+    div.style.top = (ponto.y - 53) + "px";
   };
   camada.onRemove = function () {
     div.remove();
