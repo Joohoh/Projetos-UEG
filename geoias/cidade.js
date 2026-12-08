@@ -118,7 +118,15 @@ function desenharLista() {
     var botao = document.createElement("button");
     botao.className = visita ? "botao-leve" : "botao";
     botao.textContent = visita ? "Trocar foto" : "Estou aqui";
-    botao.addEventListener("click", function () { comecarCheckin(lugar, false); });
+    botao.addEventListener("click", function () {
+      if (visitas[lugar.nome]) {
+        // já esteve lá: troca a foto direto, sem conferir o GPS de novo
+        lugarDoCheckin = lugar;
+        pegar("foto-checkin").click();
+      } else {
+        comecarCheckin(lugar, false);
+      }
+    });
     texto.appendChild(botao);
 
     // no modo de teste dá pra simular que está no lugar (pra testar sem viajar)
@@ -273,13 +281,14 @@ function quandoEscolherFoto() {
   if (!arquivo || !lugarDoCheckin) return;
 
   var lugar = lugarDoCheckin;
+  var trocando = !!visitas[lugar.nome]; // já tinha foto: é só troca
   avisarCheckin("Salvando sua foto...");
   diminuirFoto(arquivo)
     .then(function (foto) {
       return Servidor.salvarVisita(usuarioAtual.uid, lugar.nome, foto).then(function () {
         visitas[lugar.nome] = { lugar: lugar.nome, foto: foto, data: new Date() };
         desenharCidade();
-        avisarCheckin("Check-in feito em " + lugar.nome + "! 📸");
+        avisarCheckin(trocando ? "Foto de " + lugar.nome + " trocada! 📸" : "Check-in feito em " + lugar.nome + "! 📸");
       });
     })
     .catch(function (erro) {
