@@ -1133,8 +1133,13 @@ figure {
 }
 
 #sem-foto {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
   margin: 0;
-  padding: 140px 24px;
+  padding: 0 24px;
   color: #f4ebdd;
   text-align: center;
 }
