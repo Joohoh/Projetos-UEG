@@ -160,8 +160,9 @@ function mostrarRodada() {
   esconder("btn-info");
   esconder("info");
   esconder("btn-proximo");
-  esconder("mapa");
   pegar("btn-mapa").disabled = false;
+  // o mapa fica sempre aberto, mas volta pro centro e sem pistas a cada rodada
+  prepararMapa(limparMapa);
   pegar("btn-zoom").disabled = false;
 
   // foto ou panorama
@@ -474,9 +475,19 @@ function enquadrar(a, b) {
   }
 }
 
+// tira o avatar e o pino da rodada anterior e mostra o centro histórico
+function limparMapa() {
+  cancelAnimationFrame(animacaoBoneco);
+  tirarDestino();
+  if (boneco) {
+    boneco.remover();
+    boneco = null;
+  }
+  centralizar(CENTRO);
+}
+
 function mostrarMapa() {
   var lugar = partida[rodada];
-  mostrar("mapa");
   if (!respondeu) {
     usouMapa = true;
   }
