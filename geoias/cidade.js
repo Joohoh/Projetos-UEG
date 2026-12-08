@@ -51,7 +51,12 @@ function avisarCheckin(texto, comBotaoFoto) {
     caixa.appendChild(document.createElement("br"));
     caixa.appendChild(botao);
   }
-  caixa.scrollIntoView({ behavior: "smooth", block: "center" });
+  if (texto) caixa.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+// avisos automáticos da localização ao vivo: só troca o texto, sem rolar a tela
+function avisarLocalizacao(texto) {
+  pegar("msg-checkin").textContent = texto;
 }
 
 
@@ -327,7 +332,7 @@ function seguirLocalizacao() {
       pararLocalizacao();
       pegar("aviso-perto").innerHTML = "";
       if (erro.code === 1) {
-        avisarCheckin("Para ver onde você está no mapa e ganhar selos, permita que o site use sua localização.");
+        avisarLocalizacao("Para ver onde você está no mapa e ganhar selos, permita que o site use sua localização.");
       }
     },
     { enableHighAccuracy: true, maximumAge: 5000, timeout: 30000 }
@@ -401,10 +406,10 @@ function criarBotaoOndeEstou() {
           if (limitesDaCidade().contains(minhaPosicao)) {
             mapaCidade.setView(minhaPosicao, 17);
           } else {
-            avisarCheckin("Você está fora da Cidade de Goiás agora. O mapa mostra só a cidade.");
+            avisarLocalizacao("Você está fora da Cidade de Goiás agora. O mapa mostra só a cidade.");
           }
         } else {
-          avisarCheckin("Procurando sua localização...");
+          avisarLocalizacao("Procurando sua localização...");
           pararLocalizacao();
           seguirLocalizacao();
         }
