@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -323,10 +324,11 @@
         <p id="progresso-visitas" class="progresso-visitas"></p>
       </div>
       <div class="barra-visitas"><div id="barra-visitas-cheia"></div></div>
-      <p class="dica-checkin">Quando estiver num dos lugares, clique em <strong>Estou aqui</strong>. O jogo confere pelo GPS se você está mesmo no local e pede uma foto. Sua foto fica guardada no lugar.</p>
+      <p class="dica-checkin">Quando estiver num dos lugares, clique em <strong>Estou aqui</strong>. O jogo confere pelo GPS se você está mesmo no local e pede uma foto. Com a localização ligada, o mapa mostra onde você está e avisa sozinho quando você chega num lugar.</p>
 
       <div id="mapa-cidade"></div>
       <p id="aviso-mapa-cidade" class="aviso-mapa"></p>
+      <div id="aviso-perto" class="aviso-perto" role="status"></div>
 
       <p id="msg-checkin" class="msg-checkin" role="status"></p>
       <ul id="lista-lugares" class="lista-lugares"></ul>
@@ -404,6 +406,9 @@
   </section>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- MapLibre: desenha o mapa com o nosso estilo (mapa-geoias.js) -->
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -414,6 +419,7 @@
   <script src="dados.js"></script>
   <script src="servidor.js"></script>
   <script src="script.js"></script>
+  <script src="mapa-geoias.js"></script>
   <script src="eventos.js"></script>
   <script src="carrossel.js"></script>
   <script src="curiosidades.js"></script>

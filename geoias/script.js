@@ -373,7 +373,8 @@ function abrirPanorama(lugar) {
 
 // ---------- Mapa (Google Maps ou, sem chave, Leaflet) ----------
 
-var LIMITES = { norte: -15.92, sul: -15.95, oeste: -50.16, leste: -50.12 };
+// o recorte da cidade fica no config.js (LIMITES_CIDADE)
+var LIMITES = LIMITES_CIDADE;
 
 // Google Maps sem nomes de ruas, lugares nem ícones, nas cores do jogo
 var ESTILO_GOOGLE = [
@@ -424,15 +425,8 @@ function criarMapaGoogle() {
 }
 
 function criarMapaLeaflet() {
-  mapa = L.map("mapa", { minZoom: 15, maxZoom: 18 }).setView(CENTRO, 16);
-
-  // mapa colorido (Voyager) sem nomes de ruas e lugares, pra não entregar a resposta
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png", {
-    attribution: "&copy; OpenStreetMap &copy; CARTO",
-    subdomains: "abcd"
-  }).addTo(mapa);
-
-  mapa.setMaxBounds([[LIMITES.sul, LIMITES.oeste], [LIMITES.norte, LIMITES.leste]]);
+  // mapa com a cara do Geoiás, sem nomes (pra não entregar a resposta). Ver mapa-geoias.js
+  mapa = criarMapaGeoias("mapa", { minZoom: 15, nomes: false });
 }
 
 // chama "depois" quando o mapa estiver pronto pra usar

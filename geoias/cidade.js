@@ -128,14 +128,14 @@ function desenharMapa() {
   }
 
   if (!mapaCidade) {
-    mapaCidade = L.map("mapa-cidade", { minZoom: 14, maxZoom: 18 }).setView(CENTRO, 16);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-      attribution: "&copy; OpenStreetMap &copy; CARTO",
-      subdomains: "abcd"
-    }).addTo(mapaCidade);
+    // a cidade inteira, com nomes das ruas pra pessoa se achar (ver mapa-geoias.js)
+    mapaCidade = criarMapaGeoias("mapa-cidade", { minZoom: 13, nomes: true, cidadeToda: true });
     camadaMarcadores = L.layerGroup().addTo(mapaCidade);
+    criarBotaoOndeEstou();
   }
   mapaCidade.invalidateSize(); // o mapa estava escondido
+  mapaCidade.fitBounds(limitesDaCidade()); // mostra a cidade toda
+  seguirLocalizacao();
   camadaMarcadores.clearLayers();
 
   var semCoordenada = 0;
@@ -258,8 +258,127 @@ function quandoEscolherFoto() {
 }
 
 
+// ---------- Localização ao vivo (o pontinho "você está aqui") ----------
+// Enquanto a tela "Sobre a cidade" está aberta, o celular avisa onde a pessoa está.
+// Se ela chegar perto de um lugar, aparece o botão para tirar a foto e ganhar o selo.
+
+var vigiaGps = null;       // número do "vigia" do GPS (pra poder desligar)
+var pontoVoce = null;      // bolinha azul no mapa
+var circuloVoce = null;    // círculo da margem de erro do GPS
+var minhaPosicao = null;   // última posição conhecida [lat, lng]
+var jaCentralizou = false;
+
+function telaCidadeAberta() {
+  return !pegar("tela-cidade").classList.contains("escondido");
+}
+
+function seguirLocalizacao() {
+  if (vigiaGps !== null || !navigator.geolocation) return;
+  jaCentralizou = false;
+  vigiaGps = navigator.geolocation.watchPosition(
+    function (posicao) {
+      // saiu da tela? desliga o GPS pra não gastar bateria
+      if (!telaCidadeAberta()) { pararLocalizacao(); return; }
+      var lat = posicao.coords.latitude, lng = posicao.coords.longitude;
+      minhaPosicao = [lat, lng];
+      desenharVoce(lat, lng, posicao.coords.accuracy);
+      conferirSeEstaPerto(lat, lng);
+    },
+    function (erro) {
+      pararLocalizacao();
+      pegar("aviso-perto").innerHTML = "";
+      if (erro.code === 1) {
+        avisarCheckin("Para ver onde você está no mapa e ganhar selos, permita que o site use sua localização.");
+      }
+    },
+    { enableHighAccuracy: true, maximumAge: 5000, timeout: 30000 }
+  );
+}
+
+function pararLocalizacao() {
+  if (vigiaGps !== null) navigator.geolocation.clearWatch(vigiaGps);
+  vigiaGps = null;
+}
+
+function desenharVoce(lat, lng, margem) {
+  if (!mapaCidade) return;
+  if (!pontoVoce) {
+    var icone = L.divIcon({ className: "ponto-voce", html: "<span></span>", iconSize: [22, 22], iconAnchor: [11, 11] });
+    circuloVoce = L.circle([lat, lng], { radius: margem, color: "#2f5a8a", weight: 1, fillOpacity: 0.12, interactive: false }).addTo(mapaCidade);
+    pontoVoce = L.marker([lat, lng], { icon: icone, zIndexOffset: 1000 }).addTo(mapaCidade).bindPopup("Você está aqui");
+  } else {
+    pontoVoce.setLatLng([lat, lng]);
+    circuloVoce.setLatLng([lat, lng]).setRadius(margem);
+  }
+  // na primeira vez, se a pessoa estiver dentro da cidade, o mapa vai até ela
+  if (!jaCentralizou && limitesDaCidade().contains([lat, lng])) {
+    jaCentralizou = true;
+    mapaCidade.setView([lat, lng], 17);
+  }
+}
+
+// procura o lugar mais perto; se estiver dentro do raio, mostra o botão de foto
+function conferirSeEstaPerto(lat, lng) {
+  var caixa = pegar("aviso-perto");
+  var maisPerto = null, menor = Infinity;
+  lugares.forEach(function (lugar) {
+    if (!temCoordenada(lugar)) return;
+    var m = distanciaEmMetros(lat, lng, lugar.lat, lugar.lng);
+    if (m < menor) { menor = m; maisPerto = lugar; }
+  });
+
+  caixa.innerHTML = "";
+  if (!maisPerto || menor > RAIO_CHECKIN) return;
+
+  var visitado = !!visitas[maisPerto.nome];
+  var texto = document.createElement("p");
+  texto.textContent = visitado
+    ? "Você está em " + maisPerto.nome + " de novo! Quer trocar a foto?"
+    : "📍 Você está em " + maisPerto.nome + "! Tire uma foto e ganhe o selo.";
+  var botao = document.createElement("button");
+  botao.className = "botao botao-amarelo";
+  botao.textContent = visitado ? "Trocar foto" : "Tirar foto e ganhar selo";
+  botao.addEventListener("click", function () {
+    lugarDoCheckin = maisPerto;
+    pegar("foto-checkin").click();
+  });
+  caixa.appendChild(texto);
+  caixa.appendChild(botao);
+}
+
+// botão no canto do mapa que leva até a pessoa
+function criarBotaoOndeEstou() {
+  var Botao = L.Control.extend({
+    options: { position: "topright" },
+    onAdd: function () {
+      var b = L.DomUtil.create("button", "botao-onde-estou");
+      b.type = "button";
+      b.title = "Onde estou?";
+      b.setAttribute("aria-label", "Mostrar onde estou");
+      b.textContent = "◎";
+      L.DomEvent.disableClickPropagation(b);
+      L.DomEvent.on(b, "click", function () {
+        if (minhaPosicao) {
+          if (limitesDaCidade().contains(minhaPosicao)) {
+            mapaCidade.setView(minhaPosicao, 17);
+          } else {
+            avisarCheckin("Você está fora da Cidade de Goiás agora. O mapa mostra só a cidade.");
+          }
+        } else {
+          avisarCheckin("Procurando sua localização...");
+          pararLocalizacao();
+          seguirLocalizacao();
+        }
+      });
+      return b;
+    }
+  });
+  mapaCidade.addControl(new Botao());
+}
+
+
 // ---------- Ligando os botões ----------
 
 pegar("btn-cidade").addEventListener("click", abrirCidade);
-pegar("btn-voltar-cidade").addEventListener("click", function () { mostrarTela("tela-inicio"); });
+pegar("btn-voltar-cidade").addEventListener("click", function () { pararLocalizacao(); mostrarTela("tela-inicio"); });
 pegar("foto-checkin").addEventListener("change", quandoEscolherFoto);

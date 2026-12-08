@@ -33,3 +33,8 @@ var RAIO_CHECKIN = 60;
 
 // Chave da API do Google Maps. Vazia = usa o mapa do OpenStreetMap.
 var CHAVE_GOOGLE = "";
+
+// RECORTE DA CIDADE: o mapa só mostra esta área (a Cidade de Goiás inteira).
+// Se algum bairro ficar de fora, aumente um pouco os números
+// (norte/sul = latitude, oeste/leste = longitude; dá pra ver no Google Maps).
+var LIMITES_CIDADE = { norte: -15.910, sul: -15.960, oeste: -50.168, leste: -50.112 };
