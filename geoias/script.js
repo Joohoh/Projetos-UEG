@@ -509,20 +509,23 @@ function mostrarMapa() {
 // ---------- Bonequinho ----------
 // Os dois mapas devolvem o mesmo "jeito" de boneco: { el, mover(posicao), remover() }
 
-// o bonequinho: um "feijãozinho" amarelo-ipê, sem roupa de menino ou menina.
-// As perninhas e os bracinhos balançam quando ele anda (style.css)
+// o bonequinho: um "turistinha" de boné e mochila, sem roupa de menino ou menina.
+// As perninhas e o bracinho balançam quando ele anda (style.css)
 function htmlDoBoneco() {
-  return '<span><svg viewBox="0 0 40 48" width="34" height="41">' +
-    '<rect class="perna perna-1" x="12" y="34" width="6" height="11" rx="3"/>' +
-    '<rect class="perna perna-2" x="22" y="34" width="6" height="11" rx="3"/>' +
-    '<rect class="braco braco-1" x="3" y="18" width="6" height="12" rx="3"/>' +
-    '<rect class="braco braco-2" x="31" y="18" width="6" height="12" rx="3"/>' +
-    '<rect class="corpo" x="7" y="3" width="26" height="36" rx="13"/>' +
-    '<circle class="olho" cx="16" cy="15" r="2.2"/>' +
-    '<circle class="olho" cx="24" cy="15" r="2.2"/>' +
-    '<circle class="bochecha" cx="13" cy="20" r="2"/>' +
-    '<circle class="bochecha" cx="27" cy="20" r="2"/>' +
-    '<path class="boca" d="M17 20 Q20 23 23 20"/>' +
+  return '<span><svg viewBox="0 0 44 54" width="36" height="44">' +
+    '<g class="contorno">' +
+    '<rect class="perna perna-1" x="15" y="40" width="6" height="11" rx="3" fill="#3f5e3a"/>' +
+    '<rect class="perna perna-2" x="24" y="40" width="6" height="11" rx="3" fill="#3f5e3a"/>' +
+    '<rect x="4" y="25" width="10" height="14" rx="4" fill="#f2c230"/>' +          // mochila
+    '<rect x="10" y="24" width="25" height="20" rx="9" fill="#a8442a"/>' +         // corpo
+    '<rect class="braco braco-1" x="31" y="26" width="6" height="11" rx="3" fill="#a8442a"/>' +
+    '<circle cx="23" cy="14" r="12" fill="#f4d9a8"/>' +                            // cabeça
+    '<path d="M11 12 Q23 -2 35 12 Z" fill="#3f5e3a"/>' +                           // boné
+    '<rect x="9" y="10" width="28" height="4" rx="2" fill="#3f5e3a"/>' +           // aba do boné
+    '</g>' +
+    '<circle cx="19" cy="17" r="2" fill="#2b2118"/><circle cx="28" cy="17" r="2" fill="#2b2118"/>' +
+    '<circle cx="16" cy="21" r="1.8" fill="#e8846b"/><circle cx="31" cy="21" r="1.8" fill="#e8846b"/>' +
+    '<path d="M21 21.5 Q23.5 24 26 21.5" fill="none" stroke="#2b2118" stroke-width="1.5" stroke-linecap="round"/>' +
     '</svg></span>';
 }
 
@@ -530,8 +533,8 @@ function criarBonecoLeaflet(posicao) {
   var icone = L.divIcon({
     className: "boneco",
     html: htmlDoBoneco(),
-    iconSize: [34, 41],
-    iconAnchor: [17, 40]   // os pés do boneco ficam em cima do ponto
+    iconSize: [36, 44],
+    iconAnchor: [18, 43]   // os pés do boneco ficam em cima do ponto
   });
   var marcador = L.marker(posicao, { icon: icone, interactive: false }).addTo(mapa);
   return {
@@ -554,8 +557,8 @@ function criarBonecoGoogle(posicao) {
     var projecao = this.getProjection();
     if (!projecao) return;
     var ponto = projecao.fromLatLngToDivPixel(new google.maps.LatLng(posicao[0], posicao[1]));
-    div.style.left = (ponto.x - 17) + "px";
-    div.style.top = (ponto.y - 40) + "px";
+    div.style.left = (ponto.x - 18) + "px";
+    div.style.top = (ponto.y - 43) + "px";
   };
   camada.onRemove = function () {
     div.remove();

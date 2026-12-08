@@ -1312,7 +1312,7 @@ figcaption {
 
 .boneco-google {
   position: absolute;
-  width: 34px;
+  width: 36px;
 }
 
 .boneco span {
@@ -1324,27 +1324,9 @@ figcaption {
   overflow: visible;
 }
 
-.boneco .corpo,
-.boneco .perna,
-.boneco .braco {
-  fill: #f2c230;
+.boneco .contorno {
   stroke: #2b2118;
   stroke-width: 2;
-}
-
-.boneco .olho {
-  fill: #2b2118;
-}
-
-.boneco .bochecha {
-  fill: #e8846b;
-}
-
-.boneco .boca {
-  fill: none;
-  stroke: #2b2118;
-  stroke-width: 1.6;
-  stroke-linecap: round;
 }
 
 /* perninhas e bracinhos balançando enquanto anda */
@@ -1355,12 +1337,11 @@ figcaption {
 }
 
 .boneco.andando .perna-1,
-.boneco.andando .braco-2 {
+.boneco.andando .braco-1 {
   animation: balanca 0.35s ease-in-out infinite alternate;
 }
 
-.boneco.andando .perna-2,
-.boneco.andando .braco-1 {
+.boneco.andando .perna-2 {
   animation: balanca 0.35s ease-in-out infinite alternate-reverse;
 }
 
