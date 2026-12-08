@@ -18,7 +18,6 @@ var eh360 = false;
 
 var mapa = null;
 var boneco = null;     // o bonequinho no mapa
-var pinoDestino = null; // o símbolo de localização em cima do lugar
 var animacaoBoneco = null;
 var visor360 = null;
 
@@ -163,6 +162,8 @@ function mostrarRodada() {
   pegar("btn-mapa").disabled = false;
   // o mapa fica sempre aberto, mas volta pro centro e sem pistas a cada rodada
   prepararMapa(limparMapa);
+  // cada rodada começa olhando a foto, lá em cima
+  pegar("tela-jogo").scrollIntoView({ block: "start" });
   pegar("btn-zoom").disabled = false;
 
   // foto ou panorama
@@ -478,7 +479,6 @@ function enquadrar(a, b) {
 // tira o avatar e o pino da rodada anterior e mostra o centro histórico
 function limparMapa() {
   cancelAnimationFrame(animacaoBoneco);
-  tirarDestino();
   if (boneco) {
     boneco.remover();
     boneco = null;
@@ -509,18 +509,29 @@ function mostrarMapa() {
 // ---------- Bonequinho ----------
 // Os dois mapas devolvem o mesmo "jeito" de boneco: { el, mover(posicao), remover() }
 
-// quem anda no mapa é o avatar da pessoa (capivara, seriema, pequi...)
+// o bonequinho: um "feijãozinho" amarelo-ipê, sem roupa de menino ou menina.
+// As perninhas e os bracinhos balançam quando ele anda (style.css)
 function htmlDoBoneco() {
-  var codigo = usuarioAtual && acharAvatar(usuarioAtual.avatar) ? usuarioAtual.avatar : AVATAR_PADRAO;
-  return '<span><img src="img/avatares/' + codigo + '.png" alt=""></span>';
+  return '<span><svg viewBox="0 0 40 48" width="34" height="41">' +
+    '<rect class="perna perna-1" x="12" y="34" width="6" height="11" rx="3"/>' +
+    '<rect class="perna perna-2" x="22" y="34" width="6" height="11" rx="3"/>' +
+    '<rect class="braco braco-1" x="3" y="18" width="6" height="12" rx="3"/>' +
+    '<rect class="braco braco-2" x="31" y="18" width="6" height="12" rx="3"/>' +
+    '<rect class="corpo" x="7" y="3" width="26" height="36" rx="13"/>' +
+    '<circle class="olho" cx="16" cy="15" r="2.2"/>' +
+    '<circle class="olho" cx="24" cy="15" r="2.2"/>' +
+    '<circle class="bochecha" cx="13" cy="20" r="2"/>' +
+    '<circle class="bochecha" cx="27" cy="20" r="2"/>' +
+    '<path class="boca" d="M17 20 Q20 23 23 20"/>' +
+    '</svg></span>';
 }
 
 function criarBonecoLeaflet(posicao) {
   var icone = L.divIcon({
     className: "boneco",
     html: htmlDoBoneco(),
-    iconSize: [40, 40],
-    iconAnchor: [20, 38]   // a "base" do avatar fica em cima do ponto
+    iconSize: [34, 41],
+    iconAnchor: [17, 40]   // os pés do boneco ficam em cima do ponto
   });
   var marcador = L.marker(posicao, { icon: icone, interactive: false }).addTo(mapa);
   return {
@@ -543,8 +554,8 @@ function criarBonecoGoogle(posicao) {
     var projecao = this.getProjection();
     if (!projecao) return;
     var ponto = projecao.fromLatLngToDivPixel(new google.maps.LatLng(posicao[0], posicao[1]));
-    div.style.left = (ponto.x - 20) + "px";
-    div.style.top = (ponto.y - 38) + "px";
+    div.style.left = (ponto.x - 17) + "px";
+    div.style.top = (ponto.y - 40) + "px";
   };
   camada.onRemove = function () {
     div.remove();
@@ -558,35 +569,8 @@ function criarBonecoGoogle(posicao) {
   };
 }
 
-// ---------- Pino do lugar ----------
-// o mesmo símbolo de localização do mapa da cidade (cores no style.css)
-
-function marcarDestino(posicao) {
-  tirarDestino();
-  if (CHAVE_GOOGLE) {
-    pinoDestino = new google.maps.Marker({ position: { lat: posicao[0], lng: posicao[1] }, map: mapa, zIndex: 1000 });
-  } else {
-    var html = '<svg viewBox="0 0 24 32" width="30" height="40">' +
-      '<path class="pino-corpo" d="M12 1C5.9 1 1 5.9 1 12c0 8.3 11 19 11 19s11-10.7 11-19C23 5.9 18.1 1 12 1z"/>' +
-      '<circle class="pino-miolo" cx="12" cy="12" r="4.5"/></svg>';
-    var icone = L.divIcon({ className: "marcador-lugar tenho pino-destino", html: html, iconSize: [30, 40], iconAnchor: [15, 39] });
-    pinoDestino = L.marker(posicao, { icon: icone, interactive: false, zIndexOffset: 1000 }).addTo(mapa);
-  }
-}
-
-function tirarDestino() {
-  if (!pinoDestino) return;
-  if (CHAVE_GOOGLE) {
-    pinoDestino.setMap(null);
-  } else {
-    mapa.removeLayer(pinoDestino);
-  }
-  pinoDestino = null;
-}
-
 function colocarBoneco(posicao) {
   cancelAnimationFrame(animacaoBoneco);
-  tirarDestino(); // tira o pino da rodada anterior
   if (boneco) {
     boneco.remover();
   }
@@ -618,7 +602,6 @@ function andarAte(destino) {
     } else {
       el.classList.remove("andando");
       el.classList.add("chegou");
-      marcarDestino(destino); // chegou: o pino aparece em cima do lugar
     }
   }
   animacaoBoneco = requestAnimationFrame(passo);

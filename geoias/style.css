@@ -1089,31 +1089,24 @@ header p {
    JOGO
    ========================================= */
 
-/* foto grande à esquerda; à direita, a pergunta em cima e o mapa embaixo */
+/* a foto ocupa a tela toda; embaixo, a pergunta e o mapa lado a lado */
 #tela-jogo {
   display: grid;
-  grid-template-columns: 3fr 2fr;
-  grid-template-rows: auto 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: 20px 28px;
-  height: calc(100vh - 90px);
-  min-height: 560px;
   padding: 20px 32px;
-  box-sizing: border-box;
 }
 
 figure {
-  grid-row: 1 / 3;
-  display: flex;
-  flex-direction: column;
+  grid-column: 1 / 3;
   margin: 0;
-  min-height: 0;
 }
 
 #moldura {
   position: relative;
-  flex: 1;
+  height: calc(100vh - 130px);
+  min-height: 360px;
   overflow: hidden;
-  min-height: 0;
   border: 4px solid #a8442a;
   border-radius: 16px;
   background-color: #3a2e24;
@@ -1164,19 +1157,15 @@ figcaption {
 @media (max-width: 860px) {
   #tela-jogo {
     grid-template-columns: 1fr;
-    grid-template-rows: auto;
-    height: auto;
-    min-height: 0;
     padding: 16px;
   }
 
   figure {
-    grid-row: auto;
+    grid-column: auto;
   }
 
   #moldura {
-    flex: none;
-    height: 55vh;
+    height: 60vh;
   }
 
   #mapa {
@@ -1306,7 +1295,7 @@ figcaption {
    ========================================= */
 
 #mapa {
-  min-height: 220px;
+  min-height: 320px;
   border: 3px solid #3f5e3a;
   border-radius: 12px;
   background-color: #efe4cf;
@@ -1318,29 +1307,66 @@ figcaption {
 }
 
 .boneco {
-  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.35));
+  filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.35));
 }
 
 .boneco-google {
   position: absolute;
-  width: 40px;
+  width: 34px;
 }
 
-/* o avatar vira uma "fichinha" redonda com borda clara */
 .boneco span {
   display: block;
-  width: 40px;
-  height: 40px;
-  border: 3px solid #fffaf2;
-  border-radius: 50%;
-  overflow: hidden;
-  background-color: #f2c230;
 }
 
-.boneco img {
+.boneco svg {
   display: block;
-  width: 100%;
-  height: 100%;
+  overflow: visible;
+}
+
+.boneco .corpo,
+.boneco .perna,
+.boneco .braco {
+  fill: #f2c230;
+  stroke: #2b2118;
+  stroke-width: 2;
+}
+
+.boneco .olho {
+  fill: #2b2118;
+}
+
+.boneco .bochecha {
+  fill: #e8846b;
+}
+
+.boneco .boca {
+  fill: none;
+  stroke: #2b2118;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+/* perninhas e bracinhos balançando enquanto anda */
+.boneco .perna,
+.boneco .braco {
+  transform-box: fill-box;
+  transform-origin: top center;
+}
+
+.boneco.andando .perna-1,
+.boneco.andando .braco-2 {
+  animation: balanca 0.35s ease-in-out infinite alternate;
+}
+
+.boneco.andando .perna-2,
+.boneco.andando .braco-1 {
+  animation: balanca 0.35s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes balanca {
+  from { transform: rotate(-20deg); }
+  to   { transform: rotate(20deg); }
 }
 
 .boneco.andando span {
@@ -2030,25 +2056,4 @@ figcaption {
 
 .msg-checkin .botao {
   margin-top: 10px;
-}
-
-/* pino do lugar no mapa do jogo: aparece "caindo" quando o boneco chega */
-.pino-destino svg {
-  animation: pino-cai 0.4s ease-out;
-}
-
-@keyframes pino-cai {
-  from {
-    transform: translateY(-20px);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-/* quando chega, o avatar fica do lado do pino (senão o pino tampa) */
-.boneco.chegou span {
-  margin-left: -30px;
 }
