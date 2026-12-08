@@ -1979,3 +1979,7 @@ figcaption {
   font-weight: 800;
   color: #2b2118;
 }
+
+.msg-checkin .botao {
+  margin-top: 10px;
+}

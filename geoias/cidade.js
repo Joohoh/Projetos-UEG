@@ -36,8 +36,22 @@ function nomeVisivel(lugar) {
   return visitas[lugar.nome] ? lugar.nome : "Lugar misterioso";
 }
 
-function avisarCheckin(texto) {
-  pegar("msg-checkin").textContent = texto;
+// mostra o aviso e rola a tela até ele (senão fica escondido lá em cima)
+// comBotaoFoto: mostra um botão pra abrir a câmera. No celular a câmera
+// só abre se a pessoa tocar num botão, então não dá pra abrir sozinha
+// depois de esperar o GPS.
+function avisarCheckin(texto, comBotaoFoto) {
+  var caixa = pegar("msg-checkin");
+  caixa.textContent = texto;
+  if (comBotaoFoto) {
+    var botao = document.createElement("button");
+    botao.className = "botao";
+    botao.textContent = "📸 Tirar foto";
+    botao.addEventListener("click", function () { pegar("foto-checkin").click(); });
+    caixa.appendChild(document.createElement("br"));
+    caixa.appendChild(botao);
+  }
+  caixa.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
 
@@ -210,8 +224,7 @@ function comecarCheckin(lugar, simulado) {
     function (posicao) {
       var metros = distanciaEmMetros(posicao.coords.latitude, posicao.coords.longitude, lugar.lat, lugar.lng);
       if (metros <= RAIO_CHECKIN) {
-        avisarCheckin("Você está em " + lugar.nome + "! Tire uma foto para guardar.");
-        pegar("foto-checkin").click();
+        avisarCheckin("Você está em " + lugar.nome + "! Tire uma foto para guardar.", true);
       } else {
         avisarCheckin("Você está a " + formatarDistancia(metros) + " de " + nomeVisivel(lugar) + ". Chegue mais perto e tente de novo.");
       }
