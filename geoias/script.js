@@ -498,12 +498,18 @@ function mostrarMapa() {
 // ---------- Bonequinho ----------
 // Os dois mapas devolvem o mesmo "jeito" de boneco: { el, mover(posicao), remover() }
 
+// quem anda no mapa é o avatar da pessoa (capivara, seriema, pequi...)
+function htmlDoBoneco() {
+  var codigo = usuarioAtual && acharAvatar(usuarioAtual.avatar) ? usuarioAtual.avatar : AVATAR_PADRAO;
+  return '<span><img src="img/avatares/' + codigo + '.png" alt=""></span>';
+}
+
 function criarBonecoLeaflet(posicao) {
   var icone = L.divIcon({
     className: "boneco",
-    html: "<span>🚶</span>",
-    iconSize: [32, 32],
-    iconAnchor: [16, 30]   // o "pé" do boneco fica em cima do ponto
+    html: htmlDoBoneco(),
+    iconSize: [40, 40],
+    iconAnchor: [20, 38]   // a "base" do avatar fica em cima do ponto
   });
   var marcador = L.marker(posicao, { icon: icone, interactive: false }).addTo(mapa);
   return {
@@ -516,7 +522,7 @@ function criarBonecoLeaflet(posicao) {
 function criarBonecoGoogle(posicao) {
   var div = document.createElement("div");
   div.className = "boneco boneco-google";
-  div.innerHTML = "<span>🚶</span>";
+  div.innerHTML = htmlDoBoneco();
 
   var camada = new google.maps.OverlayView();
   camada.onAdd = function () {
@@ -526,8 +532,8 @@ function criarBonecoGoogle(posicao) {
     var projecao = this.getProjection();
     if (!projecao) return;
     var ponto = projecao.fromLatLngToDivPixel(new google.maps.LatLng(posicao[0], posicao[1]));
-    div.style.left = (ponto.x - 16) + "px";
-    div.style.top = (ponto.y - 30) + "px";
+    div.style.left = (ponto.x - 20) + "px";
+    div.style.top = (ponto.y - 38) + "px";
   };
   camada.onRemove = function () {
     div.remove();
