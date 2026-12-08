@@ -31,6 +31,11 @@ function temCoordenada(lugar) {
   return typeof lugar.lat === "number" && typeof lugar.lng === "number";
 }
 
+// o nome só aparece depois que a pessoa descobre o lugar (faz o check-in)
+function nomeVisivel(lugar) {
+  return visitas[lugar.nome] ? lugar.nome : "Lugar misterioso";
+}
+
 function avisarCheckin(texto) {
   pegar("msg-checkin").textContent = texto;
 }
@@ -83,7 +88,7 @@ function desenharLista() {
     var texto = document.createElement("div");
     texto.className = "texto-lugar";
     var nome = document.createElement("strong");
-    nome.textContent = lugar.nome;
+    nome.textContent = nomeVisivel(lugar);
     var situacao = document.createElement("span");
     situacao.className = "situacao";
     if (visita) {
@@ -159,7 +164,7 @@ function desenharMapa() {
     var marcador = L.marker([lugar.lat, lugar.lng], { icon: icone }).addTo(camadaMarcadores);
     var balao = document.createElement("div");
     var titulo = document.createElement("strong");
-    titulo.textContent = lugar.nome;
+    titulo.textContent = nomeVisivel(lugar);
     var linha = document.createElement("p");
     linha.textContent = visita ? "Você já esteve aqui!" : "Ainda não visitado";
     balao.appendChild(titulo);
@@ -208,7 +213,7 @@ function comecarCheckin(lugar, simulado) {
         avisarCheckin("Você está em " + lugar.nome + "! Tire uma foto para guardar.");
         pegar("foto-checkin").click();
       } else {
-        avisarCheckin("Você está a " + formatarDistancia(metros) + " de " + lugar.nome + ". Chegue mais perto e tente de novo.");
+        avisarCheckin("Você está a " + formatarDistancia(metros) + " de " + nomeVisivel(lugar) + ". Chegue mais perto e tente de novo.");
       }
     },
     function (erro) {

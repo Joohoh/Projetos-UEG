@@ -70,12 +70,13 @@ function desenharSelos(visitadas) {
 
     var nome = document.createElement("span");
     nome.className = "selo-nome";
-    nome.textContent = lugar.nome;
+    // o nome só aparece depois que a pessoa descobre o lugar
+    nome.textContent = visita ? lugar.nome : "Lugar misterioso";
     miolo.appendChild(nome);
 
     item.title = visita
       ? lugar.nome + ": visitado em " + visita.data.toLocaleDateString("pt-BR")
-      : lugar.nome + ": ainda não visitado";
+      : "Lugar misterioso: ainda não visitado";
     item.appendChild(miolo);
     caixa.appendChild(item);
   });
