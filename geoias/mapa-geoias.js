@@ -230,7 +230,13 @@ function criarMapaGeoias(idDaCaixa, opcoes) {
     try {
       var camada = L.maplibreGL({ style: estiloGeoias(!!opcoes.nomes), attribution: CREDITO_MAPA }).addTo(mapa);
       var gl = camada.getMaplibreMap();
-      // as texturas são criadas na hora em que o mapa pede por elas
+      // as texturas entram assim que o estilo abre (o fundo nunca "pede" a dele)
+      gl.on("style.load", function () {
+        for (var id in TEXTURAS_MAPA) {
+          if (!gl.hasImage(id)) gl.addImage(id, TEXTURAS_MAPA[id]());
+        }
+      });
+      // e, por garantia, também quando o mapa pede alguma que faltou
       gl.on("styleimagemissing", function (e) {
         var criar = TEXTURAS_MAPA[e.id];
         if (criar && !gl.hasImage(e.id)) gl.addImage(e.id, criar());
