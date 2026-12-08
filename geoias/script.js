@@ -18,6 +18,7 @@ var eh360 = false;
 
 var mapa = null;
 var boneco = null;     // o bonequinho no mapa
+var pinoDestino = null; // o símbolo de localização em cima do lugar
 var animacaoBoneco = null;
 var visor360 = null;
 
@@ -540,8 +541,35 @@ function criarBonecoGoogle(posicao) {
   };
 }
 
+// ---------- Pino do lugar ----------
+// o mesmo símbolo de localização do mapa da cidade (cores no style.css)
+
+function marcarDestino(posicao) {
+  tirarDestino();
+  if (CHAVE_GOOGLE) {
+    pinoDestino = new google.maps.Marker({ position: { lat: posicao[0], lng: posicao[1] }, map: mapa, zIndex: 1000 });
+  } else {
+    var html = '<svg viewBox="0 0 24 32" width="30" height="40">' +
+      '<path class="pino-corpo" d="M12 1C5.9 1 1 5.9 1 12c0 8.3 11 19 11 19s11-10.7 11-19C23 5.9 18.1 1 12 1z"/>' +
+      '<circle class="pino-miolo" cx="12" cy="12" r="4.5"/></svg>';
+    var icone = L.divIcon({ className: "marcador-lugar tenho pino-destino", html: html, iconSize: [30, 40], iconAnchor: [15, 39] });
+    pinoDestino = L.marker(posicao, { icon: icone, interactive: false, zIndexOffset: 1000 }).addTo(mapa);
+  }
+}
+
+function tirarDestino() {
+  if (!pinoDestino) return;
+  if (CHAVE_GOOGLE) {
+    pinoDestino.setMap(null);
+  } else {
+    mapa.removeLayer(pinoDestino);
+  }
+  pinoDestino = null;
+}
+
 function colocarBoneco(posicao) {
   cancelAnimationFrame(animacaoBoneco);
+  tirarDestino(); // tira o pino da rodada anterior
   if (boneco) {
     boneco.remover();
   }
@@ -573,6 +601,7 @@ function andarAte(destino) {
     } else {
       el.classList.remove("andando");
       el.classList.add("chegou");
+      marcarDestino(destino); // chegou: o pino aparece em cima do lugar
     }
   }
   animacaoBoneco = requestAnimationFrame(passo);

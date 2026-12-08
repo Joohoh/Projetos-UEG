@@ -1983,3 +1983,19 @@ figcaption {
 .msg-checkin .botao {
   margin-top: 10px;
 }
+
+/* pino do lugar no mapa do jogo: aparece "caindo" quando o boneco chega */
+.pino-destino svg {
+  animation: pino-cai 0.4s ease-out;
+}
+
+@keyframes pino-cai {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
