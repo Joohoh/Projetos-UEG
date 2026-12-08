@@ -1530,32 +1530,36 @@ figcaption {
   border: none;
 }
 
-.pino {
+.marcador-lugar svg {
   display: block;
-  width: 26px;
-  height: 26px;
-  margin: 6px auto 0;
-  border: 3px solid #fffaf2;
-  border-radius: 50% 50% 50% 0;
-  background-color: #a8442a;
-  transform: rotate(-45deg);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
 }
 
-.pino-foto {
-  display: block;
-  width: 40px;
-  height: 40px;
-  border: 3px solid #f2c230;
-  border-radius: 50%;
-  overflow: hidden;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+/* lugar que você ainda não tem: cinza */
+.marcador-lugar .pino-corpo {
+  fill: #9a958c;
+  stroke: #fffaf2;
+  stroke-width: 1.5;
 }
 
-.pino-foto img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.marcador-lugar .pino-miolo {
+  fill: #e4e0d8;
+}
+
+/* lugar que você já tem: terracota com miolo de ipê */
+.marcador-lugar.tenho .pino-corpo {
+  fill: #a8442a;
+}
+
+.marcador-lugar.tenho .pino-miolo {
+  fill: #f2c230;
+}
+
+.foto-balao {
+  display: block;
+  width: 160px;
+  margin-top: 6px;
+  border-radius: 8px;
 }
 
 /* lista de lugares */

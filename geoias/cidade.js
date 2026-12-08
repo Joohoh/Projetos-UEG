@@ -146,11 +146,15 @@ function desenharMapa() {
     }
     var visita = visitas[lugar.nome];
 
-    // marcador: com a sua foto redondinha se já visitou, ou um pino se não
-    var html = visita
-      ? '<span class="pino-foto"><img src="' + visita.foto + '" alt=""></span>'
-      : '<span class="pino"></span>';
-    var icone = L.divIcon({ className: "marcador-lugar", html: html, iconSize: [40, 40], iconAnchor: [20, 40] });
+    // marcador: o símbolo de localização, cinza se você ainda não tem o lugar
+    // e colorido (terracota com miolo de ipê) se já tem
+    var html = '<svg viewBox="0 0 24 32" width="30" height="40">' +
+      '<path class="pino-corpo" d="M12 1C5.9 1 1 5.9 1 12c0 8.3 11 19 11 19s11-10.7 11-19C23 5.9 18.1 1 12 1z"/>' +
+      '<circle class="pino-miolo" cx="12" cy="12" r="4.5"/></svg>';
+    var icone = L.divIcon({
+      className: "marcador-lugar" + (visita ? " tenho" : ""),
+      html: html, iconSize: [30, 40], iconAnchor: [15, 39], popupAnchor: [0, -36]
+    });
 
     var marcador = L.marker([lugar.lat, lugar.lng], { icon: icone }).addTo(camadaMarcadores);
     var balao = document.createElement("div");
@@ -160,6 +164,14 @@ function desenharMapa() {
     linha.textContent = visita ? "Você já esteve aqui!" : "Ainda não visitado";
     balao.appendChild(titulo);
     balao.appendChild(linha);
+    // a foto do seu check-in aparece no balão
+    if (visita && visita.foto) {
+      var foto = document.createElement("img");
+      foto.src = visita.foto;
+      foto.alt = "Sua foto em " + lugar.nome;
+      foto.className = "foto-balao";
+      balao.appendChild(foto);
+    }
     marcador.bindPopup(balao);
   });
 
