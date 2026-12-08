@@ -98,11 +98,12 @@ function desenharLista() {
     var item = document.createElement("li");
     item.className = "cartao-lugar" + (visita ? " visitado" : "");
 
-    // foto: a sua (se já visitou), a do jogo ou o desenho da cidade
+    // foto: a sua, se já visitou. Lugar misterioso mostra só o desenho
+    // da cidade (a foto do lugar entregaria qual é)
     var img = document.createElement("img");
     img.alt = "";
-    img.src = visita ? visita.foto : (lugar.foto || "img/vitrine-cidade.svg");
-    if (!visita && !lugar.foto) img.className = "sem-foto";
+    img.src = visita ? visita.foto : "img/vitrine-cidade.svg";
+    if (!visita) img.className = "sem-foto";
 
     var texto = document.createElement("div");
     texto.className = "texto-lugar";
@@ -135,7 +136,8 @@ function desenharLista() {
     texto.appendChild(botao);
 
     // no modo de teste dá pra simular que está no lugar (pra testar sem viajar)
-    if (MODO_LOCAL) {
+    // só em lugar ainda não visitado; depois de visitado fica só "Trocar foto"
+    if (MODO_LOCAL && !visita) {
       var simular = document.createElement("button");
       simular.className = "link";
       simular.textContent = "Simular que estou aqui (teste)";
