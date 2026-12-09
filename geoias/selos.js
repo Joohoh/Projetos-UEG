@@ -39,10 +39,14 @@ function desenharSelos(visitadas) {
   caixa.innerHTML = "";
   var ganhos = 0;
 
+  // só aparecem os selos conquistados (os outros seriam só poluição visual)
   lugares.forEach(function (lugar, i) {
     var visita = visitadas[lugar.nome];
+    if (!visita) return;
+    ganhos++;
+
     var item = document.createElement("li");
-    item.className = "selo" + (visita ? " ganho" : "");
+    item.className = "selo ganho";
     item.style.setProperty("--cor-selo", CORES_SELO[i % CORES_SELO.length]);
     // cada selo fica um pouquinho torto, como se tivesse sido colado à mão
     item.style.setProperty("--giro", ((i * 37) % 7 - 3) + "deg");
@@ -50,36 +54,33 @@ function desenharSelos(visitadas) {
     var miolo = document.createElement("div");
     miolo.className = "selo-miolo";
 
-    if (visita) {
-      ganhos++;
-      var foto = document.createElement("img");
-      foto.src = visita.foto;
-      foto.alt = "";
-      miolo.appendChild(foto);
+    var foto = document.createElement("img");
+    foto.src = visita.foto;
+    foto.alt = "";
+    miolo.appendChild(foto);
 
-      var carimbo = document.createElement("span");
-      carimbo.className = "carimbo";
-      carimbo.textContent = "Goiás · " + visita.data.toLocaleDateString("pt-BR", { month: "2-digit", year: "numeric" });
-      miolo.appendChild(carimbo);
-    } else {
-      var cadeado = document.createElement("span");
-      cadeado.className = "selo-vazio";
-      cadeado.textContent = "?";
-      miolo.appendChild(cadeado);
-    }
+    var carimbo = document.createElement("span");
+    carimbo.className = "carimbo";
+    carimbo.textContent = "Goiás · " + visita.data.toLocaleDateString("pt-BR", { month: "2-digit", year: "numeric" });
+    miolo.appendChild(carimbo);
 
     var nome = document.createElement("span");
     nome.className = "selo-nome";
-    // o nome só aparece depois que a pessoa descobre o lugar
-    nome.textContent = visita ? lugar.nome : "Lugar misterioso";
+    nome.textContent = lugar.nome;
     miolo.appendChild(nome);
 
-    item.title = visita
-      ? lugar.nome + ": visitado em " + visita.data.toLocaleDateString("pt-BR")
-      : "Lugar misterioso: ainda não visitado";
+    item.title = lugar.nome + ": visitado em " + visita.data.toLocaleDateString("pt-BR");
     item.appendChild(miolo);
     caixa.appendChild(item);
   });
+
+  pegar("selos-contagem").textContent = ganhos + " de " + lugares.length + " lugares";
+  if (ganhos === 0) {
+    var vazio = document.createElement("li");
+    vazio.className = "selos-nenhum";
+    vazio.textContent = "Nenhum selo ainda. Visite um lugar e faça o check-in para ganhar o primeiro!";
+    caixa.appendChild(vazio);
+  }
 
   pegar("num-selos").textContent = ganhos;
 }

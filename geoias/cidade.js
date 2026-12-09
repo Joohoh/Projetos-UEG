@@ -410,5 +410,4 @@ function criarBotaoOndeEstou() {
 // ---------- Ligando os botões ----------
 
 pegar("btn-cidade").addEventListener("click", abrirCidade);
-pegar("btn-voltar-cidade").addEventListener("click", function () { pararLocalizacao(); mostrarTela("tela-inicio"); });
 pegar("foto-checkin").addEventListener("change", quandoEscolherFoto);
