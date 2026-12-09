@@ -31,7 +31,7 @@ var CURIOSIDADES = [
   "A pintora Goiandira do Couto era prima em segundo grau de Cora Coralina.",
   "Leodegária de Jesus, a primeira mulher a publicar um livro em Goiás, viveu na cidade e lançou lá o livro \"Corôa de Lyrios\".",
   "O vilaboense Leolídio Caiado é lembrado como um dos precursores do ambientalismo no Brasil.",
-  "O artista plástico e arquiteto Elder Rocha Lima nasceu na cidade em 1928 e se mudou para Goiânia em 1937, junto com a capital.",
+  "O artista plástico e arquiteto Elder Rocha Lima nasceu na cidade em 1928 e se mudou para Goiânia em 1937, o mesmo ano em que a capital do estado mudou para lá.",
 
   // cinema e TV
   "A novela \"Em Família\", de Manoel Carlos (2014), teve os primeiros capítulos gravados em Goiânia, Pirenópolis e na Cidade de Goiás.",
