@@ -121,6 +121,12 @@ function verificarDados() {
 }
 
 function montarPartida() {
+  // sem pelo menos 2 lugares com foto 360°, sorteia os 10 lugares normalmente
+  var com360 = lugares.filter(function (l) { return l.rodada360 && l.foto360 !== ""; });
+  if (com360.length < 2) {
+    return embaralhar(lugares).slice(0, TOTAL_RODADAS);
+  }
+
   // 1. sorteia os dois lugares das rodadas 360°
   var especiais = embaralhar(lugares.filter(function (l) {
     return l.rodada360;

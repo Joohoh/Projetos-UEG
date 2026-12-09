@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
-  <link rel="stylesheet" href="style.css?v=40">
+  <link rel="stylesheet" href="style.css?v=42">
 </head>
 <body>
 
@@ -317,7 +317,7 @@
   <section id="tela-quebra" class="cartao-grande escondido">
     <div class="faixa-cidade sem-desenho">
       <h2>Quebra-cabeça de quadros</h2>
-      <p>Monte quadros da Cidade de Goiás com 100 peças. Toque numa peça e depois em outra para trocar as duas de lugar.</p>
+      <p>Monte monumentos e esculturas da Cidade de Goiás recriados como arte, com 100 peças. Toque numa peça e depois em outra para trocar as duas de lugar.</p>
     </div>
     <div class="conteudo">
       <div id="qc-escolha" class="qc-escolha"></div>
@@ -337,6 +337,7 @@
           <div id="qc-tabuleiro" class="qc-tabuleiro"></div>
           <img id="qc-espiar" class="qc-espiar escondido" alt="O quadro montado">
         </div>
+        <p id="qc-credito" class="fontes"></p>
         <div id="qc-fim" class="qc-fim escondido">
           <h3 id="qc-fim-titulo"></h3>
           <p id="qc-fim-texto"></p>
@@ -344,7 +345,7 @@
         </div>
       </div>
 
-      <p class="fontes">Quadros originais do Geoiás, inspirados em técnicas ligadas à Cidade de Goiás. Não são reproduções de obras de nenhum artista.</p>
+      <p class="fontes">Os quadros são fotos livres da Cidade de Goiás (Wikimedia Commons) transformadas em arte por código, com efeitos inspirados em técnicas ligadas à cidade. Não são reproduções de obras de nenhum artista. Licença dos quadros derivados: CC BY-SA 4.0.</p>
     </div>
   </section>
 
@@ -497,25 +498,26 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-  <!-- o "?v=40" é a versão: quando mudar algum .js ou o style.css, aumente o
+  <!-- o "?v=42" é a versão: quando mudar algum .js ou o style.css, aumente o
        número (17, 18...) para o navegador baixar os arquivos novos sozinho -->
-  <script src="config.js?v=40"></script>
-  <script src="avatares.js?v=40"></script>
-  <script src="filtro.js?v=40"></script>
-  <script src="dados.js?v=40"></script>
-  <script src="perguntas.js?v=40"></script>
-  <script src="servidor.js?v=40"></script>
-  <script src="script.js?v=40"></script>
-  <script src="mapa-geoias.js?v=40"></script>
-  <script src="eventos.js?v=40"></script>
-  <script src="carrossel.js?v=40"></script>
-  <script src="calendario.js?v=40"></script>
-  <script src="quebra-cabeca.js?v=40"></script>
-  <script src="curiosidades.js?v=40"></script>
-  <script src="cidade.js?v=40"></script>
-  <script src="selos.js?v=40"></script>
-  <script src="ranking.js?v=40"></script>
-  <script src="perfil.js?v=40"></script>
-  <script src="conta.js?v=40"></script>
+  <script src="config.js?v=42"></script>
+  <script src="avatares.js?v=42"></script>
+  <script src="filtro.js?v=42"></script>
+  <script src="fotos-livres.js?v=42"></script>
+  <script src="dados.js?v=42"></script>
+  <script src="perguntas.js?v=42"></script>
+  <script src="servidor.js?v=42"></script>
+  <script src="script.js?v=42"></script>
+  <script src="mapa-geoias.js?v=42"></script>
+  <script src="eventos.js?v=42"></script>
+  <script src="carrossel.js?v=42"></script>
+  <script src="calendario.js?v=42"></script>
+  <script src="quebra-cabeca.js?v=42"></script>
+  <script src="curiosidades.js?v=42"></script>
+  <script src="cidade.js?v=42"></script>
+  <script src="selos.js?v=42"></script>
+  <script src="ranking.js?v=42"></script>
+  <script src="perfil.js?v=42"></script>
+  <script src="conta.js?v=42"></script>
 </body>
 </html>
