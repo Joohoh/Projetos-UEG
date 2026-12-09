@@ -167,11 +167,24 @@ function desenharCalendario() {
   eventosSoDoMes(calMes, datas).forEach(function (i) {
     adicionarNaLista(lista, "", MESES_CURTO[calMes], EVENTOS[i].nome, "evento", i, EVENTOS[i].periodo);
   });
+  // a mesma festa em dias seguidos do mês vira um card só: "de 6 a 9"
+  var grupos = [];
   for (var d = 1; d <= totalDias; d++) {
     (datas[(calMes + 1) + "-" + d] || []).forEach(function (item) {
-      adicionarNaLista(lista, d, MESES_CURTO[calMes], item.nome, item.tipo, item.evento);
+      var g = grupos.filter(function (x) {
+        return x.nome === item.nome && x.tipo === item.tipo && x.fim === d - 1;
+      })[0];
+      if (g) g.fim = d;
+      else grupos.push({ inicio: d, fim: d, nome: item.nome, tipo: item.tipo, evento: item.evento });
     });
   }
+  grupos.forEach(function (g) {
+    var periodo = g.fim > g.inicio
+      ? TIPO_NOME[g.tipo] + " · de " + g.inicio + " a " + g.fim + " de " + MESES_NOME[calMes].toLowerCase()
+      : null;
+    adicionarNaLista(lista, g.fim > g.inicio ? g.inicio + "–" + g.fim : g.inicio,
+      MESES_CURTO[calMes], g.nome, g.tipo, g.evento, periodo);
+  });
   if (!lista.children.length) {
     var nada = document.createElement("li");
     nada.className = "cal-vazio";
@@ -190,6 +203,7 @@ function adicionarNaLista(lista, dia, mes, nome, tipo, evento, periodo) {
   if (dia !== "") {
     var n = document.createElement("strong");
     n.textContent = dia;
+    if (String(dia).indexOf("–") !== -1) data.classList.add("varios-dias");
     data.appendChild(n);
     data.appendChild(document.createTextNode(mes));
   } else {

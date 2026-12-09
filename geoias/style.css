@@ -2655,6 +2655,11 @@ button:disabled {
   font-size: 22px;
 }
 
+/* festa de vários dias seguidos: "6–9" */
+.cal-data.varios-dias strong {
+  font-size: 16px;
+}
+
 /* festa sem dia certo no mês: "até 6 jan" ou "jun / data varia" */
 .cal-data.sem-dia strong {
   font-size: 18px;
