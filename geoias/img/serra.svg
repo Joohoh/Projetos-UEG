@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="60" viewBox="0 0 1000 60" preserveAspectRatio="none">
+  <!-- serra ao fundo (lembra a Serra Dourada), bem suave -->
+  <path fill="#44663e" d="M0 60 L0 34 C60 22 110 14 170 20 C230 26 260 10 330 8 C400 6 430 24 500 22 C570 20 600 4 680 6 C760 8 790 26 860 24 C920 22 960 14 1000 18 L1000 60 Z"/>
+  <!-- morros mais perto, um tiquinho mais claros -->
+  <path fill="#496c42" d="M0 60 L0 44 C80 36 140 30 220 36 C300 42 340 30 420 32 C500 34 540 44 620 40 C700 36 740 28 820 32 C900 36 950 42 1000 38 L1000 60 Z"/>
+</svg>
