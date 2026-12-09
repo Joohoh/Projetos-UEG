@@ -1,5 +1,5 @@
 // ============================================
-// QUEBRA-CABEÇA DE QUADROS (peças de encaixe: fácil 25, médio 36, difícil 49)
+// QUEBRA-CABEÇA DE QUADROS (peças de encaixe: fácil 4×4, médio 6×6, difícil 8×8)
 //
 // Os quadros são fotos livres da cidade (Wikimedia Commons) transformadas
 // em arte por código, com efeitos inspirados em técnicas ligadas à Cidade
@@ -226,7 +226,7 @@ function arteDoQuadro(quadro) {
     });
 }
 
-var QC_LADO = 5;           // 5 x 5 = 25 peças (fácil); médio 6 x 6 = 36; difícil 7 x 7 = 49
+var QC_LADO = 4;           // 4 x 4 = 16 peças (fácil); médio 6 x 6 = 36; difícil 8 x 8 = 64
 var qcQuadro = null;
 var qcImagem = null;       // a arte carregada, pra recortar as peças
 var qcPecas = [];          // { el, linha, coluna, x, y, certa } (x e y em "casas")
@@ -255,12 +255,12 @@ function salvarTempoQC(quadro, segundos) {
 // ---------- pontos (pro ranking) ----------
 // pontos = base do nível x bônus de tempo
 //  - base: fácil 100, médio 200, difícil 400
-//  - tempo-alvo: 4 segundos por peça (fácil 1:40, médio 2:24, difícil 3:16)
+//  - tempo-alvo: 4 segundos por peça (fácil 1:04, médio 2:24, difícil 4:16)
 //  - até o tempo-alvo: x2; depois cai aos poucos até x1 em 3 vezes o alvo
 //    (nunca menos que x1: não tem limite de tempo, quem termina sempre pontua)
 // Vale só a MELHOR pontuação de cada quadro em cada nível; o ranking usa a
 // soma delas, então jogar de novo só pode melhorar, e quadro novo soma mais.
-var QC_BASE = { 5: 100, 6: 200, 7: 400 };
+var QC_BASE = { 4: 100, 6: 200, 8: 400 };
 
 function pontosQC(segundos) {
   var alvo = QC_LADO * QC_LADO * 4;
