@@ -139,7 +139,8 @@ function montarPartida() {
 
 function iniciarPartida(modoEscolhido) {
   modo = modoEscolhido;
-  partida = montarPartida();
+  // no Desafio Vilaboense as rodadas são perguntas de história (perguntas.js)
+  partida = modo === "digitar" ? embaralhar(PERGUNTAS).slice(0, TOTAL_RODADAS) : montarPartida();
   rodada = 0;
   pontos = 0;
 
@@ -161,7 +162,12 @@ function mostrarRodada() {
   etapaZoom = 0;
 
   // rodadas 5 e 10 (índices 4 e 9) são 360°, se o lugar tiver a foto panorâmica
-  eh360 = (rodada === 4 || rodada === 9) && lugar.foto360 !== "";
+  eh360 = modo !== "digitar" && (rodada === 4 || rodada === 9) && lugar.foto360 !== "";
+  // pergunta de história: sem foto, sem mapa e sem zoom
+  var ehPergunta = modo === "digitar";
+  pegar("tela-jogo").classList.toggle("modo-pergunta", ehPergunta);
+  pegar("pergunta").textContent = ehPergunta ? lugar.pergunta : "";
+  pegar("pergunta-numero").textContent = ehPergunta ? "Pergunta " + (rodada + 1) : "";
 
   atualizarPlacar();
 
@@ -179,7 +185,13 @@ function mostrarRodada() {
   pegar("btn-zoom").disabled = false;
 
   // foto ou panorama
-  if (eh360) {
+  if (ehPergunta) {
+    esconder("foto");
+    esconder("sem-foto");
+    esconder("panorama");
+    esconder("aviso-360");
+    esconder("btn-zoom");
+  } else if (eh360) {
     esconder("foto");
     esconder("sem-foto");
     esconder("btn-zoom");

@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
-  <link rel="stylesheet" href="style.css?v=39">
+  <link rel="stylesheet" href="style.css?v=40">
 </head>
 <body>
 
@@ -206,7 +206,7 @@
           <img src="img/modos/desafio.svg?v=2" alt="" class="icone-modo">
           <span class="texto-modo">
             <strong>Desafio Vilaboense</strong>
-            <span>Escreva o nome · 40 s por foto</span>
+            <span>Perguntas de história · forca · 40 s</span>
           </span>
         </button>
         <button id="btn-quebra" class="modo">
@@ -237,6 +237,11 @@
         <img id="foto" src="" alt="Ponto turístico da Cidade de Goiás">
         <div id="panorama" class="escondido"></div>
         <p id="sem-foto" class="escondido">[Foto deste lugar ainda não cadastrada]</p>
+        <!-- no Desafio Vilaboense, a pergunta aparece aqui no lugar da foto -->
+        <div id="caixa-pergunta">
+          <span id="pergunta-numero"></span>
+          <p id="pergunta"></p>
+        </div>
         <!-- o "i" fica no canto da foto e abre a curiosidade por cima dela -->
         <button id="btn-info" class="escondido" aria-label="Saber mais sobre o lugar">i</button>
         <p id="info" class="escondido"></p>
@@ -492,24 +497,25 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-  <!-- o "?v=39" é a versão: quando mudar algum .js ou o style.css, aumente o
+  <!-- o "?v=40" é a versão: quando mudar algum .js ou o style.css, aumente o
        número (17, 18...) para o navegador baixar os arquivos novos sozinho -->
-  <script src="config.js?v=39"></script>
-  <script src="avatares.js?v=39"></script>
-  <script src="filtro.js?v=39"></script>
-  <script src="dados.js?v=39"></script>
-  <script src="servidor.js?v=39"></script>
-  <script src="script.js?v=39"></script>
-  <script src="mapa-geoias.js?v=39"></script>
-  <script src="eventos.js?v=39"></script>
-  <script src="carrossel.js?v=39"></script>
-  <script src="calendario.js?v=39"></script>
-  <script src="quebra-cabeca.js?v=39"></script>
-  <script src="curiosidades.js?v=39"></script>
-  <script src="cidade.js?v=39"></script>
-  <script src="selos.js?v=39"></script>
-  <script src="ranking.js?v=39"></script>
-  <script src="perfil.js?v=39"></script>
-  <script src="conta.js?v=39"></script>
+  <script src="config.js?v=40"></script>
+  <script src="avatares.js?v=40"></script>
+  <script src="filtro.js?v=40"></script>
+  <script src="dados.js?v=40"></script>
+  <script src="perguntas.js?v=40"></script>
+  <script src="servidor.js?v=40"></script>
+  <script src="script.js?v=40"></script>
+  <script src="mapa-geoias.js?v=40"></script>
+  <script src="eventos.js?v=40"></script>
+  <script src="carrossel.js?v=40"></script>
+  <script src="calendario.js?v=40"></script>
+  <script src="quebra-cabeca.js?v=40"></script>
+  <script src="curiosidades.js?v=40"></script>
+  <script src="cidade.js?v=40"></script>
+  <script src="selos.js?v=40"></script>
+  <script src="ranking.js?v=40"></script>
+  <script src="perfil.js?v=40"></script>
+  <script src="conta.js?v=40"></script>
 </body>
 </html>
