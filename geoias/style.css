@@ -2264,3 +2264,33 @@ figcaption {
   font-style: italic;
   list-style: none;
 }
+
+/* =========================================
+   CURSOR DO GEOIÁS
+   setinha terracota no normal; brotinho em cima do que dá pra clicar
+   (se o navegador não aceitar a imagem, usa o cursor comum)
+   ========================================= */
+body {
+  cursor: url("img/cursor/seta.svg") 3 2, auto;
+}
+
+a,
+button,
+label,
+select,
+summary,
+.leaflet-marker-icon,
+.leaflet-interactive {
+  cursor: url("img/cursor/broto.svg") 16 30, pointer !important;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea {
+  cursor: text !important;
+}
+
+button:disabled {
+  cursor: url("img/cursor/seta.svg") 3 2, not-allowed !important;
+}
