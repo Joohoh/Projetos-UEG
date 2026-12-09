@@ -21,7 +21,7 @@ var EVENTOS = [
     nome: "Folia de Reis",
     meses: [12, 1],
     texto: "Nas casas e ruas da Cidade de Goiás, foliões com bandeira, viola e cantoria lembram a visita dos Reis Magos, até o Dia de Reis, em 6 de janeiro.",
-    imagem: "img/eventos/folia-reis.svg",
+    imagem: "img/eventos/folia-reis.svg?v=2",
     credito: ""
   },
   {

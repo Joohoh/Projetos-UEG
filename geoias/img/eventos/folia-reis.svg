@@ -8,7 +8,15 @@
   <rect x="125" y="94" width="70" height="80" fill="#fffaf2"/>
   <path d="M125 174 L135 196 M145 174 L150 200 M165 174 L165 198 M185 174 L180 196" stroke="#a8442a" stroke-width="4"/>
   <path d="M125 174 L195 174" stroke="#f2c230" stroke-width="3"/>
-  <circle cx="160" cy="130" r="14" fill="#a8442a"/>
+  <!-- três coroinhas: os Reis Magos -->
+  <g fill="#f2c230" stroke="#c9862a" stroke-width="1">
+    <path d="M136 122 L136 108 L141 114 L146 104 L151 114 L156 108 L156 122 Z"/>
+    <path d="M150 146 L150 132 L155 138 L160 128 L165 138 L170 132 L170 146 Z"/>
+    <path d="M164 122 L164 108 L169 114 L174 104 L179 114 L184 108 L184 122 Z"/>
+  </g>
+  <!-- fitas coloridas da bandeira -->
+  <path d="M195 96 Q205 130 198 170" stroke="#2f5a8a" stroke-width="4" fill="none"/>
+  <path d="M195 100 Q212 140 207 180" stroke="#3f5e3a" stroke-width="4" fill="none"/>
   <!-- viola -->
   <g transform="rotate(-25 280 200)">
     <ellipse cx="280" cy="215" rx="28" ry="22" fill="#c9862a"/>
