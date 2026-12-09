@@ -1,3 +1,10 @@
+// nome, ícone e unidade de cada modo de jogo, pra lista de partidas
+var MODOS_PERFIL = {
+  opcoes: { nome: "Passeio Turístico", icone: "img/modos/passeio.svg", unidade: " pts" },
+  digitar: { nome: "Desafio Vilaboense", icone: "img/modos/desafio.svg", unidade: " pts" },
+  fogareu: { nome: "Corrida do Fogaréu", icone: "img/modos/fogareu.svg", unidade: " m" }
+};
+
 // ============================================
 // PERFIL: avatar, apelido, cidade e estatísticas do jogador
 // ============================================
@@ -61,7 +68,11 @@ function carregarEstatisticas(uid) {
       partidas.sort(function (a, b) { return b.data - a.data; }); // mais recente primeiro
 
       var total = partidas.length;
-      var melhor = partidas.reduce(function (m, r) { return Math.max(m, r.pontos); }, 0);
+      // "melhor pontuação" só dos jogos de pontos (a corrida conta em metros)
+      var melhor = partidas.reduce(function (m, r) { return r.modo === "fogareu" ? m : Math.max(m, r.pontos); }, 0);
+      // recorde de cada modo, pra marcar o troféu certo na lista
+      var recordeDoModo = {};
+      partidas.forEach(function (r) { recordeDoModo[r.modo] = Math.max(recordeDoModo[r.modo] || 0, r.pontos); });
 
       pegar("num-partidas").textContent = total;
       pegar("num-melhor").textContent = melhor;
@@ -70,24 +81,24 @@ function carregarEstatisticas(uid) {
       lista.innerHTML = "";
       // cada partida vira uma linha: ícone do modo, nome e data, e os pontos à direita
       partidas.slice(0, 5).forEach(function (r) {
-        var desafio = r.modo === "digitar";
+        var info = MODOS_PERFIL[r.modo] || MODOS_PERFIL.opcoes;
         var item = document.createElement("li");
-        if (r.pontos === melhor && melhor > 0) item.className = "recorde";
+        if (r.pontos === recordeDoModo[r.modo] && r.pontos > 0) item.className = "recorde";
 
         var icone = document.createElement("img");
-        icone.src = desafio ? "img/modos/desafio.svg" : "img/modos/passeio.svg";
+        icone.src = info.icone;
         icone.alt = "";
 
         var texto = document.createElement("div");
         var nome = document.createElement("strong");
-        nome.textContent = desafio ? "Desafio Vilaboense" : "Passeio Turístico";
+        nome.textContent = info.nome;
         var data = document.createElement("span");
         data.textContent = formatarData(r.data) + (item.className ? " · seu recorde! 🏆" : "");
         texto.appendChild(nome);
         texto.appendChild(data);
 
         var placar = document.createElement("b");
-        placar.textContent = r.pontos + " pts";
+        placar.textContent = r.pontos + info.unidade;
 
         item.appendChild(icone);
         item.appendChild(texto);

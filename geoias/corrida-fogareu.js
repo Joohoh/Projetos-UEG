@@ -400,6 +400,16 @@ function cfFim(motivo) {
     try { localStorage.setItem("geoias-recorde-fogareu", metros); } catch (e) {}
   }
   cfMostrarRecorde();
+  // vai pro ranking da Corrida do Fogaréu (em metros)
+  if (metros > 0 && typeof usuarioAtual !== "undefined" && usuarioAtual) {
+    Servidor.salvarResultado({
+      uid: usuarioAtual.uid,
+      apelido: usuarioAtual.apelido,
+      avatar: usuarioAtual.avatar,
+      pontos: metros,
+      modo: "fogareu"
+    }).catch(function () {});
+  }
   cancelAnimationFrame(CF.animacao);
   cfDesenhar();
 }

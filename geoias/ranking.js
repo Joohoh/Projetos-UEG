@@ -3,7 +3,7 @@
 // ============================================
 
 var periodoRanking = "dia"; // aba aberta
-var modoRanking = "opcoes"; // "opcoes" = Passeio Turístico, "digitar" = Desafio Vilaboense
+var modoRanking = "opcoes"; // "opcoes" = Passeio Turístico, "digitar" = Desafio Vilaboense, "fogareu" = Corrida do Fogaréu
 var pedidoRanking = 0;      // ignora respostas atrasadas quando a aba muda rápido
 
 // data a partir da qual uma partida conta no período escolhido
@@ -68,7 +68,7 @@ function desenharRanking(ranking) {
     nome.textContent = r.apelido;
     var pts = document.createElement("span");
     pts.className = "pontos-ranking";
-    pts.textContent = r.pontos + " pts";
+    pts.textContent = r.pontos + (r.modo === "fogareu" ? " m" : " pts"); // a corrida conta em metros
 
     item.appendChild(avatar);
     item.appendChild(nome);
