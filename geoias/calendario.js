@@ -165,7 +165,7 @@ function desenharCalendario() {
   var lista = pegar("cal-lista");
   lista.innerHTML = "";
   eventosSoDoMes(calMes, datas).forEach(function (i) {
-    adicionarNaLista(lista, "", "o mês todo", EVENTOS[i].nome, "evento", i, EVENTOS[i].periodo);
+    adicionarNaLista(lista, "", MESES_CURTO[calMes], EVENTOS[i].nome, "evento", i, EVENTOS[i].periodo);
   });
   for (var d = 1; d <= totalDias; d++) {
     (datas[(calMes + 1) + "-" + d] || []).forEach(function (item) {
@@ -193,8 +193,25 @@ function adicionarNaLista(lista, dia, mes, nome, tipo, evento, periodo) {
     data.appendChild(n);
     data.appendChild(document.createTextNode(mes));
   } else {
-    data.classList.add("mes-todo");
-    data.textContent = mes;
+    // festa sem dia certo neste mês: se ela termina em outro mês, mostra "até 6 jan";
+    // se não, mostra o mês com "data varia"
+    data.classList.add("sem-dia");
+    var ate = evento !== -1 ? EVENTOS[evento].ate : null;
+    var linha1 = document.createElement("small");
+    var grande = document.createElement("strong");
+    var linha2 = document.createElement("small");
+    if (ate) {
+      linha1.textContent = "até";
+      grande.textContent = ate.dia;
+      linha2.textContent = MESES_CURTO[ate.mes - 1];
+    } else {
+      linha1.textContent = "";
+      grande.textContent = mes;
+      linha2.textContent = "data varia";
+    }
+    if (linha1.textContent) data.appendChild(linha1);
+    data.appendChild(grande);
+    data.appendChild(linha2);
   }
   li.appendChild(data);
 
@@ -209,11 +226,6 @@ function adicionarNaLista(lista, dia, mes, nome, tipo, evento, periodo) {
   li.appendChild(texto);
 
   if (evento !== -1) {
-    var figura = document.createElement("img");
-    figura.className = "cal-figura";
-    figura.src = EVENTOS[evento].imagem;
-    figura.alt = "";
-    li.appendChild(figura);
     li.classList.add("clicavel");
     li.title = "Ver no carrossel";
     li.addEventListener("click", irParaEvento.bind(null, evento));

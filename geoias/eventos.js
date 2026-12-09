@@ -22,6 +22,7 @@ var EVENTOS = [
     nome: "Folia de Reis",
     meses: [12, 1],
     periodo: "De dezembro até o Dia de Reis, 6 de janeiro",
+    ate: { dia: 6, mes: 1 }, // no calendário de dezembro aparece "até 6 jan"
     texto: "Nas casas e ruas da Cidade de Goiás, foliões com bandeira, viola e cantoria lembram a visita dos Reis Magos, até o Dia de Reis, em 6 de janeiro.",
     imagem: "img/eventos/folia-reis.svg?v=3",
     credito: ""
