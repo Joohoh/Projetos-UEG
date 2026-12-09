@@ -27,8 +27,8 @@ var QUADROS = [
     texto: "Na xilogravura, o desenho é entalhado num bloco de madeira e depois carimbado no papel. Por isso o preto e branco forte e os riscos de goiva. Na cidade, o vilaboense Octo Marques foi escritor, desenhista e gravador."
   },
   {
-    foto: "Goiás Velho - Ponte.jpg",
-    credito: "Foto original: oceco, uso livre, via Wikimedia Commons",
+    foto: "Ponte da Lapa (Cidade de Goiás, Brasil) 0.jpg",
+    credito: "Foto original: Eugenio Hansen, OFS, CC BY-SA 4.0, via Wikimedia Commons",
     reserva: "img/quadros/naif-casario.svg",
     efeito: "naif",
     nome: "Ponte da Lapa",
@@ -36,8 +36,8 @@ var QUADROS = [
     texto: "A pintura naïf (\"ingênua\", em francês) usa cores vivas e chapadas, perspectiva simples e muitos detalhes do dia a dia. Combina com o casario colorido e a Ponte da Lapa sobre o Rio Vermelho."
   },
   {
-    foto: "Elianec-igreja Boa Morte (Goiás) 01.jpg",
-    credito: "Foto original: Eliane de Castro, CC BY-SA 4.0, via Wikimedia Commons",
+    foto: "Boa morte de Goiás.jpg",
+    credito: "Foto original: Fernando Stankuns, CC BY-SA 4.0, via Wikimedia Commons",
     reserva: "img/quadros/azulejo-boamorte.svg",
     efeito: "azulejo",
     nome: "Igreja da Boa Morte",
@@ -54,13 +54,13 @@ var QUADROS = [
     texto: "Escultura de madeira de José Joaquim da Veiga Valle (1806-1874), o maior escultor goiano do século XIX, chamado de \"Aleijadinho goiano\". Ele nasceu em Pirenópolis, onde está esta imagem, e viveu na Cidade de Goiás a partir de 1841. A maior coleção das obras dele fica no Museu de Arte Sacra da Boa Morte."
   },
   {
-    foto: "Goiás, GO, Brazil - panoramio (36).jpg",
-    credito: "Foto original: Josue Marinho, CC BY 3.0, via Wikimedia Commons",
+    foto: "Goiasvelhocruzdoanhanguera.jpg",
+    credito: "Foto original: Adelano Lázaro, domínio público, via Wikimedia Commons",
     reserva: "img/quadros/xilo-rosario.svg",
     efeito: "xilogravura",
     nome: "Cruz do Anhanguera",
     tecnica: "Monumento recriado em xilogravura",
-    texto: "A cruz de madeira atribuída à bandeira do Anhanguera ficou quase dois séculos em Catalão, foi trazida de trem em 1916 e ganhou este monumento em 1918, em frente à Ponte da Lapa. Ao fundo, a torre da Igreja do Rosário."
+    texto: "A cruz de madeira atribuída à bandeira do Anhanguera ficou quase dois séculos em Catalão, foi trazida de trem em 1916 e ganhou este monumento em 1918, em frente à Ponte da Lapa."
   }
 ];
 

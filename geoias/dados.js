@@ -18,7 +18,7 @@ var lugares = [
   {
     nome: "Museu Casa de Cora Coralina",
     apelidos: ["Casa de Cora Coralina", "Casa da Cora", "Casa Velha da Ponte"],
-    foto: fotoLivre("Museu Casa de Cora Coralina (Cidade de Goiás, Brasil) 7.jpg"),
+    foto: fotoLivre("Museu Casa de Cora Coralina (Cidade de Goiás, Brasil) 3.jpg"),
     credito: "Foto: Eugenio Hansen, OFS, CC BY-SA 4.0, via Wikimedia Commons",
     foto360: "",
     rodada360: false,
@@ -54,8 +54,8 @@ var lugares = [
   {
     nome: "Igreja da Boa Morte",
     apelidos: ["Museu de Arte Sacra", "Museu de Arte Sacra da Boa Morte", "Boa Morte"],
-    foto: fotoLivre("Elianec-igreja Boa Morte (Goiás) 01.jpg"),
-    credito: "Foto: Eliane de Castro, CC BY-SA 4.0, via Wikimedia Commons",
+    foto: fotoLivre("Boa morte de Goiás.jpg"),
+    credito: "Foto: Fernando Stankuns, CC BY-SA 4.0, via Wikimedia Commons",
     foto360: "",
     rodada360: false,
     lat: -15.93481,
@@ -94,8 +94,8 @@ var lugares = [
   {
     nome: "Cruz do Anhanguera",
     apelidos: ["Cruz"],
-    foto: fotoLivre("Goiás, GO, Brazil - panoramio (36).jpg"),
-    credito: "Foto: Josue Marinho, CC BY 3.0, via Wikimedia Commons",
+    foto: fotoLivre("Goiasvelhocruzdoanhanguera.jpg"),
+    credito: "Foto: Adelano Lázaro, domínio público, via Wikimedia Commons",
     foto360: "",
     rodada360: false,
     lat: -15.93258,
@@ -130,8 +130,8 @@ var lugares = [
   {
     nome: "Ponte da Lapa e Rio Vermelho",
     apelidos: ["Ponte da Lapa", "Rio Vermelho"],
-    foto: fotoLivre("Goiás Velho - Ponte.jpg"),
-    credito: "Foto: oceco, uso livre, via Wikimedia Commons",
+    foto: fotoLivre("Ponte da Lapa (Cidade de Goiás, Brasil) 0.jpg"),
+    credito: "Foto: Eugenio Hansen, OFS, CC BY-SA 4.0, via Wikimedia Commons",
     foto360: "",
     rodada360: true,
     lat: -15.93235,
