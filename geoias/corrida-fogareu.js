@@ -26,86 +26,260 @@ CF.corManto = CF_CORES_MANTO[Math.floor(Math.random() * CF_CORES_MANTO.length)];
 function cfCanvas() { return pegar("cf-tela"); }
 
 // ---------- cenário ----------
+// sorteio com semente: o mesmo número sempre dá o mesmo desenho
+function cfSorteador(semente) {
+  var n = Math.floor(semente * 100000) % 233280 + 11;
+  return function () { n = (n * 9301 + 49297) % 233280; return n / 233280; };
+}
+
+// cria um canvas fora da tela, com o dobro de resolução, pra desenhar uma vez só
+function cfFolha(w, h) {
+  var c = document.createElement("canvas");
+  c.width = Math.ceil(w * 2); c.height = Math.ceil(h * 2);
+  var g = c.getContext("2d"); g.scale(2, 2);
+  return { canvas: c, ctx: g, w: w, h: h };
+}
+
+var CF_PAREDES = ["#3a2b36", "#33283a", "#3d2e2c", "#2f2a35", "#3b3030"];
+
+function cfDesenharCasa(casa) {
+  var w = casa.w, h = casa.h, folga = 70;
+  var f = cfFolha(w + 12, h + folga);
+  var g = f.ctx, sorte = cfSorteador(casa.semente);
+  var x = 6, chao = h + folga, topo = chao - h;
+
+  // parede com reboco manchado
+  var parede = g.createLinearGradient(0, topo, 0, chao);
+  parede.addColorStop(0, casa.cor);
+  parede.addColorStop(1, "#241b24");
+  g.fillStyle = parede;
+  g.fillRect(x, topo, w, h);
+  for (var k = 0; k < w * h / 40; k++) {
+    g.fillStyle = sorte() < 0.5 ? "rgba(255,240,220,0.05)" : "rgba(0,0,0,0.12)";
+    g.beginPath();
+    g.ellipse(x + sorte() * w, topo + sorte() * h, 1 + sorte() * 4, 0.6 + sorte() * 2, 0, 0, Math.PI * 2);
+    g.fill();
+  }
+  // barrado embaixo (comum no casario colonial)
+  g.fillStyle = "rgba(0,0,0,0.22)";
+  g.fillRect(x, chao - 10, w, 10);
+  // cunhais (as quinas mais claras)
+  g.fillStyle = "rgba(255,240,220,0.07)";
+  g.fillRect(x, topo, 4, h); g.fillRect(x + w - 4, topo, 4, h);
+
+  // torrezinha de igreja
+  if (casa.igreja) {
+    var tx = x + w / 2 - 11;
+    g.fillStyle = casa.cor;
+    g.fillRect(tx, topo - 52, 22, 54);
+    g.fillStyle = "rgba(0,0,0,0.25)";
+    g.fillRect(tx + 14, topo - 52, 8, 54);
+    g.fillStyle = "#1a121b";
+    g.beginPath(); g.moveTo(tx - 3, topo - 52); g.lineTo(tx + 25, topo - 52); g.lineTo(tx + 11, topo - 66); g.closePath(); g.fill();
+    g.fillStyle = "rgba(255,179,71,0.5)";
+    g.beginPath(); g.arc(tx + 11, topo - 36, 5, Math.PI, 0); g.fillRect(tx + 6, topo - 36, 10, 8); g.fill();
+    g.fillStyle = "#4a3a3a";
+    g.fillRect(tx + 9.5, topo - 80, 3, 15); g.fillRect(tx + 5, topo - 75, 12, 3);
+  }
+
+  // telhado de telha colonial, com as fileirinhas
+  g.fillStyle = "#3b1f1c";
+  g.beginPath();
+  g.moveTo(x - 5, topo); g.lineTo(x + w + 5, topo);
+  g.lineTo(x + w - 8, topo - 15); g.lineTo(x + 8, topo - 15);
+  g.closePath(); g.fill();
+  g.save(); g.clip();
+  g.strokeStyle = "rgba(0,0,0,0.35)"; g.lineWidth = 1;
+  for (var tx2 = x - 4; tx2 < x + w + 6; tx2 += 5) {
+    g.beginPath(); g.moveTo(tx2, topo); g.lineTo(tx2 + (tx2 < x + w / 2 ? 3 : -3), topo - 15); g.stroke();
+  }
+  g.strokeStyle = "rgba(255,200,170,0.12)";
+  for (var ty = topo - 4; ty > topo - 15; ty -= 4) {
+    g.beginPath(); g.moveTo(x - 4, ty); g.lineTo(x + w + 4, ty); g.stroke();
+  }
+  g.restore();
+  // beiral (sombra embaixo do telhado)
+  g.fillStyle = "rgba(0,0,0,0.35)";
+  g.fillRect(x, topo, w, 4);
+
+  // janelas e porta
+  var vaos = Math.max(2, Math.floor((w - 10) / 26));
+  var passo = (w - 10) / vaos, porta = Math.floor(sorte() * vaos);
+  for (var v = 0; v < vaos; v++) {
+    var vx = x + 5 + passo * v + passo / 2;
+    if (v === porta) {
+      g.fillStyle = "#1b1217";
+      g.fillRect(vx - 7, chao - 30, 14, 30);
+      g.fillStyle = "rgba(255,240,220,0.15)";
+      g.fillRect(vx - 9, chao - 32, 18, 2);
+      g.fillStyle = "rgba(255,179,71,0.35)";
+      g.fillRect(vx - 1, chao - 28, 2, 26);
+    } else {
+      var acesa = sorte() < 0.7;
+      // brilhinho na parede em volta
+      if (acesa) {
+        var brilho = g.createRadialGradient(vx, topo + 22, 1, vx, topo + 22, 16);
+        brilho.addColorStop(0, "rgba(255,179,71,0.25)"); brilho.addColorStop(1, "rgba(255,179,71,0)");
+        g.fillStyle = brilho; g.fillRect(vx - 16, topo + 6, 32, 32);
+      }
+      g.fillStyle = "rgba(255,240,220,0.18)";
+      g.fillRect(vx - 7, topo + 12, 14, 20);
+      g.fillStyle = acesa ? "#e0953c" : "#1b1217";
+      g.fillRect(vx - 5.5, topo + 13.5, 11, 17);
+      g.fillStyle = "rgba(0,0,0,0.45)"; // cruzeta da janela
+      g.fillRect(vx - 0.5, topo + 13.5, 1, 17); g.fillRect(vx - 5.5, topo + 21, 11, 1);
+    }
+  }
+  casa.folha = f;
+}
+
+function cfDesenharSerra(cor, alturas, semente, rochas) {
+  var f = cfFolha(CF.L, CF.CHAO), g = f.ctx, sorte = cfSorteador(semente);
+  var pontos = [];
+  var passo = CF.L / (alturas.length - 1);
+  alturas.forEach(function (y, i) { pontos.push([i * passo, y]); });
+  g.beginPath();
+  g.moveTo(0, CF.CHAO);
+  pontos.forEach(function (p, i) {
+    if (i === 0) { g.lineTo(p[0], p[1]); return; }
+    var a = pontos[i - 1], mx = (a[0] + p[0]) / 2;
+    g.lineTo(mx, Math.min(a[1], p[1]) - 4 + sorte() * 8); g.lineTo(p[0], p[1]);
+  });
+  g.lineTo(CF.L, CF.CHAO); g.closePath();
+  var grad = g.createLinearGradient(0, 110, 0, CF.CHAO);
+  grad.addColorStop(0, cor[0]); grad.addColorStop(1, cor[1]);
+  g.fillStyle = grad; g.fill();
+  g.save(); g.clip();
+  // paredões de rocha e vegetação rala
+  for (var k = 0; k < rochas; k++) {
+    var rx = sorte() * CF.L, ry = 120 + sorte() * 80;
+    g.fillStyle = sorte() < 0.5 ? "rgba(255,230,210,0.05)" : "rgba(0,0,0,0.18)";
+    g.beginPath(); g.moveTo(rx, ry); g.lineTo(rx + 3 + sorte() * 6, ry + 10 + sorte() * 20); g.lineTo(rx - 3, ry + 14 + sorte() * 18); g.closePath(); g.fill();
+  }
+  // luar batendo nos cumes
+  g.strokeStyle = "rgba(244,235,221,0.08)"; g.lineWidth = 2;
+  g.beginPath();
+  pontos.forEach(function (p, i) { if (i === 0) g.moveTo(p[0], p[1] + 1); else g.lineTo(p[0], p[1] + 1); });
+  g.stroke();
+  g.restore();
+  return f;
+}
+
+function cfMontarRua() {
+  // um pedaço de rua de pedra (pé-de-moleque) que se repete
+  var largura = 240, altura = CF.A - CF.CHAO;
+  var f = cfFolha(largura, altura), g = f.ctx, sorte = cfSorteador(0.37);
+  g.fillStyle = "#1e171c";
+  g.fillRect(0, 0, largura, altura);
+  var y = 4;
+  while (y < altura) {
+    var alt = 7 + sorte() * 5, x = -sorte() * 10;
+    while (x < largura) {
+      var larg = 12 + sorte() * 14;
+      var tom = 48 + Math.floor(sorte() * 22) - y * 0.4;
+      g.fillStyle = "rgb(" + Math.round(tom) + "," + Math.round(tom * 0.8) + "," + Math.round(tom * 0.88) + ")";
+      g.beginPath();
+      g.ellipse(x + larg / 2, y + alt / 2, larg / 2 - 1, alt / 2 - 0.8, (sorte() - 0.5) * 0.2, 0, Math.PI * 2);
+      g.fill();
+      // luz de cima em cada pedra
+      g.fillStyle = "rgba(255,220,190,0.08)";
+      g.beginPath(); g.ellipse(x + larg / 2 - 1, y + alt * 0.35, larg / 3, alt / 5, 0, 0, Math.PI * 2); g.fill();
+      x += larg;
+    }
+    y += alt;
+  }
+  // meio-fio na beira
+  g.fillStyle = "#4a3d40"; g.fillRect(0, 0, largura, 3);
+  g.fillStyle = "rgba(255,230,210,0.15)"; g.fillRect(0, 0, largura, 1);
+  // escurece embaixo
+  var sombra = g.createLinearGradient(0, 0, 0, altura);
+  sombra.addColorStop(0, "rgba(0,0,0,0)"); sombra.addColorStop(1, "rgba(0,0,0,0.45)");
+  g.fillStyle = sombra; g.fillRect(0, 0, largura, altura);
+  return f;
+}
+
 function cfMontarCenario() {
   CF.estrelas = [];
-  for (var i = 0; i < 40; i++) {
-    CF.estrelas.push({ x: Math.random() * CF.L, y: Math.random() * 120, r: Math.random() * 1.4 + 0.4 });
+  for (var i = 0; i < 60; i++) {
+    CF.estrelas.push({ x: Math.random() * CF.L, y: Math.random() * 130, r: Math.random() * 1.3 + 0.3, fase: Math.random() * 6 });
   }
   CF.casas = [];
   var x = 0;
   while (x < CF.L * 2) {
     var w = 70 + Math.random() * 60;
-    CF.casas.push({ x: x, w: w, h: 55 + Math.random() * 35, igreja: Math.random() < 0.12 });
+    var casa = {
+      x: x, w: w, h: 55 + Math.random() * 35, igreja: Math.random() < 0.12,
+      semente: Math.random(), cor: CF_PAREDES[Math.floor(Math.random() * CF_PAREDES.length)]
+    };
+    cfDesenharCasa(casa);
+    CF.casas.push(casa);
     x += w + 4;
   }
+  CF.serraLonge = cfDesenharSerra(["#2a1f36", "#2a1d2e"], [160, 128, 150, 118, 140, 112, 146, 124, 160], 0.21, 60);
+  CF.serraPerto = cfDesenharSerra(["#21182a", "#1c1420"], [185, 150, 170, 140, 176, 152, 132, 168, 185], 0.64, 90);
+  CF.rua = cfMontarRua();
+}
+
+function cfDesenharFaixa(ctx, folha, desloc) {
+  // desenha uma camada que se repete na largura da tela
+  var s = desloc % folha.w;
+  for (var k = 0; k < 2; k++) ctx.drawImage(folha.canvas, k * folha.w - s, 0, folha.w, folha.h);
 }
 
 function cfDesenharCenario(ctx) {
   // céu
   var ceu = ctx.createLinearGradient(0, 0, 0, CF.CHAO);
-  ceu.addColorStop(0, "#140f1f");
-  ceu.addColorStop(1, "#3a2230");
+  ceu.addColorStop(0, "#0f0b1a");
+  ceu.addColorStop(0.6, "#261a30");
+  ceu.addColorStop(1, "#43262f");
   ctx.fillStyle = ceu;
   ctx.fillRect(0, 0, CF.L, CF.A);
-  ctx.fillStyle = "rgba(255,250,242,0.8)";
   CF.estrelas.forEach(function (e) {
+    ctx.fillStyle = "rgba(255,250,242," + (0.5 + Math.sin(CF.quadro * 0.04 + e.fase) * 0.3) + ")";
     ctx.beginPath(); ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2); ctx.fill();
   });
-  ctx.fillStyle = "rgba(244,235,221,0.9)";
+  // lua com halo e manchinhas
+  var halo = ctx.createRadialGradient(680, 55, 18, 680, 55, 70);
+  halo.addColorStop(0, "rgba(244,235,221,0.25)"); halo.addColorStop(1, "rgba(244,235,221,0)");
+  ctx.fillStyle = halo;
+  ctx.beginPath(); ctx.arc(680, 55, 70, 0, Math.PI * 2); ctx.fill();
+  var lua = ctx.createRadialGradient(674, 49, 4, 680, 55, 22);
+  lua.addColorStop(0, "#fbf5ea"); lua.addColorStop(1, "#d9cdb8");
+  ctx.fillStyle = lua;
   ctx.beginPath(); ctx.arc(680, 55, 22, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "rgba(150,135,115,0.35)";
+  [[672, 48, 5], [688, 60, 4], [684, 44, 2.5], [670, 62, 3]].forEach(function (c) {
+    ctx.beginPath(); ctx.arc(c[0], c[1], c[2], 0, Math.PI * 2); ctx.fill();
+  });
 
-  // serra ao fundo (anda devagar)
-  var s = (CF.distancia * 0.1) % CF.L;
-  ctx.fillStyle = "#241a2c";
-  for (var k = -1; k < 2; k++) {
-    var ox = k * CF.L - s;
-    ctx.beginPath();
-    ctx.moveTo(ox, 175);
-    ctx.lineTo(ox + 90, 140); ctx.lineTo(ox + 170, 160); ctx.lineTo(ox + 260, 120);
-    ctx.lineTo(ox + 360, 158); ctx.lineTo(ox + 450, 130); ctx.lineTo(ox + 560, 165);
-    ctx.lineTo(ox + 650, 135); ctx.lineTo(ox + 740, 160); ctx.lineTo(ox + CF.L, 175);
-    ctx.lineTo(ox + CF.L, CF.CHAO); ctx.lineTo(ox, CF.CHAO); ctx.closePath();
-    ctx.fill();
-  }
+  // serra em duas camadas (a de longe anda mais devagar)
+  cfDesenharFaixa(ctx, CF.serraLonge, CF.distancia * 0.05);
+  cfDesenharFaixa(ctx, CF.serraPerto, CF.distancia * 0.12);
+  // névoa leve no pé da serra
+  var nevoa = ctx.createLinearGradient(0, 160, 0, CF.CHAO);
+  nevoa.addColorStop(0, "rgba(90,60,80,0)"); nevoa.addColorStop(1, "rgba(90,60,80,0.25)");
+  ctx.fillStyle = nevoa; ctx.fillRect(0, 160, CF.L, CF.CHAO - 160);
 
   // casario (anda na metade da velocidade)
-  var total = CF.casas[CF.casas.length - 1].x + CF.casas[CF.casas.length - 1].w;
+  var ultima = CF.casas[CF.casas.length - 1];
+  var total = ultima.x + ultima.w + 4;
   var c = (CF.distancia * 0.5) % total;
   CF.casas.forEach(function (casa) {
     for (var k = 0; k < 2; k++) {
       var x = casa.x - c + k * total;
       if (x > CF.L || x + casa.w < 0) continue;
-      var topo = CF.CHAO - casa.h;
-      ctx.fillStyle = "#2c2030";
-      ctx.fillRect(x, topo, casa.w, casa.h);
-      ctx.fillStyle = "#1c141e";
-      ctx.beginPath();
-      ctx.moveTo(x - 4, topo); ctx.lineTo(x + casa.w + 4, topo);
-      ctx.lineTo(x + casa.w - 8, topo - 14); ctx.lineTo(x + 8, topo - 14);
-      ctx.closePath(); ctx.fill();
-      if (casa.igreja) { // torrezinha com cruz
-        ctx.fillStyle = "#2c2030";
-        ctx.fillRect(x + casa.w / 2 - 10, topo - 50, 20, 40);
-        ctx.fillRect(x + casa.w / 2 - 1.5, topo - 64, 3, 14);
-        ctx.fillRect(x + casa.w / 2 - 6, topo - 59, 12, 3);
-      }
-      // janelas com luz de vela
-      ctx.fillStyle = "rgba(255,179,71,0.45)";
-      for (var jx = x + 10; jx < x + casa.w - 14; jx += 26) {
-        ctx.fillRect(jx, topo + 14, 10, 14);
-      }
+      var f = casa.folha;
+      ctx.drawImage(f.canvas, x - 6, CF.CHAO - f.h, f.w, f.h);
     }
   });
 
   // rua de pedra
-  ctx.fillStyle = "#2b2028";
-  ctx.fillRect(0, CF.CHAO, CF.L, CF.A - CF.CHAO);
-  ctx.fillStyle = "#3a2c34";
-  var p = CF.distancia % 60;
-  for (var px = -p; px < CF.L; px += 60) {
-    ctx.beginPath(); ctx.ellipse(px + 15, CF.CHAO + 18, 14, 4, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.ellipse(px + 45, CF.CHAO + 36, 16, 4, 0, 0, Math.PI * 2); ctx.fill();
-  }
+  cfDesenharFaixa2(ctx, CF.rua, CF.distancia);
+}
+
+function cfDesenharFaixa2(ctx, folha, desloc) {
+  var s = desloc % folha.w;
+  for (var x = -s; x < CF.L; x += folha.w) ctx.drawImage(folha.canvas, x, CF.CHAO, folha.w, folha.h);
 }
 
 // ---------- o farricoco ----------
@@ -137,6 +311,31 @@ function cfDesenharFarricoco(ctx) {
   ctx.beginPath();
   ctx.moveTo(x - 12, base - 32); ctx.lineTo(x + 12, base - 32); ctx.lineTo(x, base - 72);
   ctx.closePath(); ctx.fill();
+  // textura do manto: pregas, sombra do lado e barra
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(x - 15, base - 8); ctx.lineTo(x + 15, base - 8);
+  ctx.lineTo(x + 11, base - 34); ctx.lineTo(x + 12, base - 32); ctx.lineTo(x, base - 72);
+  ctx.lineTo(x - 12, base - 32); ctx.lineTo(x - 11, base - 34);
+  ctx.closePath(); ctx.clip();
+  var dobra = ctx.createLinearGradient(x - 15, 0, x + 15, 0);
+  dobra.addColorStop(0, "rgba(255,255,255,0.12)");
+  dobra.addColorStop(0.45, "rgba(255,255,255,0)");
+  dobra.addColorStop(1, "rgba(0,0,0,0.35)");
+  ctx.fillStyle = dobra; ctx.fillRect(x - 16, base - 74, 32, 68);
+  ctx.strokeStyle = "rgba(0,0,0,0.25)"; ctx.lineWidth = 1;
+  [-7, 0, 7].forEach(function (d) {
+    ctx.beginPath(); ctx.moveTo(x + d * 0.7, base - 33); ctx.quadraticCurveTo(x + d + passo * 0.3, base - 20, x + d * 1.2, base - 9); ctx.stroke();
+  });
+  ctx.fillStyle = "rgba(0,0,0,0.3)"; ctx.fillRect(x - 16, base - 12, 32, 4); // barra
+  ctx.fillStyle = "rgba(0,0,0,0.22)"; // abertura do rosto
+  ctx.beginPath(); ctx.ellipse(x, base - 44, 9, 7, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+  // cordão na cintura
+  ctx.strokeStyle = "#c9a86a"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(x - 11, base - 30); ctx.quadraticCurveTo(x, base - 27, x + 11, base - 30); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x - 3, base - 28); ctx.lineTo(x - 5, base - 18); ctx.stroke();
+
   // olhinhos
   ctx.fillStyle = "#fffaf2";
   ctx.beginPath(); ctx.ellipse(x - 4, base - 44, 2.4, 3.2, 0, 0, Math.PI * 2); ctx.fill();
@@ -146,6 +345,10 @@ function cfDesenharFarricoco(ctx) {
   ctx.fillRect(x + 20, base - 64, 4, 44);
   ctx.fillStyle = CF.corManto;
   ctx.fillRect(x + 8, base - 30, 14, 6);
+  // veios da madeira e a ponta enrolada em pano
+  ctx.fillStyle = "rgba(0,0,0,0.3)"; ctx.fillRect(x + 22.5, base - 64, 1, 34);
+  ctx.fillStyle = "#4a3324"; ctx.fillRect(x + 18.5, base - 66, 7, 6);
+  ctx.fillStyle = "rgba(0,0,0,0.35)"; ctx.fillRect(x + 18.5, base - 63, 7, 1);
   // chama (tremendo)
   var t = 0.85 + Math.sin(CF.quadro * 0.5) * 0.15;
   var tam = (6 + 10 * CF.chama) * t;
@@ -276,29 +479,43 @@ function cfPedra(ctx, x, w, h, semente) {
   ctx.restore();
 }
 
+// folhinhas em camadas (escuras embaixo, claras em cima) dentro da forma
+function cfFolhagem(ctx, x, y, w, h, semente) {
+  var sorte = cfSorteador(semente + 0.13);
+  var cores = ["#24461f", "#2f5a29", "#3d6f34", "#4f8a45", "#6fae5c"];
+  var qtd = Math.round(w * h / 18);
+  for (var k = 0; k < qtd; k++) {
+    var py = sorte(), px = sorte();
+    // quanto mais alto e mais à esquerda, mais claro (luz do lampião)
+    var nivel = Math.min(4, Math.max(0, Math.floor((1 - py) * 3 + (1 - px) * 1.5 + sorte() * 1.2)));
+    ctx.fillStyle = cores[nivel];
+    ctx.beginPath();
+    ctx.ellipse(x + px * w, y + py * h, 2 + sorte() * 2.2, 1.4 + sorte() * 1.4, sorte() * Math.PI, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  // sombra do lado direito
+  var lado = ctx.createLinearGradient(x, 0, x + w, 0);
+  lado.addColorStop(0, "rgba(0,0,0,0)"); lado.addColorStop(1, "rgba(0,0,0,0.35)");
+  ctx.fillStyle = lado; ctx.fillRect(x, y, w, h);
+}
+
 function cfArbustoAlto(ctx, o) {
   var meio = o.x + o.w / 2, chao = CF.CHAO, w = o.w, h = o.h;
-  // tronquinho
-  ctx.fillStyle = "#6b4a2b";
-  ctx.fillRect(meio - 3, chao - 10, 6, 10);
+  // tronquinho com casca
+  ctx.fillStyle = "#5a3d24";
+  ctx.fillRect(meio - 3, chao - 12, 6, 12);
+  ctx.fillStyle = "rgba(0,0,0,0.3)";
+  ctx.fillRect(meio + 0.5, chao - 12, 2.5, 12);
   // copa comprida, pontuda em cima
-  ctx.fillStyle = "#3f7a3a";
+  ctx.save();
   ctx.beginPath();
   ctx.moveTo(meio, chao - h);
   ctx.bezierCurveTo(meio + w * 0.55, chao - h * 0.7, meio + w * 0.55, chao - h * 0.2, meio, chao - 8);
   ctx.bezierCurveTo(meio - w * 0.55, chao - h * 0.2, meio - w * 0.55, chao - h * 0.7, meio, chao - h);
-  ctx.fill();
-  // lado iluminado e folhinhas
-  ctx.fillStyle = "#5a9a4c";
-  ctx.beginPath();
-  ctx.moveTo(meio, chao - h + 4);
-  ctx.bezierCurveTo(meio - w * 0.45, chao - h * 0.68, meio - w * 0.42, chao - h * 0.3, meio - 2, chao - 14);
-  ctx.bezierCurveTo(meio - w * 0.15, chao - h * 0.4, meio - w * 0.15, chao - h * 0.7, meio, chao - h + 4);
-  ctx.fill();
-  ctx.fillStyle = "#7cbb66";
-  [[-0.2, 0.75], [0.12, 0.55], [-0.15, 0.4], [0.18, 0.28]].forEach(function (f) {
-    ctx.beginPath(); ctx.arc(meio + w * f[0], chao - h * f[1], 2.5, 0, Math.PI * 2); ctx.fill();
-  });
+  ctx.fillStyle = "#2f5a29"; ctx.fill();
+  ctx.clip();
+  cfFolhagem(ctx, meio - w * 0.5, chao - h, w, h, o.semente);
+  ctx.restore();
 }
 
 function cfArbusto(ctx, o) {
@@ -309,21 +526,22 @@ function cfArbusto(ctx, o) {
     [x + w * 0.5, chao - h * 0.6, w * 0.3],
     [x + w * 0.5, chao - h * 0.3, w * 0.28]
   ];
-  // forma única com contorno só por fora
+  ctx.save();
   ctx.beginPath();
   bolas.forEach(function (b) { ctx.moveTo(b[0] + b[2], b[1]); ctx.arc(b[0], b[1], b[2], 0, Math.PI * 2); });
-  ctx.fillStyle = "#4f8a45"; ctx.fill();
-  // folhinhas mais claras
-  ctx.fillStyle = "#6fae5c";
-  ctx.beginPath(); ctx.arc(x + w * 0.42, chao - h * 0.7, w * 0.12, 0, Math.PI * 2); ctx.fill();
-  ctx.beginPath(); ctx.arc(x + w * 0.7, chao - h * 0.45, w * 0.09, 0, Math.PI * 2); ctx.fill();
-  // umas florzinhas em alguns
+  ctx.fillStyle = "#2f5a29"; ctx.fill();
+  ctx.clip();
+  cfFolhagem(ctx, x - 2, chao - h - 4, w + 4, h + 4, o.semente);
+  // florzinhas de ipê em alguns
   if (o.semente > 0.5) {
-    ctx.fillStyle = "#f2c230";
-    [[0.3, 0.45], [0.6, 0.62], [0.78, 0.3]].forEach(function (f) {
+    [[0.3, 0.45], [0.6, 0.62], [0.78, 0.3], [0.45, 0.25]].forEach(function (f) {
+      ctx.fillStyle = "#f2c230";
       ctx.beginPath(); ctx.arc(x + w * f[0], chao - h * f[1], 2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#8a5a12";
+      ctx.beginPath(); ctx.arc(x + w * f[0], chao - h * f[1], 0.7, 0, Math.PI * 2); ctx.fill();
     });
   }
+  ctx.restore();
 }
 
 function cfDesenharObstaculo(ctx, o) {
@@ -397,7 +615,7 @@ function cfDesenharPlacar(ctx) {
   ctx.fillText(Math.floor(CF.distancia / 10) + " m", CF.L - 20, 30);
   ctx.font = "700 13px Nunito, Arial, sans-serif";
   ctx.fillStyle = "#c9a77f";
-  ctx.fillText("recorde " + CF.recorde + " m", CF.L - 20, 50);
+  ctx.fillText("Recorde " + CF.recorde + " m", CF.L - 20, 50);
   // vidinhas (coraçõezinhos)
   ctx.textAlign = "left";
   for (var v = 0; v < 3; v++) {
@@ -405,7 +623,7 @@ function cfDesenharPlacar(ctx) {
   }
   // medidor da tocha
   ctx.fillStyle = "#c9a77f";
-  ctx.fillText("tocha", 20, 30);
+  ctx.fillText("Tocha", 20, 30);
   ctx.fillStyle = "rgba(255,255,255,0.15)";
   ctx.fillRect(66, 20, 120, 10);
   ctx.fillStyle = CF.chama > 0.3 ? "#f2a33a" : "#e0563a";
@@ -523,7 +741,7 @@ function cfDesenhar() {
 
 function cfMostrarRecorde() {
   var caixa = pegar("cf-recorde");
-  if (caixa) caixa.textContent = CF.recorde > 0 ? CF.recorde + " m" : "ainda sem recorde";
+  if (caixa) caixa.textContent = CF.recorde > 0 ? CF.recorde + " m" : "Ainda sem recorde";
 }
 
 function cfFim(motivo) {
