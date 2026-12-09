@@ -163,10 +163,10 @@ function cfDesenharFarricoco(ctx) {
 
 // ---------- obstáculos e chaminhas ----------
 var CF_TIPOS = [
-  { nome: "pedra", w: 26, h: 20 },
-  { nome: "degrau", w: 34, h: 26 },
-  { nome: "vaso", w: 22, h: 34 },
-  { nome: "banco", w: 56, h: 22 }
+  { nome: "pedra", w: 34, h: 26 },
+  { nome: "degrau", w: 42, h: 32 },
+  { nome: "vaso", w: 30, h: 42 },
+  { nome: "banco", w: 60, h: 30 }
 ];
 
 function cfNovoObstaculo() {
@@ -174,33 +174,60 @@ function cfNovoObstaculo() {
   CF.obstaculos.push({ tipo: tipo.nome, x: CF.L + 20, w: tipo.w, h: tipo.h });
 }
 
+// contorno clarinho pra destacar no escuro
+function cfContorno(ctx) {
+  ctx.lineWidth = 2.5;
+  ctx.strokeStyle = "#fff3dc";
+  ctx.stroke();
+}
+
 function cfDesenharObstaculo(ctx, o) {
-  var x = o.x, y = CF.CHAO - o.h;
+  var x = o.x, y = CF.CHAO - o.h, meio = x + o.w / 2;
+
+  // luzinha de lampião atrás de cada obstáculo
+  var luz = ctx.createRadialGradient(meio, CF.CHAO - o.h / 2, 4, meio, CF.CHAO - o.h / 2, o.w + 18);
+  luz.addColorStop(0, "rgba(255,200,120,0.45)");
+  luz.addColorStop(1, "rgba(255,200,120,0)");
+  ctx.fillStyle = luz;
+  ctx.beginPath(); ctx.arc(meio, CF.CHAO - o.h / 2, o.w + 18, 0, Math.PI * 2); ctx.fill();
+  // sombrinha no chão
+  ctx.fillStyle = "rgba(0,0,0,0.35)";
+  ctx.beginPath(); ctx.ellipse(meio, CF.CHAO + 3, o.w / 2 + 4, 4, 0, 0, Math.PI * 2); ctx.fill();
+
   if (o.tipo === "pedra") {
-    ctx.fillStyle = "#6e6468";
-    ctx.beginPath(); ctx.ellipse(x + o.w / 2, CF.CHAO - o.h / 2, o.w / 2, o.h / 2, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#8a8084";
-    ctx.beginPath(); ctx.ellipse(x + o.w / 2 - 4, CF.CHAO - o.h / 2 - 3, 6, 4, 0, 0, Math.PI * 2); ctx.fill();
+    // montinho de pedras soltas
+    ctx.fillStyle = "#b9aea6";
+    ctx.beginPath(); ctx.ellipse(x + 11, CF.CHAO - 9, 11, 9, 0, 0, Math.PI * 2); ctx.fill(); cfContorno(ctx);
+    ctx.fillStyle = "#cfc5bc";
+    ctx.beginPath(); ctx.ellipse(x + 24, CF.CHAO - 10, 10, 10, 0, 0, Math.PI * 2); ctx.fill(); cfContorno(ctx);
+    ctx.fillStyle = "#d9d0c7";
+    ctx.beginPath(); ctx.ellipse(x + 17, CF.CHAO - 19, 9, 7, 0, 0, Math.PI * 2); ctx.fill(); cfContorno(ctx);
   } else if (o.tipo === "degrau") {
-    ctx.fillStyle = "#5c4c3c";
-    ctx.fillRect(x, y + o.h / 2, o.w, o.h / 2);
-    ctx.fillRect(x + o.w / 3, y, o.w * 2 / 3, o.h / 2);
-    ctx.fillStyle = "#7a6650";
-    ctx.fillRect(x, y + o.h / 2, o.w, 3);
-    ctx.fillRect(x + o.w / 3, y, o.w * 2 / 3, 3);
+    // escadinha de pedra (calçada alta)
+    ctx.fillStyle = "#d8b98a";
+    ctx.beginPath(); ctx.rect(x, y + o.h / 2, o.w, o.h / 2); ctx.fill(); cfContorno(ctx);
+    ctx.fillStyle = "#e8cfa4";
+    ctx.beginPath(); ctx.rect(x + o.w / 3, y, o.w * 2 / 3, o.h / 2); ctx.fill(); cfContorno(ctx);
   } else if (o.tipo === "vaso") {
-    ctx.fillStyle = "#a8442a";
+    // vaso de barro com plantinha florida
+    ctx.fillStyle = "#4f8a45";
+    ctx.beginPath(); ctx.arc(meio - 6, y + 10, 8, 0, Math.PI * 2); ctx.arc(meio + 6, y + 10, 8, 0, Math.PI * 2); ctx.arc(meio, y + 4, 8, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#f2c230";
+    ctx.beginPath(); ctx.arc(meio - 5, y + 6, 2.5, 0, Math.PI * 2); ctx.arc(meio + 6, y + 9, 2.5, 0, Math.PI * 2); ctx.arc(meio + 1, y + 1, 2.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#d4683f";
     ctx.beginPath();
-    ctx.moveTo(x + 2, y + 14); ctx.lineTo(x + o.w - 2, y + 14);
-    ctx.lineTo(x + o.w - 5, CF.CHAO); ctx.lineTo(x + 5, CF.CHAO);
-    ctx.closePath(); ctx.fill();
-    ctx.fillStyle = "#3f5e3a";
-    ctx.beginPath(); ctx.arc(x + o.w / 2, y + 9, 10, 0, Math.PI * 2); ctx.fill();
-  } else { // banco
-    ctx.fillStyle = "#6b4a2b";
-    ctx.fillRect(x, y, o.w, 6);
-    ctx.fillRect(x + 4, y + 6, 6, o.h - 6);
-    ctx.fillRect(x + o.w - 10, y + 6, 6, o.h - 6);
+    ctx.moveTo(x + 1, y + 16); ctx.lineTo(x + o.w - 1, y + 16);
+    ctx.lineTo(x + o.w - 6, CF.CHAO); ctx.lineTo(x + 6, CF.CHAO);
+    ctx.closePath(); ctx.fill(); cfContorno(ctx);
+    ctx.fillStyle = "#e88a5e";
+    ctx.fillRect(x + 3, y + 20, o.w - 6, 4);
+  } else {
+    // banco de praça
+    ctx.fillStyle = "#c98a4b";
+    ctx.beginPath(); ctx.rect(x + 5, y + 12, 7, o.h - 12); ctx.rect(x + o.w - 12, y + 12, 7, o.h - 12); ctx.fill(); cfContorno(ctx);
+    ctx.fillStyle = "#e0a562";
+    ctx.beginPath(); ctx.rect(x, y + 6, o.w, 8); ctx.fill(); cfContorno(ctx);
+    ctx.beginPath(); ctx.rect(x + 3, y - 4, o.w - 6, 6); ctx.fill(); cfContorno(ctx);
   }
 }
 
