@@ -216,6 +216,8 @@ function mostrarRodada() {
       esconder("sem-foto");
       mostrar("foto");
       pegar("foto").src = lugar.foto;
+      // qual parte da foto aparece no quadro (fotos em pé precisam mostrar o alto)
+      pegar("foto").style.objectPosition = lugar.enquadrar || "50% 50%";
       iniciarZoom(lugar);
     }
   }

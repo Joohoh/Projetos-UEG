@@ -94,8 +94,10 @@ var lugares = [
   {
     nome: "Cruz do Anhanguera",
     apelidos: ["Cruz"],
-    foto: fotoLivre("Goiasvelhocruzdoanhanguera.jpg"),
-    credito: "Foto: Adelano Lázaro, domínio público, via Wikimedia Commons",
+    foto: fotoLivre("Cruz do Anhanguera (Cidade de Goiás, Brasil) .jpg"),
+    // foto em pé: mostra a parte de cima (a cruz), não o meio
+    enquadrar: "50% 6%",
+    credito: "Foto: Eugenio Hansen, OFS, CC BY-SA 4.0, via Wikimedia Commons",
     foto360: "",
     rodada360: false,
     lat: -15.93258,
