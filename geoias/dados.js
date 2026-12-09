@@ -25,7 +25,7 @@ var lugares = [
     lat: -15.93224,
     lng: -50.14017,
     detalhes: [],
-    info: "Casa onde viveu a poeta Cora Coralina, à beira do Rio Vermelho. Hoje funciona como museu."
+    info: "Construída por volta de 1770, a casa foi comprada pelo trisavô de Cora em 1825 e nunca saiu da família. Cora nasceu ali em 1889, voltou viúva em 1956 e fazia doces cristalizados para se sustentar. Virou museu em 1989, no centenário dela."
   },
   {
     nome: "Chafariz de Cauda",
@@ -37,7 +37,7 @@ var lugares = [
     lat: -15.93691,
     lng: -50.13978,
     detalhes: [],
-    info: "[ESCREVER]"
+    info: "Foi erguido em 1778 para dividir com o Chafariz da Carioca a tarefa de abastecer a vila de água. O nome vem do aqueduto que chega por trás dele, comprido como uma cauda."
   },
   {
     nome: "Museu das Bandeiras",
@@ -49,7 +49,7 @@ var lugares = [
     lat: -15.93786,
     lng: -50.14025,
     detalhes: [],
-    info: "Museu instalado na antiga Casa de Câmara e Cadeia da cidade. [CONFERIR E COMPLETAR]"
+    info: "O prédio, de 1766, foi o único da cidade construído a partir de uma planta desenhada em Portugal. Embaixo funcionava a cadeia e em cima a Câmara. Foi presídio até 1950 e virou museu, aberto ao público em 1954."
   },
   {
     nome: "Igreja da Boa Morte",
@@ -61,7 +61,7 @@ var lugares = [
     lat: -15.93481,
     lng: -50.13982,
     detalhes: [],
-    info: "Abriga o Museu de Arte Sacra da Boa Morte. É da porta dela que sai a Procissão do Fogaréu na Semana Santa."
+    info: "Começou a ser erguida em 1779 e é o grande exemplo do barroco na cidade. Um incêndio em 1921 destruiu o altar-mor. Desde 1969 abriga o Museu de Arte Sacra, com a maior coleção do escultor Veiga Valle, chamado de \"Aleijadinho goiano\". É dela que sai a Procissão do Fogaréu."
   },
   {
     nome: "Praça do Coreto",
@@ -77,7 +77,7 @@ var lugares = [
       { x: 45, y: 40 },
       { x: 29, y: 64 }
     ],
-    info: "[ESCREVER]"
+    info: "O nome oficial é Praça Tasso de Camargo, mas todo mundo chama de Praça do Coreto. Tomar picolé ou sorvete de baru sentado ali é tradição de moradores e visitantes. Foi reformada e reaberta em janeiro de 2026."
   },
   {
     nome: "Palácio Conde dos Arcos",
@@ -89,7 +89,7 @@ var lugares = [
     lat: -15.93447,
     lng: -50.14001,
     detalhes: [],
-    info: "[ESCREVER]"
+    info: "Começou a ser construído em 1751 para ser a casa de Dom Marcos de Noronha, o Conde dos Arcos, primeiro governador da Capitania de Goiás. Daí o nome. Foi sede do governo por mais de 180 anos, e todo mês de julho a capital do estado volta simbolicamente para cá."
   },
   {
     nome: "Cruz do Anhanguera",
@@ -101,7 +101,7 @@ var lugares = [
     lat: -15.93258,
     lng: -50.14003,
     detalhes: [],
-    info: "Fica na Rua da Lapa, bem em frente à Ponte da Lapa. [COMPLETAR]"
+    info: "A cruz de madeira atribuída à bandeira do Anhanguera estava em Catalão e foi trazida para cá em 1916. Em 1918 ganhou um monumento à beira do Rio Vermelho. Conta a lenda que o bandeirante ganhou o apelido (\"diabo velho\", em tupi) ao pôr fogo em aguardente e ameaçar queimar os rios."
   },
   {
     nome: "Igreja do Rosário",
@@ -113,7 +113,7 @@ var lugares = [
     lat: -15.93104,
     lng: -50.14,
     detalhes: [],
-    info: "[ESCREVER]"
+    info: "A primeira igreja foi erguida em 1734 pela irmandade de pessoas negras escravizadas. Era a segunda da cidade. Nos anos 1930 os frades dominicanos franceses a demoliram e construíram a atual, em estilo neogótico. Lá dentro está o primeiro órgão de tubos de Goiás, encomendado em 1947."
   },
   {
     nome: "Igreja de São Francisco de Paula",
@@ -125,7 +125,7 @@ var lugares = [
     lat: -15.93386,
     lng: -50.1418,
     detalhes: [],
-    info: "Por dentro tem arco cruzeiro, altar-mor de linhas simples e uma coleção valiosa de imagens sacras."
+    info: "Construída em 1761, foi a terceira igreja da cidade. O forro da capela-mor tem pinturas do século XIX feitas pelo goiano André Antônio da Conceição."
   },
   {
     nome: "Ponte da Lapa e Rio Vermelho",
@@ -137,6 +137,6 @@ var lugares = [
     lat: -15.93235,
     lng: -50.14,
     detalhes: [],
-    info: "[ESCREVER]"
+    info: "O nome vem da Igreja da Lapa, que ficava na beira do rio. Na grande enchente de 1839 o Rio Vermelho arrastou a igreja inteira, e contam que ela rodou com os sinos tocando. Cora Coralina, que morava ao lado, se chamava num poema de menina da ponte da Lapa."
   }
 ];
