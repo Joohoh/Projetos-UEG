@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28">
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 28 28">
   <!-- contorno creme por baixo, depois a mão terracota por cima (fica um contorno só) -->
   <g fill="#fffaf2" stroke="#fffaf2" stroke-width="3.5" stroke-linejoin="round">
     <rect x="8" y="1.5" width="5" height="14" rx="2.5"/>

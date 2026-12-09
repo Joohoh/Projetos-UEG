@@ -776,7 +776,7 @@ pegar("btn-inicio").addEventListener("click", function () {
   if (usuarioAtual) mostrarTela("tela-inicio");
 });
 
-// "Extra" no menu do topo: agenda da cidade
+// "Agenda de Eventos" no menu do topo
 pegar("btn-extra").addEventListener("click", function () {
   if (!usuarioAtual) return;
   mostrarTela("tela-extra");

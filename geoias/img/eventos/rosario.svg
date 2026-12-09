@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#8fbcc4"/>
+  <!-- igreja neogótica de duas torres pontudas -->
+  <rect x="130" y="120" width="140" height="130" fill="#e6d6bb"/>
+  <rect x="110" y="80" width="40" height="170" fill="#e6d6bb"/>
+  <rect x="250" y="80" width="40" height="170" fill="#e6d6bb"/>
+  <path d="M110 80 L130 30 L150 80 Z" fill="#a8442a"/>
+  <path d="M250 80 L270 30 L290 80 Z" fill="#a8442a"/>
+  <path d="M130 120 L200 80 L270 120 Z" fill="#a8442a"/>
+  <path d="M182 250 L182 190 Q200 165 218 190 L218 250 Z" fill="#5c4c3c"/>
+  <circle cx="200" cy="140" r="14" fill="#2f5a8a"/>
+  <g fill="#2f5a8a"><path d="M122 130 L122 110 Q130 100 138 110 L138 130 Z"/><path d="M262 130 L262 110 Q270 100 278 110 L278 130 Z"/></g>
+  <!-- terço -->
+  <g fill="#fffaf2"><circle cx="60" cy="200" r="5"/><circle cx="70" cy="215" r="5"/><circle cx="62" cy="230" r="5"/><circle cx="48" cy="222" r="5"/><circle cx="46" cy="206" r="5"/></g>
+  <rect y="250" width="400" height="50" fill="#c9a77f"/>
+</svg>

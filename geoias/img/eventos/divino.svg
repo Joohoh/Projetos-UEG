@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#f4ebdd"/>
+  <circle cx="200" cy="120" r="80" fill="#f2c230" opacity="0.35"/>
+  <!-- bandeira vermelha do Divino -->
+  <rect x="268" y="60" width="6" height="190" fill="#5c4c3c"/>
+  <path d="M274 64 L360 64 L360 150 L317 130 L274 150 Z" fill="#a8442a"/>
+  <!-- pomba branca -->
+  <path d="M150 120 Q200 90 250 120 Q215 118 200 135 Q185 118 150 120 Z" fill="#fffaf2" stroke="#c9a77f" stroke-width="2"/>
+  <ellipse cx="200" cy="132" rx="14" ry="22" fill="#fffaf2" stroke="#c9a77f" stroke-width="2"/>
+  <circle cx="200" cy="108" r="9" fill="#fffaf2" stroke="#c9a77f" stroke-width="2"/>
+  <!-- fitas -->
+  <path d="M80 70 Q90 150 70 240" stroke="#3f5e3a" stroke-width="5" fill="none"/>
+  <path d="M100 70 Q110 150 95 240" stroke="#2f5a8a" stroke-width="5" fill="none"/>
+  <path d="M120 70 Q125 150 120 240" stroke="#f2c230" stroke-width="5" fill="none"/>
+  <rect y="250" width="400" height="50" fill="#c9a77f"/>
+</svg>

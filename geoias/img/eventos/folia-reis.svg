@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#26304a"/>
+  <!-- estrela guia -->
+  <path d="M300 40 L308 62 L330 62 L312 76 L319 98 L300 84 L281 98 L288 76 L270 62 L292 62 Z" fill="#f2c230"/>
+  <g fill="#fffaf2"><circle cx="60" cy="50" r="2"/><circle cx="150" cy="30" r="2"/><circle cx="220" cy="80" r="2"/><circle cx="370" cy="140" r="2"/></g>
+  <!-- bandeira da folia -->
+  <rect x="120" y="90" width="5" height="160" fill="#5c4c3c"/>
+  <rect x="125" y="94" width="70" height="80" fill="#fffaf2"/>
+  <path d="M125 174 L135 196 M145 174 L150 200 M165 174 L165 198 M185 174 L180 196" stroke="#a8442a" stroke-width="4"/>
+  <path d="M125 174 L195 174" stroke="#f2c230" stroke-width="3"/>
+  <circle cx="160" cy="130" r="14" fill="#a8442a"/>
+  <!-- viola -->
+  <g transform="rotate(-25 280 200)">
+    <ellipse cx="280" cy="215" rx="28" ry="22" fill="#c9862a"/>
+    <ellipse cx="280" cy="185" rx="20" ry="16" fill="#c9862a"/>
+    <circle cx="280" cy="205" r="7" fill="#5c4c3c"/>
+    <rect x="276" y="110" width="8" height="70" fill="#5c4c3c"/>
+  </g>
+  <rect y="250" width="400" height="50" fill="#3f5e3a"/>
+</svg>

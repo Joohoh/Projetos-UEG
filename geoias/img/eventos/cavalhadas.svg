@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#8fbcc4"/>
+  <circle cx="60" cy="60" r="24" fill="#f2c230"/>
+  <rect y="210" width="400" height="90" fill="#c9a77f"/>
+  <!-- cavaleiro azul (cristão) -->
+  <g>
+    <ellipse cx="120" cy="200" rx="50" ry="22" fill="#fffaf2"/>
+    <rect x="80" y="210" width="8" height="40" fill="#fffaf2"/><rect x="150" y="210" width="8" height="40" fill="#fffaf2"/>
+    <path d="M160 195 L185 165 L195 172 L175 200 Z" fill="#fffaf2"/>
+    <rect x="108" y="145" width="24" height="40" rx="6" fill="#2f5a8a"/>
+    <circle cx="120" cy="135" r="10" fill="#f2c230"/>
+    <path d="M132 160 L230 120" stroke="#5c4c3c" stroke-width="4"/>
+  </g>
+  <!-- cavaleiro vermelho (mouro) -->
+  <g>
+    <ellipse cx="290" cy="200" rx="50" ry="22" fill="#5c4c3c"/>
+    <rect x="252" y="210" width="8" height="40" fill="#5c4c3c"/><rect x="322" y="210" width="8" height="40" fill="#5c4c3c"/>
+    <path d="M250 195 L225 165 L215 172 L235 200 Z" fill="#5c4c3c"/>
+    <rect x="278" y="145" width="24" height="40" rx="6" fill="#a8442a"/>
+    <circle cx="290" cy="135" r="10" fill="#f2c230"/>
+    <path d="M278 160 L180 120" stroke="#5c4c3c" stroke-width="4"/>
+  </g>
+</svg>

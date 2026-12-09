@@ -2276,7 +2276,7 @@ figcaption {
    (em cima do que dá pra clicar vira uma mãozinha terracota)
    ========================================= */
 body {
-  cursor: url("img/cursor/seta.svg?v=3") 3 2, auto;
+  cursor: url("img/cursor/seta.svg?v=4") 2 2, auto;
 }
 
 a,
@@ -2286,7 +2286,7 @@ select,
 summary,
 .leaflet-marker-icon,
 .leaflet-interactive {
-  cursor: url("img/cursor/mao.svg?v=1") 10 2, pointer !important;
+  cursor: url("img/cursor/mao.svg?v=2") 7 1, pointer !important;
 }
 
 input[type="text"],
