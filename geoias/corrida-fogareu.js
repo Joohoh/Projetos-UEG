@@ -250,10 +250,28 @@ function cfDesenharMensagem(ctx, titulo, sub) {
 }
 
 // ---------- o laço do jogo ----------
-function cfPasso() {
+// a lógica roda sempre 60 vezes por segundo, em qualquer tela
+// (sem isso, em monitores de 120 Hz o jogo ficava duas vezes mais rápido)
+var CF_PASSO_MS = 1000 / 60;
+
+function cfPasso(agora) {
+  if (!CF.ultimoTempo) CF.ultimoTempo = agora;
+  var sobra = Math.min(agora - CF.ultimoTempo, 100) + (CF.sobra || 0);
+  CF.ultimoTempo = agora;
+  while (sobra >= CF_PASSO_MS && CF.estado === "correndo") {
+    cfAtualizar();
+    sobra -= CF_PASSO_MS;
+  }
+  CF.sobra = sobra;
+  cfDesenhar();
+  if (CF.estado === "correndo") CF.animacao = requestAnimationFrame(cfPasso);
+}
+
+function cfAtualizar() {
   CF.quadro++;
   if (CF.estado === "correndo") {
-    CF.velocidade = Math.min(15, 6 + CF.distancia / 4000);
+    // começa devagarinho e vai acelerando aos poucos
+    CF.velocidade = Math.min(11, 4 + CF.distancia / 9000);
     CF.distancia += CF.velocidade;
 
     // pulo (segurar deixa a gravidade mais leve na subida = pulo mais alto)
@@ -269,7 +287,7 @@ function cfPasso() {
     CF.proxObstaculo -= 1;
     if (CF.proxObstaculo <= 0) {
       cfNovoObstaculo();
-      CF.proxObstaculo = 55 + Math.random() * 70 - CF.velocidade * 2;
+      CF.proxObstaculo = 65 + Math.random() * 70 - CF.velocidade * 2;
     }
     CF.obstaculos.forEach(function (o) { o.x -= CF.velocidade; });
     CF.obstaculos = CF.obstaculos.filter(function (o) { return o.x + o.w > -10; });
@@ -294,8 +312,6 @@ function cfPasso() {
     });
     if (CF.chama <= 0) cfFim("A tocha apagou!");
   }
-  cfDesenhar();
-  if (CF.estado === "correndo") CF.animacao = requestAnimationFrame(cfPasso);
 }
 
 function cfDesenhar() {
@@ -327,9 +343,10 @@ function cfFim(motivo) {
 function cfComecar() {
   CF.estado = "correndo";
   CF.y = 0; CF.vy = 0; CF.noChao = true;
-  CF.distancia = 0; CF.chama = 1; CF.velocidade = 6;
+  CF.distancia = 0; CF.chama = 1; CF.velocidade = 4;
+  CF.ultimoTempo = 0; CF.sobra = 0;
   CF.obstaculos = []; CF.chaminhas = [];
-  CF.proxObstaculo = 70; CF.proxChaminha = 100;
+  CF.proxObstaculo = 90; CF.proxChaminha = 100;
   CF.corManto = CF_CORES_MANTO[Math.floor(Math.random() * CF_CORES_MANTO.length)];
   cancelAnimationFrame(CF.animacao);
   CF.animacao = requestAnimationFrame(cfPasso);
