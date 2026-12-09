@@ -263,14 +263,17 @@
       <div id="opcoes"></div>
 
       <form id="form-digitar" class="escondido">
+        <!-- estilo forca: um espacinho por letra do nome -->
+        <p id="forca" aria-label="Espaços das letras do nome"></p>
         <label for="campo">Nome do lugar</label>
-        <input type="text" id="campo" placeholder="Ex.: Casa de Cora Coralina" autocomplete="off">
+        <input type="text" id="campo" placeholder="Digite o nome do lugar" autocomplete="off">
         <button type="submit" class="botao">Responder</button>
       </form>
 
       <p id="ajudas">
         <button id="btn-zoom" class="botao-leve">Afastar o zoom</button>
         <button id="btn-mapa" class="botao-leve">Ver no mapa</button>
+        <button id="btn-letra" class="botao-leve escondido">Abrir uma letra (-1 ponto)</button>
       </p>
 
       <p id="mensagem"></p>

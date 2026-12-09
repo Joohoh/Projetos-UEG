@@ -1178,6 +1178,41 @@ figcaption {
   font-size: 28px;
 }
 
+/* forca do Desafio Vilaboense: um espacinho por letra */
+#forca {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 0 0 6px;
+}
+
+#forca .palavra {
+  display: flex;
+  gap: 4px;
+}
+
+#forca .letra {
+  width: 22px;
+  height: 30px;
+  border-bottom: 3px solid #2b2118;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 30px;
+  text-align: center;
+  color: #2b2118;
+}
+
+/* letra aberta pela dica */
+#forca .letra.dica {
+  color: #a8442a;
+}
+
+#forca .sinal {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 30px;
+}
+
 /* tempo da rodada */
 #relogio {
   display: flex;

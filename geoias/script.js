@@ -23,6 +23,9 @@ var tempoInicio = 0;    // quando a rodada começou (Date.now())
 var relogio = null;     // o setInterval do tempo
 var multiplicador = 2;
 
+// forca do Desafio Vilaboense: posições das letras já abertas
+var letrasAbertas = [];
+
 var mapa = null;
 var boneco = null;     // o bonequinho no mapa
 var animacaoBoneco = null;
@@ -207,7 +210,16 @@ function mostrarRodada() {
   } else {
     esconder("opcoes");
     mostrar("form-digitar");
+    letrasAbertas = [];
+    desenharForca(lugar, false);
     pegar("campo").focus({ preventScroll: true });
+  }
+  // o botão de abrir letra só existe no modo de escrever
+  if (modo === "digitar") {
+    mostrar("btn-letra");
+    pegar("btn-letra").disabled = false;
+  } else {
+    esconder("btn-letra");
   }
 
   comecarRelogio();
@@ -267,11 +279,62 @@ function calcularPontos() {
   if (usouMapa) {
     valor = Math.ceil(valor / 2);
   }
+  // cada letra aberta na forca custa 1 ponto (a rodada vale pelo menos 1)
+  valor = Math.max(1, valor - letrasAbertas.length);
   if (eh360) {
     valor = valor * 2;
   }
   // bônus de rapidez
   return Math.round(valor * multiplicador);
+}
+
+// ---------- Forca (Desafio Vilaboense) ----------
+
+function ehLetra(caractere) {
+  return /[a-zà-ú0-9]/i.test(caractere);
+}
+
+// desenha um espacinho por letra; "tudo" mostra o nome inteiro
+function desenharForca(lugar, tudo) {
+  var caixa = pegar("forca");
+  caixa.innerHTML = "";
+  var palavras = lugar.nome.split(" ");
+  var posicao = 0;
+  palavras.forEach(function (palavra) {
+    var grupo = document.createElement("span");
+    grupo.className = "palavra";
+    for (var i = 0; i < palavra.length; i++) {
+      var c = palavra[i];
+      var casa = document.createElement("span");
+      if (ehLetra(c)) {
+        casa.className = "letra";
+        var aberta = tudo || letrasAbertas.indexOf(posicao) !== -1;
+        casa.textContent = aberta ? c.toUpperCase() : "";
+        if (aberta && !tudo) casa.classList.add("dica");
+      } else {
+        casa.className = "sinal";
+        casa.textContent = c; // hífen, apóstrofo... já aparecem
+      }
+      grupo.appendChild(casa);
+      posicao = posicao + 1;
+    }
+    caixa.appendChild(grupo);
+    posicao = posicao + 1; // o espaço entre as palavras
+  });
+}
+
+// abre uma letra sorteada (sempre deixa pelo menos uma escondida)
+function abrirLetra() {
+  if (respondeu) return;
+  var lugar = partida[rodada];
+  var fechadas = [];
+  for (var i = 0; i < lugar.nome.length; i++) {
+    if (ehLetra(lugar.nome[i]) && letrasAbertas.indexOf(i) === -1) fechadas.push(i);
+  }
+  if (fechadas.length <= 1) return;
+  letrasAbertas.push(fechadas[Math.floor(Math.random() * fechadas.length)]);
+  desenharForca(lugar, false);
+  if (fechadas.length - 1 <= 1) pegar("btn-letra").disabled = true;
 }
 
 // ---------- Tempo da rodada ----------
@@ -331,6 +394,10 @@ function responder(acertou) {
   var lugar = partida[rodada];
   respondeu = true;
   pararRelogio();
+  if (modo === "digitar") {
+    desenharForca(lugar, true); // mostra o nome completo
+    pegar("btn-letra").disabled = true;
+  }
 
   if (acertou) {
     var ganhou = calcularPontos();
@@ -698,6 +765,7 @@ pegar("btn-novamente").addEventListener("click", function () { mostrarTela("tela
 pegar("form-digitar").addEventListener("submit", conferirDigitado);
 pegar("btn-zoom").addEventListener("click", afastarZoom);
 pegar("btn-mapa").addEventListener("click", mostrarMapa);
+pegar("btn-letra").addEventListener("click", abrirLetra);
 pegar("btn-info").addEventListener("click", alternarInfo);
 pegar("btn-proximo").addEventListener("click", proximaRodada);
 
