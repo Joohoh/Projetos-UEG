@@ -218,6 +218,31 @@ function cfPedra(ctx, x, w, h, semente) {
   ctx.stroke();
 }
 
+function cfArbustoAlto(ctx, o) {
+  var meio = o.x + o.w / 2, chao = CF.CHAO, w = o.w, h = o.h;
+  // tronquinho
+  ctx.fillStyle = "#6b4a2b";
+  ctx.fillRect(meio - 3, chao - 10, 6, 10);
+  // copa comprida, pontuda em cima
+  ctx.fillStyle = "#3f7a3a";
+  ctx.beginPath();
+  ctx.moveTo(meio, chao - h);
+  ctx.bezierCurveTo(meio + w * 0.55, chao - h * 0.7, meio + w * 0.55, chao - h * 0.2, meio, chao - 8);
+  ctx.bezierCurveTo(meio - w * 0.55, chao - h * 0.2, meio - w * 0.55, chao - h * 0.7, meio, chao - h);
+  ctx.fill();
+  // lado iluminado e folhinhas
+  ctx.fillStyle = "#5a9a4c";
+  ctx.beginPath();
+  ctx.moveTo(meio, chao - h + 4);
+  ctx.bezierCurveTo(meio - w * 0.45, chao - h * 0.68, meio - w * 0.42, chao - h * 0.3, meio - 2, chao - 14);
+  ctx.bezierCurveTo(meio - w * 0.15, chao - h * 0.4, meio - w * 0.15, chao - h * 0.7, meio, chao - h + 4);
+  ctx.fill();
+  ctx.fillStyle = "#7cbb66";
+  [[-0.2, 0.75], [0.12, 0.55], [-0.15, 0.4], [0.18, 0.28]].forEach(function (f) {
+    ctx.beginPath(); ctx.arc(meio + w * f[0], chao - h * f[1], 2.5, 0, Math.PI * 2); ctx.fill();
+  });
+}
+
 function cfArbusto(ctx, o) {
   var x = o.x, w = o.w, h = o.h, chao = CF.CHAO;
   var bolas = [
@@ -271,6 +296,8 @@ function cfDesenharObstaculo(ctx, o) {
     ctx.translate(0, -o.h * 0.32);
     cfPedra(ctx, x + o.w * 0.2, o.w * 0.6, o.h * 0.32, o.semente);
     ctx.restore();
+  } else if (o.tipo === "arbusto-alto") {
+    cfArbustoAlto(ctx, o);
   } else {
     cfArbusto(ctx, o);
   }
@@ -336,16 +363,24 @@ function cfCoracao(ctx, x, y, cheio) {
   ctx.fill();
 }
 
-function cfDesenharMensagem(ctx, titulo, sub) {
+// mensagem por cima do jogo; "destaque" (opcional) é a metragem, grande e em cima
+function cfDesenharMensagem(ctx, titulo, sub, destaque) {
   ctx.fillStyle = "rgba(20,15,31,0.55)";
   ctx.fillRect(0, 0, CF.L, CF.A);
   ctx.textAlign = "center";
-  ctx.fillStyle = "#f2c230";
-  ctx.font = "800 30px Nunito, Arial, sans-serif";
-  ctx.fillText(titulo, CF.L / 2, 120);
-  ctx.fillStyle = "#f4ebdd";
+  var y = 120;
+  if (destaque) {
+    ctx.fillStyle = "#ffb347";
+    ctx.font = "800 46px Nunito, Arial, sans-serif";
+    ctx.fillText(destaque, CF.L / 2, 92);
+    y = 136;
+  }
+  ctx.fillStyle = destaque ? "#f4ebdd" : "#f2c230";
+  ctx.font = destaque ? "800 24px Nunito, Arial, sans-serif" : "800 30px Nunito, Arial, sans-serif";
+  ctx.fillText(titulo, CF.L / 2, y);
+  ctx.fillStyle = destaque ? "#c9a77f" : "#f4ebdd";
   ctx.font = "700 16px Nunito, Arial, sans-serif";
-  ctx.fillText(sub, CF.L / 2, 152);
+  ctx.fillText(sub, CF.L / 2, y + 32);
 }
 
 // ---------- o laço do jogo ----------
@@ -425,7 +460,7 @@ function cfDesenhar() {
   cfDesenharFarricoco(ctx);
   cfDesenharPlacar(ctx);
   if (CF.estado === "parado") cfDesenharMensagem(ctx, "Corrida do Fogaréu", "Toque rápido: pulo curto · Segure: pulo alto. Toque para começar!");
-  if (CF.estado === "fim") cfDesenharMensagem(ctx, CF.motivo + " " + Math.floor(CF.distancia / 10) + " m", "Toque na tela ou aperte espaço para correr de novo");
+  if (CF.estado === "fim") cfDesenharMensagem(ctx, CF.motivo, "Toque na tela ou aperte espaço para correr de novo", Math.floor(CF.distancia / 10) + " m");
 }
 
 function cfMostrarRecorde() {
