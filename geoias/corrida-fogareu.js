@@ -231,6 +231,20 @@ function cfDesenharObstaculo(ctx, o) {
   }
 }
 
+// distância mínima entre chaminha e obstáculo, pra sempre dar pra pegar
+// sem encostar em nada (aumenta junto com a velocidade)
+function cfFolga() { return 90 + CF.velocidade * 14; }
+
+function cfLivreDeObstaculo() {
+  var x = CF.L + 20, folga = cfFolga();
+  return CF.obstaculos.every(function (o) { return o.x + o.w < x - folga || o.x > x + folga; });
+}
+
+function cfLivreDeChaminha() {
+  var x = CF.L + 20, folga = cfFolga();
+  return CF.chaminhas.every(function (c) { return Math.abs(c.x - x) > folga && Math.abs(c.x - (x + 60)) > folga; });
+}
+
 function cfDesenharChaminha(ctx, c) {
   var t = 1 + Math.sin(CF.quadro * 0.3 + c.x) * 0.15;
   ctx.fillStyle = "rgba(255,179,71,0.3)";
@@ -312,7 +326,7 @@ function cfAtualizar() {
 
     // obstáculos
     CF.proxObstaculo -= 1;
-    if (CF.proxObstaculo <= 0) {
+    if (CF.proxObstaculo <= 0 && cfLivreDeChaminha()) {
       cfNovoObstaculo();
       CF.proxObstaculo = 65 + Math.random() * 70 - CF.velocidade * 2;
     }
@@ -322,8 +336,15 @@ function cfAtualizar() {
     // chaminhas
     CF.proxChaminha -= 1;
     if (CF.proxChaminha <= 0) {
-      CF.chaminhas.push({ x: CF.L + 20, y: CF.CHAO - 40 - Math.random() * 90 });
-      CF.proxChaminha = 110 + Math.random() * 120;
+      if (cfLivreDeObstaculo()) {
+        // só duas alturas, as duas fáceis de alcançar:
+        // baixinha (pega correndo) ou alta (pega com um pulo normal)
+        var alta = Math.random() < 0.5;
+        CF.chaminhas.push({ x: CF.L + 20, y: CF.CHAO - (alta ? 110 : 35) });
+        CF.proxChaminha = 110 + Math.random() * 120;
+      } else {
+        CF.proxChaminha = 8; // tem obstáculo perto: tenta de novo daqui a pouco
+      }
     }
     CF.chaminhas.forEach(function (c) { c.x -= CF.velocidade; });
 
