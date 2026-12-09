@@ -3026,3 +3026,10 @@ button:disabled {
 .qc-cartao.montado {
   border-color: #3f5e3a;
 }
+
+/* imagens não podem ser arrastadas com o mouse
+   (arrastar mostrava a foto inteira, até a que está com zoom no jogo) */
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+}

@@ -823,3 +823,9 @@ if (problema !== "") {
 window.addEventListener("scroll", function () {
   pegar("topo").classList.toggle("rolou", window.scrollY > 10);
 });
+
+// bloqueia arrastar imagens (no Firefox o CSS não basta)
+document.addEventListener("dragstart", function (e) {
+  if (e.target.tagName === "IMG") e.preventDefault();
+});
+
