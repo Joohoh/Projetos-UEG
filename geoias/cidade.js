@@ -130,7 +130,7 @@ function desenharLista() {
         lugarDoCheckin = lugar;
         pegar("foto-checkin").click();
       } else {
-        comecarCheckin(lugar, false);
+        comecarCheckin(lugar);
       }
     });
     texto.appendChild(botao);
@@ -207,14 +207,8 @@ function desenharMapa() {
 
 // ---------- Check-in ----------
 
-function comecarCheckin(lugar, simulado) {
+function comecarCheckin(lugar) {
   lugarDoCheckin = lugar;
-
-  if (simulado) {
-    avisarCheckin("Modo de teste: fingindo que você está em " + lugar.nome + ". Escolha uma foto.");
-    pegar("foto-checkin").click();
-    return;
-  }
   if (!temCoordenada(lugar)) {
     avisarCheckin("Este lugar ainda não tem coordenada cadastrada, então não dá pra conferir pelo GPS.");
     return;
