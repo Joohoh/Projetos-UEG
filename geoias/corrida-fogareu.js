@@ -172,22 +172,39 @@ var CF_TIPOS = [
 
 function cfNovoObstaculo() {
   var tipo = CF_TIPOS[Math.floor(Math.random() * CF_TIPOS.length)];
-  CF.obstaculos.push({ tipo: tipo.nome, x: CF.L + 20, w: tipo.w, h: tipo.h, semente: Math.random() });
+  var x = CF.L + 20;
+  CF.obstaculos.push({ tipo: tipo.nome, x: x, w: tipo.w, h: tipo.h, semente: Math.random() });
+  // depois de todo obstáculo vem uma chaminha, baixinha, longe o bastante
+  // pra pegar depois de aterrissar do pulo (o pulo dura uns 26 quadros)
+  CF.chaminhas.push({ x: x + tipo.w + CF.velocidade * 32 + 30, y: CF.CHAO - 35 });
 }
 
-// contorno fininho e clarinho, só pra separar do fundo escuro
-function cfContorno(ctx) {
-  ctx.lineWidth = 1.2;
-  ctx.strokeStyle = "rgba(255,243,220,0.85)";
-  ctx.stroke();
-}
-
-function cfPedra(ctx, x, y, rx, ry, cor) {
+// pedra arredondada, com sombra embaixo, luz em cima e uma rachadinha
+function cfPedra(ctx, x, w, h, semente) {
+  var chao = CF.CHAO;
+  ctx.beginPath();
+  ctx.moveTo(x, chao);
+  ctx.bezierCurveTo(x - w * 0.04, chao - h * 0.7, x + w * 0.2, chao - h * 1.02, x + w * (0.45 + semente * 0.1), chao - h);
+  ctx.bezierCurveTo(x + w * 0.8, chao - h * 0.98, x + w * 1.04, chao - h * 0.6, x + w, chao);
+  ctx.closePath();
+  var cor = ctx.createLinearGradient(0, chao - h, 0, chao);
+  cor.addColorStop(0, "#d3c9bf");
+  cor.addColorStop(1, "#8f857e");
   ctx.fillStyle = cor;
-  ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); ctx.fill(); cfContorno(ctx);
-  // brilhinho
-  ctx.fillStyle = "rgba(255,255,255,0.25)";
-  ctx.beginPath(); ctx.ellipse(x - rx * 0.3, y - ry * 0.35, rx * 0.35, ry * 0.22, -0.3, 0, Math.PI * 2); ctx.fill();
+  ctx.fill();
+  // brilho de cima (a luz do lampião)
+  ctx.fillStyle = "rgba(255,240,215,0.45)";
+  ctx.beginPath();
+  ctx.ellipse(x + w * 0.38, chao - h * 0.72, w * 0.2, h * 0.12, -0.25, 0, Math.PI * 2);
+  ctx.fill();
+  // rachadinha
+  ctx.strokeStyle = "rgba(70,60,55,0.55)";
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.moveTo(x + w * 0.62, chao - h * 0.85);
+  ctx.lineTo(x + w * 0.56, chao - h * 0.55);
+  ctx.lineTo(x + w * 0.64, chao - h * 0.35);
+  ctx.stroke();
 }
 
 function cfArbusto(ctx, o) {
@@ -201,7 +218,6 @@ function cfArbusto(ctx, o) {
   // forma única com contorno só por fora
   ctx.beginPath();
   bolas.forEach(function (b) { ctx.moveTo(b[0] + b[2], b[1]); ctx.arc(b[0], b[1], b[2], 0, Math.PI * 2); });
-  ctx.save(); ctx.lineWidth = 2.4; ctx.strokeStyle = "rgba(255,243,220,0.85)"; ctx.stroke(); ctx.restore();
   ctx.fillStyle = "#4f8a45"; ctx.fill();
   // folhinhas mais claras
   ctx.fillStyle = "#6fae5c";
@@ -230,12 +246,11 @@ function cfDesenharObstaculo(ctx, o) {
   ctx.beginPath(); ctx.ellipse(meio, CF.CHAO + 3, o.w / 2 + 4, 4, 0, 0, Math.PI * 2); ctx.fill();
 
   if (o.tipo === "pedra") {
-    cfPedra(ctx, x + 9, CF.CHAO - 7, 9, 7, "#b9aea6");
-    cfPedra(ctx, x + 19, CF.CHAO - 9, 9, 9, "#cfc5bc");
+    cfPedra(ctx, x, o.w, o.h, o.semente);
   } else if (o.tipo === "pedra-grande") {
-    cfPedra(ctx, x + 11, CF.CHAO - 9, 11, 9, "#b9aea6");
-    cfPedra(ctx, x + 28, CF.CHAO - 11, 12, 11, "#cfc5bc");
-    cfPedra(ctx, x + 19, CF.CHAO - 22, 10, 8, "#d9d0c7");
+    cfPedra(ctx, x, o.w, o.h, o.semente);
+    // pedrinha encostada na grande
+    cfPedra(ctx, x + o.w * 0.62, o.w * 0.38, o.h * 0.42, 1 - o.semente);
   } else {
     cfArbusto(ctx, o);
   }
@@ -343,19 +358,7 @@ function cfAtualizar() {
     CF.obstaculos.forEach(function (o) { o.x -= CF.velocidade; });
     CF.obstaculos = CF.obstaculos.filter(function (o) { return o.x + o.w > -10; });
 
-    // chaminhas
-    CF.proxChaminha -= 1;
-    if (CF.proxChaminha <= 0) {
-      if (cfLivreDeObstaculo()) {
-        // só duas alturas, as duas fáceis de alcançar:
-        // baixinha (pega correndo) ou alta (pega com um pulo normal)
-        var alta = Math.random() < 0.5;
-        CF.chaminhas.push({ x: CF.L + 20, y: CF.CHAO - (alta ? 110 : 35) });
-        CF.proxChaminha = 110 + Math.random() * 120;
-      } else {
-        CF.proxChaminha = 8; // tem obstáculo perto: tenta de novo daqui a pouco
-      }
-    }
+    // chaminhas: vêm junto com cada obstáculo (ver cfNovoObstaculo)
     CF.chaminhas.forEach(function (c) { c.x -= CF.velocidade; });
 
     // batidas (caixinha um pouco menor que o desenho, pra ser justo)
