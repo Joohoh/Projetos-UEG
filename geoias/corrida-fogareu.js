@@ -193,29 +193,87 @@ function cfNovoObstaculo() {
 // pedra arredondada, com sombra embaixo, luz em cima e uma rachadinha
 function cfPedra(ctx, x, w, h, semente) {
   var chao = CF.CHAO;
+  // números "aleatórios" fixos para cada pedra (não piscam a cada quadro)
+  var n = Math.floor(semente * 1000) + 7;
+  function sorteio() { n = (n * 9301 + 49297) % 233280; return n / 233280; }
+
+  ctx.save();
   ctx.beginPath();
   ctx.moveTo(x, chao);
   ctx.bezierCurveTo(x - w * 0.04, chao - h * 0.7, x + w * 0.2, chao - h * 1.02, x + w * (0.45 + semente * 0.1), chao - h);
   ctx.bezierCurveTo(x + w * 0.8, chao - h * 0.98, x + w * 1.04, chao - h * 0.6, x + w, chao);
   ctx.closePath();
+  // cor de base mais escura
   var cor = ctx.createLinearGradient(0, chao - h, 0, chao);
-  cor.addColorStop(0, "#d3c9bf");
-  cor.addColorStop(1, "#8f857e");
+  cor.addColorStop(0, "#8a8079");
+  cor.addColorStop(0.55, "#645b55");
+  cor.addColorStop(1, "#3e3733");
   ctx.fillStyle = cor;
   ctx.fill();
-  // brilho de cima (a luz do lampião)
-  ctx.fillStyle = "rgba(255,240,215,0.45)";
+  ctx.clip(); // tudo daqui pra baixo fica só dentro da pedra
+
+  // sombra do lado direito (a luz vem da esquerda)
+  var lado = ctx.createLinearGradient(x, 0, x + w, 0);
+  lado.addColorStop(0, "rgba(0,0,0,0)");
+  lado.addColorStop(0.6, "rgba(0,0,0,0.05)");
+  lado.addColorStop(1, "rgba(0,0,0,0.38)");
+  ctx.fillStyle = lado;
+  ctx.fillRect(x - 4, chao - h - 4, w + 8, h + 8);
+
+  // camadas da rocha (faixas tortinhas)
+  ctx.strokeStyle = "rgba(40,34,30,0.35)";
+  ctx.lineWidth = 1;
+  for (var k = 1; k <= 3; k++) {
+    var yy = chao - h * (0.22 * k + sorteio() * 0.08);
+    ctx.beginPath();
+    ctx.moveTo(x - 2, yy);
+    ctx.quadraticCurveTo(x + w * 0.5, yy + (sorteio() - 0.5) * 6, x + w + 2, yy + (sorteio() - 0.5) * 4);
+    ctx.stroke();
+  }
+
+  // manchinhas e pontinhos (granito)
+  var qtd = Math.round(w * h / 28);
+  for (var p = 0; p < qtd; p++) {
+    var px = x + sorteio() * w, py = chao - sorteio() * h, r = 0.6 + sorteio() * 1.4;
+    var claro = sorteio() < 0.45;
+    ctx.fillStyle = claro ? "rgba(190,180,170,0.45)" : "rgba(25,20,18,0.45)";
+    ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // musguinho na base
+  ctx.fillStyle = "rgba(70,95,50,0.55)";
+  for (var m = 0; m < 4; m++) {
+    ctx.beginPath();
+    ctx.ellipse(x + w * (0.15 + m * 0.22 + sorteio() * 0.05), chao - 2, w * 0.1, h * 0.08, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // brilho suave em cima (luz do lampião), mais fraco que antes
+  ctx.fillStyle = "rgba(255,225,185,0.22)";
   ctx.beginPath();
-  ctx.ellipse(x + w * 0.38, chao - h * 0.72, w * 0.2, h * 0.12, -0.25, 0, Math.PI * 2);
+  ctx.ellipse(x + w * 0.36, chao - h * 0.78, w * 0.18, h * 0.1, -0.25, 0, Math.PI * 2);
   ctx.fill();
-  // rachadinha
-  ctx.strokeStyle = "rgba(70,60,55,0.55)";
+
+  // rachaduras
+  ctx.strokeStyle = "rgba(20,16,14,0.7)";
   ctx.lineWidth = 1.2;
   ctx.beginPath();
-  ctx.moveTo(x + w * 0.62, chao - h * 0.85);
-  ctx.lineTo(x + w * 0.56, chao - h * 0.55);
-  ctx.lineTo(x + w * 0.64, chao - h * 0.35);
+  ctx.moveTo(x + w * 0.62, chao - h * 0.9);
+  ctx.lineTo(x + w * 0.56, chao - h * 0.58);
+  ctx.lineTo(x + w * 0.65, chao - h * 0.36);
+  ctx.lineTo(x + w * 0.6, chao - h * 0.15);
+  ctx.moveTo(x + w * 0.56, chao - h * 0.58);
+  ctx.lineTo(x + w * 0.44, chao - h * 0.48);
   ctx.stroke();
+  // borda clarinha da rachadura (dá relevo)
+  ctx.strokeStyle = "rgba(200,190,180,0.3)";
+  ctx.lineWidth = 0.8;
+  ctx.beginPath();
+  ctx.moveTo(x + w * 0.63, chao - h * 0.9);
+  ctx.lineTo(x + w * 0.57, chao - h * 0.58);
+  ctx.lineTo(x + w * 0.66, chao - h * 0.36);
+  ctx.stroke();
+  ctx.restore();
 }
 
 function cfArbustoAlto(ctx, o) {
