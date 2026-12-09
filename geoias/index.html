@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
-  <link rel="stylesheet" href="style.css?v=50">
+  <link rel="stylesheet" href="style.css?v=51">
 </head>
 <body>
 
@@ -213,7 +213,7 @@
           <img src="img/modos/quebra.svg" alt="" class="icone-modo">
           <span class="texto-modo">
             <strong>Quebra-cabeça</strong>
-            <span>Quadros da cidade · 100 peças</span>
+            <span>Quadros da cidade · peças de encaixe</span>
           </span>
         </button>
         <button id="btn-fogareu" class="modo">
@@ -324,10 +324,19 @@
   <section id="tela-quebra" class="cartao-grande escondido">
     <div class="faixa-cidade sem-desenho">
       <h2>Quebra-cabeça de quadros</h2>
-      <p>Monte monumentos e esculturas da Cidade de Goiás recriados como arte, com 100 peças. Toque numa peça e depois em outra para trocar as duas de lugar.</p>
+      <p>Monte monumentos e esculturas da Cidade de Goiás recriados como arte. Arraste cada peça até o lugar dela no tabuleiro: perto do lugar certo, ela se encaixa sozinha.</p>
     </div>
     <div class="conteudo">
-      <div id="qc-escolha" class="qc-escolha"></div>
+      <div id="qc-escolha-tudo">
+        <div class="qc-niveis">
+          <span>Quantas peças?</span>
+          <button class="qc-nivel" data-lado="3">9 · fácil</button>
+          <button class="qc-nivel ativo" data-lado="4">16 · médio</button>
+          <button class="qc-nivel" data-lado="5">25 · difícil</button>
+        </div>
+        <p id="qc-resumo" class="qc-resumo"></p>
+        <div id="qc-escolha" class="qc-escolha"></div>
+      </div>
 
       <div id="qc-jogo" class="escondido">
         <div class="qc-barra">
@@ -340,9 +349,9 @@
             <button id="qc-btn-trocar" class="botao-leve">Trocar de quadro</button>
           </div>
         </div>
-        <div class="qc-area">
-          <div id="qc-tabuleiro" class="qc-tabuleiro"></div>
-          <img id="qc-espiar" class="qc-espiar escondido" alt="O quadro montado">
+        <!-- mesa: o tabuleiro (com a sombra do quadro) e as peças soltas ao lado -->
+        <div id="qc-mesa" class="qc-mesa">
+          <img id="qc-guia" class="qc-guia" alt="">
         </div>
         <p id="qc-credito" class="fontes"></p>
         <div id="qc-fim" class="qc-fim escondido">
@@ -533,27 +542,27 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-  <!-- o "?v=50" é a versão: quando mudar algum .js ou o style.css, aumente o
+  <!-- o "?v=51" é a versão: quando mudar algum .js ou o style.css, aumente o
        número (17, 18...) para o navegador baixar os arquivos novos sozinho -->
-  <script src="config.js?v=50"></script>
-  <script src="avatares.js?v=50"></script>
-  <script src="filtro.js?v=50"></script>
-  <script src="fotos-livres.js?v=50"></script>
-  <script src="dados.js?v=50"></script>
-  <script src="perguntas.js?v=50"></script>
-  <script src="servidor.js?v=50"></script>
-  <script src="script.js?v=50"></script>
-  <script src="mapa-geoias.js?v=50"></script>
-  <script src="eventos.js?v=50"></script>
-  <script src="carrossel.js?v=50"></script>
-  <script src="calendario.js?v=50"></script>
-  <script src="quebra-cabeca.js?v=50"></script>
-  <script src="corrida-fogareu.js?v=50"></script>
-  <script src="curiosidades.js?v=50"></script>
-  <script src="cidade.js?v=50"></script>
-  <script src="selos.js?v=50"></script>
-  <script src="ranking.js?v=50"></script>
-  <script src="perfil.js?v=50"></script>
-  <script src="conta.js?v=50"></script>
+  <script src="config.js?v=51"></script>
+  <script src="avatares.js?v=51"></script>
+  <script src="filtro.js?v=51"></script>
+  <script src="fotos-livres.js?v=51"></script>
+  <script src="dados.js?v=51"></script>
+  <script src="perguntas.js?v=51"></script>
+  <script src="servidor.js?v=51"></script>
+  <script src="script.js?v=51"></script>
+  <script src="mapa-geoias.js?v=51"></script>
+  <script src="eventos.js?v=51"></script>
+  <script src="carrossel.js?v=51"></script>
+  <script src="calendario.js?v=51"></script>
+  <script src="quebra-cabeca.js?v=51"></script>
+  <script src="corrida-fogareu.js?v=51"></script>
+  <script src="curiosidades.js?v=51"></script>
+  <script src="cidade.js?v=51"></script>
+  <script src="selos.js?v=51"></script>
+  <script src="ranking.js?v=51"></script>
+  <script src="perfil.js?v=51"></script>
+  <script src="conta.js?v=51"></script>
 </body>
 </html>

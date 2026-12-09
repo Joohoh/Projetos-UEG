@@ -1,10 +1,11 @@
 // ============================================
-// QUEBRA-CABEÇA DE QUADROS (100 peças, 10 x 10)
+// QUEBRA-CABEÇA DE QUADROS (peças de encaixe: 9, 16 ou 25)
 //
 // Os quadros são fotos livres da cidade (Wikimedia Commons) transformadas
 // em arte por código, com efeitos inspirados em técnicas ligadas à Cidade
-// de Goiás. Se a foto não carregar, usa o desenho de reserva (img/quadros/). Toque numa peça e depois em outra para
-// trocar as duas de lugar. A peça que cai no lugar certo fica travada.
+// de Goiás. Se a foto não carregar, usa o desenho de reserva (img/quadros/).
+// As peças têm encaixes de verdade: arraste cada uma até o lugar dela no
+// tabuleiro. Perto do lugar certo ela "gruda" e fica travada.
 // ============================================
 
 var QUADROS = [
@@ -133,7 +134,7 @@ var EFEITOS = {
   // azul cobalto sobre branco, em 4 tons, com a grade dos azulejos
   azulejo: function (d, L, A) {
     var tons = ["#173a6b", "#24508f", "#7fa3d1", "#f7f4ec"].map(hexParaRgb);
-    var lado = L / 10;
+    var lado = L / 5; // 5 x 5 azulejos (antes eram 10 x 10, difícil demais)
     for (var y = 0; y < A; y++) {
       for (var x = 0; x < L; x++) {
         var i = (y * L + x) * 4;
@@ -170,22 +171,75 @@ function arteDoQuadro(quadro) {
     });
 }
 
-var QC_LADO = 10;          // 10 x 10 = 100 peças
+var QC_LADO = 4;           // 4 x 4 = 16 peças (dá pra escolher 9, 16 ou 25)
 var qcQuadro = null;
-var qcOrdem = [];          // qcOrdem[posição] = número da peça que está ali
-var qcSelecionada = -1;
-var qcMovimentos = 0;
+var qcImagem = null;       // a arte carregada, pra recortar as peças
+var qcPecas = [];          // { el, linha, coluna, x, y, certa } (x e y em "casas")
+var qcEncaixes = null;     // formato dos lados de cada peça
 var qcInicio = 0;
 var qcRelogio = null;
+var qcArrastando = null;
+
+// ---------- tempos salvos ----------
+// guarda o melhor tempo (em segundos) de cada quadro em cada nível:
+// { "Chafariz de Cauda|4": 83, ... }. O total é sempre calculado sobre a
+// lista QUADROS de agora, então quando entrar quadro novo o total espera
+// a pessoa montar ele também.
+function temposQC() {
+  try { return JSON.parse(localStorage.getItem("geoias-qc-tempos")) || {}; } catch (e) { return {}; }
+}
+
+function salvarTempoQC(quadro, segundos) {
+  var tempos = temposQC();
+  var chaveQC = quadro.nome + "|" + QC_LADO;
+  if (!tempos[chaveQC] || segundos < tempos[chaveQC]) tempos[chaveQC] = segundos;
+  try { localStorage.setItem("geoias-qc-tempos", JSON.stringify(tempos)); } catch (e) {}
+}
+
+function formatarTempo(segundos) {
+  var h = Math.floor(segundos / 3600), m = Math.floor(segundos / 60) % 60, s = segundos % 60;
+  return (h ? h + "h " : "") + m + ":" + String(s).padStart(2, "0");
+}
+
+function atualizarResumoQC() {
+  var tempos = temposQC();
+  var montados = 0, total = 0;
+  QUADROS.forEach(function (quadro, i) {
+    var t = tempos[quadro.nome + "|" + QC_LADO];
+    var selo = document.querySelectorAll(".qc-cartao")[i];
+    if (selo) {
+      selo.classList.toggle("montado", !!t);
+      selo.querySelector(".qc-tempo").textContent = t ? "✓ " + formatarTempo(t) : "";
+    }
+    if (t) { montados++; total += t; }
+  });
+  var pecas = QC_LADO * QC_LADO;
+  var resumo = pegar("qc-resumo");
+  if (montados === QUADROS.length) {
+    resumo.innerHTML = "🏆 Você montou todos os " + QUADROS.length + " quadros com " + pecas + " peças! Tempo total: <strong>" + formatarTempo(total) + "</strong>";
+  } else {
+    resumo.textContent = "Com " + pecas + " peças: " + montados + " de " + QUADROS.length + " quadros montados. Monte todos para ver seu tempo total.";
+  }
+}
 
 function abrirQuebraCabeca() {
+  atualizarResumoQC();
   mostrarTela("tela-quebra");
-  mostrar("qc-escolha");
+  mostrar("qc-escolha-tudo");
   esconder("qc-jogo");
   pararRelogioQC();
 }
 
 function montarEscolhaQC() {
+  // escolha do número de peças
+  document.querySelectorAll(".qc-nivel").forEach(function (botao) {
+    botao.addEventListener("click", function () {
+      QC_LADO = Number(botao.dataset.lado);
+      document.querySelectorAll(".qc-nivel").forEach(function (b) { b.classList.toggle("ativo", b === botao); });
+      atualizarResumoQC();
+    });
+  });
+
   var caixa = pegar("qc-escolha");
   caixa.innerHTML = "";
   QUADROS.forEach(function (quadro) {
@@ -202,35 +256,174 @@ function montarEscolhaQC() {
     botao.appendChild(img);
     botao.appendChild(nome);
     botao.appendChild(tecnica);
+    var tempo = document.createElement("span");
+    tempo.className = "qc-tempo";
+    botao.appendChild(tempo);
     botao.addEventListener("click", function () { comecarQC(quadro); });
     caixa.appendChild(botao);
   });
 }
 
 function comecarQC(quadro) {
-  arteDoQuadro(quadro).then(function () { montarQC(quadro); });
+  arteDoQuadro(quadro).then(function (arte) {
+    var img = new Image();
+    img.onload = function () { qcImagem = img; montarQC(quadro); };
+    img.src = arte;
+  });
+}
+
+// ---------- formato das peças ----------
+// cada lado: 0 = reto (borda do quadro), 1 = "orelha" pra fora, -1 = buraco pra dentro
+function sortearEncaixes() {
+  var h = [], v = [];
+  for (var l = 0; l < QC_LADO; l++) {
+    h.push([]); v.push([]);
+    for (var c = 0; c < QC_LADO; c++) {
+      h[l].push(Math.random() < 0.5 ? 1 : -1);
+      v[l].push(Math.random() < 0.5 ? 1 : -1);
+    }
+  }
+  qcEncaixes = { h: h, v: v };
+}
+
+function ladosDaPeca(l, c) {
+  var n = QC_LADO - 1;
+  return {
+    cima: l === 0 ? 0 : -qcEncaixes.h[l - 1][c],
+    direita: c === n ? 0 : qcEncaixes.v[l][c],
+    baixo: l === n ? 0 : qcEncaixes.h[l][c],
+    esquerda: c === 0 ? 0 : -qcEncaixes.v[l][c - 1]
+  };
+}
+
+// desenha um lado da peça, de (x0,y0) até (x1,y1), com a orelha ou o buraco
+function ladoDaPeca(ctx, x0, y0, x1, y1, tipo, casa) {
+  if (tipo === 0) { ctx.lineTo(x1, y1); return; }
+  var dx = (x1 - x0), dy = (y1 - y0);
+  var nx = dy / casa, ny = -dx / casa; // pra fora da peça
+  function P(u, v) { return [x0 + dx * u + nx * v * casa * tipo, y0 + dy * u + ny * v * casa * tipo]; }
+  var a = P(0.36, 0), b1 = P(0.42, 0.07), b2 = P(0.28, 0.25), b = P(0.5, 0.25),
+      c1 = P(0.72, 0.25), c2 = P(0.58, 0.07), c = P(0.64, 0);
+  ctx.lineTo(a[0], a[1]);
+  ctx.bezierCurveTo(b1[0], b1[1], b2[0], b2[1], b[0], b[1]);
+  ctx.bezierCurveTo(c1[0], c1[1], c2[0], c2[1], c[0], c[1]);
+  ctx.lineTo(x1, y1);
+}
+
+// recorta a peça da arte num canvas (casa + margem pras orelhas)
+function desenharPeca(peca, casaPx) {
+  var escala = window.devicePixelRatio || 1;
+  var margem = casaPx * 0.3;
+  var tamanho = casaPx + margem * 2;
+  var tela = peca.el;
+  tela.width = Math.round(tamanho * escala);
+  tela.height = Math.round(tamanho * escala);
+  tela.style.width = tamanho + "px";
+  tela.style.height = tamanho + "px";
+  var ctx = tela.getContext("2d");
+  ctx.setTransform(escala, 0, 0, escala, 0, 0);
+
+  var lados = ladosDaPeca(peca.linha, peca.coluna);
+  var m = margem, k = casaPx;
+  ctx.beginPath();
+  ctx.moveTo(m, m);
+  ladoDaPeca(ctx, m, m, m + k, m, lados.cima, k);
+  ladoDaPeca(ctx, m + k, m, m + k, m + k, lados.direita, k);
+  ladoDaPeca(ctx, m + k, m + k, m, m + k, lados.baixo, k);
+  ladoDaPeca(ctx, m, m + k, m, m, lados.esquerda, k);
+  ctx.closePath();
+
+  ctx.save();
+  ctx.clip();
+  var origem = qcImagem.naturalWidth / QC_LADO; // tamanho de uma casa na arte
+  ctx.drawImage(qcImagem,
+    (peca.coluna - 0.3) * origem, (peca.linha - 0.3) * origem, origem * 1.6, origem * 1.6,
+    0, 0, tamanho, tamanho);
+  ctx.restore();
+  ctx.lineWidth = 1.2;
+  ctx.strokeStyle = "rgba(255,250,242,0.7)";
+  ctx.stroke();
+}
+
+// ---------- mesa: tabuleiro + peças soltas ----------
+function medidasMesa() {
+  var mesa = pegar("qc-mesa");
+  var largura = mesa.clientWidth;
+  var lado = largura > 760;           // computador: peças ao lado do tabuleiro
+  var tabuleiro = lado ? Math.min(460, largura * 0.52) : Math.min(460, largura - 20);
+  var casa = tabuleiro / QC_LADO;
+  var m = {
+    casa: casa,
+    tabX: lado ? 10 : (largura - tabuleiro) / 2,
+    tabY: 10,
+    tabuleiro: tabuleiro,
+    // área onde as peças ficam espalhadas (em pixels)
+    soltasX: lado ? tabuleiro + 40 : 0,
+    soltasY: lado ? 0 : tabuleiro + 30,
+    soltasL: lado ? largura - tabuleiro - 40 : largura,
+    soltasA: lado ? tabuleiro + 20 : Math.max(tabuleiro * 0.9, casa * 3)
+  };
+  mesa.style.height = (lado ? tabuleiro + 20 : m.soltasY + m.soltasA) + "px";
+  return m;
+}
+
+function posicionarPeca(peca, m) {
+  peca.el.style.left = (m.tabX + peca.x * m.casa - m.casa * 0.3) + "px";
+  peca.el.style.top = (m.tabY + peca.y * m.casa - m.casa * 0.3) + "px";
+}
+
+function layoutMesa(redesenhar) {
+  var m = medidasMesa();
+  var guia = pegar("qc-guia");
+  guia.style.left = m.tabX + "px";
+  guia.style.top = m.tabY + "px";
+  guia.style.width = m.tabuleiro + "px";
+  guia.style.height = m.tabuleiro + "px";
+  qcPecas.forEach(function (peca) {
+    if (redesenhar) desenharPeca(peca, m.casa);
+    posicionarPeca(peca, m);
+  });
+  return m;
 }
 
 function montarQC(quadro) {
   qcQuadro = quadro;
-  qcSelecionada = -1;
-  qcMovimentos = 0;
-  esconder("qc-escolha");
+  esconder("qc-escolha-tudo");
   mostrar("qc-jogo");
   esconder("qc-fim");
-  esconder("qc-espiar");
   pegar("qc-titulo").textContent = quadro.nome + " · " + quadro.tecnica;
-  pegar("qc-espiar").src = quadro.arte;
+  pegar("qc-guia").src = quadro.arte;
+  pegar("qc-guia").classList.remove("espiando");
   pegar("qc-credito").textContent = quadro.credito ? quadro.credito + " · arte gerada por código no Geoiás" : "";
 
-  // embaralha até nenhuma peça começar no lugar certo
-  var pecas = [];
-  for (var i = 0; i < QC_LADO * QC_LADO; i++) pecas.push(i);
-  do {
-    qcOrdem = embaralhar(pecas);
-  } while (qcOrdem.some(function (p, pos) { return p === pos; }));
+  sortearEncaixes();
+  var mesa = pegar("qc-mesa");
+  mesa.querySelectorAll(".qc-peca").forEach(function (el) { el.remove(); });
+  qcPecas = [];
+  var m = medidasMesa();
 
-  desenharTabuleiro();
+  // espalha as peças na área ao lado (ou embaixo, no celular)
+  var ordem = [];
+  for (var i = 0; i < QC_LADO * QC_LADO; i++) ordem.push(i);
+  ordem = embaralhar(ordem);
+  var colunasSoltas = Math.max(1, Math.floor(m.soltasL / (m.casa * 1.25)));
+  ordem.forEach(function (n, k) {
+    var el = document.createElement("canvas");
+    el.className = "qc-peca";
+    var peca = { el: el, linha: Math.floor(n / QC_LADO), coluna: n % QC_LADO, certa: false };
+    // posição solta, em "casas", com um pouquinho de bagunça
+    var cx = (k % colunasSoltas) * 1.25 + Math.random() * 0.25;
+    var cy = Math.floor(k / colunasSoltas) * 1.1 + Math.random() * 0.25;
+    var maxY = (m.soltasA / m.casa) - 1.2;
+    if (cy > maxY) cy = Math.random() * maxY; // sem espaço: empilha por cima
+    peca.x = (m.soltasX - m.tabX) / m.casa + 0.3 + cx;
+    peca.y = (m.soltasY - m.tabY) / m.casa + 0.3 + cy;
+    el.addEventListener("pointerdown", function (e) { pegarPeca(e, peca); });
+    mesa.appendChild(el);
+    qcPecas.push(peca);
+  });
+  layoutMesa(true);
+
   qcInicio = Date.now();
   pararRelogioQC();
   qcRelogio = setInterval(atualizarPlacarQC, 1000);
@@ -238,54 +431,62 @@ function montarQC(quadro) {
   pegar("tela-quebra").scrollIntoView({ block: "start" });
 }
 
-function desenharTabuleiro() {
-  var tab = pegar("qc-tabuleiro");
-  tab.innerHTML = "";
-  qcOrdem.forEach(function (peca, pos) {
-    var div = document.createElement("button");
-    div.className = "qc-peca" + (peca === pos ? " certa" : "");
-    var linha = Math.floor(peca / QC_LADO);
-    var coluna = peca % QC_LADO;
-    div.style.backgroundImage = 'url("' + qcQuadro.arte + '")';
-    div.style.backgroundPosition = (coluna * 100 / (QC_LADO - 1)) + "% " + (linha * 100 / (QC_LADO - 1)) + "%";
-    div.setAttribute("aria-label", "Peça " + (pos + 1));
-    if (peca === pos) div.disabled = true;
-    div.addEventListener("click", function () { tocarPeca(pos); });
-    tab.appendChild(div);
-  });
+// ---------- arrastar ----------
+var qcCamada = 10;
+
+function pegarPeca(e, peca) {
+  if (peca.certa) return;
+  e.preventDefault();
+  var m = medidasMesa();
+  qcCamada++;
+  peca.el.style.zIndex = qcCamada;
+  peca.el.classList.add("arrastando");
+  qcArrastando = { peca: peca, m: m, inicioX: e.clientX, inicioY: e.clientY, x: peca.x, y: peca.y };
+  peca.el.setPointerCapture(e.pointerId);
 }
 
-function tocarPeca(pos) {
-  var pecas = pegar("qc-tabuleiro").children;
-  if (qcSelecionada === -1) {
-    qcSelecionada = pos;
-    pecas[pos].classList.add("selecionada");
-    return;
-  }
-  if (qcSelecionada === pos) { // tocou de novo na mesma: desmarca
-    pecas[pos].classList.remove("selecionada");
-    qcSelecionada = -1;
-    return;
-  }
-  // troca as duas peças de lugar
-  var guardada = qcOrdem[qcSelecionada];
-  qcOrdem[qcSelecionada] = qcOrdem[pos];
-  qcOrdem[pos] = guardada;
-  qcSelecionada = -1;
-  qcMovimentos++;
-  desenharTabuleiro();
-  atualizarPlacarQC();
-  if (qcOrdem.every(function (p, i) { return p === i; })) terminarQC();
+function moverPeca(e) {
+  if (!qcArrastando) return;
+  var a = qcArrastando;
+  a.peca.x = a.x + (e.clientX - a.inicioX) / a.m.casa;
+  a.peca.y = a.y + (e.clientY - a.inicioY) / a.m.casa;
+  posicionarPeca(a.peca, a.m);
 }
 
+function soltarPeca() {
+  if (!qcArrastando) return;
+  var peca = qcArrastando.peca, m = qcArrastando.m;
+  qcArrastando = null;
+  peca.el.classList.remove("arrastando");
+  // perto do lugar certo? gruda!
+  if (Math.abs(peca.x - peca.coluna) < 0.3 && Math.abs(peca.y - peca.linha) < 0.3) {
+    peca.x = peca.coluna;
+    peca.y = peca.linha;
+    peca.certa = true;
+    peca.el.classList.add("certa");
+    peca.el.style.zIndex = 1;
+    posicionarPeca(peca, m);
+    atualizarPlacarQC();
+    if (qcPecas.every(function (p) { return p.certa; })) terminarQC();
+  }
+}
+
+window.addEventListener("pointermove", moverPeca);
+window.addEventListener("pointerup", soltarPeca);
+window.addEventListener("pointercancel", soltarPeca);
+window.addEventListener("resize", function () {
+  if (!pegar("qc-jogo").classList.contains("escondido")) layoutMesa(true);
+});
+
+// ---------- placar e fim ----------
 function tempoQC() {
   var s = Math.floor((Date.now() - qcInicio) / 1000);
   return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
 }
 
 function atualizarPlacarQC() {
-  var certas = qcOrdem.filter(function (p, i) { return p === i; }).length;
-  pegar("qc-placar").textContent = certas + " de 100 no lugar · " + qcMovimentos + " movimentos · " + tempoQC();
+  var certas = qcPecas.filter(function (p) { return p.certa; }).length;
+  pegar("qc-placar").textContent = certas + " de " + qcPecas.length + " peças no lugar · " + tempoQC();
 }
 
 function pararRelogioQC() {
@@ -295,19 +496,22 @@ function pararRelogioQC() {
 
 function terminarQC() {
   pararRelogioQC();
+  salvarTempoQC(qcQuadro, Math.floor((Date.now() - qcInicio) / 1000));
   atualizarPlacarQC();
-  pegar("qc-fim-titulo").textContent = "Quadro montado! " + qcMovimentos + " movimentos em " + tempoQC() + ".";
+  pegar("qc-guia").classList.add("espiando");
+  pegar("qc-fim-titulo").textContent = "Quadro montado! " + qcPecas.length + " peças em " + tempoQC() + ".";
   pegar("qc-fim-texto").textContent = qcQuadro.texto;
   mostrar("qc-fim");
+  atualizarResumoQC();
   pegar("qc-fim").scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
-// "Espiar o quadro": mostra o quadro inteiro por cima enquanto está ligado
+// "Espiar o quadro": deixa a sombra do quadro no tabuleiro bem visível
 pegar("qc-btn-espiar").addEventListener("click", function () {
-  pegar("qc-espiar").classList.toggle("escondido");
+  pegar("qc-guia").classList.toggle("espiando");
 });
-pegar("qc-espiar").addEventListener("click", function () { esconder("qc-espiar"); });
 pegar("qc-btn-trocar").addEventListener("click", abrirQuebraCabeca);
 pegar("qc-btn-outro").addEventListener("click", abrirQuebraCabeca);
 pegar("btn-quebra").addEventListener("click", abrirQuebraCabeca);
 montarEscolhaQC();
+atualizarResumoQC();
