@@ -16,6 +16,13 @@ var usouMapa = false;
 var respondeu = false;
 var eh360 = false;
 
+// tempo de cada rodada (segundos) e multiplicador por rapidez
+var TEMPO_RODADA = { opcoes: 20, digitar: 40 };
+var tempoTotal = 20;
+var tempoInicio = 0;    // quando a rodada começou (Date.now())
+var relogio = null;     // o setInterval do tempo
+var multiplicador = 2;
+
 var mapa = null;
 var boneco = null;     // o bonequinho no mapa
 var animacaoBoneco = null;
@@ -200,8 +207,10 @@ function mostrarRodada() {
   } else {
     esconder("opcoes");
     mostrar("form-digitar");
-    pegar("campo").focus();
+    pegar("campo").focus({ preventScroll: true });
   }
+
+  comecarRelogio();
 }
 
 function montarOpcoes(lugar) {
@@ -261,17 +270,73 @@ function calcularPontos() {
   if (eh360) {
     valor = valor * 2;
   }
-  return valor;
+  // bônus de rapidez
+  return Math.round(valor * multiplicador);
+}
+
+// ---------- Tempo da rodada ----------
+// primeiro terço do tempo: ×2 · segundo terço: ×1,5 · último terço: ×1
+
+function multiplicadorAgora(restante) {
+  if (restante > tempoTotal * 2 / 3) return 2;
+  if (restante > tempoTotal / 3) return 1.5;
+  return 1;
+}
+
+function comecarRelogio() {
+  pararRelogio();
+  tempoTotal = TEMPO_RODADA[modo];
+  tempoInicio = Date.now();
+  multiplicador = 2;
+  atualizarRelogio();
+  relogio = setInterval(atualizarRelogio, 100);
+}
+
+function pararRelogio() {
+  clearInterval(relogio);
+  relogio = null;
+}
+
+function atualizarRelogio() {
+  // saiu da tela do jogo (voltou ao início, por exemplo): para o tempo
+  if (pegar("tela-jogo").classList.contains("escondido")) {
+    pararRelogio();
+    return;
+  }
+  var passou = (Date.now() - tempoInicio) / 1000;
+  var restante = Math.max(0, tempoTotal - passou);
+  multiplicador = multiplicadorAgora(restante);
+
+  pegar("segundos").textContent = Math.ceil(restante);
+  pegar("multi").textContent = "×" + String(multiplicador).replace(".", ",");
+  var barra = pegar("barra-cheia");
+  barra.style.width = (restante / tempoTotal * 100) + "%";
+  barra.className = multiplicador === 2 ? "rapido" : (multiplicador === 1.5 ? "medio" : "lento");
+
+  if (restante === 0) {
+    pararRelogio();
+    acabouTempo();
+  }
+}
+
+function acabouTempo() {
+  if (respondeu) return;
+  var lugar = partida[rodada];
+  if (modo === "opcoes") marcarCerta(lugar);
+  responder(false);
+  pegar("mensagem").textContent = "Acabou o tempo! Era: " + lugar.nome;
 }
 
 function responder(acertou) {
   var lugar = partida[rodada];
   respondeu = true;
+  pararRelogio();
 
   if (acertou) {
     var ganhou = calcularPontos();
     pontos = pontos + ganhou;
-    pegar("mensagem").textContent = "Acertou! +" + ganhou + " pontos";
+    var bonus = multiplicador > 1 ? " (×" + String(multiplicador).replace(".", ",") + " pela rapidez)" : "";
+    pegar("mensagem").textContent = "Acertou! +" + ganhou + " pontos" + bonus;
   } else {
     pegar("mensagem").textContent = "Não foi dessa vez. Era: " + lugar.nome;
   }

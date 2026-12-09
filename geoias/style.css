@@ -1178,6 +1178,49 @@ figcaption {
   font-size: 28px;
 }
 
+/* tempo da rodada */
+#relogio {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+#multi {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background-color: #f2c230;
+  color: #2b2118;
+}
+
+#barra-tempo {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background-color: #efe4cf;
+}
+
+#barra-cheia {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.1s linear;
+}
+
+#barra-cheia.rapido {
+  background-color: #3f5e3a;
+}
+
+#barra-cheia.medio {
+  background-color: #f2c230;
+}
+
+#barra-cheia.lento {
+  background-color: #a8442a;
+}
+
 #aviso-360 {
   margin: 0;
   padding: 10px 14px;
