@@ -165,7 +165,7 @@ function desenharCalendario() {
   var lista = pegar("cal-lista");
   lista.innerHTML = "";
   eventosSoDoMes(calMes, datas).forEach(function (i) {
-    adicionarNaLista(lista, "", "o mês todo", EVENTOS[i].nome, "evento", i);
+    adicionarNaLista(lista, "", "o mês todo", EVENTOS[i].nome, "evento", i, EVENTOS[i].periodo);
   });
   for (var d = 1; d <= totalDias; d++) {
     (datas[(calMes + 1) + "-" + d] || []).forEach(function (item) {
@@ -181,7 +181,7 @@ function desenharCalendario() {
 }
 
 // um card: data em destaque + nome + tipo (e a figurinha do evento, se tiver)
-function adicionarNaLista(lista, dia, mes, nome, tipo, evento) {
+function adicionarNaLista(lista, dia, mes, nome, tipo, evento, periodo) {
   var li = document.createElement("li");
   li.className = "cal-card " + tipo;
 
@@ -203,7 +203,7 @@ function adicionarNaLista(lista, dia, mes, nome, tipo, evento) {
   var titulo = document.createElement("strong");
   titulo.textContent = nome;
   var etiqueta = document.createElement("small");
-  etiqueta.textContent = TIPO_NOME[tipo];
+  etiqueta.textContent = periodo || TIPO_NOME[tipo];
   texto.appendChild(titulo);
   texto.appendChild(etiqueta);
   li.appendChild(texto);
@@ -225,13 +225,29 @@ function adicionarNaLista(lista, dia, mes, nome, tipo, evento) {
 function mostrarProximoEvento() {
   var hoje = new Date();
   hoje.setHours(0, 0, 0, 0);
+  var caixa = pegar("cal-proximo-evento");
+
+  // tem festa acontecendo neste mês (ex.: Folia de Reis em dezembro)? mostra ela
+  var agora = eventosSoDoMes(hoje.getMonth(), datasDoAno(hoje.getFullYear()));
+  if (agora.length) {
+    var ev = EVENTOS[agora[0]];
+    caixa.innerHTML = "";
+    var rotuloAgora = document.createElement("span");
+    rotuloAgora.textContent = "Acontecendo agora";
+    var nomeAgora = document.createElement("strong");
+    nomeAgora.textContent = ev.nome;
+    caixa.appendChild(rotuloAgora);
+    caixa.appendChild(nomeAgora);
+    if (ev.periodo) caixa.appendChild(document.createTextNode(" · " + ev.periodo.charAt(0).toLowerCase() + ev.periodo.slice(1)));
+    return;
+  }
+
   for (var passo = 0; passo < 400; passo++) {
     var dia = maisDias(hoje, passo);
     var itens = datasDoAno(dia.getFullYear())[chave(dia)] || [];
     for (var k = 0; k < itens.length; k++) {
       if (itens[k].tipo === "evento") {
         var quando = passo === 0 ? "é hoje!" : passo === 1 ? "é amanhã!" : "faltam " + passo + " dias";
-        var caixa = pegar("cal-proximo-evento");
         caixa.innerHTML = "";
         var rotulo = document.createElement("span");
         rotulo.textContent = "Próxima festa";

@@ -6,6 +6,7 @@
 //   mes     -> quando normalmente acontece (aparece no selo da foto)
 //   nome    -> nome do evento
 //   meses   -> números dos meses em que acontece, pro calendário ([] = data varia)
+//   periodo -> (opcional) quando acontece, pros eventos sem dia certo
 //   texto   -> uma frase curta sobre o evento
 //   imagem  -> por enquanto são desenhos (img/eventos/). Para usar uma foto de
 //              verdade, coloque a foto em img/eventos/ e troque o caminho.
@@ -20,6 +21,7 @@ var EVENTOS = [
     mes: "Dezembro e janeiro",
     nome: "Folia de Reis",
     meses: [12, 1],
+    periodo: "De dezembro até o Dia de Reis, 6 de janeiro",
     texto: "Nas casas e ruas da Cidade de Goiás, foliões com bandeira, viola e cantoria lembram a visita dos Reis Magos, até o Dia de Reis, em 6 de janeiro.",
     imagem: "img/eventos/folia-reis.svg?v=3",
     credito: ""
@@ -52,6 +54,7 @@ var EVENTOS = [
     mes: "Junho",
     nome: "FICA: Festival de Cinema Ambiental",
     meses: [6],
+    periodo: "Em junho (os dias mudam a cada ano)",
     texto: "Uma semana de filmes sobre meio ambiente, oficinas, debates e shows de graça.",
     imagem: "img/eventos/fica.svg",
     credito: ""
@@ -76,6 +79,7 @@ var EVENTOS = [
     mes: "Outubro",
     nome: "Festa do Rosário",
     meses: [10],
+    periodo: "Em outubro (os dias mudam a cada ano)",
     texto: "Celebração de Nossa Senhora do Rosário, ligada à igreja erguida em 1734 pela irmandade de pessoas negras escravizadas.",
     imagem: "img/eventos/rosario.svg?v=3",
     credito: ""
