@@ -795,3 +795,10 @@ pegar("btn-jogar").addEventListener("click", function (evento) {
   evento.preventDefault();
   pegar("modos-de-jogo").scrollIntoView({ behavior: "smooth", block: "start" });
 });
+
+
+// ---------- Menu fixo ----------
+// quando a página rola, o menu ganha sombra (style.css: header.rolou)
+window.addEventListener("scroll", function () {
+  pegar("topo").classList.toggle("rolou", window.scrollY > 10);
+});
