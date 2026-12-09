@@ -1112,8 +1112,26 @@ header p {
 }
 
 #ranking h2 {
-  margin-bottom: 14px;
+  margin-bottom: 4px;
   color: #a8442a;
+}
+
+/* "Top 5" embaixo do título, como uma etiqueta */
+.ranking-top {
+  display: inline-block;
+  margin: 0 0 18px;
+  padding: 3px 14px;
+  border-radius: 999px;
+  background-color: #f4ebdd;
+  color: #a8442a;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.ranking-top:empty {
+  display: none;
 }
 
 #abas-ranking {
@@ -1647,27 +1665,46 @@ figcaption {
 /* ranking: um ranking para cada modo de jogo */
 #modos-ranking {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4px;
-  margin-bottom: 12px;
-  padding: 4px;
-  border-radius: 14px;
-  background-color: #f4ebdd;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
 }
 
+@media (max-width: 760px) {
+  #modos-ranking {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* cada modo é um cartãozinho com o ícone em cima */
 .modo-ranking {
-  min-height: 44px;
-  padding: 0 10px;
-  border: 0;
-  border-radius: 10px;
-  background-color: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 8px;
+  border: 2px solid #efe4cf;
+  border-radius: 14px;
+  background-color: #fffaf2;
   color: #5c4c3c;
   font: inherit;
+  font-size: 14px;
   font-weight: 800;
+  line-height: 1.2;
   cursor: pointer;
 }
 
+.modo-ranking img {
+  width: 34px;
+  height: 34px;
+}
+
+.modo-ranking:hover {
+  border-color: #c9a77f;
+}
+
 .modo-ranking.ativo {
+  border-color: #a8442a;
   background-color: #a8442a;
   color: #fffaf2;
 }

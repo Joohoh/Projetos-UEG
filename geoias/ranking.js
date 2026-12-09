@@ -101,7 +101,7 @@ function mostrarRanking() {
       var doModo = resultados.filter(function (r) { return r.modo === modoRanking; });
       var todos = montarRanking(doModo);
       var top = tamanhoDoTop(todos.length);
-      pegar("ranking-top").textContent = todos.length > 0 ? "· Top " + top : "";
+      pegar("ranking-top").textContent = todos.length > 0 ? "🏆 Top " + top : "";
       desenharRanking(todos.slice(0, top));
     })
     .catch(function (erro) {
