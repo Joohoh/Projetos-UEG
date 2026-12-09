@@ -1,16 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
-  <rect width="400" height="300" fill="#f4ebdd"/>
-  <circle cx="200" cy="120" r="80" fill="#f2c230" opacity="0.35"/>
-  <!-- bandeira vermelha do Divino -->
-  <rect x="268" y="60" width="6" height="190" fill="#5c4c3c"/>
-  <path d="M274 64 L360 64 L360 150 L317 130 L274 150 Z" fill="#a8442a"/>
-  <!-- pomba branca -->
-  <path d="M150 120 Q200 90 250 120 Q215 118 200 135 Q185 118 150 120 Z" fill="#fffaf2" stroke="#c9a77f" stroke-width="2"/>
-  <ellipse cx="200" cy="132" rx="14" ry="22" fill="#fffaf2" stroke="#c9a77f" stroke-width="2"/>
-  <circle cx="200" cy="108" r="9" fill="#fffaf2" stroke="#c9a77f" stroke-width="2"/>
-  <!-- fitas -->
-  <path d="M80 70 Q90 150 70 240" stroke="#3f5e3a" stroke-width="5" fill="none"/>
-  <path d="M100 70 Q110 150 95 240" stroke="#2f5a8a" stroke-width="5" fill="none"/>
-  <path d="M120 70 Q125 150 120 240" stroke="#f2c230" stroke-width="5" fill="none"/>
-  <rect y="250" width="400" height="50" fill="#c9a77f"/>
+  <defs><linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fbcc4"/><stop offset="1" stop-color="#e8dcc6"/></linearGradient></defs>
+  <rect width="400" height="300" fill="url(#ceu)"/>
+  <circle cx="60" cy="55" r="22" fill="#f2c230"/>
+  <!-- casario ao fundo -->
+  <rect x="0" y="150" width="140" height="85" fill="#fffaf2"/><path d="M-6 150 L146 150 L130 130 L10 130 Z" fill="#a8442a"/>
+  <rect x="20" y="172" width="18" height="24" fill="#2f5a8a"/><rect x="62" y="188" width="22" height="47" fill="#3f5e3a"/><rect x="104" y="172" width="18" height="24" fill="#2f5a8a"/>
+  <rect x="270" y="155" width="130" height="80" fill="#f4e3c2"/><path d="M264 155 L406 155 L392 136 L278 136 Z" fill="#a8442a"/>
+  <rect x="290" y="176" width="18" height="24" fill="#3f5e3a"/><rect x="330" y="190" width="22" height="45" fill="#2f5a8a"/><rect x="370" y="176" width="18" height="24" fill="#3f5e3a"/>
+  <!-- rua -->
+  <rect y="235" width="400" height="65" fill="#c9a77f"/>
+  <g fill="#b8956c"><ellipse cx="40" cy="262" rx="16" ry="5"/><ellipse cx="130" cy="282" rx="18" ry="5"/><ellipse cx="270" cy="268" rx="16" ry="5"/><ellipse cx="350" cy="284" rx="18" ry="5"/></g>
+  <!-- bandeira vermelha do Divino com a pomba -->
+  <rect x="198" y="60" width="5" height="190" fill="#6b4a2b"/>
+  <circle cx="200" cy="58" r="6" fill="#f2c230"/>
+  <path d="M203 66 L283 66 L283 146 L243 130 L203 146 Z" fill="#c0392b"/>
+  <path d="M220 102 Q243 86 266 102 Q250 100 243 112 Q236 100 220 102 Z" fill="#fffaf2"/>
+  <ellipse cx="243" cy="110" rx="6" ry="11" fill="#fffaf2"/><circle cx="243" cy="97" r="4.5" fill="#fffaf2"/>
+  <g stroke-width="3" fill="none"><path d="M283 70 Q296 100 288 140" stroke="#f2c230"/><path d="M283 74 Q302 110 294 150" stroke="#2f5a8a"/><path d="M283 78 Q296 120 300 160" stroke="#3f5e3a"/></g>
+  <!-- festeiros -->
+  <rect x="186" y="206" width="26" height="40" rx="11" fill="#fffaf2" stroke="#c9a77f"/><circle cx="199" cy="194" r="11" fill="#b77b4f"/>
+  <g transform="translate(140 0)"><rect x="-12" y="210" width="24" height="36" rx="10" fill="#c0392b"/><circle cx="0" cy="199" r="10" fill="#e3b07e"/></g>
+  <g transform="translate(260 0)"><rect x="-12" y="210" width="24" height="36" rx="10" fill="#2f5a8a"/><circle cx="0" cy="199" r="10" fill="#8a5a3b"/></g>
 </svg>

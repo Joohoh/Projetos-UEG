@@ -21,7 +21,7 @@ var EVENTOS = [
     nome: "Folia de Reis",
     meses: [12, 1],
     texto: "Nas casas e ruas da Cidade de Goiás, foliões com bandeira, viola e cantoria lembram a visita dos Reis Magos, até o Dia de Reis, em 6 de janeiro.",
-    imagem: "img/eventos/folia-reis.svg?v=2",
+    imagem: "img/eventos/folia-reis.svg?v=3",
     credito: ""
   },
   {
@@ -29,7 +29,7 @@ var EVENTOS = [
     nome: "Carnaval de marchinhas",
     meses: [2, 3],
     texto: "As três escolas de samba e os blocos da cidade tomam o centro histórico. O Carnaval do Largo do Rosário, criado em 2003, mantém viva a tradição das marchinhas.",
-    imagem: "img/eventos/carnaval.svg",
+    imagem: "img/eventos/carnaval.svg?v=3",
     credito: ""
   },
   {
@@ -45,7 +45,7 @@ var EVENTOS = [
     nome: "Festa do Divino Espírito Santo",
     meses: [5, 6],
     texto: "Na Cidade de Goiás, a festa da bandeira vermelha do Divino começa logo depois da Semana Santa e vai até o Pentecostes. Aqui ela acontece sem as cavalhadas.",
-    imagem: "img/eventos/divino.svg",
+    imagem: "img/eventos/divino.svg?v=3",
     credito: ""
   },
   {
@@ -69,7 +69,7 @@ var EVENTOS = [
     nome: "Festa de Sant'Ana",
     meses: [7],
     texto: "Dia da padroeira da cidade, celebrada com missa na Catedral de Sant'Ana. O arraial que deu origem a Vila Boa nasceu com o nome de Arraial de Sant'Anna.",
-    imagem: "img/eventos/santana.svg",
+    imagem: "img/eventos/santana.svg?v=3",
     credito: ""
   },
   {
@@ -77,7 +77,7 @@ var EVENTOS = [
     nome: "Festa do Rosário",
     meses: [10],
     texto: "Celebração de Nossa Senhora do Rosário, ligada à igreja erguida em 1734 pela irmandade de pessoas negras escravizadas.",
-    imagem: "img/eventos/rosario.svg",
+    imagem: "img/eventos/rosario.svg?v=3",
     credito: ""
   },
   {
@@ -85,7 +85,7 @@ var EVENTOS = [
     nome: "Cavalhadas",
     meses: [],
     texto: "Cavaleiros de azul e de vermelho encenam a batalha entre cristãos e mouros. Na Cidade de Goiás, elas aconteceram pela primeira vez em 1820.",
-    imagem: "img/eventos/cavalhadas.svg",
+    imagem: "img/eventos/cavalhadas.svg?v=3",
     credito: ""
   }
 ];

@@ -1,23 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
-  <rect width="400" height="300" fill="#8fbcc4"/>
-  <circle cx="60" cy="60" r="24" fill="#f2c230"/>
-  <rect y="210" width="400" height="90" fill="#c9a77f"/>
-  <!-- cavaleiro azul (cristão) -->
+  <defs><linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb0bd"/><stop offset="1" stop-color="#d8e6e2"/></linearGradient></defs>
+  <rect width="400" height="300" fill="url(#ceu)"/>
+  <circle cx="340" cy="50" r="22" fill="#f2c230"/>
+  <!-- arquibancada com bandeirinhas -->
+  <rect y="140" width="400" height="40" fill="#e6d6bb"/>
+  <g fill="#5c4c3c" opacity="0.55"><circle cx="20" cy="152" r="6"/><circle cx="45" cy="150" r="6"/><circle cx="70" cy="153" r="6"/><circle cx="95" cy="150" r="6"/><circle cx="300" cy="151" r="6"/><circle cx="325" cy="153" r="6"/><circle cx="350" cy="150" r="6"/><circle cx="375" cy="152" r="6"/></g>
+  <path d="M0 132 Q100 150 200 134 Q300 150 400 132" stroke="#5c4c3c" stroke-width="1" fill="none"/>
+  <g><path d="M30 137 L42 140 L34 152 Z" fill="#2f5a8a"/><path d="M80 143 L92 144 L86 156 Z" fill="#c0392b"/><path d="M130 142 L142 140 L138 152 Z" fill="#2f5a8a"/><path d="M250 140 L262 143 L254 154 Z" fill="#c0392b"/><path d="M300 143 L312 143 L306 156 Z" fill="#2f5a8a"/><path d="M350 140 L362 137 L360 150 Z" fill="#c0392b"/></g>
+  <!-- arena -->
+  <rect y="180" width="400" height="120" fill="#d4b07c"/>
+  <g fill="#c49f6c"><ellipse cx="60" cy="270" rx="20" ry="5"/><ellipse cx="200" cy="288" rx="24" ry="5"/><ellipse cx="340" cy="272" rx="20" ry="5"/></g>
+  <!-- cavalo e cavaleiro azul (cristão) -->
   <g>
-    <ellipse cx="120" cy="200" rx="50" ry="22" fill="#fffaf2"/>
-    <rect x="80" y="210" width="8" height="40" fill="#fffaf2"/><rect x="150" y="210" width="8" height="40" fill="#fffaf2"/>
-    <path d="M160 195 L185 165 L195 172 L175 200 Z" fill="#fffaf2"/>
-    <rect x="108" y="145" width="24" height="40" rx="6" fill="#2f5a8a"/>
-    <circle cx="120" cy="135" r="10" fill="#f2c230"/>
-    <path d="M132 160 L230 120" stroke="#5c4c3c" stroke-width="4"/>
+    <path d="M70 250 L74 280 M88 250 L86 280 M126 250 L130 280 M140 248 L146 278" stroke="#f4ebdd" stroke-width="7" stroke-linecap="round"/>
+    <ellipse cx="108" cy="236" rx="42" ry="20" fill="#f4ebdd"/>
+    <path d="M140 226 Q156 200 166 196 L174 206 Q166 214 152 238 Z" fill="#f4ebdd"/>
+    <ellipse cx="172" cy="200" rx="12" ry="7" fill="#f4ebdd" transform="rotate(25 172 200)"/>
+    <path d="M68 228 Q52 236 56 256" stroke="#c9a77f" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <rect x="94" y="190" width="24" height="36" rx="8" fill="#2f5a8a"/>
+    <circle cx="106" cy="180" r="10" fill="#e3b07e"/><path d="M95 178 Q106 162 117 178 Z" fill="#c9ccd2"/>
+    <path d="M118 200 L196 150" stroke="#6b4a2b" stroke-width="4" stroke-linecap="round"/>
+    <path d="M196 150 L180 152 L188 140 Z" fill="#2f5a8a"/>
   </g>
-  <!-- cavaleiro vermelho (mouro) -->
+  <!-- cavalo e cavaleiro vermelho (mouro) -->
   <g>
-    <ellipse cx="290" cy="200" rx="50" ry="22" fill="#5c4c3c"/>
-    <rect x="252" y="210" width="8" height="40" fill="#5c4c3c"/><rect x="322" y="210" width="8" height="40" fill="#5c4c3c"/>
-    <path d="M250 195 L225 165 L215 172 L235 200 Z" fill="#5c4c3c"/>
-    <rect x="278" y="145" width="24" height="40" rx="6" fill="#a8442a"/>
-    <circle cx="290" cy="135" r="10" fill="#f2c230"/>
-    <path d="M278 160 L180 120" stroke="#5c4c3c" stroke-width="4"/>
+    <path d="M330 250 L326 280 M312 250 L314 280 M274 250 L270 280 M260 248 L254 278" stroke="#6b4a2b" stroke-width="7" stroke-linecap="round"/>
+    <ellipse cx="292" cy="236" rx="42" ry="20" fill="#6b4a2b"/>
+    <path d="M260 226 Q244 200 234 196 L226 206 Q234 214 248 238 Z" fill="#6b4a2b"/>
+    <ellipse cx="228" cy="200" rx="12" ry="7" fill="#6b4a2b" transform="rotate(-25 228 200)"/>
+    <path d="M332 228 Q348 236 344 256" stroke="#3a2a1c" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <rect x="282" y="190" width="24" height="36" rx="8" fill="#c0392b"/>
+    <circle cx="294" cy="180" r="10" fill="#8a5a3b"/><path d="M283 178 Q294 162 305 178 Z" fill="#c0392b"/>
+    <path d="M282 200 L204 150" stroke="#6b4a2b" stroke-width="4" stroke-linecap="round"/>
+    <path d="M204 150 L220 152 L212 140 Z" fill="#c0392b"/>
   </g>
 </svg>

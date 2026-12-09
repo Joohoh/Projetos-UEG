@@ -1,14 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
-  <rect width="400" height="300" fill="#2f5a8a"/>
-  <!-- confetes e serpentinas -->
-  <g fill="#f2c230"><circle cx="40" cy="40" r="5"/><circle cx="120" cy="70" r="4"/><circle cx="300" cy="30" r="5"/><circle cx="360" cy="110" r="4"/><circle cx="70" cy="150" r="4"/></g>
-  <g fill="#e8846b"><rect x="180" y="40" width="8" height="8" transform="rotate(20 184 44)"/><rect x="250" y="90" width="8" height="8" transform="rotate(-15 254 94)"/><rect x="30" y="100" width="8" height="8"/><rect x="340" y="60" width="8" height="8" transform="rotate(30 344 64)"/></g>
-  <path d="M0 60 Q40 30 80 60 T160 60" stroke="#fffaf2" stroke-width="3" fill="none"/>
-  <path d="M240 130 Q280 100 320 130 T400 130" stroke="#f2c230" stroke-width="3" fill="none"/>
-  <!-- máscara -->
-  <path d="M120 160 Q200 120 280 160 Q285 200 250 205 Q220 208 200 188 Q180 208 150 205 Q115 200 120 160 Z" fill="#a8442a"/>
-  <ellipse cx="165" cy="172" rx="18" ry="11" fill="#2f5a8a"/><ellipse cx="235" cy="172" rx="18" ry="11" fill="#2f5a8a"/>
-  <path d="M120 160 Q100 130 110 110" stroke="#f2c230" stroke-width="5" fill="none"/><circle cx="110" cy="108" r="7" fill="#f2c230"/>
+  <defs><linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1d4a"/><stop offset="1" stop-color="#7a2a5f"/></linearGradient></defs>
+  <rect width="400" height="300" fill="url(#ceu)"/>
+  <!-- Igreja do Rosário ao fundo (Largo do Rosário) -->
+  <g fill="#3b2550">
+    <rect x="150" y="90" width="100" height="140"/><rect x="132" y="60" width="28" height="170"/><rect x="240" y="60" width="28" height="170"/>
+    <path d="M132 60 L146 18 L160 60 Z"/><path d="M240 60 L254 18 L268 60 Z"/><path d="M150 90 L200 56 L250 90 Z"/>
+  </g>
+  <circle cx="200" cy="110" r="10" fill="#ffcf6a" opacity="0.7"/>
+  <path d="M188 230 L188 180 Q200 164 212 180 L212 230 Z" fill="#ffcf6a" opacity="0.5"/>
+  <!-- bandeirinhas -->
+  <path d="M0 40 Q100 80 200 50 Q300 80 400 40" stroke="#f4ebdd" stroke-width="1.2" fill="none"/>
+  <g><path d="M24 50 L40 56 L28 70 Z" fill="#f2c230"/><path d="M64 62 L80 65 L70 80 Z" fill="#e8846b"/><path d="M104 66 L120 64 L113 80 Z" fill="#8fbcc4"/><path d="M146 60 L162 55 L158 72 Z" fill="#93ad74"/>
+  <path d="M236 56 L252 61 L240 74 Z" fill="#f2c230"/><path d="M276 66 L292 67 L283 82 Z" fill="#e8846b"/><path d="M316 64 L332 59 L328 76 Z" fill="#8fbcc4"/><path d="M356 52 L372 47 L369 64 Z" fill="#93ad74"/></g>
+  <!-- confete -->
+  <g><rect x="60" y="110" width="5" height="5" fill="#f2c230" transform="rotate(20 62 112)"/><rect x="320" y="120" width="5" height="5" fill="#8fbcc4" transform="rotate(-25 322 122)"/><circle cx="100" cy="150" r="3" fill="#e8846b"/><circle cx="300" cy="160" r="3" fill="#f2c230"/><rect x="360" y="190" width="5" height="5" fill="#93ad74"/><circle cx="40" cy="190" r="3" fill="#8fbcc4"/></g>
+  <path d="M70 130 Q90 120 100 135 Q110 150 130 140" stroke="#f2c230" stroke-width="2.5" fill="none"/>
+  <path d="M290 140 Q305 128 318 142 Q330 156 348 146" stroke="#8fbcc4" stroke-width="2.5" fill="none"/>
   <!-- chão -->
-  <rect y="250" width="400" height="50" fill="#a8442a"/><rect y="250" width="400" height="6" fill="#8a3420"/>
+  <rect y="230" width="400" height="70" fill="#4a3346"/>
+  <g fill="#5b4157"><ellipse cx="40" cy="260" rx="16" ry="5"/><ellipse cx="130" cy="282" rx="18" ry="5"/><ellipse cx="260" cy="270" rx="16" ry="5"/><ellipse cx="350" cy="285" rx="18" ry="5"/></g>
+  <!-- foliões -->
+  <g transform="translate(70 0)"><rect x="-13" y="208" width="26" height="40" rx="11" fill="#f2c230"/><circle cx="0" cy="196" r="11" fill="#e3b07e"/><path d="M-9 193 Q0 186 9 193 Q9 199 0 198 Q-9 199 -9 193Z" fill="#a8442a"/><path d="M13 214 L30 196" stroke="#e3b07e" stroke-width="5" stroke-linecap="round"/></g>
+  <g transform="translate(330 0)"><rect x="-13" y="208" width="26" height="40" rx="11" fill="#2f5a8a"/><circle cx="0" cy="196" r="11" fill="#8a5a3b"/><path d="M-9 193 Q0 186 9 193 Q9 199 0 198 Q-9 199 -9 193Z" fill="#f2c230"/><path d="M-13 214 L-30 196" stroke="#8a5a3b" stroke-width="5" stroke-linecap="round"/></g>
+  <!-- surdo da escola de samba -->
+  <g transform="translate(200 0)"><rect x="-13" y="206" width="26" height="42" rx="11" fill="#3f5e3a"/><circle cx="0" cy="194" r="11" fill="#b77b4f"/><ellipse cx="0" cy="236" rx="20" ry="8" fill="#fffaf2"/><rect x="-20" y="236" width="40" height="18" fill="#a8442a"/><ellipse cx="0" cy="254" rx="20" ry="8" fill="#8a3420"/></g>
 </svg>
