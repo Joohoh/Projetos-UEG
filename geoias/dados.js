@@ -209,21 +209,6 @@ var lugares = [
     lng: null,
     detalhes: [],
     info: "Uma das cachoeiras mais famosas da Cidade de Goiás. Fica na zona rural, a uns 6 km do centro por estrada de terra, e depois é só uma trilha leve de uns 450 metros. Não é das maiores, mas é um refúgio tranquilo no meio do cerrado."
-  },
-  // ---- Serra Dourada (dez/2026). Os bustos ficam no quebra-cabeça, não aqui:
-  //      o Passeio é só de lugares (construções, praças, rios e natureza) ----
-  {
-    nome: "Serra Dourada",
-    tipo: "natureza",
-    apelidos: ["Parque Estadual da Serra Dourada", "Serra"],
-    foto: fotoLivre("Paredões da Serra Dourada.JPG"),
-    credito: "Foto: Carla de Deus, CC BY-SA 3.0, via Wikimedia Commons",
-    foto360: "",
-    rodada360: false,
-    lat: null, // fica fora da cidade (parque estadual)
-    lng: null,
-    detalhes: [],
-    info: "A serra cerca a Cidade de Goiás como uma muralha natural e fica dourada com o pôr do sol. Desde 2003 é protegida pelo Parque Estadual da Serra Dourada, de uns 30 mil hectares, entre Cidade de Goiás, Mossâmedes e Buriti de Goiás."
   }
 ];
 
