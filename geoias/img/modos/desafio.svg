@@ -1,14 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Desafio Vilaboense: campo onde se digita o nome, com medalha de desafio -->
+  <!-- Desafio Vilaboense: placa de rua de azulejo com o nome escondido (como na forca) -->
   <circle cx="32" cy="32" r="32" fill="#3f5e3a"/>
-  <path d="M24 10 L20 22 M40 10 L44 22" stroke="#a8442a" stroke-width="4" stroke-linecap="round"/>
-  <circle cx="32" cy="24" r="10" fill="#f2c230"/>
-  <circle cx="32" cy="24" r="6.5" fill="#e8a317"/>
-  <path d="M32 19.5 L33.4 22.5 L36.6 22.8 L34.2 24.9 L34.9 28 L32 26.4 L29.1 28 L29.8 24.9 L27.4 22.8 L30.6 22.5 Z" fill="#fff4c2"/>
-  <rect x="10" y="38" width="44" height="14" rx="4" fill="#fffaf2"/>
-  <rect x="15" y="43" width="5" height="4" rx="1" fill="#2b2118"/>
-  <rect x="22" y="43" width="5" height="4" rx="1" fill="#2b2118"/>
-  <rect x="29" y="43" width="5" height="4" rx="1" fill="#2b2118"/>
-  <rect x="36" y="43" width="5" height="4" rx="1" fill="#2b2118"/>
-  <rect x="44" y="41" width="2.5" height="8" fill="#a8442a"/>
+  <rect x="9" y="19" width="46" height="26" rx="3" fill="#fffaf2" stroke="#2f5a8a" stroke-width="3"/>
+  <rect x="13" y="23" width="38" height="18" rx="1.5" fill="none" stroke="#2f5a8a" stroke-width="1.2"/>
+  <!-- uma letra aberta e o resto em tracinhos -->
+  <path d="M17 33 L19 26 L21 33 M18 30.5 L20 30.5" stroke="#2f5a8a" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#2f5a8a">
+    <rect x="24" y="35" width="5" height="2" rx="1"/>
+    <rect x="31" y="35" width="5" height="2" rx="1"/>
+    <rect x="38" y="35" width="5" height="2" rx="1"/>
+    <rect x="45" y="35" width="3" height="2" rx="1"/>
+  </g>
+  <circle cx="13" cy="13" r="2" fill="#f2c230"/>
+  <circle cx="51" cy="51" r="2" fill="#f2c230"/>
 </svg>

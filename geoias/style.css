@@ -2321,3 +2321,41 @@ button:disabled {
   max-width: 720px;
   margin: 0 auto;
 }
+
+/* Início: os modos de jogo dentro da faixa verde, em cima da serra */
+#faixa-inicio .modos {
+  position: relative;
+  z-index: 1;
+  margin-top: 22px;
+}
+
+#faixa-inicio .modo {
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  min-height: 0;
+  border-color: transparent;
+  background-color: #fffaf2;
+}
+
+#faixa-inicio .modo:hover {
+  border-color: #f2c230;
+}
+
+#faixa-inicio .modo .texto-modo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#faixa-inicio .icone-modo {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 700px) {
+  #faixa-inicio .modos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

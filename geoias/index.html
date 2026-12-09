@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
-  <link rel="stylesheet" href="style.css?v=31">
+  <link rel="stylesheet" href="style.css?v=32">
 </head>
 <body>
 
@@ -190,36 +190,29 @@
     <div id="faixa-inicio" class="faixa-cidade">
       <div class="faixa-texto">
         <h2 id="saudacao">Que lugar é esse?</h2>
-        <p>Veja a foto e descubra qual ponto turístico da Cidade de Goiás aparece nela.</p>
-        <ul class="destaques">
-          <li><strong>10</strong> rodadas</li>
-          <li><strong>2</strong> rodadas em 360°</li>
-          <li><strong>2x</strong> pontos no 360°</li>
-          <li><strong>até 2x</strong> respondendo rápido</li>
-        </ul>
-        <a href="#modos-de-jogo" id="btn-jogar" class="botao botao-amarelo">Começar a jogar</a>
+        <p>Veja a foto e descubra qual ponto turístico da Cidade de Goiás aparece nela. Escolha como quer jogar:</p>
       </div>
 
-    </div>
-    <div class="conteudo">
-      <p id="aviso-dados"></p>
-      <h3 id="modos-de-jogo">Modo de jogo</h3>
+      <!-- os modos de jogo ficam dentro da faixa: escolher o modo já é começar -->
       <div class="modos">
         <button id="btn-opcoes" class="modo">
           <img src="img/modos/passeio.svg" alt="" class="icone-modo">
           <span class="texto-modo">
             <strong>Passeio Turístico</strong>
-            <span>Quatro alternativas por rodada. Bom pra começar.</span>
+            <span>4 alternativas · 20 s por foto</span>
           </span>
         </button>
         <button id="btn-digitar" class="modo">
-          <img src="img/modos/desafio.svg" alt="" class="icone-modo">
+          <img src="img/modos/desafio.svg?v=2" alt="" class="icone-modo">
           <span class="texto-modo">
             <strong>Desafio Vilaboense</strong>
-            <span>Sem alternativas: você escreve o nome do lugar, como quem é da terra.</span>
+            <span>Escreva o nome · 40 s por foto</span>
           </span>
         </button>
       </div>
+    </div>
+    <div class="conteudo">
+      <p id="aviso-dados"></p>
 
       <!-- CURIOSIDADES (textos em curiosidades.js) -->
       <div class="caixa-curiosidade">
@@ -439,22 +432,22 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-  <!-- o "?v=31" é a versão: quando mudar algum .js ou o style.css, aumente o
+  <!-- o "?v=32" é a versão: quando mudar algum .js ou o style.css, aumente o
        número (17, 18...) para o navegador baixar os arquivos novos sozinho -->
-  <script src="config.js?v=31"></script>
-  <script src="avatares.js?v=31"></script>
-  <script src="filtro.js?v=31"></script>
-  <script src="dados.js?v=31"></script>
-  <script src="servidor.js?v=31"></script>
-  <script src="script.js?v=31"></script>
-  <script src="mapa-geoias.js?v=31"></script>
-  <script src="eventos.js?v=31"></script>
-  <script src="carrossel.js?v=31"></script>
-  <script src="curiosidades.js?v=31"></script>
-  <script src="cidade.js?v=31"></script>
-  <script src="selos.js?v=31"></script>
-  <script src="ranking.js?v=31"></script>
-  <script src="perfil.js?v=31"></script>
-  <script src="conta.js?v=31"></script>
+  <script src="config.js?v=32"></script>
+  <script src="avatares.js?v=32"></script>
+  <script src="filtro.js?v=32"></script>
+  <script src="dados.js?v=32"></script>
+  <script src="servidor.js?v=32"></script>
+  <script src="script.js?v=32"></script>
+  <script src="mapa-geoias.js?v=32"></script>
+  <script src="eventos.js?v=32"></script>
+  <script src="carrossel.js?v=32"></script>
+  <script src="curiosidades.js?v=32"></script>
+  <script src="cidade.js?v=32"></script>
+  <script src="selos.js?v=32"></script>
+  <script src="ranking.js?v=32"></script>
+  <script src="perfil.js?v=32"></script>
+  <script src="conta.js?v=32"></script>
 </body>
 </html>

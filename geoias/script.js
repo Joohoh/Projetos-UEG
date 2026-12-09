@@ -799,12 +799,6 @@ if (problema !== "") {
   pegar("btn-digitar").disabled = true;
 }
 
-// "Começar a jogar" desce até a escolha do modo de jogo
-pegar("btn-jogar").addEventListener("click", function (evento) {
-  evento.preventDefault();
-  pegar("modos-de-jogo").scrollIntoView({ behavior: "smooth", block: "start" });
-});
-
 
 // ---------- Menu fixo ----------
 // quando a página rola, o menu ganha sombra (style.css: header.rolou)
