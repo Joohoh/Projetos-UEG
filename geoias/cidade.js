@@ -135,16 +135,6 @@ function desenharLista() {
     });
     texto.appendChild(botao);
 
-    // no modo de teste dá pra simular que está no lugar (pra testar sem viajar)
-    // só em lugar ainda não visitado; depois de visitado fica só "Trocar foto"
-    if (MODO_LOCAL && !visita) {
-      var simular = document.createElement("button");
-      simular.className = "link";
-      simular.textContent = "Simular que estou aqui (teste)";
-      simular.addEventListener("click", function () { comecarCheckin(lugar, true); });
-      texto.appendChild(simular);
-    }
-
     item.appendChild(img);
     item.appendChild(texto);
     lista.appendChild(item);
