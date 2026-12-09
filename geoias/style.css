@@ -2365,73 +2365,322 @@ button:disabled {
   display: none;
 }
 
-/* calendário da Agenda de Eventos */
+/* calendário da Agenda de Eventos: um mês por vez, delicado */
 .calendario {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 10px;
-  margin-bottom: 8px;
-}
-
-.calendario .mes {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-height: 74px;
-  padding: 10px;
+  position: relative;
+  max-width: 520px;
+  margin: 0 auto 14px;
+  padding: 22px 22px 16px;
   border: 2px solid #efe4cf;
-  border-radius: 12px;
+  border-radius: 18px;
   background-color: #fffaf2;
 }
 
-.calendario .mes strong {
-  color: #5c4c3c;
-  font-size: 14px;
+.cal-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
 }
 
-.calendario .mes.tem-evento {
-  border-color: #c9a77f;
-}
-
-/* mês em que estamos */
-.calendario .mes.atual {
-  border-color: #3f5e3a;
-  background-color: #eef3e8;
-}
-
-.calendario .mes.atual strong {
+.cal-topo h3 {
+  margin: 0;
   color: #3f5e3a;
+  font-size: 20px;
 }
 
-.evento-mes {
-  padding: 3px 6px;
-  border: none;
-  border-radius: 6px;
-  background-color: #a8442a;
-  color: #fffaf2;
-  font: inherit;
+.cal-seta {
+  width: 34px;
+  height: 34px;
+  border: 2px solid #efe4cf;
+  border-radius: 50%;
+  background-color: #fffaf2;
+  color: #3f5e3a;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.cal-seta:hover {
+  border-color: #3f5e3a;
+}
+
+.cal-dias {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  text-align: center;
+}
+
+.cal-semana {
+  padding-bottom: 6px;
+  color: #a08a70;
   font-size: 12px;
-  font-weight: 700;
-  line-height: 1.25;
-  text-align: left;
+  font-weight: 800;
 }
 
-.evento-mes:hover {
+.cal-dia {
+  position: relative;
+  height: 44px;
+  border: none;
+  border-radius: 10px;
+  background-color: transparent;
+  color: #2b2118;
+  font: inherit;
+  font-size: 15px;
+}
+
+.cal-dia:disabled {
+  cursor: default !important;
+}
+
+.cal-dia.hoje {
+  box-shadow: inset 0 0 0 2px #3f5e3a;
+  font-weight: 800;
+}
+
+.cal-dia.feriado {
+  background-color: #f6e1d6;
+  color: #a8442a;
+  font-weight: 800;
+}
+
+.cal-dia.facultativo {
+  background-color: #f8eccb;
+  color: #8a6a1c;
+}
+
+/* a "bolinha" (botton) embaixo do número, nos dias de evento */
+.cal-dia .bolinha {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border-radius: 50%;
   background-color: #3f5e3a;
 }
 
-.calendario-nota {
-  margin: 0 0 24px;
+.cal-dia:not(:disabled):hover {
+  outline: 2px solid #c9a77f;
+}
+
+/* legenda pequenininha no cantinho */
+.cal-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px 14px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  color: #8a7660;
+  font-size: 11px;
+}
+
+.cal-legenda li,
+.cal-lista li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.marca {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.marca.feriado {
+  background-color: #f6e1d6;
+  box-shadow: inset 0 0 0 1.5px #a8442a;
+}
+
+.marca.facultativo {
+  background-color: #f8eccb;
+  box-shadow: inset 0 0 0 1.5px #c9a030;
+}
+
+.marca.evento {
+  border-radius: 50%;
+  background-color: #3f5e3a;
+}
+
+/* lista do mês */
+.cal-lista {
+  max-width: 520px;
+  margin: 0 auto 30px;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+.cal-lista li {
+  gap: 10px;
+  padding: 8px 4px;
+  border-bottom: 1px solid #efe4cf;
+}
+
+.cal-lista strong {
+  min-width: 110px;
+  color: #5c4c3c;
+}
+
+.cal-lista li.clicavel:hover span:last-child {
+  color: #3f5e3a;
+  text-decoration: underline;
+}
+
+.cal-vazio {
+  color: #8a7660;
+  font-style: italic;
+}
+
+/* referências, bem discretas */
+.fontes {
+  max-width: 720px;
+  margin: 24px auto 0;
+  color: #8a7660;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+
+/* home com 3 modos: lado a lado no computador */
+#faixa-inicio .modos {
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+/* =========================================
+   QUEBRA-CABEÇA DE QUADROS
+   ========================================= */
+.qc-escolha {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.qc-cartao {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 10px 14px;
+  border: 2px solid #efe4cf;
+  border-radius: 16px;
+  background-color: #fffaf2;
+  font: inherit;
+  text-align: left;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.qc-cartao:hover {
+  border-color: #a8442a;
+  transform: translateY(-3px);
+}
+
+.qc-cartao img {
+  width: 100%;
+  margin-bottom: 6px;
+  border-radius: 10px;
+  aspect-ratio: 1;
+}
+
+.qc-cartao strong {
+  color: #a8442a;
+}
+
+.qc-cartao span {
   color: #5c4c3c;
   font-size: 14px;
 }
 
-.calendario-nota:empty {
-  display: none;
+.qc-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
 }
 
-@media (max-width: 700px) {
-  .calendario {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+.qc-barra h3 {
+  margin: 0;
+  color: #3f5e3a;
+}
+
+#qc-placar {
+  margin: 4px 0 0;
+  color: #5c4c3c;
+  font-size: 14px;
+}
+
+.qc-botoes {
+  display: flex;
+  gap: 8px;
+}
+
+.qc-area {
+  position: relative;
+  width: min(600px, 100%);
+  margin: 0 auto;
+}
+
+.qc-tabuleiro {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  overflow: hidden;
+  border: 6px solid #5c4c3c;
+  border-radius: 8px;
+  background-color: #5c4c3c;
+  aspect-ratio: 1;
+}
+
+.qc-peca {
+  border: none;
+  padding: 0;
+  background-repeat: no-repeat;
+  background-size: 1000% 1000%;
+  box-shadow: inset 0 0 0 0.5px rgba(43, 33, 24, 0.35);
+}
+
+/* peça no lugar certo: sem a linha, se juntando ao quadro */
+.qc-peca.certa {
+  box-shadow: none;
+  cursor: default !important;
+}
+
+.qc-peca.selecionada {
+  position: relative;
+  z-index: 1;
+  box-shadow: inset 0 0 0 3px #f2c230, 0 0 0 2px #2b2118;
+}
+
+.qc-espiar {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 6px solid #5c4c3c;
+  border-radius: 8px;
+  box-sizing: border-box;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.qc-fim {
+  max-width: 600px;
+  margin: 20px auto 0;
+  padding: 18px 20px;
+  border: 2px solid #f2c230;
+  border-radius: 16px;
+  background-color: #fff6dc;
+}
+
+.qc-fim h3 {
+  margin: 0 0 6px;
+  color: #3f5e3a;
+}
+
+.qc-fim p {
+  line-height: 1.5;
 }

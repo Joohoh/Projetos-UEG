@@ -36,7 +36,7 @@ var visor360 = null;
 
 var TELAS = ["tela-carregando", "tela-login", "tela-cadastro", "tela-verificar",
              "tela-inicio", "tela-jogo", "tela-fim", "tela-perfil", "tela-cidade",
-             "tela-extra"];
+             "tela-extra", "tela-quebra"];
 var TELAS_CONTA = ["tela-carregando", "tela-login", "tela-cadastro", "tela-verificar"];
 
 function pegar(id) {

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Quebra-cabeça de quadros: quatro pecinhas encaixadas -->
+  <circle cx="32" cy="32" r="32" fill="#f4d9b8"/>
+  <path d="M14 14 H30 V20 a4 4 0 1 0 0 6 V30 H24 a4 4 0 1 1 -6 0 H14 Z" fill="#a8442a"/>
+  <path d="M34 14 H50 V30 H44 a4 4 0 1 0 -6 0 H34 V26 a4 4 0 1 1 0 -6 Z" fill="#f2c230"/>
+  <path d="M14 34 H18 a4 4 0 1 0 6 0 H30 V38 a4 4 0 1 1 0 6 V50 H14 Z" fill="#3f5e3a"/>
+  <path d="M34 34 H38 a4 4 0 1 1 6 0 H50 V50 H34 V44 a4 4 0 1 0 0 -6 Z" fill="#2f5a8a"/>
+</svg>

@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
-  <link rel="stylesheet" href="style.css?v=37">
+  <link rel="stylesheet" href="style.css?v=39">
 </head>
 <body>
 
@@ -209,6 +209,13 @@
             <span>Escreva o nome · 40 s por foto</span>
           </span>
         </button>
+        <button id="btn-quebra" class="modo">
+          <img src="img/modos/quebra.svg" alt="" class="icone-modo">
+          <span class="texto-modo">
+            <strong>Quebra-cabeça</strong>
+            <span>Quadros da cidade · 100 peças</span>
+          </span>
+        </button>
       </div>
     </div>
     <div class="conteudo">
@@ -301,6 +308,41 @@
     <p id="ranking-status"></p>
   </section>
 
+  <!-- TELA QUEBRA-CABEÇA DE QUADROS (quebra-cabeca.js) -->
+  <section id="tela-quebra" class="cartao-grande escondido">
+    <div class="faixa-cidade sem-desenho">
+      <h2>Quebra-cabeça de quadros</h2>
+      <p>Monte quadros da Cidade de Goiás com 100 peças. Toque numa peça e depois em outra para trocar as duas de lugar.</p>
+    </div>
+    <div class="conteudo">
+      <div id="qc-escolha" class="qc-escolha"></div>
+
+      <div id="qc-jogo" class="escondido">
+        <div class="qc-barra">
+          <div>
+            <h3 id="qc-titulo"></h3>
+            <p id="qc-placar"></p>
+          </div>
+          <div class="qc-botoes">
+            <button id="qc-btn-espiar" class="botao-leve">Espiar o quadro</button>
+            <button id="qc-btn-trocar" class="botao-leve">Trocar de quadro</button>
+          </div>
+        </div>
+        <div class="qc-area">
+          <div id="qc-tabuleiro" class="qc-tabuleiro"></div>
+          <img id="qc-espiar" class="qc-espiar escondido" alt="O quadro montado">
+        </div>
+        <div id="qc-fim" class="qc-fim escondido">
+          <h3 id="qc-fim-titulo"></h3>
+          <p id="qc-fim-texto"></p>
+          <button id="qc-btn-outro" class="botao">Montar outro quadro</button>
+        </div>
+      </div>
+
+      <p class="fontes">Quadros originais do Geoiás, inspirados em técnicas ligadas à Cidade de Goiás. Não são reproduções de obras de nenhum artista.</p>
+    </div>
+  </section>
+
   <!-- TELA AGENDA DE EVENTOS: carrossel dos eventos do ano -->
   <section id="tela-extra" class="cartao-grande escondido">
     <div id="faixa-extra" class="faixa-cidade sem-desenho">
@@ -308,10 +350,21 @@
       <p>As festas e os eventos que acontecem todo ano na Cidade de Goiás, na ordem do calendário.</p>
     </div>
     <div class="conteudo">
-      <!-- CALENDÁRIO do ano atual (montado pelo carrossel.js) -->
-      <h3 id="calendario-titulo">Calendário</h3>
-      <div id="calendario" class="calendario"></div>
-      <p id="calendario-nota" class="calendario-nota"></p>
+      <!-- CALENDÁRIO mês a mês, com feriados e eventos (montado pelo calendario.js) -->
+      <div class="calendario">
+        <div class="cal-topo">
+          <button id="cal-anterior" class="cal-seta" aria-label="Mês anterior">‹</button>
+          <h3 id="cal-titulo"></h3>
+          <button id="cal-proximo" class="cal-seta" aria-label="Próximo mês">›</button>
+        </div>
+        <div id="cal-dias" class="cal-dias"></div>
+        <ul class="cal-legenda">
+          <li><span class="marca feriado"></span>Feriado</li>
+          <li><span class="marca facultativo"></span>Ponto facultativo</li>
+          <li><span class="marca evento"></span>Evento na cidade</li>
+        </ul>
+      </div>
+      <ul id="cal-lista" class="cal-lista"></ul>
 
       <!-- CARROSSEL: eventos do ano (montado pelo carrossel.js a partir do eventos.js) -->
       <div class="coluna-carrossel">
@@ -322,6 +375,8 @@
         <div id="carrossel-pontos" class="carrossel-pontos"></div>
       </div>
       </div>
+
+      <p class="fontes"><strong>Fontes:</strong> feriados nacionais pela Lei 662/1949 e Lei 14.759/2023 (Consciência Negra); feriado da fundação da Cidade de Goiás pela Lei estadual 20.756/2020, com a data de 2026 definida pelo Decreto estadual 10.935/2026; eventos segundo o Governo de Goiás (goias.gov.br), o Atlas de Festas Populares de Goiás (UFG), Jornal Opção e O Hoje. Datas da Semana Santa, Carnaval, Corpus Christi e Pentecostes calculadas a partir da Páscoa.</p>
     </div>
   </section>
 
@@ -437,22 +492,24 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-  <!-- o "?v=37" é a versão: quando mudar algum .js ou o style.css, aumente o
+  <!-- o "?v=39" é a versão: quando mudar algum .js ou o style.css, aumente o
        número (17, 18...) para o navegador baixar os arquivos novos sozinho -->
-  <script src="config.js?v=37"></script>
-  <script src="avatares.js?v=37"></script>
-  <script src="filtro.js?v=37"></script>
-  <script src="dados.js?v=37"></script>
-  <script src="servidor.js?v=37"></script>
-  <script src="script.js?v=37"></script>
-  <script src="mapa-geoias.js?v=37"></script>
-  <script src="eventos.js?v=37"></script>
-  <script src="carrossel.js?v=37"></script>
-  <script src="curiosidades.js?v=37"></script>
-  <script src="cidade.js?v=37"></script>
-  <script src="selos.js?v=37"></script>
-  <script src="ranking.js?v=37"></script>
-  <script src="perfil.js?v=37"></script>
-  <script src="conta.js?v=37"></script>
+  <script src="config.js?v=39"></script>
+  <script src="avatares.js?v=39"></script>
+  <script src="filtro.js?v=39"></script>
+  <script src="dados.js?v=39"></script>
+  <script src="servidor.js?v=39"></script>
+  <script src="script.js?v=39"></script>
+  <script src="mapa-geoias.js?v=39"></script>
+  <script src="eventos.js?v=39"></script>
+  <script src="carrossel.js?v=39"></script>
+  <script src="calendario.js?v=39"></script>
+  <script src="quebra-cabeca.js?v=39"></script>
+  <script src="curiosidades.js?v=39"></script>
+  <script src="cidade.js?v=39"></script>
+  <script src="selos.js?v=39"></script>
+  <script src="ranking.js?v=39"></script>
+  <script src="perfil.js?v=39"></script>
+  <script src="conta.js?v=39"></script>
 </body>
 </html>
