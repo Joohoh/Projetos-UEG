@@ -2266,12 +2266,11 @@ figcaption {
 }
 
 /* =========================================
-   CURSOR DO GEOIÁS
-   setinha marrom no normal; brotinho em cima do que dá pra clicar
-   (se o navegador não aceitar a imagem, usa o cursor comum)
+   CURSOR DO GEOIÁS: setinha terracota
+   (em cima do que dá pra clicar fica a mãozinha comum)
    ========================================= */
 body {
-  cursor: url("img/cursor/seta.svg?v=2") 3 2, auto;
+  cursor: url("img/cursor/seta.svg?v=3") 3 2, auto;
 }
 
 a,
@@ -2281,7 +2280,7 @@ select,
 summary,
 .leaflet-marker-icon,
 .leaflet-interactive {
-  cursor: url("img/cursor/broto.svg?v=2") 16 30, pointer !important;
+  cursor: pointer !important;
 }
 
 input[type="text"],
@@ -2292,5 +2291,5 @@ textarea {
 }
 
 button:disabled {
-  cursor: url("img/cursor/seta.svg?v=2") 3 2, not-allowed !important;
+  cursor: not-allowed !important;
 }
