@@ -2548,9 +2548,15 @@ button:disabled {
 }
 
 
-/* home com 3 modos: lado a lado no computador */
+/* home com 4 modos: grade 2 x 2 no computador (no celular, 1 por linha) */
 #faixa-inicio .modos {
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 700px) {
+  #faixa-inicio .modos {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* =========================================
@@ -2746,4 +2752,35 @@ button:disabled {
   #tela-jogo.modo-pergunta #caixa-pergunta {
     padding: 28px 22px 70px;
   }
+}
+
+/* =========================================
+   CORRIDA DO FOGARÉU
+   ========================================= */
+.cf-tela {
+  display: block;
+  width: 100%;
+  aspect-ratio: 8 / 3;
+  border-radius: 16px;
+  background-color: #140f1f;
+  touch-action: none; /* tocar não rola a página */
+  user-select: none;
+}
+
+.cf-sobre {
+  margin-top: 22px;
+  padding: 16px 20px;
+  border-left: 0;
+  border-radius: 14px;
+  background-color: #f4ebdd;
+}
+
+.cf-sobre h3 {
+  margin: 0 0 6px;
+  color: #7a2a7f;
+}
+
+.cf-sobre p {
+  margin: 0;
+  line-height: 1.55;
 }

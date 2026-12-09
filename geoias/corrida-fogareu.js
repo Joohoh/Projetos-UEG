@@ -1,0 +1,381 @@
+// ============================================
+// CORRIDA DO FOGARÉU
+//
+// Um farricoco fofinho, com a tochinha acesa, corre pelas ruas de pedra
+// da Cidade de Goiás à noite. Pule os obstáculos (toque, clique, espaço
+// ou seta pra cima) e pegue as chaminhas para a tocha não apagar.
+// Segurar o pulo faz ele pular mais alto.
+// ============================================
+
+var CF = {
+  L: 800, A: 300, CHAO: 250,       // tamanho do "mundo" e altura do chão
+  estado: "parado",                // parado | correndo | fim
+  y: 0, vy: 0, noChao: true, segurando: false,
+  velocidade: 6, distancia: 0, chama: 1, quadro: 0,
+  obstaculos: [], chaminhas: [], estrelas: [],
+  casas: [], proxObstaculo: 60, proxChaminha: 120,
+  recorde: 0, animacao: null, ultimoTempo: 0
+};
+
+// recorde salvo no navegador (se o navegador deixar)
+try { CF.recorde = Number(localStorage.getItem("geoias-recorde-fogareu")) || 0; } catch (e) {}
+
+var CF_CORES_MANTO = ["#7a2a7f", "#a8442a", "#2f5a8a", "#3f5e3a"];
+CF.corManto = CF_CORES_MANTO[Math.floor(Math.random() * CF_CORES_MANTO.length)];
+
+function cfCanvas() { return pegar("cf-tela"); }
+
+// ---------- cenário ----------
+function cfMontarCenario() {
+  CF.estrelas = [];
+  for (var i = 0; i < 40; i++) {
+    CF.estrelas.push({ x: Math.random() * CF.L, y: Math.random() * 120, r: Math.random() * 1.4 + 0.4 });
+  }
+  CF.casas = [];
+  var x = 0;
+  while (x < CF.L * 2) {
+    var w = 70 + Math.random() * 60;
+    CF.casas.push({ x: x, w: w, h: 55 + Math.random() * 35, igreja: Math.random() < 0.12 });
+    x += w + 4;
+  }
+}
+
+function cfDesenharCenario(ctx) {
+  // céu
+  var ceu = ctx.createLinearGradient(0, 0, 0, CF.CHAO);
+  ceu.addColorStop(0, "#140f1f");
+  ceu.addColorStop(1, "#3a2230");
+  ctx.fillStyle = ceu;
+  ctx.fillRect(0, 0, CF.L, CF.A);
+  ctx.fillStyle = "rgba(255,250,242,0.8)";
+  CF.estrelas.forEach(function (e) {
+    ctx.beginPath(); ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2); ctx.fill();
+  });
+  ctx.fillStyle = "rgba(244,235,221,0.9)";
+  ctx.beginPath(); ctx.arc(680, 55, 22, 0, Math.PI * 2); ctx.fill();
+
+  // serra ao fundo (anda devagar)
+  var s = (CF.distancia * 0.1) % CF.L;
+  ctx.fillStyle = "#241a2c";
+  for (var k = -1; k < 2; k++) {
+    var ox = k * CF.L - s;
+    ctx.beginPath();
+    ctx.moveTo(ox, 175);
+    ctx.lineTo(ox + 90, 140); ctx.lineTo(ox + 170, 160); ctx.lineTo(ox + 260, 120);
+    ctx.lineTo(ox + 360, 158); ctx.lineTo(ox + 450, 130); ctx.lineTo(ox + 560, 165);
+    ctx.lineTo(ox + 650, 135); ctx.lineTo(ox + 740, 160); ctx.lineTo(ox + CF.L, 175);
+    ctx.lineTo(ox + CF.L, CF.CHAO); ctx.lineTo(ox, CF.CHAO); ctx.closePath();
+    ctx.fill();
+  }
+
+  // casario (anda na metade da velocidade)
+  var total = CF.casas[CF.casas.length - 1].x + CF.casas[CF.casas.length - 1].w;
+  var c = (CF.distancia * 0.5) % total;
+  CF.casas.forEach(function (casa) {
+    for (var k = 0; k < 2; k++) {
+      var x = casa.x - c + k * total;
+      if (x > CF.L || x + casa.w < 0) continue;
+      var topo = CF.CHAO - casa.h;
+      ctx.fillStyle = "#2c2030";
+      ctx.fillRect(x, topo, casa.w, casa.h);
+      ctx.fillStyle = "#1c141e";
+      ctx.beginPath();
+      ctx.moveTo(x - 4, topo); ctx.lineTo(x + casa.w + 4, topo);
+      ctx.lineTo(x + casa.w - 8, topo - 14); ctx.lineTo(x + 8, topo - 14);
+      ctx.closePath(); ctx.fill();
+      if (casa.igreja) { // torrezinha com cruz
+        ctx.fillStyle = "#2c2030";
+        ctx.fillRect(x + casa.w / 2 - 10, topo - 50, 20, 40);
+        ctx.fillRect(x + casa.w / 2 - 1.5, topo - 64, 3, 14);
+        ctx.fillRect(x + casa.w / 2 - 6, topo - 59, 12, 3);
+      }
+      // janelas com luz de vela
+      ctx.fillStyle = "rgba(255,179,71,0.45)";
+      for (var jx = x + 10; jx < x + casa.w - 14; jx += 26) {
+        ctx.fillRect(jx, topo + 14, 10, 14);
+      }
+    }
+  });
+
+  // rua de pedra
+  ctx.fillStyle = "#2b2028";
+  ctx.fillRect(0, CF.CHAO, CF.L, CF.A - CF.CHAO);
+  ctx.fillStyle = "#3a2c34";
+  var p = CF.distancia % 60;
+  for (var px = -p; px < CF.L; px += 60) {
+    ctx.beginPath(); ctx.ellipse(px + 15, CF.CHAO + 18, 14, 4, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(px + 45, CF.CHAO + 36, 16, 4, 0, 0, Math.PI * 2); ctx.fill();
+  }
+}
+
+// ---------- o farricoco ----------
+function cfDesenharFarricoco(ctx) {
+  var x = 110, base = CF.CHAO - CF.y;
+  var passo = CF.noChao && CF.estado === "correndo" ? Math.sin(CF.quadro * 0.35) * 4 : 0;
+
+  // brilho da tocha (fica menor quando a chama está fraca)
+  var raio = 30 + 40 * CF.chama;
+  var luz = ctx.createRadialGradient(x + 22, base - 72, 2, x + 22, base - 72, raio);
+  luz.addColorStop(0, "rgba(255,179,71," + (0.55 * CF.chama + 0.1) + ")");
+  luz.addColorStop(1, "rgba(255,179,71,0)");
+  ctx.fillStyle = luz;
+  ctx.beginPath(); ctx.arc(x + 22, base - 72, raio, 0, Math.PI * 2); ctx.fill();
+
+  // perninhas
+  ctx.fillStyle = "#3a2a1c";
+  ctx.fillRect(x - 9, base - 8 + passo, 7, 8 - passo);
+  ctx.fillRect(x + 3, base - 8 - passo, 7, 8 + passo);
+  // manto
+  ctx.fillStyle = CF.corManto;
+  ctx.beginPath();
+  ctx.moveTo(x - 15, base - 8); ctx.lineTo(x + 15, base - 8);
+  ctx.lineTo(x + 11, base - 34); ctx.lineTo(x - 11, base - 34);
+  ctx.closePath(); ctx.fill();
+  // capuz pontudo
+  ctx.beginPath();
+  ctx.moveTo(x - 12, base - 32); ctx.lineTo(x + 12, base - 32); ctx.lineTo(x, base - 72);
+  ctx.closePath(); ctx.fill();
+  // olhinhos
+  ctx.fillStyle = "#fffaf2";
+  ctx.beginPath(); ctx.ellipse(x - 4, base - 44, 2.4, 3.2, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(x + 4, base - 44, 2.4, 3.2, 0, 0, Math.PI * 2); ctx.fill();
+  // bracinho e tocha
+  ctx.fillStyle = "#6b4a2b";
+  ctx.fillRect(x + 20, base - 64, 4, 44);
+  ctx.fillStyle = CF.corManto;
+  ctx.fillRect(x + 8, base - 30, 14, 6);
+  // chama (tremendo)
+  var t = 0.85 + Math.sin(CF.quadro * 0.5) * 0.15;
+  var tam = (6 + 10 * CF.chama) * t;
+  ctx.fillStyle = "#f08a24";
+  ctx.beginPath();
+  ctx.moveTo(x + 22, base - 64 - tam * 2);
+  ctx.quadraticCurveTo(x + 22 + tam, base - 64 - tam, x + 22, base - 64);
+  ctx.quadraticCurveTo(x + 22 - tam, base - 64 - tam, x + 22, base - 64 - tam * 2);
+  ctx.fill();
+  ctx.fillStyle = "#ffd84a";
+  ctx.beginPath();
+  ctx.moveTo(x + 22, base - 64 - tam * 1.2);
+  ctx.quadraticCurveTo(x + 22 + tam * 0.5, base - 64 - tam * 0.5, x + 22, base - 64);
+  ctx.quadraticCurveTo(x + 22 - tam * 0.5, base - 64 - tam * 0.5, x + 22, base - 64 - tam * 1.2);
+  ctx.fill();
+}
+
+// ---------- obstáculos e chaminhas ----------
+var CF_TIPOS = [
+  { nome: "pedra", w: 26, h: 20 },
+  { nome: "degrau", w: 34, h: 26 },
+  { nome: "vaso", w: 22, h: 34 },
+  { nome: "banco", w: 56, h: 22 }
+];
+
+function cfNovoObstaculo() {
+  var tipo = CF_TIPOS[Math.floor(Math.random() * CF_TIPOS.length)];
+  CF.obstaculos.push({ tipo: tipo.nome, x: CF.L + 20, w: tipo.w, h: tipo.h });
+}
+
+function cfDesenharObstaculo(ctx, o) {
+  var x = o.x, y = CF.CHAO - o.h;
+  if (o.tipo === "pedra") {
+    ctx.fillStyle = "#6e6468";
+    ctx.beginPath(); ctx.ellipse(x + o.w / 2, CF.CHAO - o.h / 2, o.w / 2, o.h / 2, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#8a8084";
+    ctx.beginPath(); ctx.ellipse(x + o.w / 2 - 4, CF.CHAO - o.h / 2 - 3, 6, 4, 0, 0, Math.PI * 2); ctx.fill();
+  } else if (o.tipo === "degrau") {
+    ctx.fillStyle = "#5c4c3c";
+    ctx.fillRect(x, y + o.h / 2, o.w, o.h / 2);
+    ctx.fillRect(x + o.w / 3, y, o.w * 2 / 3, o.h / 2);
+    ctx.fillStyle = "#7a6650";
+    ctx.fillRect(x, y + o.h / 2, o.w, 3);
+    ctx.fillRect(x + o.w / 3, y, o.w * 2 / 3, 3);
+  } else if (o.tipo === "vaso") {
+    ctx.fillStyle = "#a8442a";
+    ctx.beginPath();
+    ctx.moveTo(x + 2, y + 14); ctx.lineTo(x + o.w - 2, y + 14);
+    ctx.lineTo(x + o.w - 5, CF.CHAO); ctx.lineTo(x + 5, CF.CHAO);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#3f5e3a";
+    ctx.beginPath(); ctx.arc(x + o.w / 2, y + 9, 10, 0, Math.PI * 2); ctx.fill();
+  } else { // banco
+    ctx.fillStyle = "#6b4a2b";
+    ctx.fillRect(x, y, o.w, 6);
+    ctx.fillRect(x + 4, y + 6, 6, o.h - 6);
+    ctx.fillRect(x + o.w - 10, y + 6, 6, o.h - 6);
+  }
+}
+
+function cfDesenharChaminha(ctx, c) {
+  var t = 1 + Math.sin(CF.quadro * 0.3 + c.x) * 0.15;
+  ctx.fillStyle = "rgba(255,179,71,0.3)";
+  ctx.beginPath(); ctx.arc(c.x, c.y, 13 * t, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#f08a24";
+  ctx.beginPath();
+  ctx.moveTo(c.x, c.y - 10 * t);
+  ctx.quadraticCurveTo(c.x + 7 * t, c.y, c.x, c.y + 7);
+  ctx.quadraticCurveTo(c.x - 7 * t, c.y, c.x, c.y - 10 * t);
+  ctx.fill();
+  ctx.fillStyle = "#ffd84a";
+  ctx.beginPath(); ctx.arc(c.x, c.y + 2, 3, 0, Math.PI * 2); ctx.fill();
+}
+
+// ---------- placar e telas ----------
+function cfDesenharPlacar(ctx) {
+  ctx.fillStyle = "#f4ebdd";
+  ctx.font = "800 18px Nunito, Arial, sans-serif";
+  ctx.textAlign = "right";
+  ctx.fillText(Math.floor(CF.distancia / 10) + " m", CF.L - 20, 30);
+  ctx.font = "700 13px Nunito, Arial, sans-serif";
+  ctx.fillStyle = "#c9a77f";
+  ctx.fillText("recorde " + CF.recorde + " m", CF.L - 20, 50);
+  // medidor da tocha
+  ctx.textAlign = "left";
+  ctx.fillStyle = "#c9a77f";
+  ctx.fillText("tocha", 20, 30);
+  ctx.fillStyle = "rgba(255,255,255,0.15)";
+  ctx.fillRect(66, 20, 120, 10);
+  ctx.fillStyle = CF.chama > 0.3 ? "#f2a33a" : "#e0563a";
+  ctx.fillRect(66, 20, 120 * CF.chama, 10);
+}
+
+function cfDesenharMensagem(ctx, titulo, sub) {
+  ctx.fillStyle = "rgba(20,15,31,0.55)";
+  ctx.fillRect(0, 0, CF.L, CF.A);
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#f2c230";
+  ctx.font = "800 30px Nunito, Arial, sans-serif";
+  ctx.fillText(titulo, CF.L / 2, 120);
+  ctx.fillStyle = "#f4ebdd";
+  ctx.font = "700 16px Nunito, Arial, sans-serif";
+  ctx.fillText(sub, CF.L / 2, 152);
+}
+
+// ---------- o laço do jogo ----------
+function cfPasso() {
+  CF.quadro++;
+  if (CF.estado === "correndo") {
+    CF.velocidade = Math.min(15, 6 + CF.distancia / 4000);
+    CF.distancia += CF.velocidade;
+
+    // pulo (segurar deixa a gravidade mais leve na subida = pulo mais alto)
+    var gravidade = CF.segurando && CF.vy > 0 ? 0.45 : 0.9;
+    CF.vy -= gravidade;
+    CF.y += CF.vy;
+    if (CF.y <= 0) { CF.y = 0; CF.vy = 0; CF.noChao = true; }
+
+    // a tocha vai apagando aos poucos
+    CF.chama = Math.max(0, CF.chama - 0.0016 - CF.velocidade * 0.00006);
+
+    // obstáculos
+    CF.proxObstaculo -= 1;
+    if (CF.proxObstaculo <= 0) {
+      cfNovoObstaculo();
+      CF.proxObstaculo = 55 + Math.random() * 70 - CF.velocidade * 2;
+    }
+    CF.obstaculos.forEach(function (o) { o.x -= CF.velocidade; });
+    CF.obstaculos = CF.obstaculos.filter(function (o) { return o.x + o.w > -10; });
+
+    // chaminhas
+    CF.proxChaminha -= 1;
+    if (CF.proxChaminha <= 0) {
+      CF.chaminhas.push({ x: CF.L + 20, y: CF.CHAO - 40 - Math.random() * 90 });
+      CF.proxChaminha = 110 + Math.random() * 120;
+    }
+    CF.chaminhas.forEach(function (c) { c.x -= CF.velocidade; });
+
+    // batidas (caixinha um pouco menor que o desenho, pra ser justo)
+    var px = 110, pyBase = CF.CHAO - CF.y;
+    CF.obstaculos.forEach(function (o) {
+      if (px + 10 > o.x + 4 && px - 10 < o.x + o.w - 4 && pyBase > CF.CHAO - o.h + 4) cfFim("Ops! Tropeçou.");
+    });
+    CF.chaminhas = CF.chaminhas.filter(function (c) {
+      var dx = c.x - (px + 10), dy = c.y - (pyBase - 45);
+      if (dx * dx + dy * dy < 34 * 34) { CF.chama = Math.min(1, CF.chama + 0.3); return false; }
+      return c.x > -20;
+    });
+    if (CF.chama <= 0) cfFim("A tocha apagou!");
+  }
+  cfDesenhar();
+  if (CF.estado === "correndo") CF.animacao = requestAnimationFrame(cfPasso);
+}
+
+function cfDesenhar() {
+  var tela = cfCanvas();
+  var ctx = tela.getContext("2d");
+  ctx.setTransform(tela.width / CF.L, 0, 0, tela.height / CF.A, 0, 0);
+  cfDesenharCenario(ctx);
+  CF.chaminhas.forEach(function (c) { cfDesenharChaminha(ctx, c); });
+  CF.obstaculos.forEach(function (o) { cfDesenharObstaculo(ctx, o); });
+  cfDesenharFarricoco(ctx);
+  cfDesenharPlacar(ctx);
+  if (CF.estado === "parado") cfDesenharMensagem(ctx, "Corrida do Fogaréu", "Toque na tela ou aperte espaço para começar");
+  if (CF.estado === "fim") cfDesenharMensagem(ctx, CF.motivo + " " + Math.floor(CF.distancia / 10) + " m", "Toque na tela ou aperte espaço para correr de novo");
+}
+
+function cfFim(motivo) {
+  if (CF.estado !== "correndo") return;
+  CF.estado = "fim";
+  CF.motivo = motivo;
+  var metros = Math.floor(CF.distancia / 10);
+  if (metros > CF.recorde) {
+    CF.recorde = metros;
+    try { localStorage.setItem("geoias-recorde-fogareu", metros); } catch (e) {}
+  }
+  cancelAnimationFrame(CF.animacao);
+  cfDesenhar();
+}
+
+function cfComecar() {
+  CF.estado = "correndo";
+  CF.y = 0; CF.vy = 0; CF.noChao = true;
+  CF.distancia = 0; CF.chama = 1; CF.velocidade = 6;
+  CF.obstaculos = []; CF.chaminhas = [];
+  CF.proxObstaculo = 70; CF.proxChaminha = 100;
+  CF.corManto = CF_CORES_MANTO[Math.floor(Math.random() * CF_CORES_MANTO.length)];
+  cancelAnimationFrame(CF.animacao);
+  CF.animacao = requestAnimationFrame(cfPasso);
+}
+
+function cfPular() {
+  if (CF.estado !== "correndo") { cfComecar(); return; }
+  if (CF.noChao) { CF.vy = 12; CF.noChao = false; }
+}
+
+// deixa o canvas nítido em qualquer tela
+function cfAjustarTamanho() {
+  var tela = cfCanvas();
+  var largura = tela.clientWidth || CF.L;
+  var escala = window.devicePixelRatio || 1;
+  tela.width = Math.round(largura * escala);
+  tela.height = Math.round(largura * (CF.A / CF.L) * escala);
+  cfDesenhar();
+}
+
+function abrirFogareu() {
+  mostrarTela("tela-fogareu");
+  CF.estado = "parado";
+  cfAjustarTamanho();
+}
+
+// ---------- controles ----------
+var cfTela = cfCanvas();
+cfTela.addEventListener("pointerdown", function (e) { e.preventDefault(); CF.segurando = true; cfPular(); });
+window.addEventListener("pointerup", function () { CF.segurando = false; });
+window.addEventListener("keydown", function (e) {
+  if (pegar("tela-fogareu").classList.contains("escondido")) return;
+  if (e.code === "Space" || e.code === "ArrowUp") {
+    e.preventDefault();
+    if (!e.repeat) { CF.segurando = true; cfPular(); }
+  }
+});
+window.addEventListener("keyup", function (e) {
+  if (e.code === "Space" || e.code === "ArrowUp") CF.segurando = false;
+});
+window.addEventListener("resize", function () {
+  if (!pegar("tela-fogareu").classList.contains("escondido")) cfAjustarTamanho();
+});
+// se a pessoa sair da tela no meio da corrida, a corrida para
+document.addEventListener("visibilitychange", function () {
+  if (document.hidden && CF.estado === "correndo") cfFim("Pausa!");
+});
+pegar("btn-fogareu").addEventListener("click", abrirFogareu);
+cfMontarCenario();
