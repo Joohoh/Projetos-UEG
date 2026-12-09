@@ -92,6 +92,16 @@ var QUADROS = [
     nome: "Busto de Agenor Alves de Castro",
     tecnica: "Escultura recriada em pintura naïf",
     texto: "Busto em homenagem a Agenor Alves de Castro, no Mercado Municipal, em frente às galerias de arcos que foram restauradas entre 2014 e 2016."
+  },
+  {
+    foto: "Busto Cora Coralina (Cidade de Goiás, Brasil) .jpg",
+    cortarDoAlto: 0.04, // foto em pé: o recorte começa no alto (pega a cabeça)
+    credito: "Foto original: Eugenio Hansen, OFS, CC BY-SA 4.0, via Wikimedia Commons",
+    reserva: "img/quadros/azulejo-boamorte.svg",
+    efeito: "azulejo",
+    nome: "Busto de Cora Coralina",
+    tecnica: "Escultura recriada em painel de azulejo",
+    texto: "Homenagem à poeta Anna Lins dos Guimarães Peixoto Bretas, a Cora Coralina, que nasceu na Cidade de Goiás em 1889 e viveu os últimos anos na casa velha da ponte, à beira do Rio Vermelho."
   }
 ];
 
