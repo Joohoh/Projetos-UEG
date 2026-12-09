@@ -179,6 +179,7 @@ var qcEncaixes = null;     // formato dos lados de cada peça
 var qcInicio = 0;
 var qcRelogio = null;
 var qcArrastando = null;
+var qcEspiadas = 0;        // cada espiada tira 0,25 do bônus de tempo
 
 // ---------- tempos salvos ----------
 // guarda o melhor tempo (em segundos) de cada quadro em cada nível:
@@ -209,6 +210,7 @@ var QC_BASE = { 5: 100, 6: 200, 7: 400 };
 function pontosQC(segundos) {
   var alvo = QC_LADO * QC_LADO * 4;
   var bonus = segundos <= alvo ? 2 : Math.max(1, 2 - (segundos - alvo) / (2 * alvo));
+  bonus = Math.max(1, bonus - qcEspiadas * 0.25); // "Espiar o quadro" custa um pouquinho
   return { pontos: Math.round((QC_BASE[QC_LADO] || 100) * bonus), bonus: bonus };
 }
 
@@ -480,6 +482,7 @@ function montarQC(quadro) {
   layoutMesa(true);
 
   qcInicio = Date.now();
+  qcEspiadas = 0;
   pararRelogioQC();
   qcRelogio = setInterval(atualizarPlacarQC, 1000);
   atualizarPlacarQC();
@@ -542,7 +545,8 @@ function tempoQC() {
 
 function atualizarPlacarQC() {
   var certas = qcPecas.filter(function (p) { return p.certa; }).length;
-  pegar("qc-placar").textContent = certas + " de " + qcPecas.length + " peças no lugar · " + tempoQC();
+  pegar("qc-placar").textContent = certas + " de " + qcPecas.length + " peças no lugar · " + tempoQC() +
+    (qcEspiadas ? " · espiou " + qcEspiadas + "x (−" + String(qcEspiadas * 0.25).replace(".", ",") + " no bônus)" : "");
 }
 
 function pararRelogioQC() {
@@ -579,7 +583,13 @@ function terminarQC() {
 
 // "Espiar o quadro": deixa a sombra do quadro no tabuleiro bem visível
 pegar("qc-btn-espiar").addEventListener("click", function () {
-  pegar("qc-guia").classList.toggle("espiando");
+  var guia = pegar("qc-guia");
+  guia.classList.toggle("espiando");
+  // conta só quando abre a espiada, e só com o quadro ainda montando
+  if (guia.classList.contains("espiando") && qcRelogio) {
+    qcEspiadas++;
+    atualizarPlacarQC();
+  }
 });
 pegar("qc-btn-trocar").addEventListener("click", abrirQuebraCabeca);
 pegar("qc-btn-outro").addEventListener("click", abrirQuebraCabeca);

@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
-  <link rel="stylesheet" href="style.css?v=63">
+  <link rel="stylesheet" href="style.css?v=64">
 </head>
 <body>
 
@@ -317,7 +317,6 @@
       <button class="aba ativa" data-periodo="dia">Diário</button>
       <button class="aba" data-periodo="semana">Semanal</button>
       <button class="aba" data-periodo="mes">Mensal</button>
-      <button class="aba" data-periodo="total">Total</button>
     </div>
     <ol id="lista-ranking"></ol>
     <p id="ranking-status"></p>
@@ -348,7 +347,7 @@
             <p id="qc-placar"></p>
           </div>
           <div class="qc-botoes">
-            <button id="qc-btn-espiar" class="botao-leve">Espiar o quadro</button>
+            <button id="qc-btn-espiar" class="botao-leve" title="Cada espiada tira 0,25 do bônus de tempo">Espiar o quadro (−0,25)</button>
             <button id="qc-btn-trocar" class="botao-leve">Trocar de quadro</button>
           </div>
         </div>
@@ -545,27 +544,27 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-  <!-- o "?v=63" é a versão: quando mudar algum .js ou o style.css, aumente o
+  <!-- o "?v=64" é a versão: quando mudar algum .js ou o style.css, aumente o
        número (17, 18...) para o navegador baixar os arquivos novos sozinho -->
-  <script src="config.js?v=63"></script>
-  <script src="avatares.js?v=63"></script>
-  <script src="filtro.js?v=63"></script>
-  <script src="fotos-livres.js?v=63"></script>
-  <script src="dados.js?v=63"></script>
-  <script src="perguntas.js?v=63"></script>
-  <script src="servidor.js?v=63"></script>
-  <script src="script.js?v=63"></script>
-  <script src="mapa-geoias.js?v=63"></script>
-  <script src="eventos.js?v=63"></script>
-  <script src="carrossel.js?v=63"></script>
-  <script src="calendario.js?v=63"></script>
-  <script src="quebra-cabeca.js?v=63"></script>
-  <script src="corrida-fogareu.js?v=63"></script>
-  <script src="curiosidades.js?v=63"></script>
-  <script src="cidade.js?v=63"></script>
-  <script src="selos.js?v=63"></script>
-  <script src="ranking.js?v=63"></script>
-  <script src="perfil.js?v=63"></script>
-  <script src="conta.js?v=63"></script>
+  <script src="config.js?v=64"></script>
+  <script src="avatares.js?v=64"></script>
+  <script src="filtro.js?v=64"></script>
+  <script src="fotos-livres.js?v=64"></script>
+  <script src="dados.js?v=64"></script>
+  <script src="perguntas.js?v=64"></script>
+  <script src="servidor.js?v=64"></script>
+  <script src="script.js?v=64"></script>
+  <script src="mapa-geoias.js?v=64"></script>
+  <script src="eventos.js?v=64"></script>
+  <script src="carrossel.js?v=64"></script>
+  <script src="calendario.js?v=64"></script>
+  <script src="quebra-cabeca.js?v=64"></script>
+  <script src="corrida-fogareu.js?v=64"></script>
+  <script src="curiosidades.js?v=64"></script>
+  <script src="cidade.js?v=64"></script>
+  <script src="selos.js?v=64"></script>
+  <script src="ranking.js?v=64"></script>
+  <script src="perfil.js?v=64"></script>
+  <script src="conta.js?v=64"></script>
 </body>
 </html>
