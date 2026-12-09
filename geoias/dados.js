@@ -210,62 +210,8 @@ var lugares = [
     detalhes: [],
     info: "Uma das cachoeiras mais famosas da Cidade de Goiás. Fica na zona rural, a uns 6 km do centro por estrada de terra, e depois é só uma trilha leve de uns 450 metros. Não é das maiores, mas é um refúgio tranquilo no meio do cerrado."
   },
-  // ---- monumentos à mostra e Serra Dourada (dez/2026) ----
-  {
-    nome: "Busto de Cora Coralina",
-    tipo: "monumento",
-    apelidos: ["Busto da Cora", "Cora Coralina"],
-    foto: fotoLivre("Busto Cora Coralina (Cidade de Goiás, Brasil) .jpg"),
-    enquadrar: "50% 40%",
-    credito: "Foto: Eugenio Hansen, OFS, CC BY-SA 4.0, via Wikimedia Commons",
-    foto360: "",
-    rodada360: false,
-    lat: null, // [FALTA] coordenada certa do busto
-    lng: null,
-    detalhes: [],
-    info: "Homenagem à poeta Anna Lins dos Guimarães Peixoto Bretas, a Cora Coralina, que nasceu na cidade em 1889 e viveu os últimos anos na casa velha da ponte, à beira do Rio Vermelho."
-  },
-  {
-    nome: "Busto de Epitácio Pessoa",
-    tipo: "monumento",
-    apelidos: ["Epitácio Pessoa", "Epitacio Pessoa"],
-    foto: fotoLivre("Busto de Epitacio Pessoa (Cidade de Goiás, Brasil) 1.jpg"),
-    enquadrar: "50% 30%",
-    credito: "Foto: Eugenio Hansen, OFS, CC BY-SA 4.0, via Wikimedia Commons",
-    foto360: "",
-    rodada360: false,
-    lat: -15.93143,
-    lng: -50.13995,
-    detalhes: [],
-    info: "Homenagem a Epitácio Pessoa, presidente do Brasil de 1919 a 1922. O busto fica na Rua Coronel Joaquim Cunha Bastos, no centro histórico."
-  },
-  {
-    nome: "Busto de Sebastião Fleury Curado",
-    tipo: "monumento",
-    apelidos: ["Sebastião Fleury Curado", "Sebastiao Fleury Curado", "Fleury Curado"],
-    foto: fotoLivre("Busto Sebastião Fleury Curado (Cidade de Goiás, Brasil) 2.jpg"),
-    enquadrar: "50% 35%",
-    credito: "Foto: Eugenio Hansen, OFS, CC BY-SA 4.0, via Wikimedia Commons",
-    foto360: "",
-    rodada360: false,
-    lat: null, // [FALTA] coordenada certa do busto
-    lng: null,
-    detalhes: [],
-    info: "Homenagem a Sebastião Fleury Curado, nome de uma família tradicional da cidade. Ele também dá nome à Avenida Sebastião Fleury, no centro."
-  },
-  {
-    nome: "Busto de Agenor Alves de Castro",
-    tipo: "monumento",
-    apelidos: ["Agenor Alves de Castro", "Busto do Mercado"],
-    foto: fotoLivre("Busto de Agenor Alves de Castro (Mercado Municipal, Cidade de Goiás, Brasil).jpg"),
-    credito: "Foto: Eugenio Hansen, OFS, CC BY-SA 4.0, via Wikimedia Commons",
-    foto360: "",
-    rodada360: false,
-    lat: -15.93366,
-    lng: -50.14262,
-    detalhes: [],
-    info: "Fica no Mercado Municipal, em frente às galerias de arcos. É uma homenagem a Agenor Alves de Castro."
-  },
+  // ---- Serra Dourada (dez/2026). Os bustos ficam no quebra-cabeça, não aqui:
+  //      o Passeio é só de lugares (construções, praças, rios e natureza) ----
   {
     nome: "Serra Dourada",
     tipo: "natureza",

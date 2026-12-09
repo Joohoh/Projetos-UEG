@@ -63,6 +63,35 @@ var QUADROS = [
     nome: "Cruz do Anhanguera",
     tecnica: "Monumento recriado em xilogravura",
     texto: "A cruz de madeira atribuída à bandeira do Anhanguera ficou quase dois séculos em Catalão, foi trazida de trem em 1916 e ganhou este monumento em 1918, em frente à Ponte da Lapa."
+  },
+  {
+    foto: "Paredões da Serra Dourada.JPG",
+    credito: "Foto original: Carla de Deus, CC BY-SA 3.0, via Wikimedia Commons",
+    reserva: "img/quadros/areias-chafariz.svg",
+    efeito: "areias",
+    nome: "Serra Dourada",
+    tecnica: "Paisagem recriada em areias da própria serra",
+    texto: "A serra cerca a Cidade de Goiás como uma muralha natural e fica dourada com o pôr do sol. Suas areias coloridas viraram técnica de pintura na cidade. Desde 2003 ela é protegida pelo Parque Estadual da Serra Dourada, de uns 30 mil hectares."
+  },
+  {
+    foto: "Busto de Epitacio Pessoa (Cidade de Goiás, Brasil) .jpg",
+    cortarDoAlto: 0, // foto em pé: o recorte quadrado começa no alto (pega a cabeça)
+    credito: "Foto original: Eugenio Hansen, OFS, CC BY-SA 4.0, via Wikimedia Commons",
+    reserva: "img/quadros/xilo-rosario.svg",
+    efeito: "xilogravura",
+    nome: "Busto de Epitácio Pessoa",
+    tecnica: "Escultura recriada em xilogravura",
+    texto: "Busto em homenagem a Epitácio Pessoa, presidente do Brasil de 1919 a 1922. Fica na Rua Coronel Joaquim Cunha Bastos, no centro histórico da Cidade de Goiás."
+  },
+  {
+    foto: "Busto de Agenor Alves de Castro (Mercado Municipal, Cidade de Goiás, Brasil).jpg",
+    cortarDaEsquerda: 0.25, // o busto fica à direita da foto
+    credito: "Foto original: Eugenio Hansen, OFS, CC BY-SA 4.0, via Wikimedia Commons",
+    reserva: "img/quadros/naif-casario.svg",
+    efeito: "naif",
+    nome: "Busto de Agenor Alves de Castro",
+    tecnica: "Escultura recriada em pintura naïf",
+    texto: "Busto em homenagem a Agenor Alves de Castro, no Mercado Municipal, em frente às galerias de arcos que foram restauradas entre 2014 e 2016."
   }
 ];
 
@@ -161,7 +190,10 @@ function arteDoQuadro(quadro) {
       var topo = quadro.cortarDoAlto !== undefined
         ? img.naturalHeight * quadro.cortarDoAlto
         : (img.naturalHeight - lado) / 2;
-      ctx.drawImage(img, (img.naturalWidth - lado) / 2, topo, lado, lado, 0, 0, QC_TAMANHO, QC_TAMANHO);
+      var esquerda = quadro.cortarDaEsquerda !== undefined
+        ? img.naturalWidth * quadro.cortarDaEsquerda
+        : (img.naturalWidth - lado) / 2;
+      ctx.drawImage(img, esquerda, topo, lado, lado, 0, 0, QC_TAMANHO, QC_TAMANHO);
       var dados = ctx.getImageData(0, 0, QC_TAMANHO, QC_TAMANHO);
       EFEITOS[quadro.efeito](dados.data, QC_TAMANHO, QC_TAMANHO);
       ctx.putImageData(dados, 0, 0);
