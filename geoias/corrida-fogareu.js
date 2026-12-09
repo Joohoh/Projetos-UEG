@@ -4,7 +4,7 @@
 // Um farricoco fofinho, com a tochinha acesa, corre pelas ruas de pedra
 // da Cidade de Goiás à noite. Pule os obstáculos (toque, clique, espaço
 // ou seta pra cima) e pegue as chaminhas para a tocha não apagar.
-// Segurar o pulo faz ele pular mais alto.
+// Segurar o pulo faz ele pular mais alto. Encostou num obstáculo, acabou.
 // ============================================
 
 var CF = {
@@ -728,7 +728,7 @@ function cfDesenhar() {
   CF.obstaculos.forEach(function (o) { cfDesenharObstaculo(ctx, o); });
   cfDesenharFarricoco(ctx);
   cfDesenharPlacar(ctx);
-  if (CF.estado === "parado") cfDesenharMensagem(ctx, "Corrida do Fogaréu", "Toque rápido: pulo curto · Segure: pulo alto. Toque para começar!");
+  if (CF.estado === "parado") cfDesenharMensagem(ctx, "Corrida do Fogaréu", "Toque na tela ou aperte espaço para começar");
   if (CF.estado === "fim") cfDesenharMensagem(ctx, CF.motivo, "Toque na tela ou aperte espaço para correr de novo", Math.floor(CF.distancia / 10) + " m");
 }
 

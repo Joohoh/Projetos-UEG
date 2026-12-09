@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
-  <link rel="stylesheet" href="style.css?v=90">
+  <link rel="stylesheet" href="style.css?v=91">
 </head>
 <body>
 
@@ -371,9 +371,15 @@
   <section id="tela-fogareu" class="cartao-grande escondido">
     <div class="faixa-cidade sem-desenho">
       <h2>Corrida do Fogaréu</h2>
-      <p>Acompanhe a procissão pelas ruas de pedra! Toque na tela, clique ou aperte espaço para pular: um toque rápido dá um pulo curto (para pedras e arbustos baixos) e segurar dá um pulo alto (para os obstáculos de dois andares). Pegue as chaminhas para a tocha não apagar. Você tem 3 vidinhas: cada batida custa uma.</p>
+      <p>Corra com o farricoco pelas ruas de pedra de Goiás Velho e veja até onde a sua tocha aguenta.</p>
     </div>
     <div class="conteudo">
+      <ul class="cf-regras">
+        <li><span class="cf-icone">👆</span><strong>Toque rápido</strong>Pulo curto, para pedras e arbustos baixos</li>
+        <li><span class="cf-icone">✋</span><strong>Segure</strong>Pulo alto, para os obstáculos de dois andares</li>
+        <li><span class="cf-icone">🔥</span><strong>Pegue as chaminhas</strong>A tocha vai apagando, e mais rápido quanto mais você corre</li>
+        <li><span class="cf-icone">⚠️</span><strong>Sem segunda chance</strong>Encostou num obstáculo ou a tocha apagou, a corrida acaba</li>
+      </ul>
       <canvas id="cf-tela" class="cf-tela" aria-label="Jogo da Corrida do Fogaréu"></canvas>
       <p class="cf-placar">🏆 Seu recorde: <strong id="cf-recorde">Ainda sem recorde</strong></p>
       <div class="cf-sobre">
@@ -544,27 +550,27 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-  <!-- o "?v=90" é a versão: quando mudar algum .js ou o style.css, aumente o
+  <!-- o "?v=91" é a versão: quando mudar algum .js ou o style.css, aumente o
        número (17, 18...) para o navegador baixar os arquivos novos sozinho -->
-  <script src="config.js?v=90"></script>
-  <script src="avatares.js?v=90"></script>
-  <script src="filtro.js?v=90"></script>
-  <script src="fotos-livres.js?v=90"></script>
-  <script src="dados.js?v=90"></script>
-  <script src="perguntas.js?v=90"></script>
-  <script src="servidor.js?v=90"></script>
-  <script src="script.js?v=90"></script>
-  <script src="mapa-geoias.js?v=90"></script>
-  <script src="eventos.js?v=90"></script>
-  <script src="carrossel.js?v=90"></script>
-  <script src="calendario.js?v=90"></script>
-  <script src="quebra-cabeca.js?v=90"></script>
-  <script src="corrida-fogareu.js?v=90"></script>
-  <script src="curiosidades.js?v=90"></script>
-  <script src="cidade.js?v=90"></script>
-  <script src="selos.js?v=90"></script>
-  <script src="ranking.js?v=90"></script>
-  <script src="perfil.js?v=90"></script>
-  <script src="conta.js?v=90"></script>
+  <script src="config.js?v=91"></script>
+  <script src="avatares.js?v=91"></script>
+  <script src="filtro.js?v=91"></script>
+  <script src="fotos-livres.js?v=91"></script>
+  <script src="dados.js?v=91"></script>
+  <script src="perguntas.js?v=91"></script>
+  <script src="servidor.js?v=91"></script>
+  <script src="script.js?v=91"></script>
+  <script src="mapa-geoias.js?v=91"></script>
+  <script src="eventos.js?v=91"></script>
+  <script src="carrossel.js?v=91"></script>
+  <script src="calendario.js?v=91"></script>
+  <script src="quebra-cabeca.js?v=91"></script>
+  <script src="corrida-fogareu.js?v=91"></script>
+  <script src="curiosidades.js?v=91"></script>
+  <script src="cidade.js?v=91"></script>
+  <script src="selos.js?v=91"></script>
+  <script src="ranking.js?v=91"></script>
+  <script src="perfil.js?v=91"></script>
+  <script src="conta.js?v=91"></script>
 </body>
 </html>
