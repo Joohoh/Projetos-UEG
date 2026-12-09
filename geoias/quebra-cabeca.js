@@ -85,7 +85,7 @@ var QUADROS = [
   },
   {
     foto: "Busto de Agenor Alves de Castro (Mercado Municipal, Cidade de Goiás, Brasil).jpg",
-    cortarDaEsquerda: 0.25, // o busto fica à direita da foto
+    recorte: [0.57, 0.42, 0.62], // centro do busto (x, y) e tamanho do recorte, em frações da foto
     credito: "Foto original: Eugenio Hansen, OFS, CC BY-SA 4.0, via Wikimedia Commons",
     reserva: "img/quadros/naif-casario.svg",
     efeito: "naif",
@@ -187,6 +187,14 @@ function arteDoQuadro(quadro) {
       var ctx = c.getContext("2d");
       // recorta o centro da foto num quadrado
       var lado = Math.min(img.naturalWidth, img.naturalHeight);
+      // recorte: [centro x, centro y, lado] em frações da foto, pra fechar numa escultura
+      if (quadro.recorte) {
+        lado = lado * quadro.recorte[2];
+        var cx = img.naturalWidth * quadro.recorte[0], cy = img.naturalHeight * quadro.recorte[1];
+        var rx = Math.max(0, Math.min(img.naturalWidth - lado, cx - lado / 2));
+        var ry = Math.max(0, Math.min(img.naturalHeight - lado, cy - lado / 2));
+        ctx.drawImage(img, rx, ry, lado, lado, 0, 0, QC_TAMANHO, QC_TAMANHO);
+      } else {
       var topo = quadro.cortarDoAlto !== undefined
         ? img.naturalHeight * quadro.cortarDoAlto
         : (img.naturalHeight - lado) / 2;
@@ -194,6 +202,7 @@ function arteDoQuadro(quadro) {
         ? img.naturalWidth * quadro.cortarDaEsquerda
         : (img.naturalWidth - lado) / 2;
       ctx.drawImage(img, esquerda, topo, lado, lado, 0, 0, QC_TAMANHO, QC_TAMANHO);
+      }
       var dados = ctx.getImageData(0, 0, QC_TAMANHO, QC_TAMANHO);
       EFEITOS[quadro.efeito](dados.data, QC_TAMANHO, QC_TAMANHO);
       ctx.putImageData(dados, 0, 0);
