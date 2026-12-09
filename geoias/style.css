@@ -2364,3 +2364,74 @@ button:disabled {
 #aviso-dados:empty {
   display: none;
 }
+
+/* calendário da Agenda de Eventos */
+.calendario {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.calendario .mes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 74px;
+  padding: 10px;
+  border: 2px solid #efe4cf;
+  border-radius: 12px;
+  background-color: #fffaf2;
+}
+
+.calendario .mes strong {
+  color: #5c4c3c;
+  font-size: 14px;
+}
+
+.calendario .mes.tem-evento {
+  border-color: #c9a77f;
+}
+
+/* mês em que estamos */
+.calendario .mes.atual {
+  border-color: #3f5e3a;
+  background-color: #eef3e8;
+}
+
+.calendario .mes.atual strong {
+  color: #3f5e3a;
+}
+
+.evento-mes {
+  padding: 3px 6px;
+  border: none;
+  border-radius: 6px;
+  background-color: #a8442a;
+  color: #fffaf2;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.evento-mes:hover {
+  background-color: #3f5e3a;
+}
+
+.calendario-nota {
+  margin: 0 0 24px;
+  color: #5c4c3c;
+  font-size: 14px;
+}
+
+.calendario-nota:empty {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .calendario {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

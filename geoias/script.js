@@ -780,7 +780,7 @@ pegar("btn-inicio").addEventListener("click", function () {
 pegar("btn-extra").addEventListener("click", function () {
   if (!usuarioAtual) return;
   mostrarTela("tela-extra");
-  irParaFoto(carrosselAtual); // o carrossel estava escondido: arruma a posição
+  irParaFoto(proximoEvento()); // abre no próximo evento a partir de hoje
 });
 
 // clicar no logo ou no nome "Geoiás" volta para o início

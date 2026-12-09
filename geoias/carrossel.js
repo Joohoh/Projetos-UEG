@@ -104,3 +104,66 @@ function marcarBolinha(i) {
 }
 
 montarCarrossel();
+
+
+// ---------- Calendário do ano atual ----------
+// 12 meses; cada evento aparece no(s) mês(es) em que acontece.
+// Clicar num evento leva o carrossel até ele.
+
+var NOMES_MESES = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+
+function montarCalendario() {
+  var hoje = new Date();
+  var mesAtual = hoje.getMonth() + 1;
+  pegar("calendario-titulo").textContent = "Calendário " + hoje.getFullYear();
+
+  var caixa = pegar("calendario");
+  caixa.innerHTML = "";
+  for (var m = 1; m <= 12; m++) {
+    var mes = document.createElement("div");
+    mes.className = "mes" + (m === mesAtual ? " atual" : "");
+    var nome = document.createElement("strong");
+    nome.textContent = NOMES_MESES[m - 1];
+    mes.appendChild(nome);
+
+    EVENTOS.forEach(function (evento, i) {
+      if (evento.meses.indexOf(m) === -1) return;
+      var botao = document.createElement("button");
+      botao.className = "evento-mes";
+      botao.textContent = evento.nome.split(":")[0]; // "FICA: Festival..." vira só "FICA"
+      botao.addEventListener("click", function () {
+        irParaFoto(i);
+        pegar("carrossel").scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+      mes.appendChild(botao);
+    });
+    if (mes.children.length > 1) mes.classList.add("tem-evento");
+    caixa.appendChild(mes);
+  }
+
+  // eventos sem mês fixo
+  var semData = EVENTOS.filter(function (e) { return e.meses.length === 0; })
+    .map(function (e) { return e.nome; });
+  pegar("calendario-nota").textContent = semData.length
+    ? semData.join(", ") + ": a data muda a cada ano."
+    : "";
+}
+
+// o próximo evento a partir de hoje (pro carrossel abrir nele)
+function proximoEvento() {
+  var mesAtual = new Date().getMonth() + 1;
+  var melhor = 0;
+  var menorDistancia = 99;
+  EVENTOS.forEach(function (evento, i) {
+    evento.meses.forEach(function (m) {
+      var distancia = (m - mesAtual + 12) % 12; // 0 = este mês
+      if (distancia < menorDistancia) {
+        menorDistancia = distancia;
+        melhor = i;
+      }
+    });
+  });
+  return melhor;
+}
+
+montarCalendario();
