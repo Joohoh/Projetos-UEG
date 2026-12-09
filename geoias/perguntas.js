@@ -87,6 +87,144 @@ var PERGUNTAS = [
     nome: "Mauro Borges",
     apelidos: ["Borges"],
     info: "A transferência começou no governo de Mauro Borges, foi suspensa em 1978 e voltou por lei em 1983. Fonte: Jornal Opção e Governo de Goiás."
+  },
+  {
+    pergunta: "A Catedral de Sant'Ana começou a ser erguida, por ordem do ouvidor-geral Manoel Antunes da Fonseca, em que ano?",
+    nome: "1743",
+    apelidos: [],
+    info: "Ela começou a ser construída em 1743, no lugar de uma pequena capela. Fonte: Jornal Opção (2023) e Mais Goiás."
+  },
+  {
+    pergunta: "Pouco depois de construído, o teto da Catedral de Sant'Ana desabou. Em que ano?",
+    nome: "1759",
+    apelidos: [],
+    info: "O teto caiu em 1759 e mobilizou moradores e devotos para a reconstrução. Depois de muitas quedas e reformas, o prédio atual é da década de 1930. Fonte: O Popular."
+  },
+  {
+    pergunta: "Quantos degraus tem a escadaria que leva à Igreja de Santa Bárbara, no ponto mais alto da cidade?",
+    nome: "87",
+    apelidos: ["oitenta e sete"],
+    info: "São 87 degraus. Eram de pedra-sabão e foram trocados por concreto por causa do risco de acidentes. Fonte: Revista UniAraguaia."
+  },
+  {
+    pergunta: "A Igreja de Santa Bárbara foi construída entre 1775 e 1780, com pedra-sabão e adobe, por...",
+    nome: "Cristóvão José Ferreira",
+    apelidos: ["Cristovao Jose Ferreira", "Cristóvão Ferreira", "Cristovao Ferreira"],
+    info: "Cristóvão José Ferreira começou a obra em 1775, e ela levou cinco anos. Fonte: Revista UniAraguaia; Google Arts & Culture (Unesco)."
+  },
+  {
+    pergunta: "O teatro mais antigo do estado, inaugurado em 1857 no Beco da Lapa, é o Cine Teatro...",
+    nome: "São Joaquim",
+    apelidos: ["Sao Joaquim", "Cine Teatro São Joaquim", "Teatro São Joaquim"],
+    info: "É considerado o primeiro teatro do Centro-Oeste e recebe as principais sessões do FICA. Fonte: Governo de Goiás."
+  },
+  {
+    pergunta: "Em que ano o Teatro São Joaquim começou a exibir filmes?",
+    nome: "1909",
+    apelidos: [],
+    info: "Começou em 1909 e exibiu filmes até 1926. A sala de cinema só foi modernizada em 2025. Fonte: Governo de Goiás (Secult)."
+  },
+  {
+    pergunta: "Qual artista vilaboense ficou conhecida no mundo todo por pintar com as areias coloridas da Serra Dourada?",
+    nome: "Goiandira do Couto",
+    apelidos: ["Goiandira", "Goiandira Ayres do Couto", "Goiandira Couto"],
+    info: "Goiandira Ayres do Couto (1915-2011) viveu na cidade desde criança. A casa dela hoje é o Espaço Cultural Goiandira do Couto. Fonte: Governo de Goiás; O Popular."
+  },
+  {
+    pergunta: "Em que ano Goiandira do Couto criou a técnica de pintar com as areias da Serra Dourada?",
+    nome: "1967",
+    apelidos: [],
+    info: "A técnica foi criada em 1967 e ganhou reconhecimento internacional. Fonte: Governo de Goiás (Educação)."
+  },
+  {
+    pergunta: "Qual pintor primitivista, nascido em Vila Boa em 1915, é chamado de \"Van Gogh do Cerrado\"?",
+    nome: "Octo Marques",
+    apelidos: ["Octo", "Octo Outurino Marques"],
+    info: "Octo Marques (1915-1988) foi pintor, desenhista, escritor e gravurista, e dedicou a vida a retratar Vila Boa. Fonte: Jornal Opção; Governo de Goiás."
+  },
+  {
+    pergunta: "Segundo a planta de Vila Boa feita em 1782, quantas casas a vila tinha?",
+    nome: "554",
+    apelidos: ["quinhentas e cinquenta e quatro"],
+    info: "A planta, levantada a mando do governador Luís da Cunha Meneses, conta 554 casas e cerca de 3.000 moradores. Fonte: Wikimedia Commons (Imagens de Vilas e Cidades do Brasil Colonial, Edusp)."
+  },
+  {
+    pergunta: "A Igreja do Rosário foi construída em 1734 pela Irmandade de Nossa Senhora do Rosário dos...",
+    nome: "Pretos",
+    apelidos: ["Homens Pretos", "dos Pretos"],
+    info: "Era a igreja da irmandade de pessoas negras escravizadas, e a segunda igreja da cidade. Fonte: Revista Nós (UEG, 2021)."
+  },
+  {
+    pergunta: "A Igreja do Carmo, de 1759, foi doada em 1786 à Confraria de...",
+    nome: "São Benedito",
+    apelidos: ["Sao Benedito", "Benedito"],
+    info: "Foi construída por iniciativa de Diogo Luís Peleja e tombada em 1950. Fonte: Acervo Digital da UNESP (Barroco Memória Viva)."
+  },
+  {
+    pergunta: "A Igreja de Nossa Senhora d'Abadia foi construída entre 1794 e qual ano?",
+    nome: "1800",
+    apelidos: [],
+    info: "Construída de 1794 a 1800, é tombada pelo Iphan e pelo Estado e está no projeto de restauração de 2026. Fonte: Jornal Opção (projeto Rota da Fé)."
+  },
+  {
+    pergunta: "O prédio do Museu das Bandeiras foi o único da cidade erguido a partir de uma planta projetada em qual país?",
+    nome: "Portugal",
+    apelidos: [],
+    info: "A antiga Casa de Câmara e Cadeia, inaugurada em 1766, seguiu uma planta feita em Portugal. Fonte: Cadernos de Sociomuseologia (2025)."
+  },
+  {
+    pergunta: "A Igreja de São João Batista, de 1761, segunda igreja da província, fica no antigo Arraial do...",
+    nome: "Ferreiro",
+    apelidos: ["Arraial do Ferreiro", "Igreja do Ferreiro"],
+    info: "Ela fica na zona rural e é feita de taipa de pilão. Só a Matriz de Sant'Ana é mais antiga. Fonte: Mais Goiás."
+  },
+  {
+    pergunta: "Entre 1940 e qual ano a Igreja do Rosário foi catedral da Prelazia de Santana do Bananal?",
+    nome: "1956",
+    apelidos: [],
+    info: "Nesse tempo a cidade teve duas catedrais ao mesmo tempo: a do Rosário e a de Sant'Ana. Fonte: Governo de Goiás (Secult)."
+  },
+  {
+    pergunta: "A Igreja do Rosário guarda o primeiro instrumento desse tipo do estado, restaurado pelo governo: o órgão de...",
+    nome: "Tubos",
+    apelidos: ["órgão de tubos", "orgao de tubos"],
+    info: "O Órgão de Tubos da Igreja do Rosário é uma peça muito importante da música litúrgica em Goiás. Fonte: Governo de Goiás (Secult)."
+  },
+  {
+    pergunta: "Qual artista esculpiu a estátua de bronze de Cora Coralina que fica na ponte da casa dela?",
+    nome: "Cleider José",
+    apelidos: ["Cleider Jose", "Cleider"],
+    info: "A estátua tem 1,55 m e substituiu uma antiga, de barro, que não aguentou o tempo. Fonte: Mais Goiás; O Popular."
+  },
+  {
+    pergunta: "Em que ano foi criado o Parque Estadual da Serra Dourada?",
+    nome: "2003",
+    apelidos: [],
+    info: "O parque foi criado pelo Decreto 5.768, de 5 de junho de 2003, e tem cerca de 30 mil hectares. Fonte: Governo de Goiás (Semad)."
+  },
+  {
+    pergunta: "As ruínas de qual antigo arraial da Cidade de Goiás vão virar um museu a céu aberto?",
+    nome: "Ouro Fino",
+    apelidos: ["Arraial de Ouro Fino", "Ourofino"],
+    info: "O Governo de Goiás está transformando as ruínas do Arraial de Ouro Fino em museu a céu aberto. Fonte: Jornal Opção."
+  },
+  {
+    pergunta: "Além de Sant'Anna, Ferreiro e Ouro Fino, Bartolomeu Bueno fundou em 1727 o arraial da...",
+    nome: "Barra",
+    apelidos: ["Arraial da Barra"],
+    info: "Ao chegar para explorar o ouro do Rio Vermelho, ele fundou os arraiais de Ferreiro, Ouro Fino, da Barra e de Sant'Anna. Fonte: Caderno Virtual de Turismo (2021)."
+  },
+  {
+    pergunta: "Em que ano morreu o escultor Veiga Valle, cujas obras hoje já são de domínio público?",
+    nome: "1874",
+    apelidos: [],
+    info: "José Joaquim da Veiga Valle morreu em 24 de janeiro de 1874. Em 2024, a cidade e Pirenópolis lembraram os 150 anos da morte dele. Fonte: Jornal Opção."
+  },
+  {
+    pergunta: "O Museu de Arte Sacra da Boa Morte guarda mais de quantas peças religiosas?",
+    nome: "900",
+    apelidos: ["novecentas"],
+    info: "São mais de 900 peças, e é o maior acervo de Veiga Valle. O museu começou com 20 peças compradas de um antiquário por Dom Cândido. Fonte: Mais Goiás."
   }
 ];
 
