@@ -74,7 +74,6 @@ function desenharSelos(visitadas) {
     caixa.appendChild(item);
   });
 
-  pegar("selos-contagem").textContent = ganhos + " de " + lugares.length + " lugares";
   if (ganhos === 0) {
     var vazio = document.createElement("li");
     vazio.className = "selos-nenhum";
