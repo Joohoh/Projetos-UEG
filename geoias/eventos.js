@@ -1,7 +1,7 @@
 // ============================================
 // EVENTOS DO ANO NA CIDADE DE GOIÁS
 //
-// Aparecem no carrossel da aba "Agenda de Eventos", na ordem do ano.
+// Aparecem no carrossel da aba "Calendário", na ordem do ano.
 // Só eventos da própria Cidade de Goiás (não do estado todo).
 //   mes     -> quando normalmente acontece (aparece no selo da foto)
 //   nome    -> nome do evento

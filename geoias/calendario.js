@@ -1,5 +1,5 @@
 // ============================================
-// CALENDÁRIO da Agenda de Eventos
+// CALENDÁRIO (aba "Calendário")
 //
 // Mostra um mês por vez, com:
 //  - feriados nacionais, o estadual da fundação da Cidade de Goiás e o municipal
@@ -93,19 +93,33 @@ function datasDoAno(ano) {
   return datas;
 }
 
-// eventos que só têm o mês (sem dia certo)
-function eventosSoDoMes(mes) {
+// eventos que valem pro mês todo (sem dia certo naquele mês):
+// FICA, Rosário, Folia de Reis em dezembro, Cavalhadas...
+// os de data calculada (Carnaval, Fogaréu, Divino) já aparecem pelos dias.
+var EVENTOS_COM_DATA_CALCULADA = ["Carnaval de marchinhas", "Procissão do Fogaréu", "Festa do Divino Espírito Santo"];
+
+function eventosSoDoMes(mes, datas) {
+  var jaTem = {};
+  Object.keys(datas).forEach(function (k) {
+    if (Number(k.split("-")[0]) === mes + 1) {
+      datas[k].forEach(function (item) { if (item.evento !== -1) jaTem[item.evento] = true; });
+    }
+  });
   var lista = [];
-  ["FICA: Festival de Cinema Ambiental", "Festa do Rosário"].forEach(function (nome) {
-    var i = indiceEvento(nome);
-    if (i !== -1 && EVENTOS[i].meses.indexOf(mes + 1) !== -1) lista.push(i);
+  EVENTOS.forEach(function (evento, i) {
+    if (EVENTOS_COM_DATA_CALCULADA.indexOf(evento.nome) !== -1) return;
+    if (evento.meses.indexOf(mes + 1) !== -1 && !jaTem[i]) lista.push(i);
   });
   return lista;
 }
 
+var MESES_CURTO = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+var TIPO_NOME = { feriado: "Feriado", facultativo: "Ponto facultativo", evento: "Evento na cidade" };
+
 function desenharCalendario() {
   var datas = datasDoAno(calAno);
   pegar("cal-titulo").textContent = MESES_NOME[calMes] + " " + calAno;
+  pegar("cal-mes-titulo").textContent = "Em " + MESES_NOME[calMes].toLowerCase();
 
   var grade = pegar("cal-dias");
   grade.innerHTML = "";
@@ -147,41 +161,90 @@ function desenharCalendario() {
     grade.appendChild(celula);
   }
 
-  // lista do mês, embaixo do calendário
+  // cards do mês, ao lado do calendário
   var lista = pegar("cal-lista");
   lista.innerHTML = "";
+  eventosSoDoMes(calMes, datas).forEach(function (i) {
+    adicionarNaLista(lista, "", "o mês todo", EVENTOS[i].nome, "evento", i);
+  });
   for (var d = 1; d <= totalDias; d++) {
     (datas[(calMes + 1) + "-" + d] || []).forEach(function (item) {
-      adicionarNaLista(lista, d + " de " + MESES_NOME[calMes].toLowerCase(), item.nome, item.tipo, item.evento);
+      adicionarNaLista(lista, d, MESES_CURTO[calMes], item.nome, item.tipo, item.evento);
     });
   }
-  eventosSoDoMes(calMes).forEach(function (i) {
-    adicionarNaLista(lista, "Em " + MESES_NOME[calMes].toLowerCase(), EVENTOS[i].nome, "evento", i);
-  });
   if (!lista.children.length) {
     var nada = document.createElement("li");
     nada.className = "cal-vazio";
-    nada.textContent = "Nenhum feriado ou evento neste mês.";
+    nada.textContent = "Nenhum feriado ou festa neste mês. Que tal visitar a cidade com calma? 🌿";
     lista.appendChild(nada);
   }
 }
 
-function adicionarNaLista(lista, quando, nome, tipo, evento) {
+// um card: data em destaque + nome + tipo (e a figurinha do evento, se tiver)
+function adicionarNaLista(lista, dia, mes, nome, tipo, evento) {
   var li = document.createElement("li");
-  var marca = document.createElement("span");
-  marca.className = "marca " + tipo;
-  var data = document.createElement("strong");
-  data.textContent = quando;
-  var texto = document.createElement("span");
-  texto.textContent = nome;
-  li.appendChild(marca);
+  li.className = "cal-card " + tipo;
+
+  var data = document.createElement("span");
+  data.className = "cal-data";
+  if (dia !== "") {
+    var n = document.createElement("strong");
+    n.textContent = dia;
+    data.appendChild(n);
+    data.appendChild(document.createTextNode(mes));
+  } else {
+    data.classList.add("mes-todo");
+    data.textContent = mes;
+  }
   li.appendChild(data);
+
+  var texto = document.createElement("span");
+  texto.className = "cal-texto";
+  var titulo = document.createElement("strong");
+  titulo.textContent = nome;
+  var etiqueta = document.createElement("small");
+  etiqueta.textContent = TIPO_NOME[tipo];
+  texto.appendChild(titulo);
+  texto.appendChild(etiqueta);
   li.appendChild(texto);
+
   if (evento !== -1) {
+    var figura = document.createElement("img");
+    figura.className = "cal-figura";
+    figura.src = EVENTOS[evento].imagem;
+    figura.alt = "";
+    li.appendChild(figura);
     li.classList.add("clicavel");
+    li.title = "Ver no carrossel";
     li.addEventListener("click", irParaEvento.bind(null, evento));
   }
   lista.appendChild(li);
+}
+
+// destaque lá em cima: o próximo dia de festa na cidade e quantos dias faltam
+function mostrarProximoEvento() {
+  var hoje = new Date();
+  hoje.setHours(0, 0, 0, 0);
+  for (var passo = 0; passo < 400; passo++) {
+    var dia = maisDias(hoje, passo);
+    var itens = datasDoAno(dia.getFullYear())[chave(dia)] || [];
+    for (var k = 0; k < itens.length; k++) {
+      if (itens[k].tipo === "evento") {
+        var quando = passo === 0 ? "é hoje!" : passo === 1 ? "é amanhã!" : "faltam " + passo + " dias";
+        var caixa = pegar("cal-proximo-evento");
+        caixa.innerHTML = "";
+        var rotulo = document.createElement("span");
+        rotulo.textContent = "Próxima festa";
+        var nome = document.createElement("strong");
+        nome.textContent = itens[k].nome;
+        var data = document.createTextNode(" · " + dia.getDate() + " de " + MESES_NOME[dia.getMonth()].toLowerCase() + " · " + quando);
+        caixa.appendChild(rotulo);
+        caixa.appendChild(nome);
+        caixa.appendChild(data);
+        return;
+      }
+    }
+  }
 }
 
 function irParaEvento(i) {
@@ -194,8 +257,10 @@ function mudarMes(passo) {
   if (calMes < 0) { calMes = 11; calAno--; }
   if (calMes > 11) { calMes = 0; calAno++; }
   desenharCalendario();
+mostrarProximoEvento();
 }
 
 pegar("cal-anterior").addEventListener("click", function () { mudarMes(-1); });
 pegar("cal-proximo").addEventListener("click", function () { mudarMes(1); });
 desenharCalendario();
+mostrarProximoEvento();
