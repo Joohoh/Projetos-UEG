@@ -290,7 +290,6 @@ function cfDesenharFaixa2(ctx, folha, desloc) {
 // ---------- o farricoco ----------
 function cfDesenharFarricoco(ctx) {
   // piscando enquanto se recupera de uma batida
-  if (CF.invencivel > 0 && Math.floor(CF.invencivel / 6) % 2 === 0) return;
   var x = 110, base = CF.CHAO - CF.y;
   var passo = CF.noChao && CF.estado === "correndo" ? Math.sin(CF.quadro * 0.35) * 4 : 0;
 
@@ -384,6 +383,11 @@ var CF_TIPOS = [
   { nome: "arbusto-alto", w: 38, h: 88, andares: 2 }
 ];
 
+// dificuldade da tocha: de 0 (começo, velocidade 4) a 1 (velocidade máxima, 11)
+function cfDificuldade() { return Math.min(1, Math.max(0, (CF.velocidade - 4) / 7)); }
+function cfChanceChaminha() { return 1 - 0.4 * cfDificuldade(); }
+function cfRecarga() { return 0.3 - 0.1 * cfDificuldade(); }
+
 function cfNovoObstaculo() {
   // os de 2 andares só aparecem depois dos primeiros 40 m (começo tranquilo)
   var podeAlto = CF.distancia > 400 && Math.random() < 0.35;
@@ -395,6 +399,8 @@ function cfNovoObstaculo() {
   // pra pegar depois de aterrissar do pulo (o pulo dura uns 26 quadros)
   // (o pulo alto fica mais tempo no ar, então a chaminha vai mais longe)
   var noAr = tipo.andares === 2 ? 50 : 32;
+  // quanto mais rápido, mais rara a chaminha (de sempre até 6 em cada 10)
+  if (Math.random() > cfChanceChaminha()) return;
   CF.chaminhas.push({ x: x + tipo.w + CF.velocidade * noAr + 30, y: CF.CHAO - 35 });
 }
 
@@ -621,11 +627,7 @@ function cfDesenharPlacar(ctx) {
   ctx.font = "700 13px Nunito, Arial, sans-serif";
   ctx.fillStyle = "#c9a77f";
   ctx.fillText("Recorde " + CF.recorde + " m", CF.L - 20, 50);
-  // vidinhas (coraçõezinhos)
   ctx.textAlign = "left";
-  for (var v = 0; v < 3; v++) {
-    cfCoracao(ctx, 30 + v * 24, 50, v < (CF.vidas === undefined ? 3 : CF.vidas));
-  }
   // medidor da tocha
   ctx.fillStyle = "#c9a77f";
   ctx.fillText("Tocha", 20, 30);
@@ -633,15 +635,6 @@ function cfDesenharPlacar(ctx) {
   ctx.fillRect(66, 20, 120, 10);
   ctx.fillStyle = CF.chama > 0.3 ? "#f2a33a" : "#e0563a";
   ctx.fillRect(66, 20, 120 * CF.chama, 10);
-}
-
-function cfCoracao(ctx, x, y, cheio) {
-  ctx.beginPath();
-  ctx.moveTo(x, y + 6);
-  ctx.bezierCurveTo(x - 10, y - 1, x - 6, y - 9, x, y - 4);
-  ctx.bezierCurveTo(x + 6, y - 9, x + 10, y - 1, x, y + 6);
-  ctx.fillStyle = cheio ? "#e0563a" : "rgba(255,255,255,0.18)";
-  ctx.fill();
 }
 
 // mensagem por cima do jogo; "destaque" (opcional) é a metragem, grande e em cima
@@ -695,8 +688,8 @@ function cfAtualizar() {
     CF.y += CF.vy;
     if (CF.y <= 0) { CF.y = 0; CF.vy = 0; CF.noChao = true; }
 
-    // a tocha vai apagando aos poucos
-    CF.chama = Math.max(0, CF.chama - 0.0016 - CF.velocidade * 0.00006);
+    // a tocha vai apagando aos poucos, e mais rápido quanto mais rápido se corre
+    CF.chama = Math.max(0, CF.chama - 0.0014 - CF.velocidade * 0.0001);
 
     // obstáculos
     CF.proxObstaculo -= 1;
@@ -712,19 +705,14 @@ function cfAtualizar() {
 
     // batidas (caixinha um pouco menor que o desenho, pra ser justo)
     var px = 110, pyBase = CF.CHAO - CF.y;
-    // bateu? perde uma vidinha, o obstáculo some e fica piscando um tempinho
-    if (CF.invencivel > 0) CF.invencivel--;
-    CF.obstaculos = CF.obstaculos.filter(function (o) {
-      var bateu = px + 10 > o.x + 4 && px - 10 < o.x + o.w - 4 && pyBase > CF.CHAO - o.h + 4;
-      if (!bateu || CF.invencivel > 0) return true;
-      CF.vidas--;
-      CF.invencivel = 90; // 1,5 segundo pra se recuperar
-      if (CF.vidas <= 0) cfFim("Ops! Acabaram as vidas.");
-      return false;
+    // bateu em qualquer obstáculo, acabou a corrida
+    var tropecou = CF.obstaculos.some(function (o) {
+      return px + 10 > o.x + 4 && px - 10 < o.x + o.w - 4 && pyBase > CF.CHAO - o.h + 4;
     });
+    if (tropecou) { cfFim("Ops! Tropeçou!"); return; }
     CF.chaminhas = CF.chaminhas.filter(function (c) {
       var dx = c.x - (px + 10), dy = c.y - (pyBase - 45);
-      if (dx * dx + dy * dy < 34 * 34) { CF.chama = Math.min(1, CF.chama + 0.3); return false; }
+      if (dx * dx + dy * dy < 34 * 34) { CF.chama = Math.min(1, CF.chama + cfRecarga()); return false; }
       return c.x > -20;
     });
     if (CF.chama <= 0) cfFim("A tocha apagou!");
@@ -777,7 +765,6 @@ function cfComecar() {
   CF.estado = "correndo";
   CF.y = 0; CF.vy = 0; CF.noChao = true;
   CF.distancia = 0; CF.chama = 1; CF.velocidade = 4;
-  CF.vidas = 3; CF.invencivel = 0;
   CF.ultimoTempo = 0; CF.sobra = 0;
   CF.obstaculos = []; CF.chaminhas = [];
   CF.proxObstaculo = 90; CF.proxChaminha = 100;
