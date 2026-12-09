@@ -35,7 +35,8 @@ var visor360 = null;
 // ---------- Funções de apoio ----------
 
 var TELAS = ["tela-carregando", "tela-login", "tela-cadastro", "tela-verificar",
-             "tela-inicio", "tela-jogo", "tela-fim", "tela-perfil", "tela-cidade"];
+             "tela-inicio", "tela-jogo", "tela-fim", "tela-perfil", "tela-cidade",
+             "tela-extra"];
 var TELAS_CONTA = ["tela-carregando", "tela-login", "tela-cadastro", "tela-verificar"];
 
 function pegar(id) {
@@ -71,6 +72,7 @@ function mostrarTela(id) {
 
   // "Início" fica destacado no menu quando a tela inicial está aberta
   pegar("btn-inicio").classList.toggle("ativo", id === "tela-inicio");
+  pegar("btn-extra").classList.toggle("ativo", id === "tela-extra");
 
   if (id !== "tela-jogo") {
     pegar("placar").textContent = "";
@@ -772,6 +774,13 @@ pegar("btn-proximo").addEventListener("click", proximaRodada);
 // "Início" no menu do topo
 pegar("btn-inicio").addEventListener("click", function () {
   if (usuarioAtual) mostrarTela("tela-inicio");
+});
+
+// "Extra" no menu do topo: agenda da cidade
+pegar("btn-extra").addEventListener("click", function () {
+  if (!usuarioAtual) return;
+  mostrarTela("tela-extra");
+  irParaFoto(carrosselAtual); // o carrossel estava escondido: arruma a posição
 });
 
 // clicar no logo ou no nome "Geoiás" volta para o início

@@ -2299,3 +2299,25 @@ textarea {
 button:disabled {
   cursor: not-allowed !important;
 }
+
+/* Início: serra e graminhas bem leves embaixo do verde (como no perfil) */
+#faixa-inicio {
+  min-height: 0;
+  padding: 40px 40px 96px;
+  background-image: url("img/graminha.svg"), url("img/serra.svg?v=2");
+  background-repeat: repeat-x, no-repeat;
+  background-position: left bottom, left bottom;
+  background-size: 160px 26px, 100% 80px;
+}
+
+@media (max-width: 860px) {
+  #faixa-inicio {
+    padding: 28px 24px 90px;
+  }
+}
+
+/* aba Extra: carrossel com mais espaço */
+#tela-extra .carrossel {
+  max-width: 720px;
+  margin: 0 auto;
+}

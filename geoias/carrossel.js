@@ -1,5 +1,5 @@
 // ============================================
-// CARROSSEL: eventos do ano na tela inicial
+// CARROSSEL: eventos do ano (na aba Extra)
 //
 // Mostra os eventos do eventos.js, um por vez, com a imagem,
 // o mês em que normalmente acontecem e uma frase sobre cada um.
@@ -57,7 +57,6 @@ function montarCarrossel() {
   if (EVENTOS.length === 1) {
     pegar("carrossel").classList.add("uma-foto");
   }
-  pegar("faixa-inicio").classList.add("com-fotos");
   mostrar("carrossel");
   marcarBolinha(0);
 
