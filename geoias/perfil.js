@@ -2,6 +2,7 @@
 var MODOS_PERFIL = {
   opcoes: { nome: "Passeio Turístico", icone: "img/modos/passeio.svg", unidade: " pts" },
   digitar: { nome: "Desafio Vilaboense", icone: "img/modos/desafio.svg", unidade: " pts" },
+  quebra: { nome: "Quebra-cabeça (total)", icone: "img/modos/quebra.svg", unidade: " pts" },
   fogareu: { nome: "Corrida do Fogaréu", icone: "img/modos/fogareu.svg", unidade: " m" }
 };
 
@@ -68,8 +69,9 @@ function carregarEstatisticas(uid) {
       partidas.sort(function (a, b) { return b.data - a.data; }); // mais recente primeiro
 
       var total = partidas.length;
-      // "melhor pontuação" só dos jogos de pontos (a corrida conta em metros)
-      var melhor = partidas.reduce(function (m, r) { return r.modo === "fogareu" ? m : Math.max(m, r.pontos); }, 0);
+      // "melhor pontuação" só das partidas do Passeio e do Desafio
+      // (a corrida conta em metros e o quebra-cabeça é um total que vai somando)
+      var melhor = partidas.reduce(function (m, r) { return r.modo === "opcoes" || r.modo === "digitar" ? Math.max(m, r.pontos) : m; }, 0);
       // recorde de cada modo, pra marcar o troféu certo na lista
       var recordeDoModo = {};
       partidas.forEach(function (r) { recordeDoModo[r.modo] = Math.max(recordeDoModo[r.modo] || 0, r.pontos); });

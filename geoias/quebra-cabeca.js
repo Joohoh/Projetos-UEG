@@ -196,6 +196,39 @@ function salvarTempoQC(quadro, segundos) {
   try { localStorage.setItem("geoias-qc-tempos", JSON.stringify(tempos)); } catch (e) {}
 }
 
+// ---------- pontos (pro ranking) ----------
+// pontos = base do nível x bônus de tempo
+//  - base: fácil 100, médio 200, difícil 400
+//  - tempo-alvo: 4 segundos por peça (fácil 1:40, médio 2:24, difícil 3:16)
+//  - até o tempo-alvo: x2; depois cai aos poucos até x1 em 3 vezes o alvo
+//    (nunca menos que x1: não tem limite de tempo, quem termina sempre pontua)
+// Vale só a MELHOR pontuação de cada quadro em cada nível; o ranking usa a
+// soma delas, então jogar de novo só pode melhorar, e quadro novo soma mais.
+var QC_BASE = { 5: 100, 6: 200, 7: 400 };
+
+function pontosQC(segundos) {
+  var alvo = QC_LADO * QC_LADO * 4;
+  var bonus = segundos <= alvo ? 2 : Math.max(1, 2 - (segundos - alvo) / (2 * alvo));
+  return { pontos: Math.round((QC_BASE[QC_LADO] || 100) * bonus), bonus: bonus };
+}
+
+function chavePontosQC() {
+  return "geoias-qc-pontos-" + (usuarioAtual ? usuarioAtual.uid : "visitante");
+}
+
+// guarda a melhor pontuação desse quadro nesse nível e devolve o total
+function registrarPontosQC(quadro, pontos) {
+  var melhores;
+  try { melhores = JSON.parse(localStorage.getItem(chavePontosQC())) || {}; } catch (e) { melhores = {}; }
+  var k = quadro.nome + "|" + QC_LADO;
+  var melhorou = !melhores[k] || pontos > melhores[k];
+  if (melhorou) melhores[k] = pontos;
+  try { localStorage.setItem(chavePontosQC(), JSON.stringify(melhores)); } catch (e) {}
+  var total = 0;
+  Object.keys(melhores).forEach(function (chaveQ) { total += melhores[chaveQ]; });
+  return { total: total, melhorou: melhorou };
+}
+
 function formatarTempo(segundos) {
   var h = Math.floor(segundos / 3600), m = Math.floor(segundos / 60) % 60, s = segundos % 60;
   return (h ? h + "h " : "") + m + ":" + String(s).padStart(2, "0");
@@ -519,10 +552,25 @@ function pararRelogioQC() {
 
 function terminarQC() {
   pararRelogioQC();
-  salvarTempoQC(qcQuadro, Math.floor((Date.now() - qcInicio) / 1000));
+  var segundos = Math.floor((Date.now() - qcInicio) / 1000);
+  salvarTempoQC(qcQuadro, segundos);
+  var conta = pontosQC(segundos);
+  var soma = registrarPontosQC(qcQuadro, conta.pontos);
+  if (soma.melhorou && usuarioAtual) {
+    // no ranking vai o total (soma das melhores), que só cresce
+    Servidor.salvarResultado({
+      uid: usuarioAtual.uid,
+      apelido: usuarioAtual.apelido,
+      avatar: usuarioAtual.avatar,
+      pontos: soma.total,
+      modo: "quebra"
+    }).catch(function () {});
+  }
   atualizarPlacarQC();
   pegar("qc-guia").classList.add("espiando");
-  pegar("qc-fim-titulo").textContent = "Quadro montado! " + qcPecas.length + " peças em " + tempoQC() + ".";
+  pegar("qc-fim-titulo").textContent = "Quadro montado! " + qcPecas.length + " peças em " + tempoQC() +
+    " · " + conta.pontos + " pontos (bônus ×" + conta.bonus.toFixed(2).replace(".", ",") + ")" +
+    " · seu total: " + soma.total + " pts";
   pegar("qc-fim-texto").textContent = qcQuadro.texto;
   mostrar("qc-fim");
   atualizarResumoQC();
