@@ -1964,13 +1964,17 @@ figcaption {
 /* perfil: faixa verde sem desenho da cidade, só a foto e o nome */
 .faixa-cidade.sem-desenho {
   min-height: 0;
-  padding: 32px 40px;
-  background-image: none;
+  /* serra e graminhas bem leves na borda de baixo do verde (igual ao início e ao perfil) */
+  padding: 32px 40px 80px;
+  background-image: url("img/graminha.svg"), url("img/serra.svg?v=2");
+  background-repeat: repeat-x, no-repeat;
+  background-position: left bottom, left bottom;
+  background-size: 160px 26px, 100% 80px;
 }
 
 @media (max-width: 860px) {
   .faixa-cidade.sem-desenho {
-    padding: 28px 24px;
+    padding: 28px 24px 76px;
   }
 }
 
