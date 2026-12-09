@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28">
+  <!-- contorno creme por baixo, depois a mão terracota por cima (fica um contorno só) -->
+  <g fill="#fffaf2" stroke="#fffaf2" stroke-width="3.5" stroke-linejoin="round">
+    <rect x="8" y="1.5" width="5" height="14" rx="2.5"/>
+    <rect x="12.5" y="9" width="4.5" height="8" rx="2.25"/>
+    <rect x="16.5" y="10" width="4.5" height="8" rx="2.25"/>
+    <rect x="20.3" y="11.5" width="4.2" height="7" rx="2.1"/>
+    <rect x="3" y="13" width="7" height="4.5" rx="2.25" transform="rotate(35 6.5 15.25)"/>
+    <rect x="8" y="14" width="16.5" height="11.5" rx="4"/>
+  </g>
+  <g fill="#a8442a">
+    <rect x="8" y="1.5" width="5" height="14" rx="2.5"/>
+    <rect x="12.5" y="9" width="4.5" height="8" rx="2.25"/>
+    <rect x="16.5" y="10" width="4.5" height="8" rx="2.25"/>
+    <rect x="20.3" y="11.5" width="4.2" height="7" rx="2.1"/>
+    <rect x="3" y="13" width="7" height="4.5" rx="2.25" transform="rotate(35 6.5 15.25)"/>
+    <rect x="8" y="14" width="16.5" height="11.5" rx="4"/>
+  </g>
+  <!-- risquinhos separando os dedos -->
+  <g stroke="#7d2f1c" stroke-width="1" stroke-linecap="round">
+    <path d="M12.8 12 L12.8 16"/>
+    <path d="M16.8 12.5 L16.8 16.5"/>
+    <path d="M20.6 13.5 L20.6 17"/>
+  </g>
+</svg>

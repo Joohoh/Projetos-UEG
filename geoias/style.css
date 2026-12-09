@@ -2267,7 +2267,7 @@ figcaption {
 
 /* =========================================
    CURSOR DO GEOIÁS: setinha terracota
-   (em cima do que dá pra clicar fica a mãozinha comum)
+   (em cima do que dá pra clicar vira uma mãozinha terracota)
    ========================================= */
 body {
   cursor: url("img/cursor/seta.svg?v=3") 3 2, auto;
@@ -2280,7 +2280,7 @@ select,
 summary,
 .leaflet-marker-icon,
 .leaflet-interactive {
-  cursor: pointer !important;
+  cursor: url("img/cursor/mao.svg?v=1") 10 2, pointer !important;
 }
 
 input[type="text"],
