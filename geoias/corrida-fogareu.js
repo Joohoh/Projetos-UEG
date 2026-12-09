@@ -130,6 +130,11 @@ function cfDesenharCasa(casa) {
       g.fillRect(vx - 0.5, topo + 13.5, 1, 17); g.fillRect(vx - 5.5, topo + 21, 11, 1);
     }
   }
+  // escurece só a casa, pra ela ficar no fundo e os obstáculos aparecerem bem
+  g.globalCompositeOperation = "source-atop";
+  g.fillStyle = "rgba(16,10,20,0.45)";
+  g.fillRect(0, 0, f.w, f.h);
+  g.globalCompositeOperation = "source-over";
   casa.folha = f;
 }
 
@@ -272,10 +277,6 @@ function cfDesenharCenario(ctx) {
       ctx.drawImage(f.canvas, x - 6, CF.CHAO - f.h, f.w, f.h);
     }
   });
-
-  // escurece o casario pra ele ficar no fundo e os obstáculos aparecerem bem
-  ctx.fillStyle = "rgba(16,10,20,0.45)";
-  ctx.fillRect(0, 60, CF.L, CF.CHAO - 60);
 
   // rua de pedra
   cfDesenharFaixa2(ctx, CF.rua, CF.distancia);
