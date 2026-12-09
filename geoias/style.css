@@ -1181,6 +1181,17 @@ header p {
   font-weight: 800;
 }
 
+/* 1º, 2º e 3º: a medalhinha entra no lugar do número */
+#lista-ranking li.com-medalha::before {
+  content: none;
+}
+
+#lista-ranking .medalha {
+  width: 28px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
 #lista-ranking li:hover {
   background-color: #f4ebdd;
 }

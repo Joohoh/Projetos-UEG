@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 34">
+  <!-- medalha do Geoiás (prata): fita verde e terracota, florão de azulejo no centro -->
+  <path d="M6 0 H13 L15 13 L9 14 Z" fill="#3f5e3a"/>
+  <path d="M15 0 H22 L19 14 L13 13 Z" fill="#a8442a"/>
+  <circle cx="14" cy="22.5" r="10.5" fill="#d9dde3"/>
+  <circle cx="14" cy="22.5" r="8" fill="none" stroke="#9aa3ad" stroke-width="1"/>
+  <g fill="#ffffff" opacity="0.8">
+    <path d="M14 15.5 Q15.6 20.9 14 22.5 Q12.4 20.9 14 15.5 Z"/>
+    <path d="M14 29.5 Q12.4 24.1 14 22.5 Q15.6 24.1 14 29.5 Z"/>
+    <path d="M7 22.5 Q12.4 20.9 14 22.5 Q12.4 24.1 7 22.5 Z"/>
+    <path d="M21 22.5 Q15.6 24.1 14 22.5 Q15.6 20.9 21 22.5 Z"/>
+  </g>
+  <circle cx="14" cy="22.5" r="4.6" fill="#d9dde3" stroke="#9aa3ad" stroke-width="0.8"/>
+  <text x="14" y="25.4" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="8" font-weight="800" fill="#3a2a1c">2</text>
+</svg>

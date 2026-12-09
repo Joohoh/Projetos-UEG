@@ -41,19 +41,26 @@ function montarRanking(resultados) {
     });
 }
 
-// tamanho do pódio: Top 10 com 10 ou mais jogadores, Top 5 com 5 a 9, Top 3 com menos de 5
-function tamanhoDoTop(quantos) {
-  if (quantos >= 10) return 10;
-  if (quantos >= 5) return 5;
-  return 3;
-}
+// todos os rankings mostram só o Top 5
+var TAMANHO_DO_TOP = 5;
+
+// medalhinhas do 1º, 2º e 3º lugar
+var MEDALHAS = ["img/medalhas/ouro.svg", "img/medalhas/prata.svg", "img/medalhas/bronze.svg"];
 
 function desenharRanking(ranking) {
   var lista = pegar("lista-ranking");
   lista.innerHTML = "";
 
-  ranking.forEach(function (r) {
+  ranking.forEach(function (r, posicao) {
     var item = document.createElement("li");
+    if (posicao < 3) {
+      var medalha = document.createElement("img");
+      medalha.className = "medalha";
+      medalha.src = MEDALHAS[posicao];
+      medalha.alt = (posicao + 1) + "º lugar";
+      item.classList.add("com-medalha");
+      item.appendChild(medalha);
+    }
     if (usuarioAtual && r.uid === usuarioAtual.uid) {
       item.classList.add("eu");
     }
@@ -100,9 +107,8 @@ function mostrarRanking() {
       // cada modo tem o seu ranking, porque a dificuldade é diferente
       var doModo = resultados.filter(function (r) { return r.modo === modoRanking; });
       var todos = montarRanking(doModo);
-      var top = tamanhoDoTop(todos.length);
-      pegar("ranking-top").textContent = todos.length > 0 ? "🏆 Top " + top : "";
-      desenharRanking(todos.slice(0, top));
+      pegar("ranking-top").textContent = todos.length > 0 ? "🏆 Top " + TAMANHO_DO_TOP : "";
+      desenharRanking(todos.slice(0, TAMANHO_DO_TOP));
     })
     .catch(function (erro) {
       if (meuPedido !== pedidoRanking) return;
