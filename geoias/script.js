@@ -158,7 +158,7 @@ function iniciarPartida(modoEscolhido) {
 // ---------- Uma rodada ----------
 
 function atualizarPlacar() {
-  pegar("placar").textContent = "Rodada " + (rodada + 1) + " de " + TOTAL_RODADAS + " · " + pontos + " pontos";
+  pegar("placar").textContent = (modo === "digitar" ? "Pergunta " : "Rodada ") + (rodada + 1) + " de " + TOTAL_RODADAS + " · " + pontos + " pontos";
 }
 
 function mostrarRodada() {
