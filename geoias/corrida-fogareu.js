@@ -110,6 +110,8 @@ function cfDesenharCenario(ctx) {
 
 // ---------- o farricoco ----------
 function cfDesenharFarricoco(ctx) {
+  // piscando enquanto se recupera de uma batida
+  if (CF.invencivel > 0 && Math.floor(CF.invencivel / 6) % 2 === 0) return;
   var x = 110, base = CF.CHAO - CF.y;
   var passo = CF.noChao && CF.estado === "correndo" ? Math.sin(CF.quadro * 0.35) * 4 : 0;
 
@@ -162,21 +164,30 @@ function cfDesenharFarricoco(ctx) {
 }
 
 // ---------- obstáculos e chaminhas ----------
-// obstáculos: só pedras e arbustos (pequenos e grandes)
+// obstáculos: pedras e arbustos, de 1 ou 2 "andares"
+//  - 1 andar: passa com um toque rápido (pulo curto sobe uns 74 px)
+//  - 2 andares: só passa segurando (pulo alto sobe uns 150 px)
 var CF_TIPOS = [
-  { nome: "pedra", w: 28, h: 20 },
-  { nome: "pedra-grande", w: 40, h: 30 },
-  { nome: "arbusto", w: 32, h: 26 },
-  { nome: "arbusto-grande", w: 48, h: 36 }
+  { nome: "pedra", w: 28, h: 20, andares: 1 },
+  { nome: "pedra-grande", w: 40, h: 30, andares: 1 },
+  { nome: "arbusto", w: 32, h: 26, andares: 1 },
+  { nome: "arbusto-grande", w: 48, h: 36, andares: 1 },
+  { nome: "pedras-empilhadas", w: 40, h: 84, andares: 2 },
+  { nome: "arbusto-alto", w: 38, h: 88, andares: 2 }
 ];
 
 function cfNovoObstaculo() {
-  var tipo = CF_TIPOS[Math.floor(Math.random() * CF_TIPOS.length)];
+  // os de 2 andares só aparecem depois dos primeiros 40 m (começo tranquilo)
+  var podeAlto = CF.distancia > 400 && Math.random() < 0.35;
+  var opcoes = CF_TIPOS.filter(function (t) { return (t.andares === 2) === podeAlto; });
+  var tipo = opcoes[Math.floor(Math.random() * opcoes.length)];
   var x = CF.L + 20;
   CF.obstaculos.push({ tipo: tipo.nome, x: x, w: tipo.w, h: tipo.h, semente: Math.random() });
   // depois de todo obstáculo vem uma chaminha, baixinha, longe o bastante
   // pra pegar depois de aterrissar do pulo (o pulo dura uns 26 quadros)
-  CF.chaminhas.push({ x: x + tipo.w + CF.velocidade * 32 + 30, y: CF.CHAO - 35 });
+  // (o pulo alto fica mais tempo no ar, então a chaminha vai mais longe)
+  var noAr = tipo.andares === 2 ? 50 : 32;
+  CF.chaminhas.push({ x: x + tipo.w + CF.velocidade * noAr + 30, y: CF.CHAO - 35 });
 }
 
 // pedra arredondada, com sombra embaixo, luz em cima e uma rachadinha
@@ -251,6 +262,15 @@ function cfDesenharObstaculo(ctx, o) {
     cfPedra(ctx, x, o.w, o.h, o.semente);
     // pedrinha encostada na grande
     cfPedra(ctx, x + o.w * 0.62, o.w * 0.38, o.h * 0.42, 1 - o.semente);
+  } else if (o.tipo === "pedras-empilhadas") {
+    // três pedras, uma em cima da outra
+    cfPedra(ctx, x, o.w, o.h * 0.42, o.semente);
+    ctx.save();
+    ctx.translate(0, -o.h * 0.38);
+    cfPedra(ctx, x + o.w * 0.08, o.w * 0.84, o.h * 0.36, 1 - o.semente);
+    ctx.translate(0, -o.h * 0.32);
+    cfPedra(ctx, x + o.w * 0.2, o.w * 0.6, o.h * 0.32, o.semente);
+    ctx.restore();
   } else {
     cfArbusto(ctx, o);
   }
@@ -293,14 +313,27 @@ function cfDesenharPlacar(ctx) {
   ctx.font = "700 13px Nunito, Arial, sans-serif";
   ctx.fillStyle = "#c9a77f";
   ctx.fillText("recorde " + CF.recorde + " m", CF.L - 20, 50);
-  // medidor da tocha
+  // vidinhas (coraçõezinhos)
   ctx.textAlign = "left";
+  for (var v = 0; v < 3; v++) {
+    cfCoracao(ctx, 30 + v * 24, 50, v < (CF.vidas === undefined ? 3 : CF.vidas));
+  }
+  // medidor da tocha
   ctx.fillStyle = "#c9a77f";
   ctx.fillText("tocha", 20, 30);
   ctx.fillStyle = "rgba(255,255,255,0.15)";
   ctx.fillRect(66, 20, 120, 10);
   ctx.fillStyle = CF.chama > 0.3 ? "#f2a33a" : "#e0563a";
   ctx.fillRect(66, 20, 120 * CF.chama, 10);
+}
+
+function cfCoracao(ctx, x, y, cheio) {
+  ctx.beginPath();
+  ctx.moveTo(x, y + 6);
+  ctx.bezierCurveTo(x - 10, y - 1, x - 6, y - 9, x, y - 4);
+  ctx.bezierCurveTo(x + 6, y - 9, x + 10, y - 1, x, y + 6);
+  ctx.fillStyle = cheio ? "#e0563a" : "rgba(255,255,255,0.18)";
+  ctx.fill();
 }
 
 function cfDesenharMensagem(ctx, titulo, sub) {
@@ -363,8 +396,15 @@ function cfAtualizar() {
 
     // batidas (caixinha um pouco menor que o desenho, pra ser justo)
     var px = 110, pyBase = CF.CHAO - CF.y;
-    CF.obstaculos.forEach(function (o) {
-      if (px + 10 > o.x + 4 && px - 10 < o.x + o.w - 4 && pyBase > CF.CHAO - o.h + 4) cfFim("Ops! Tropeçou.");
+    // bateu? perde uma vidinha, o obstáculo some e fica piscando um tempinho
+    if (CF.invencivel > 0) CF.invencivel--;
+    CF.obstaculos = CF.obstaculos.filter(function (o) {
+      var bateu = px + 10 > o.x + 4 && px - 10 < o.x + o.w - 4 && pyBase > CF.CHAO - o.h + 4;
+      if (!bateu || CF.invencivel > 0) return true;
+      CF.vidas--;
+      CF.invencivel = 90; // 1,5 segundo pra se recuperar
+      if (CF.vidas <= 0) cfFim("Ops! Acabaram as vidas.");
+      return false;
     });
     CF.chaminhas = CF.chaminhas.filter(function (c) {
       var dx = c.x - (px + 10), dy = c.y - (pyBase - 45);
@@ -384,7 +424,7 @@ function cfDesenhar() {
   CF.obstaculos.forEach(function (o) { cfDesenharObstaculo(ctx, o); });
   cfDesenharFarricoco(ctx);
   cfDesenharPlacar(ctx);
-  if (CF.estado === "parado") cfDesenharMensagem(ctx, "Corrida do Fogaréu", "Toque na tela ou aperte espaço para começar");
+  if (CF.estado === "parado") cfDesenharMensagem(ctx, "Corrida do Fogaréu", "Toque rápido: pulo curto · Segure: pulo alto. Toque para começar!");
   if (CF.estado === "fim") cfDesenharMensagem(ctx, CF.motivo + " " + Math.floor(CF.distancia / 10) + " m", "Toque na tela ou aperte espaço para correr de novo");
 }
 
@@ -421,6 +461,7 @@ function cfComecar() {
   CF.estado = "correndo";
   CF.y = 0; CF.vy = 0; CF.noChao = true;
   CF.distancia = 0; CF.chama = 1; CF.velocidade = 4;
+  CF.vidas = 3; CF.invencivel = 0;
   CF.ultimoTempo = 0; CF.sobra = 0;
   CF.obstaculos = []; CF.chaminhas = [];
   CF.proxObstaculo = 90; CF.proxChaminha = 100;
