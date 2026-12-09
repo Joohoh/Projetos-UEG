@@ -1,5 +1,5 @@
 // ============================================
-// QUEBRA-CABEÇA DE QUADROS (peças de encaixe: 9, 16, 25 ou 49)
+// QUEBRA-CABEÇA DE QUADROS (peças de encaixe: fácil 25, médio 36, difícil 49)
 //
 // Os quadros são fotos livres da cidade (Wikimedia Commons) transformadas
 // em arte por código, com efeitos inspirados em técnicas ligadas à Cidade
@@ -171,7 +171,7 @@ function arteDoQuadro(quadro) {
     });
 }
 
-var QC_LADO = 4;           // 4 x 4 = 16 peças (dá pra escolher 9, 16, 25 ou 49)
+var QC_LADO = 5;           // 5 x 5 = 25 peças (fácil); médio 6 x 6 = 36; difícil 7 x 7 = 49
 var qcQuadro = null;
 var qcImagem = null;       // a arte carregada, pra recortar as peças
 var qcPecas = [];          // { el, linha, coluna, x, y, certa } (x e y em "casas")
@@ -352,6 +352,10 @@ function medidasMesa() {
   var lado = largura > 760;           // computador: peças ao lado do tabuleiro
   var tabuleiro = lado ? Math.min(460, largura * 0.52) : Math.min(460, largura - 20);
   var casa = tabuleiro / QC_LADO;
+  // com muitas peças, a mesa cresce pra elas não ficarem amontoadas
+  var larguraSoltas = lado ? largura - tabuleiro - 40 : largura;
+  var porLinha = Math.max(1, Math.floor(larguraSoltas / (casa * 1.35)));
+  var precisa = Math.ceil(QC_LADO * QC_LADO / porLinha) * casa * 1.3 + casa;
   var m = {
     casa: casa,
     tabX: lado ? 10 : (largura - tabuleiro) / 2,
@@ -361,9 +365,9 @@ function medidasMesa() {
     soltasX: lado ? tabuleiro + 40 : 0,
     soltasY: lado ? 0 : tabuleiro + 30,
     soltasL: lado ? largura - tabuleiro - 40 : largura,
-    soltasA: lado ? tabuleiro + 20 : Math.max(tabuleiro * 0.9, casa * 3)
+    soltasA: lado ? Math.max(tabuleiro + 20, precisa) : Math.max(tabuleiro * 0.9, precisa)
   };
-  mesa.style.height = (lado ? tabuleiro + 20 : m.soltasY + m.soltasA) + "px";
+  mesa.style.height = (lado ? m.soltasA : m.soltasY + m.soltasA) + "px";
   return m;
 }
 
