@@ -27,15 +27,15 @@ var CURIOSIDADES = [
   "A cidade recebe o FICA, um festival internacional de cinema sobre meio ambiente. Em 2026 foi a 27ª edição.",
 
   // gastronomia
-  "🍽️ Cora Coralina também era doceira: fazia doces cristalizados no fogão à lenha da casa dela, que hoje é museu, à beira do Rio Vermelho.",
-  "🍽️ O alfenim é um docinho branco de açúcar modelado em forma de flores, bichinhos e imagens religiosas. Desde 2022 é patrimônio cultural imaterial de Goiás (Lei estadual 21.753/2022).",
-  "🍽️ O nome alfenim vem do árabe e quer dizer \"aquilo que é branco\". O doce chegou ao Brasil nos navios portugueses.",
-  "🍽️ Na Cidade de Goiás, só uma doceira ainda guarda os segredos do alfenim: Dona Silvia Curado, que vende os doces na janela de casa, no Largo do Chafariz.",
-  "🍽️ As doceiras da cidade fazem doces cristalizados de caju, figo, laranja, cidra e mamão, além de uma criação própria: o limão glaceado recheado com doce de leite.",
-  "🍽️ O empadão goiano é um dos pratos mais tradicionais da cidade, com receitas passadas de geração em geração. Foi tema de pesquisa da UEG em 2023.",
-  "🍽️ O pastelinho, de massa fininha com doce de leite e canela, é patrimônio cultural imaterial de Goiás desde julho de 2023.",
-  "🍽️ Bolo de arroz, pastelinho, empadão e flor de coco são iguarias que ajudam a contar quem são os vilaboenses.",
-  "🍽️ No Mercado Municipal, a loja das Mulheres Coralinas vende doces e artesanato feitos por mulheres da cidade."
+  "Gastronomia: Cora Coralina também era doceira: fazia doces cristalizados no fogão à lenha da casa dela, que hoje é museu, à beira do Rio Vermelho.",
+  "Gastronomia: O alfenim é um docinho branco de açúcar modelado em forma de flores, bichinhos e imagens religiosas. Desde 2022 é patrimônio cultural imaterial de Goiás (Lei estadual 21.753/2022).",
+  "Gastronomia: O nome alfenim vem do árabe e quer dizer \"aquilo que é branco\". O doce chegou ao Brasil nos navios portugueses.",
+  "Gastronomia: Na Cidade de Goiás, só uma doceira ainda guarda os segredos do alfenim: Dona Silvia Curado, que vende os doces na janela de casa, no Largo do Chafariz.",
+  "Gastronomia: As doceiras da cidade fazem doces cristalizados de caju, figo, laranja, cidra e mamão, além de uma criação própria: o limão glaceado recheado com doce de leite.",
+  "Gastronomia: O empadão goiano é um dos pratos mais tradicionais da cidade, com receitas passadas de geração em geração. Foi tema de pesquisa da UEG em 2023.",
+  "Gastronomia: O pastelinho, de massa fininha com doce de leite e canela, é patrimônio cultural imaterial de Goiás desde julho de 2023.",
+  "Gastronomia: Bolo de arroz, pastelinho, empadão e flor de coco são iguarias que ajudam a contar quem são os vilaboenses.",
+  "Gastronomia: No Mercado Municipal, a loja das Mulheres Coralinas vende doces e artesanato feitos por mulheres da cidade."
 ];
 
 var curiosidadeAtual = -1;
