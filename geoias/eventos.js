@@ -2,6 +2,7 @@
 // EVENTOS DO ANO NA CIDADE DE GOIÁS
 //
 // Aparecem no carrossel da aba "Agenda de Eventos", na ordem do ano.
+// Só eventos da própria Cidade de Goiás (não do estado todo).
 //   mes     -> quando normalmente acontece (aparece no selo da foto)
 //   nome    -> nome do evento
 //   texto   -> uma frase curta sobre o evento
@@ -17,14 +18,14 @@ var EVENTOS = [
   {
     mes: "Dezembro e janeiro",
     nome: "Folia de Reis",
-    texto: "Foliões com bandeira, viola e cantoria passam de casa em casa lembrando a visita dos Reis Magos, até o Dia de Reis, em 6 de janeiro.",
+    texto: "Nas casas e ruas da Cidade de Goiás, foliões com bandeira, viola e cantoria lembram a visita dos Reis Magos, até o Dia de Reis, em 6 de janeiro.",
     imagem: "img/eventos/folia-reis.svg",
     credito: ""
   },
   {
     mes: "Fevereiro ou março",
     nome: "Carnaval de marchinhas",
-    texto: "Escolas de samba e blocos tomam o centro histórico. O Carnaval do Largo do Rosário, criado em 2003, mantém viva a tradição das marchinhas.",
+    texto: "As três escolas de samba e os blocos da cidade tomam o centro histórico. O Carnaval do Largo do Rosário, criado em 2003, mantém viva a tradição das marchinhas.",
     imagem: "img/eventos/carnaval.svg",
     credito: ""
   },
@@ -38,7 +39,7 @@ var EVENTOS = [
   {
     mes: "Maio ou junho",
     nome: "Festa do Divino Espírito Santo",
-    texto: "Uma das festas religiosas mais tradicionais de Goiás, com a bandeira vermelha do Divino. Começa depois da Semana Santa e culmina no Pentecostes.",
+    texto: "Na Cidade de Goiás, a festa da bandeira vermelha do Divino começa logo depois da Semana Santa e vai até o Pentecostes. Aqui ela acontece sem as cavalhadas.",
     imagem: "img/eventos/divino.svg",
     credito: ""
   },
@@ -59,7 +60,7 @@ var EVENTOS = [
   {
     mes: "26 de julho",
     nome: "Festa de Sant'Ana",
-    texto: "Dia da padroeira da cidade e de todo o estado. O arraial que deu origem a Vila Boa nasceu com o nome de Arraial de Sant'Anna.",
+    texto: "Dia da padroeira da cidade, celebrada com missa na Catedral de Sant'Ana. O arraial que deu origem a Vila Boa nasceu com o nome de Arraial de Sant'Anna.",
     imagem: "img/eventos/santana.svg",
     credito: ""
   },
@@ -73,7 +74,7 @@ var EVENTOS = [
   {
     mes: "Data varia",
     nome: "Cavalhadas",
-    texto: "Cavaleiros de azul e de vermelho encenam a batalha entre cristãos e mouros. Na cidade, as Cavalhadas aconteceram pela primeira vez em 1820.",
+    texto: "Cavaleiros de azul e de vermelho encenam a batalha entre cristãos e mouros. Na Cidade de Goiás, elas aconteceram pela primeira vez em 1820.",
     imagem: "img/eventos/cavalhadas.svg",
     credito: ""
   }
