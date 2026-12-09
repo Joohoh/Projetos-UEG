@@ -401,7 +401,20 @@ function cfNovoObstaculo() {
   var noAr = tipo.andares === 2 ? 50 : 32;
   // quanto mais rápido, mais rara a chaminha (de sempre até 6 em cada 10)
   if (Math.random() > cfChanceChaminha()) return;
-  CF.chaminhas.push({ x: x + tipo.w + CF.velocidade * noAr + 30, y: CF.CHAO - 35 });
+  var v = CF.velocidade, fim = x + tipo.w + v * noAr;
+  // depois dos primeiros 40 m, algumas chaminhas ficam no ar:
+  //  - "meio": pega com o pulo curto (o pulo curto sobe uns 80 px)
+  //  - "alto": só com o pulo alto (sobe uns 160 px)
+  // elas ficam longe do obstáculo de antes (dá pra aterrissar e pular de novo)
+  // e o próximo obstáculo só aparece depois de você cair desse pulo
+  var sorte = CF.distancia > 400 ? Math.random() : 0;
+  if (sorte < 0.5) {
+    CF.chaminhas.push({ x: fim + 30, y: CF.CHAO - 35, zona: cfFolga() });
+  } else if (sorte < 0.82) {
+    CF.chaminhas.push({ x: fim + v * 23 + 50, y: CF.CHAO - 95, zona: 100 + v * 26 });
+  } else {
+    CF.chaminhas.push({ x: fim + v * 26 + 50, y: CF.CHAO - 170, zona: 100 + v * 42 });
+  }
 }
 
 // pedra arredondada, com sombra embaixo, luz em cima e uma rachadinha
@@ -600,8 +613,12 @@ function cfLivreDeObstaculo() {
 }
 
 function cfLivreDeChaminha() {
-  var x = CF.L + 20, folga = cfFolga();
-  return CF.chaminhas.every(function (c) { return Math.abs(c.x - x) > folga && Math.abs(c.x - (x + 60)) > folga; });
+  // o próximo obstáculo (até 48 px de largura) não pode cair na "zona livre" de nenhuma chaminha
+  var x = CF.L + 20;
+  return CF.chaminhas.every(function (c) {
+    var zona = c.zona || cfFolga();
+    return x > c.x + zona || x + 60 < c.x - zona;
+  });
 }
 
 function cfDesenharChaminha(ctx, c) {
