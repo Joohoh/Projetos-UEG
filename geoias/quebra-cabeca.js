@@ -345,29 +345,49 @@ function desenharPeca(peca, casaPx) {
   ctx.stroke();
 }
 
-// ---------- mesa: tabuleiro + peças soltas ----------
+// ---------- mesa: tabuleiro no meio, peças em volta ----------
+// a mesa cabe na altura da tela (sem ficar subindo e descendo)
+function vagasEmVolta(largura, altura, tabX, tabY, lado, casa) {
+  var passo = casa * 1.3, vagas = [];
+  var folga = casa * 0.15; // a peça pode encostar de leve no tabuleiro
+  for (var y = casa * 0.35; y + casa * 1.35 <= altura; y += passo) {
+    for (var x = casa * 0.35; x + casa * 1.35 <= largura; x += passo) {
+      // a peça desenhada ocupa de x - 0.3 casa até x + 1.3 casa
+      var dentro = x + casa * 1.3 > tabX + folga && x - casa * 0.3 < tabX + lado - folga &&
+                   y + casa * 1.3 > tabY + folga && y - casa * 0.3 < tabY + lado - folga;
+      if (!dentro) vagas.push({ x: x, y: y });
+    }
+  }
+  return vagas;
+}
+
 function medidasMesa() {
   var mesa = pegar("qc-mesa");
   var largura = mesa.clientWidth;
-  var lado = largura > 760;           // computador: peças ao lado do tabuleiro
-  var tabuleiro = lado ? Math.min(460, largura * 0.52) : Math.min(460, largura - 20);
-  var casa = tabuleiro / QC_LADO;
-  // com muitas peças, a mesa cresce pra elas não ficarem amontoadas
-  var larguraSoltas = lado ? largura - tabuleiro - 40 : largura;
-  var porLinha = Math.max(1, Math.floor(larguraSoltas / (casa * 1.35)));
-  var precisa = Math.ceil(QC_LADO * QC_LADO / porLinha) * casa * 1.3 + casa;
-  var m = {
-    casa: casa,
-    tabX: lado ? 10 : (largura - tabuleiro) / 2,
-    tabY: 10,
-    tabuleiro: tabuleiro,
-    // área onde as peças ficam espalhadas (em pixels)
-    soltasX: lado ? tabuleiro + 40 : 0,
-    soltasY: lado ? 0 : tabuleiro + 30,
-    soltasL: lado ? largura - tabuleiro - 40 : largura,
-    soltasA: lado ? Math.max(tabuleiro + 20, precisa) : Math.max(tabuleiro * 0.9, precisa)
-  };
-  mesa.style.height = (lado ? m.soltasA : m.soltasY + m.soltasA) + "px";
+  var n = QC_LADO * QC_LADO;
+  var alturaTela = Math.max(420, window.innerHeight - 150);
+  // começa grande e vai diminuindo o tabuleiro até caber todas as peças em volta
+  var lado = Math.min(largura * 0.55, 480);
+  var m;
+  for (var tentativa = 0; tentativa < 20; tentativa++) {
+    var casa = lado / QC_LADO;
+    var margem = casa * 1.7;                    // uma fileira de peças em cima e embaixo
+    var altura = Math.min(alturaTela, lado + margem * 2);
+    if (altura < lado + casa * 0.6) altura = lado + casa * 0.6;
+    var tabX = (largura - lado) / 2;
+    var tabY = (altura - lado) / 2;
+    var vagas = vagasEmVolta(largura, altura, tabX, tabY, lado, casa);
+    m = { casa: casa, tabX: tabX, tabY: tabY, tabuleiro: lado, altura: altura, vagas: vagas };
+    if (vagas.length >= n || lado < 240) break;
+    lado *= 0.94;
+  }
+  // celular: se mesmo assim não couber, a mesa cresce pra baixo
+  if (m.vagas.length < n) {
+    var extra = Math.ceil((n - m.vagas.length) / Math.max(1, Math.floor(largura / (m.casa * 1.3))));
+    m.altura += extra * m.casa * 1.3;
+    m.vagas = vagasEmVolta(largura, m.altura, m.tabX, m.tabY, m.tabuleiro, m.casa);
+  }
+  mesa.style.height = m.altura + "px";
   return m;
 }
 
@@ -410,21 +430,16 @@ function montarQC(quadro) {
   var ordem = [];
   for (var i = 0; i < QC_LADO * QC_LADO; i++) ordem.push(i);
   ordem = embaralhar(ordem);
-  // grade que cabe na área das peças soltas (um pouco de sobreposição é normal)
-  var n = QC_LADO * QC_LADO;
-  var larguraC = m.soltasL / m.casa - 1.6, alturaC = m.soltasA / m.casa - 1.6; // em casas
-  var colunasSoltas = Math.max(1, Math.round(Math.sqrt(n * (larguraC + 1) / (alturaC + 1))));
-  var linhasSoltas = Math.ceil(n / colunasSoltas);
+  // cada peça numa vaga em volta do tabuleiro (posição guardada em "casas")
+  var vagas = embaralhar(m.vagas);
   ordem.forEach(function (n2, k) {
     var el = document.createElement("canvas");
     el.className = "qc-peca";
     var peca = { el: el, linha: Math.floor(n2 / QC_LADO), coluna: n2 % QC_LADO, certa: false };
-    var passoX = colunasSoltas > 1 ? larguraC / (colunasSoltas - 1) : 0;
-    var passoY = linhasSoltas > 1 ? alturaC / (linhasSoltas - 1) : 0;
-    var cx = (k % colunasSoltas) * passoX + (Math.random() - 0.5) * 0.15;
-    var cy = Math.floor(k / colunasSoltas) * passoY + (Math.random() - 0.5) * 0.15;
-    peca.x = (m.soltasX - m.tabX) / m.casa + 0.3 + Math.max(0, cx);
-    peca.y = (m.soltasY - m.tabY) / m.casa + 0.3 + Math.max(0, cy);
+    var vaga = vagas[k % vagas.length];
+    var mexe = k >= vagas.length ? 0.35 : 0.1; // sem vaga sobrando: empilha de leve
+    peca.x = (vaga.x - m.tabX) / m.casa + (Math.random() - 0.5) * mexe;
+    peca.y = (vaga.y - m.tabY) / m.casa + (Math.random() - 0.5) * mexe;
     el.addEventListener("pointerdown", function (e) { pegarPeca(e, peca); });
     mesa.appendChild(el);
     qcPecas.push(peca);
@@ -435,7 +450,8 @@ function montarQC(quadro) {
   pararRelogioQC();
   qcRelogio = setInterval(atualizarPlacarQC, 1000);
   atualizarPlacarQC();
-  pegar("tela-quebra").scrollIntoView({ block: "start" });
+  // rola até o jogo (descontando o menu fixo lá em cima)
+  window.scrollTo(0, pegar("qc-jogo").getBoundingClientRect().top + window.scrollY - 80);
 }
 
 // ---------- arrastar ----------
