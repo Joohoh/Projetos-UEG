@@ -276,16 +276,20 @@ function salvarTempoQC(quadro, segundos) {
 // ---------- pontos (pro ranking) ----------
 // pontos = base do nível x bônus de tempo
 //  - base: fácil 100, médio 200, difícil 400
-//  - tempo-alvo: 4 segundos por peça (fácil 1:04, médio 2:24, difícil 4:16)
-//  - até o tempo-alvo: x2; depois cai aos poucos até x1 em 3 vezes o alvo
+//  - bônus de tempo sem "teto fácil": cada segundo conta
+//      x2 só para quem é muito rápido (fácil 0:20, médio 1:00, difícil 2:30)
+//      e cai em linha reta até x1 (fácil 2:00, médio 6:00, difícil 15:00)
 //    (nunca menos que x1: não tem limite de tempo, quem termina sempre pontua)
 // Vale só a MELHOR pontuação de cada quadro em cada nível; o ranking usa a
 // soma delas, então jogar de novo só pode melhorar, e quadro novo soma mais.
 var QC_BASE = { 4: 100, 6: 200, 8: 400 };
+var QC_TEMPOS = { 4: [20, 120], 6: [60, 360], 8: [150, 900] }; // [rápido, lento] em segundos
 
 function pontosQC(segundos) {
-  var alvo = QC_LADO * QC_LADO * 4;
-  var bonus = segundos <= alvo ? 2 : Math.max(1, 2 - (segundos - alvo) / (2 * alvo));
+  var faixa = QC_TEMPOS[QC_LADO] || QC_TEMPOS[4];
+  var rapido = faixa[0], lento = faixa[1];
+  var bonus = 2 - (segundos - rapido) / (lento - rapido);
+  bonus = Math.min(2, Math.max(1, bonus));
   bonus = Math.max(1, bonus - qcEspiadas * 0.25); // "Espiar o quadro" custa um pouquinho
   return { pontos: Math.round((QC_BASE[QC_LADO] || 100) * bonus), bonus: bonus };
 }
