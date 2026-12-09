@@ -174,6 +174,8 @@ function mostrarRodada() {
   pegar("tela-jogo").classList.toggle("modo-pergunta", ehPergunta);
   pegar("pergunta").textContent = ehPergunta ? lugar.pergunta : "";
   pegar("pergunta-numero").textContent = ehPergunta ? "Pergunta " + (rodada + 1) : "";
+  // no Desafio não tem foto: o título pede a resposta da pergunta
+  pegar("painel-titulo").textContent = ehPergunta ? "Qual é a resposta?" : "Que lugar é esse?";
 
   atualizarPlacar();
 
@@ -445,7 +447,8 @@ function responder(acertou) {
   pegar("info").textContent = lugar.info;
   mostrar("btn-info");
 
-  pegar("btn-proximo").textContent = rodada === TOTAL_RODADAS - 1 ? "Ver resultado" : "Próximo lugar";
+  pegar("btn-proximo").textContent = rodada === TOTAL_RODADAS - 1 ? "Ver resultado"
+    : (modo === "digitar" ? "Próxima pergunta" : "Próximo lugar");
   mostrar("btn-proximo");
   atualizarPlacar();
 }

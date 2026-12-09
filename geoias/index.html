@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
-  <link rel="stylesheet" href="style.css?v=69">
+  <link rel="stylesheet" href="style.css?v=70">
 </head>
 <body>
 
@@ -257,7 +257,7 @@
     </figure>
 
     <section id="painel">
-      <h2>Que lugar é esse?</h2>
+      <h2 id="painel-titulo">Que lugar é esse?</h2>
       <!-- tempo da rodada: quanto mais rápido, maior o multiplicador -->
       <p id="relogio"><span id="segundos">20</span>s <strong id="multi">×2</strong></p>
       <div id="barra-tempo"><span id="barra-cheia"></span></div>
@@ -268,8 +268,8 @@
       <form id="form-digitar" class="escondido">
         <!-- estilo forca: um espacinho por letra do nome -->
         <p id="forca" aria-label="Espaços das letras do nome"></p>
-        <label for="campo">Nome do lugar</label>
-        <input type="text" id="campo" placeholder="Digite o nome do lugar" autocomplete="off">
+        <label for="campo">Sua resposta</label>
+        <input type="text" id="campo" placeholder="Digite a resposta" autocomplete="off">
         <button type="submit" class="botao">Responder</button>
       </form>
 
@@ -544,27 +544,27 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-  <!-- o "?v=69" é a versão: quando mudar algum .js ou o style.css, aumente o
+  <!-- o "?v=70" é a versão: quando mudar algum .js ou o style.css, aumente o
        número (17, 18...) para o navegador baixar os arquivos novos sozinho -->
-  <script src="config.js?v=69"></script>
-  <script src="avatares.js?v=69"></script>
-  <script src="filtro.js?v=69"></script>
-  <script src="fotos-livres.js?v=69"></script>
-  <script src="dados.js?v=69"></script>
-  <script src="perguntas.js?v=69"></script>
-  <script src="servidor.js?v=69"></script>
-  <script src="script.js?v=69"></script>
-  <script src="mapa-geoias.js?v=69"></script>
-  <script src="eventos.js?v=69"></script>
-  <script src="carrossel.js?v=69"></script>
-  <script src="calendario.js?v=69"></script>
-  <script src="quebra-cabeca.js?v=69"></script>
-  <script src="corrida-fogareu.js?v=69"></script>
-  <script src="curiosidades.js?v=69"></script>
-  <script src="cidade.js?v=69"></script>
-  <script src="selos.js?v=69"></script>
-  <script src="ranking.js?v=69"></script>
-  <script src="perfil.js?v=69"></script>
-  <script src="conta.js?v=69"></script>
+  <script src="config.js?v=70"></script>
+  <script src="avatares.js?v=70"></script>
+  <script src="filtro.js?v=70"></script>
+  <script src="fotos-livres.js?v=70"></script>
+  <script src="dados.js?v=70"></script>
+  <script src="perguntas.js?v=70"></script>
+  <script src="servidor.js?v=70"></script>
+  <script src="script.js?v=70"></script>
+  <script src="mapa-geoias.js?v=70"></script>
+  <script src="eventos.js?v=70"></script>
+  <script src="carrossel.js?v=70"></script>
+  <script src="calendario.js?v=70"></script>
+  <script src="quebra-cabeca.js?v=70"></script>
+  <script src="corrida-fogareu.js?v=70"></script>
+  <script src="curiosidades.js?v=70"></script>
+  <script src="cidade.js?v=70"></script>
+  <script src="selos.js?v=70"></script>
+  <script src="ranking.js?v=70"></script>
+  <script src="perfil.js?v=70"></script>
+  <script src="conta.js?v=70"></script>
 </body>
 </html>

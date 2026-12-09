@@ -2904,8 +2904,9 @@ button:disabled {
   flex-direction: column;
   justify-content: center;
   gap: 14px;
-  height: 100%;
-  padding: 40px 56px;
+  min-height: 320px;
+  /* espaço embaixo pra serra e a graminha ficarem na borda, sem encostar no texto */
+  padding: 40px 56px 104px;
   box-sizing: border-box;
   background-color: #f4ebdd;
   background-image: url("img/graminha.svg"), url("img/serra.svg?v=2");
@@ -2934,7 +2935,7 @@ button:disabled {
 /* sem mapa nas perguntas: a área de resposta ocupa a largura toda */
 #tela-jogo.modo-pergunta #moldura {
   height: auto;
-  min-height: 320px;
+  min-height: 0;
   background-color: #f4ebdd;
 }
 
@@ -2953,7 +2954,8 @@ button:disabled {
   }
 
   #tela-jogo.modo-pergunta #caixa-pergunta {
-    padding: 28px 22px 70px;
+    min-height: 260px;
+    padding: 28px 22px 96px;
   }
 }
 
