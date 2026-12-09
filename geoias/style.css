@@ -944,6 +944,12 @@ header p {
   display: flex;
   align-items: center;
   gap: 20px;
+  /* graminhas bem leves na borda de baixo do verde */
+  padding-bottom: 44px;
+  background-image: url("img/graminha.svg");
+  background-repeat: repeat-x;
+  background-position: left bottom;
+  background-size: 160px 26px;
 }
 
 #perfil-topo p {

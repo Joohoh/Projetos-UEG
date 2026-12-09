@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="26" viewBox="0 0 160 26">
+  <!-- tufinhos de grama, num verde só um pouco mais claro que o fundo do topo -->
+  <g fill="#4f7347">
+    <path d="M10 26 Q8 14 4 9 Q11 15 13 26 Z"/>
+    <path d="M13 26 Q14 10 17 4 Q17 15 17 26 Z"/>
+    <path d="M17 26 Q20 15 25 11 Q21 18 20 26 Z"/>
+    <path d="M58 26 Q57 17 54 13 Q60 18 61 26 Z"/>
+    <path d="M61 26 Q63 14 66 9 Q65 18 64 26 Z"/>
+    <path d="M100 26 Q98 13 93 8 Q101 14 103 26 Z"/>
+    <path d="M103 26 Q104 9 108 3 Q107 15 107 26 Z"/>
+    <path d="M107 26 Q110 16 116 12 Q111 19 110 26 Z"/>
+    <path d="M140 26 Q140 18 137 14 Q143 19 143 26 Z"/>
+    <path d="M143 26 Q146 16 150 12 Q147 20 146 26 Z"/>
+  </g>
+  <g fill="#5a8051">
+    <path d="M34 26 Q33 18 30 15 Q36 19 37 26 Z"/>
+    <path d="M37 26 Q39 17 42 13 Q41 20 40 26 Z"/>
+    <path d="M80 26 Q81 19 84 16 Q83 21 83 26 Z"/>
+    <path d="M124 26 Q123 19 120 16 Q126 20 127 26 Z"/>
+    <path d="M127 26 Q129 18 132 15 Q131 21 130 26 Z"/>
+  </g>
+</svg>
