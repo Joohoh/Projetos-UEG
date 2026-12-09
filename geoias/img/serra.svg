@@ -1,6 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="60" viewBox="0 0 1000 60" preserveAspectRatio="none">
-  <!-- serra ao fundo (lembra a Serra Dourada), bem suave -->
-  <path fill="#44663e" d="M0 60 L0 34 C60 22 110 14 170 20 C230 26 260 10 330 8 C400 6 430 24 500 22 C570 20 600 4 680 6 C760 8 790 26 860 24 C920 22 960 14 1000 18 L1000 60 Z"/>
-  <!-- morros mais perto, um tiquinho mais claros -->
-  <path fill="#496c42" d="M0 60 L0 44 C80 36 140 30 220 36 C300 42 340 30 420 32 C500 34 540 44 620 40 C700 36 740 28 820 32 C900 36 950 42 1000 38 L1000 60 Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="80" viewBox="0 0 1000 80" preserveAspectRatio="none">
+  <!-- serra ao fundo: picos de alturas diferentes (lembra a Serra Dourada) -->
+  <path fill="#44663e" d="M0 80 L0 52
+    L40 40 L70 46 L120 18 L150 26 L175 14 L215 36 L250 30
+    L300 48 L345 22 L370 28 L400 10 L440 34 L480 40
+    L530 26 L560 32 L600 12 L630 20 L665 42 L700 36
+    L745 16 L775 24 L800 20 L845 44 L880 34
+    L920 22 L955 30 L1000 26 L1000 80 Z"/>
+  <!-- morros mais perto, menores e um tiquinho mais claros -->
+  <path fill="#4a6d43" d="M0 80 L0 62
+    L60 50 L110 58 L170 44 L230 58 L290 52
+    L350 60 L420 46 L480 56 L540 50 L610 60
+    L680 48 L740 58 L810 50 L880 60 L940 52 L1000 58 L1000 80 Z"/>
 </svg>
