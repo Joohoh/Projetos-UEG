@@ -102,6 +102,25 @@ var QUADROS = [
     nome: "Busto de Cora Coralina",
     tecnica: "Escultura recriada em painel de azulejo",
     texto: "Homenagem à poeta Anna Lins dos Guimarães Peixoto Bretas, a Cora Coralina, que nasceu na Cidade de Goiás em 1889 e viveu os últimos anos na casa velha da ponte, à beira do Rio Vermelho."
+  },
+  {
+    foto: "Vila Boa de Goiás 1782 Luís da Cunha Meneses GO 01b.jpg",
+    credito: "Planta de Vila Boa (1782), de Luís da Cunha Meneses, cópia de Manoel Ribeiro Guimarães. Domínio público, via Wikimedia Commons",
+    reserva: "img/quadros/areias-chafariz.svg",
+    efeito: "original",
+    nome: "Planta de Vila Boa, 1782",
+    tecnica: "Desenho original do século XVIII",
+    texto: "Planta da capital da Capitania de Goiás levantada em 1782 a mando do governador Luís da Cunha Meneses e copiada à mão pelo soldado dragão Manoel Ribeiro Guimarães. Segundo a própria planta, Vila Boa tinha então 554 casas e cerca de 3.000 moradores. Embaixo aparecem o Palácio e os uniformes dos soldados."
+  },
+  {
+    foto: "Cidade de Goyaz, früher Villa Boa, Hauptstadt der gleichnahmigen Capitanie, da Coleção Brasiliana Iconográfica.jpg",
+    recorte: [0.5, 0.555, 0.4], // só o desenho, sem a margem branca do papel
+    credito: "Gravura \"Cidade de Goyaz, früher Villa Boa\", autor desconhecido, Coleção Brasiliana Iconográfica. Domínio público, via Wikimedia Commons",
+    reserva: "img/quadros/naif-casario.svg",
+    efeito: "original",
+    nome: "Cidade de Goyaz, antiga Villa Boa",
+    tecnica: "Gravura original do século XIX",
+    texto: "Gravura feita por viajantes estrangeiros, com legenda em alemão: \"Cidade de Goyaz, antiga Villa Boa, capital da capitania de mesmo nome\". Mostra a serra ao fundo, palmeiras e um carro de boi chegando à cidade. Faz parte da coleção Brasiliana Iconográfica."
   }
 ];
 
@@ -133,6 +152,8 @@ function bordas(d, largura, altura) {
 }
 
 var EFEITOS = {
+  // obras antigas que já são arte (domínio público): ficam como foram feitas
+  original: function () {},
   // tons de terra da Serra Dourada + grãos de areia
   areias: function (d, L, A) {
     var tons = ["#3e2112", "#6e3b1f", "#9c5a2c", "#c98f52", "#e6b872", "#f1d9a6"].map(hexParaRgb);
