@@ -22,15 +22,16 @@ function abrirPerfil(uid) {
     pegar(id).textContent = "–";
   });
   esconder("form-editar");
-  mostrar("btn-editar");
   // no próprio perfil, clicar na foto abre a troca de foto
   var ehMeu = usuarioAtual && uid === usuarioAtual.uid;
   pegar("perfil-avatar").disabled = !ehMeu;
   pegar("perfil-avatar").title = ehMeu ? "Trocar foto" : "";
   if (ehMeu) {
     mostrar("area-editar");
+    mostrar("btn-editar");
   } else {
     esconder("area-editar");
+    esconder("btn-editar");
   }
 
   Servidor.lerPerfil(uid)
@@ -67,10 +68,30 @@ function carregarEstatisticas(uid) {
 
       var lista = pegar("perfil-partidas");
       lista.innerHTML = "";
+      // cada partida vira uma linha: ícone do modo, nome e data, e os pontos à direita
       partidas.slice(0, 5).forEach(function (r) {
+        var desafio = r.modo === "digitar";
         var item = document.createElement("li");
-        var nomeModo = r.modo === "digitar" ? "Desafio Vilaboense" : "Passeio Turístico";
-        item.textContent = formatarData(r.data) + " · " + nomeModo + " · " + r.pontos + " pontos";
+        if (r.pontos === melhor && melhor > 0) item.className = "recorde";
+
+        var icone = document.createElement("img");
+        icone.src = desafio ? "img/modos/desafio.svg" : "img/modos/passeio.svg";
+        icone.alt = "";
+
+        var texto = document.createElement("div");
+        var nome = document.createElement("strong");
+        nome.textContent = desafio ? "Desafio Vilaboense" : "Passeio Turístico";
+        var data = document.createElement("span");
+        data.textContent = formatarData(r.data) + (item.className ? " · seu recorde! 🏆" : "");
+        texto.appendChild(nome);
+        texto.appendChild(data);
+
+        var placar = document.createElement("b");
+        placar.textContent = r.pontos + " pts";
+
+        item.appendChild(icone);
+        item.appendChild(texto);
+        item.appendChild(placar);
         lista.appendChild(item);
       });
       if (total === 0) {
@@ -94,6 +115,7 @@ function abrirEdicao() {
   montarAvatares("edit-avatares", usuarioAtual.avatar, trocarFoto);
   esconder("btn-editar");
   mostrar("form-editar");
+  pegar("form-editar").scrollIntoView({ behavior: "smooth", block: "start" });
 
   // o nome completo fica na parte privada
   Servidor.lerPrivado(usuarioAtual.uid).then(function (privado) {

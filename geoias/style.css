@@ -958,9 +958,80 @@ header p {
   color: #3f5e3a;
 }
 
+/* últimas partidas: uma linha por partida */
 #perfil-partidas {
-  padding-left: 20px;
-  line-height: 1.8;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#perfil-partidas li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border: 2px solid #efe4cf;
+  border-radius: 14px;
+  background-color: #fffaf2;
+}
+
+#perfil-partidas img {
+  width: 42px;
+  height: 42px;
+  padding: 6px;
+  border-radius: 50%;
+  background-color: #efe4cf;
+}
+
+#perfil-partidas div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+#perfil-partidas span {
+  color: #5c4c3c;
+  font-size: 14px;
+}
+
+#perfil-partidas b {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: #3f5e3a;
+  color: #fffaf2;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+/* a partida com a melhor pontuação ganha destaque amarelo */
+#perfil-partidas li.recorde {
+  border-color: #f2c230;
+}
+
+#perfil-partidas li.recorde b {
+  background-color: #f2c230;
+  color: #2b2118;
+}
+
+/* botão "Editar perfil" no canto direito do topo verde */
+.botao-topo {
+  margin-left: auto;
+  align-self: flex-start;
+  padding: 8px 18px;
+  border: 2px solid #fffaf2;
+  border-radius: 999px;
+  background-color: transparent;
+  color: #fffaf2;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.botao-topo:hover {
+  background-color: #fffaf2;
+  color: #3f5e3a;
 }
 
 #area-editar {
