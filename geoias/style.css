@@ -2213,3 +2213,21 @@ figcaption {
 .msg-checkin .botao {
   margin-top: 10px;
 }
+
+/* rodapé */
+#rodape {
+  margin-top: 40px;
+  padding: 22px 16px;
+  background-color: #3f5e3a;
+  color: #f4ebdd;
+  font-size: 14px;
+  text-align: center;
+}
+
+#rodape p {
+  margin: 2px 0;
+}
+
+#rodape strong {
+  color: #f2c230;
+}
