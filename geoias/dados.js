@@ -108,8 +108,10 @@ var lugares = [
   {
     nome: "Igreja do Rosário",
     apelidos: ["Igreja de Nossa Senhora do Rosário", "Rosário"],
-    foto: fotoLivre("PabloRegino IgrejaNossaSenhoraDoRosario Goias GO (40971051821).jpg"),
-    credito: "Foto: Pablo Regino / MTur Destinos (Ministério do Turismo), domínio público, via Wikimedia Commons",
+    foto: fotoLivre("Igreja Belíssima de Nossa Senhora do Rosário Cidade de Goiás.jpg"),
+    // foto em pé: mostra a torre (a parte mais marcante da igreja)
+    enquadrar: "50% 8%",
+    credito: "Foto: Jackson Oliveira, CC BY-SA 4.0, via Wikimedia Commons",
     foto360: "",
     rodada360: false,
     lat: -15.93104,
@@ -140,5 +142,56 @@ var lugares = [
     lng: -50.14,
     detalhes: [],
     info: "O nome vem da Igreja da Lapa, que ficava na beira do rio. Na grande enchente de 1839 o Rio Vermelho arrastou a igreja inteira, e contam que ela rodou com os sinos tocando. Cora Coralina, que morava ao lado, se chamava num poema de menina da ponte da Lapa."
+  },
+  // ---- lugares novos (dez/2026) ----
+  // Fontes: Jornal Opção e Mais Goiás (Catedral), Revista UniAraguaia e Correio
+  // Braziliense (Santa Bárbara), Jornal Opção e FLACSO (Mercado), Curta Mais (Cachoeira).
+  {
+    nome: "Catedral de Sant'Ana",
+    apelidos: ["Catedral", "Matriz", "Igreja Matriz", "Sant'Ana", "Santana", "Catedral de Santana"],
+    foto: fotoLivre("PabloRegino IgrejaMatrizDeSantana Goias GO (39162533580).jpg"),
+    credito: "Foto: Pablo Regino / MTur Destinos (Ministério do Turismo), domínio público, via Wikimedia Commons",
+    foto360: "",
+    rodada360: false,
+    lat: -15.93431,
+    lng: -50.14051,
+    detalhes: [],
+    info: "Começou a ser erguida em 1743, por ordem do ouvidor-geral Manoel Antunes da Fonseca, no lugar de uma capelinha. O teto desabou em 1759 e, depois de muitas quedas e reconstruções, o prédio de hoje é mais ou menos da década de 1930. Ganhou uma grande restauração, entregue em abril de 2025."
+  },
+  {
+    nome: "Igreja de Santa Bárbara",
+    apelidos: ["Santa Bárbara", "Santa Barbara"],
+    foto: fotoLivre("PabloRegino IgrejaSantaBarbara Goias GO (40971034151).jpg"),
+    credito: "Foto: Pablo Regino / MTur Destinos (Ministério do Turismo), domínio público, via Wikimedia Commons",
+    foto360: "",
+    rodada360: false,
+    lat: -15.92673,
+    lng: -50.14637,
+    detalhes: [],
+    info: "Construída entre 1775 e 1780 por Cristóvão José Ferreira, com adobe e pedra-sabão. Fica no alto de uma escadaria de 87 degraus e, lá de cima, dá pra ver o vale da cidade e a Serra Dourada."
+  },
+  {
+    nome: "Mercado Municipal",
+    apelidos: ["Mercado"],
+    foto: fotoLivre("PabloRegino MercadoMunicipal Goias GO (40262169744).jpg"),
+    credito: "Foto: Pablo Regino / MTur Destinos (Ministério do Turismo), domínio público, via Wikimedia Commons",
+    foto360: "",
+    rodada360: false,
+    lat: -15.93366,
+    lng: -50.14262,
+    detalhes: [],
+    info: "Com suas galerias de arcos, foi restaurado entre 2014 e 2016 com recursos do Iphan e reinaugurado na festa dos 15 anos do título de Patrimônio Mundial. Lá dentro fica a loja das Mulheres Coralinas, com doces e artesanato feitos por mulheres da cidade."
+  },
+  {
+    nome: "Cachoeira das Andorinhas",
+    apelidos: ["Andorinhas", "Cachoeira"],
+    foto: fotoLivre("PabloRegino CachoeiraDasAndorinhas Goias GO (40929521972).jpg"),
+    credito: "Foto: Pablo Regino / MTur Destinos (Ministério do Turismo), domínio público, via Wikimedia Commons",
+    foto360: "",
+    rodada360: false,
+    lat: null, // [FALTA] coordenada da cachoeira (fica na zona rural)
+    lng: null,
+    detalhes: [],
+    info: "Uma das cachoeiras mais famosas da Cidade de Goiás. Fica na zona rural, a uns 6 km do centro por estrada de terra, e depois é só uma trilha leve de uns 450 metros. Não é das maiores, mas é um refúgio tranquilo no meio do cerrado."
   }
 ];
