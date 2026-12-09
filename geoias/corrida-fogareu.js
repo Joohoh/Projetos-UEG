@@ -157,7 +157,7 @@ function cfDesenharSerra(cor, alturas, semente, rochas) {
     g.beginPath(); g.moveTo(rx, ry); g.lineTo(rx + 3 + sorte() * 6, ry + 10 + sorte() * 20); g.lineTo(rx - 3, ry + 14 + sorte() * 18); g.closePath(); g.fill();
   }
   // luar batendo nos cumes
-  g.strokeStyle = "rgba(244,235,221,0.08)"; g.lineWidth = 2;
+  g.strokeStyle = "rgba(244,235,221,0.05)"; g.lineWidth = 1.5;
   g.beginPath();
   pontos.forEach(function (p, i) { if (i === 0) g.moveTo(p[0], p[1] + 1); else g.lineTo(p[0], p[1] + 1); });
   g.stroke();
@@ -239,16 +239,16 @@ function cfDesenharCenario(ctx) {
     ctx.beginPath(); ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2); ctx.fill();
   });
   // lua com halo e manchinhas
-  var halo = ctx.createRadialGradient(680, 55, 18, 680, 55, 70);
+  var halo = ctx.createRadialGradient(600, 55, 18, 600, 55, 70);
   halo.addColorStop(0, "rgba(244,235,221,0.25)"); halo.addColorStop(1, "rgba(244,235,221,0)");
   ctx.fillStyle = halo;
-  ctx.beginPath(); ctx.arc(680, 55, 70, 0, Math.PI * 2); ctx.fill();
-  var lua = ctx.createRadialGradient(674, 49, 4, 680, 55, 22);
+  ctx.beginPath(); ctx.arc(600, 55, 70, 0, Math.PI * 2); ctx.fill();
+  var lua = ctx.createRadialGradient(594, 49, 4, 600, 55, 22);
   lua.addColorStop(0, "#fbf5ea"); lua.addColorStop(1, "#d9cdb8");
   ctx.fillStyle = lua;
-  ctx.beginPath(); ctx.arc(680, 55, 22, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(600, 55, 22, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = "rgba(150,135,115,0.35)";
-  [[672, 48, 5], [688, 60, 4], [684, 44, 2.5], [670, 62, 3]].forEach(function (c) {
+  [[592, 48, 5], [608, 60, 4], [604, 44, 2.5], [590, 62, 3]].forEach(function (c) {
     ctx.beginPath(); ctx.arc(c[0], c[1], c[2], 0, Math.PI * 2); ctx.fill();
   });
 
@@ -272,6 +272,10 @@ function cfDesenharCenario(ctx) {
       ctx.drawImage(f.canvas, x - 6, CF.CHAO - f.h, f.w, f.h);
     }
   });
+
+  // escurece o casario pra ele ficar no fundo e os obstáculos aparecerem bem
+  ctx.fillStyle = "rgba(16,10,20,0.45)";
+  ctx.fillRect(0, 60, CF.L, CF.CHAO - 60);
 
   // rua de pedra
   cfDesenharFaixa2(ctx, CF.rua, CF.distancia);
