@@ -4,6 +4,10 @@
 // Aparecem na tela inicial ("Você sabia?") e no fim da partida.
 // (Os eventos do ano ficam em eventos.js e aparecem no carrossel.) Para acrescentar, copie uma linha e troque o texto.
 // Fontes: Governo de Goiás (goias.gov.br), Jornal Opção e Wikipédia (pesquisa de dez/2026).
+// Gastronomia: Lei estadual 21.753/2022 do alfenim (legisla.casacivil.go.gov.br), Metrópoles (doceiras da
+// Cidade de Goiás), Curta Mais (alfenim e pastelinho), Correio Braziliense (Casa de Cora),
+// UEG (Alessandro P. da Silva, "Os saberes e fazeres da produção do empadão goiano", 2023)
+// e Revista Humanas (UESPI, gastronomia como patrimônio da Cidade de Goiás).
 // ============================================
 
 var CURIOSIDADES = [
@@ -20,7 +24,18 @@ var CURIOSIDADES = [
   "Desde 2023, a Procissão do Fogaréu é patrimônio cultural imaterial do estado de Goiás, por lei.",
   "O Palácio da Instrução foi o primeiro prédio em estilo Art Déco do estado.",
   "O Rio Vermelho atravessa a cidade, e a casa de Cora Coralina fica bem na beira dele.",
-  "A cidade recebe o FICA, um festival internacional de cinema sobre meio ambiente. Em 2026 foi a 27ª edição."
+  "A cidade recebe o FICA, um festival internacional de cinema sobre meio ambiente. Em 2026 foi a 27ª edição.",
+
+  // gastronomia
+  "🍽️ Cora Coralina também era doceira: fazia doces cristalizados no fogão à lenha da casa dela, que hoje é museu, à beira do Rio Vermelho.",
+  "🍽️ O alfenim é um docinho branco de açúcar modelado em forma de flores, bichinhos e imagens religiosas. Desde 2022 é patrimônio cultural imaterial de Goiás (Lei estadual 21.753/2022).",
+  "🍽️ O nome alfenim vem do árabe e quer dizer \"aquilo que é branco\". O doce chegou ao Brasil nos navios portugueses.",
+  "🍽️ Na Cidade de Goiás, só uma doceira ainda guarda os segredos do alfenim: Dona Silvia Curado, que vende os doces na janela de casa, no Largo do Chafariz.",
+  "🍽️ As doceiras da cidade fazem doces cristalizados de caju, figo, laranja, cidra e mamão, além de uma criação própria: o limão glaceado recheado com doce de leite.",
+  "🍽️ O empadão goiano é um dos pratos mais tradicionais da cidade, com receitas passadas de geração em geração. Foi tema de pesquisa da UEG em 2023.",
+  "🍽️ O pastelinho, de massa fininha com doce de leite e canela, é patrimônio cultural imaterial de Goiás desde julho de 2023.",
+  "🍽️ Bolo de arroz, pastelinho, empadão e flor de coco são iguarias que ajudam a contar quem são os vilaboenses.",
+  "🍽️ No Mercado Municipal, a loja das Mulheres Coralinas vende doces e artesanato feitos por mulheres da cidade."
 ];
 
 var curiosidadeAtual = -1;

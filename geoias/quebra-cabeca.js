@@ -1,5 +1,5 @@
 // ============================================
-// QUEBRA-CABEÇA DE QUADROS (peças de encaixe: 9, 16 ou 25)
+// QUEBRA-CABEÇA DE QUADROS (peças de encaixe: 9, 16, 25 ou 49)
 //
 // Os quadros são fotos livres da cidade (Wikimedia Commons) transformadas
 // em arte por código, com efeitos inspirados em técnicas ligadas à Cidade
@@ -171,7 +171,7 @@ function arteDoQuadro(quadro) {
     });
 }
 
-var QC_LADO = 4;           // 4 x 4 = 16 peças (dá pra escolher 9, 16 ou 25)
+var QC_LADO = 4;           // 4 x 4 = 16 peças (dá pra escolher 9, 16, 25 ou 49)
 var qcQuadro = null;
 var qcImagem = null;       // a arte carregada, pra recortar as peças
 var qcPecas = [];          // { el, linha, coluna, x, y, certa } (x e y em "casas")
@@ -406,18 +406,21 @@ function montarQC(quadro) {
   var ordem = [];
   for (var i = 0; i < QC_LADO * QC_LADO; i++) ordem.push(i);
   ordem = embaralhar(ordem);
-  var colunasSoltas = Math.max(1, Math.floor(m.soltasL / (m.casa * 1.25)));
-  ordem.forEach(function (n, k) {
+  // grade que cabe na área das peças soltas (um pouco de sobreposição é normal)
+  var n = QC_LADO * QC_LADO;
+  var larguraC = m.soltasL / m.casa - 1.6, alturaC = m.soltasA / m.casa - 1.6; // em casas
+  var colunasSoltas = Math.max(1, Math.round(Math.sqrt(n * (larguraC + 1) / (alturaC + 1))));
+  var linhasSoltas = Math.ceil(n / colunasSoltas);
+  ordem.forEach(function (n2, k) {
     var el = document.createElement("canvas");
     el.className = "qc-peca";
-    var peca = { el: el, linha: Math.floor(n / QC_LADO), coluna: n % QC_LADO, certa: false };
-    // posição solta, em "casas", com um pouquinho de bagunça
-    var cx = (k % colunasSoltas) * 1.25 + Math.random() * 0.25;
-    var cy = Math.floor(k / colunasSoltas) * 1.1 + Math.random() * 0.25;
-    var maxY = (m.soltasA / m.casa) - 1.2;
-    if (cy > maxY) cy = Math.random() * maxY; // sem espaço: empilha por cima
-    peca.x = (m.soltasX - m.tabX) / m.casa + 0.3 + cx;
-    peca.y = (m.soltasY - m.tabY) / m.casa + 0.3 + cy;
+    var peca = { el: el, linha: Math.floor(n2 / QC_LADO), coluna: n2 % QC_LADO, certa: false };
+    var passoX = colunasSoltas > 1 ? larguraC / (colunasSoltas - 1) : 0;
+    var passoY = linhasSoltas > 1 ? alturaC / (linhasSoltas - 1) : 0;
+    var cx = (k % colunasSoltas) * passoX + (Math.random() - 0.5) * 0.15;
+    var cy = Math.floor(k / colunasSoltas) * passoY + (Math.random() - 0.5) * 0.15;
+    peca.x = (m.soltasX - m.tabX) / m.casa + 0.3 + Math.max(0, cx);
+    peca.y = (m.soltasY - m.tabY) / m.casa + 0.3 + Math.max(0, cy);
     el.addEventListener("pointerdown", function (e) { pegarPeca(e, peca); });
     mesa.appendChild(el);
     qcPecas.push(peca);

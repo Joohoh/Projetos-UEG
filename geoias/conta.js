@@ -109,7 +109,7 @@ function travar(formId, travado) {
 function atualizarTopo() {
   pegar("nome-usuario").textContent = usuarioAtual.apelido;
   desenharAvatar(pegar("avatar-topo"), usuarioAtual.avatar);
-  pegar("saudacao").textContent = "Que lugar é esse, " + usuarioAtual.apelido + "?";
+  pegar("saudacao").textContent = "Vamos explorar Goiás Velho, " + usuarioAtual.apelido + "?";
 }
 
 function irParaLogin() {
