@@ -162,27 +162,62 @@ function cfDesenharFarricoco(ctx) {
 }
 
 // ---------- obstáculos e chaminhas ----------
+// obstáculos: só pedras e arbustos (pequenos e grandes)
 var CF_TIPOS = [
-  { nome: "pedra", w: 34, h: 26 },
-  { nome: "degrau", w: 42, h: 32 },
-  { nome: "vaso", w: 30, h: 42 },
-  { nome: "banco", w: 60, h: 30 }
+  { nome: "pedra", w: 28, h: 20 },
+  { nome: "pedra-grande", w: 40, h: 30 },
+  { nome: "arbusto", w: 32, h: 26 },
+  { nome: "arbusto-grande", w: 48, h: 36 }
 ];
 
 function cfNovoObstaculo() {
   var tipo = CF_TIPOS[Math.floor(Math.random() * CF_TIPOS.length)];
-  CF.obstaculos.push({ tipo: tipo.nome, x: CF.L + 20, w: tipo.w, h: tipo.h });
+  CF.obstaculos.push({ tipo: tipo.nome, x: CF.L + 20, w: tipo.w, h: tipo.h, semente: Math.random() });
 }
 
-// contorno clarinho pra destacar no escuro
+// contorno fininho e clarinho, só pra separar do fundo escuro
 function cfContorno(ctx) {
-  ctx.lineWidth = 2.5;
-  ctx.strokeStyle = "#fff3dc";
+  ctx.lineWidth = 1.2;
+  ctx.strokeStyle = "rgba(255,243,220,0.85)";
   ctx.stroke();
 }
 
+function cfPedra(ctx, x, y, rx, ry, cor) {
+  ctx.fillStyle = cor;
+  ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); ctx.fill(); cfContorno(ctx);
+  // brilhinho
+  ctx.fillStyle = "rgba(255,255,255,0.25)";
+  ctx.beginPath(); ctx.ellipse(x - rx * 0.3, y - ry * 0.35, rx * 0.35, ry * 0.22, -0.3, 0, Math.PI * 2); ctx.fill();
+}
+
+function cfArbusto(ctx, o) {
+  var x = o.x, w = o.w, h = o.h, chao = CF.CHAO;
+  var bolas = [
+    [x + w * 0.22, chao - h * 0.35, w * 0.24],
+    [x + w * 0.78, chao - h * 0.35, w * 0.24],
+    [x + w * 0.5, chao - h * 0.6, w * 0.3],
+    [x + w * 0.5, chao - h * 0.3, w * 0.28]
+  ];
+  // forma única com contorno só por fora
+  ctx.beginPath();
+  bolas.forEach(function (b) { ctx.moveTo(b[0] + b[2], b[1]); ctx.arc(b[0], b[1], b[2], 0, Math.PI * 2); });
+  ctx.save(); ctx.lineWidth = 2.4; ctx.strokeStyle = "rgba(255,243,220,0.85)"; ctx.stroke(); ctx.restore();
+  ctx.fillStyle = "#4f8a45"; ctx.fill();
+  // folhinhas mais claras
+  ctx.fillStyle = "#6fae5c";
+  ctx.beginPath(); ctx.arc(x + w * 0.42, chao - h * 0.7, w * 0.12, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(x + w * 0.7, chao - h * 0.45, w * 0.09, 0, Math.PI * 2); ctx.fill();
+  // umas florzinhas em alguns
+  if (o.semente > 0.5) {
+    ctx.fillStyle = "#f2c230";
+    [[0.3, 0.45], [0.6, 0.62], [0.78, 0.3]].forEach(function (f) {
+      ctx.beginPath(); ctx.arc(x + w * f[0], chao - h * f[1], 2, 0, Math.PI * 2); ctx.fill();
+    });
+  }
+}
+
 function cfDesenharObstaculo(ctx, o) {
-  var x = o.x, y = CF.CHAO - o.h, meio = x + o.w / 2;
+  var x = o.x, meio = x + o.w / 2;
 
   // luzinha de lampião atrás de cada obstáculo
   var luz = ctx.createRadialGradient(meio, CF.CHAO - o.h / 2, 4, meio, CF.CHAO - o.h / 2, o.w + 18);
@@ -195,39 +230,14 @@ function cfDesenharObstaculo(ctx, o) {
   ctx.beginPath(); ctx.ellipse(meio, CF.CHAO + 3, o.w / 2 + 4, 4, 0, 0, Math.PI * 2); ctx.fill();
 
   if (o.tipo === "pedra") {
-    // montinho de pedras soltas
-    ctx.fillStyle = "#b9aea6";
-    ctx.beginPath(); ctx.ellipse(x + 11, CF.CHAO - 9, 11, 9, 0, 0, Math.PI * 2); ctx.fill(); cfContorno(ctx);
-    ctx.fillStyle = "#cfc5bc";
-    ctx.beginPath(); ctx.ellipse(x + 24, CF.CHAO - 10, 10, 10, 0, 0, Math.PI * 2); ctx.fill(); cfContorno(ctx);
-    ctx.fillStyle = "#d9d0c7";
-    ctx.beginPath(); ctx.ellipse(x + 17, CF.CHAO - 19, 9, 7, 0, 0, Math.PI * 2); ctx.fill(); cfContorno(ctx);
-  } else if (o.tipo === "degrau") {
-    // escadinha de pedra (calçada alta)
-    ctx.fillStyle = "#d8b98a";
-    ctx.beginPath(); ctx.rect(x, y + o.h / 2, o.w, o.h / 2); ctx.fill(); cfContorno(ctx);
-    ctx.fillStyle = "#e8cfa4";
-    ctx.beginPath(); ctx.rect(x + o.w / 3, y, o.w * 2 / 3, o.h / 2); ctx.fill(); cfContorno(ctx);
-  } else if (o.tipo === "vaso") {
-    // vaso de barro com plantinha florida
-    ctx.fillStyle = "#4f8a45";
-    ctx.beginPath(); ctx.arc(meio - 6, y + 10, 8, 0, Math.PI * 2); ctx.arc(meio + 6, y + 10, 8, 0, Math.PI * 2); ctx.arc(meio, y + 4, 8, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#f2c230";
-    ctx.beginPath(); ctx.arc(meio - 5, y + 6, 2.5, 0, Math.PI * 2); ctx.arc(meio + 6, y + 9, 2.5, 0, Math.PI * 2); ctx.arc(meio + 1, y + 1, 2.5, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#d4683f";
-    ctx.beginPath();
-    ctx.moveTo(x + 1, y + 16); ctx.lineTo(x + o.w - 1, y + 16);
-    ctx.lineTo(x + o.w - 6, CF.CHAO); ctx.lineTo(x + 6, CF.CHAO);
-    ctx.closePath(); ctx.fill(); cfContorno(ctx);
-    ctx.fillStyle = "#e88a5e";
-    ctx.fillRect(x + 3, y + 20, o.w - 6, 4);
+    cfPedra(ctx, x + 9, CF.CHAO - 7, 9, 7, "#b9aea6");
+    cfPedra(ctx, x + 19, CF.CHAO - 9, 9, 9, "#cfc5bc");
+  } else if (o.tipo === "pedra-grande") {
+    cfPedra(ctx, x + 11, CF.CHAO - 9, 11, 9, "#b9aea6");
+    cfPedra(ctx, x + 28, CF.CHAO - 11, 12, 11, "#cfc5bc");
+    cfPedra(ctx, x + 19, CF.CHAO - 22, 10, 8, "#d9d0c7");
   } else {
-    // banco de praça
-    ctx.fillStyle = "#c98a4b";
-    ctx.beginPath(); ctx.rect(x + 5, y + 12, 7, o.h - 12); ctx.rect(x + o.w - 12, y + 12, 7, o.h - 12); ctx.fill(); cfContorno(ctx);
-    ctx.fillStyle = "#e0a562";
-    ctx.beginPath(); ctx.rect(x, y + 6, o.w, 8); ctx.fill(); cfContorno(ctx);
-    ctx.beginPath(); ctx.rect(x + 3, y - 4, o.w - 6, 6); ctx.fill(); cfContorno(ctx);
+    cfArbusto(ctx, o);
   }
 }
 
@@ -375,6 +385,11 @@ function cfDesenhar() {
   if (CF.estado === "fim") cfDesenharMensagem(ctx, CF.motivo + " " + Math.floor(CF.distancia / 10) + " m", "Toque na tela ou aperte espaço para correr de novo");
 }
 
+function cfMostrarRecorde() {
+  var caixa = pegar("cf-recorde");
+  if (caixa) caixa.textContent = CF.recorde > 0 ? CF.recorde + " m" : "ainda sem recorde";
+}
+
 function cfFim(motivo) {
   if (CF.estado !== "correndo") return;
   CF.estado = "fim";
@@ -384,6 +399,7 @@ function cfFim(motivo) {
     CF.recorde = metros;
     try { localStorage.setItem("geoias-recorde-fogareu", metros); } catch (e) {}
   }
+  cfMostrarRecorde();
   cancelAnimationFrame(CF.animacao);
   cfDesenhar();
 }
@@ -419,6 +435,7 @@ function abrirFogareu() {
   mostrarTela("tela-fogareu");
   CF.estado = "parado";
   cfAjustarTamanho();
+  cfMostrarRecorde();
 }
 
 // ---------- controles ----------

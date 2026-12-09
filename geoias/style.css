@@ -2784,3 +2784,19 @@ button:disabled {
   margin: 0;
   line-height: 1.55;
 }
+
+.cf-placar {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 1.05rem;
+  color: #5a4632;
+}
+
+.cf-placar strong {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 3px 14px;
+  border-radius: 999px;
+  background-color: #2a2140;
+  color: #f2c230;
+}
