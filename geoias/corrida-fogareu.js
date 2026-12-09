@@ -232,11 +232,11 @@ function cfPedra(ctx, x, w, h, semente) {
   }
 
   // manchinhas e pontinhos (granito)
-  var qtd = Math.round(w * h / 28);
+  var qtd = Math.round(w * h / 45);
   for (var p = 0; p < qtd; p++) {
-    var px = x + sorteio() * w, py = chao - sorteio() * h, r = 0.6 + sorteio() * 1.4;
+    var px = x + sorteio() * w, py = chao - sorteio() * h, r = 0.5 + sorteio() * 1.1;
     var claro = sorteio() < 0.45;
-    ctx.fillStyle = claro ? "rgba(190,180,170,0.45)" : "rgba(25,20,18,0.45)";
+    ctx.fillStyle = claro ? "rgba(180,170,160,0.3)" : "rgba(20,16,14,0.4)";
     ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill();
   }
 
