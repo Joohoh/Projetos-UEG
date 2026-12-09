@@ -2,6 +2,8 @@
 //
 // Cada lugar tem:
 //   nome       -> resposta certa
+//   tipo       -> igreja, predio, monumento ou natureza (as opções erradas
+//                 do Passeio são do mesmo tipo, pra não dar pra acertar por descarte)
 //   apelidos   -> outros nomes que também valem no modo "digitar"
 //   foto       -> caminho da foto normal (deixe "" se ainda não tiver)
 //   credito    -> autor e licença da foto
@@ -17,6 +19,7 @@
 var lugares = [
   {
     nome: "Museu Casa de Cora Coralina",
+    tipo: "predio",
     apelidos: ["Casa de Cora Coralina", "Casa da Cora", "Casa Velha da Ponte"],
     foto: fotoLivre("PabloRegino CasaDeCoraCoralina Goias GO (26099941807).jpg"),
     credito: "Foto: Pablo Regino / MTur Destinos (Ministério do Turismo), domínio público, via Wikimedia Commons",
@@ -29,6 +32,7 @@ var lugares = [
   },
   {
     nome: "Chafariz de Cauda",
+    tipo: "monumento",
     apelidos: ["Chafariz"],
     foto: fotoLivre("Pablo Regino Chafariz de Cauda Goias GO (39728628730).jpg"),
     credito: "Foto: Pablo Regino / MTur Destinos (Ministério do Turismo), domínio público, via Wikimedia Commons",
@@ -41,6 +45,7 @@ var lugares = [
   },
   {
     nome: "Museu das Bandeiras",
+    tipo: "predio",
     apelidos: ["Casa de Câmara e Cadeia"],
     foto: fotoLivre("PabloRegino MuseudasBandeiras Goias GO (40929311742).jpg"),
     credito: "Foto: Pablo Regino / MTur Destinos (Ministério do Turismo), domínio público, via Wikimedia Commons",
@@ -53,6 +58,7 @@ var lugares = [
   },
   {
     nome: "Igreja da Boa Morte",
+    tipo: "igreja",
     apelidos: ["Museu de Arte Sacra", "Museu de Arte Sacra da Boa Morte", "Boa Morte"],
     foto: fotoLivre("PabloRegino MuseuArteSacraDaBoaMorte Goias GO- (40262160604).jpg"),
     credito: "Foto: Pablo Regino / MTur Destinos (Ministério do Turismo), domínio público, via Wikimedia Commons",
@@ -65,6 +71,7 @@ var lugares = [
   },
   {
     nome: "Praça do Coreto",
+    tipo: "monumento",
     apelidos: ["Coreto"],
     foto: fotoLivre("PabloRegino PracaDoCoreto Goias GO (40077671435).jpg"),
     credito: "Foto: Pablo Regino / MTur Destinos (Ministério do Turismo), domínio público, via Wikimedia Commons",
@@ -81,6 +88,7 @@ var lugares = [
   },
   {
     nome: "Palácio Conde dos Arcos",
+    tipo: "predio",
     apelidos: ["Palácio Conde dos Arcos"],
     foto: fotoLivre("PabloRegino PalacioCondedosArcos Goias GO (26099749767).jpg"),
     credito: "Foto: Pablo Regino / MTur Destinos (Ministério do Turismo), domínio público, via Wikimedia Commons",
@@ -93,6 +101,7 @@ var lugares = [
   },
   {
     nome: "Cruz do Anhanguera",
+    tipo: "monumento",
     apelidos: ["Cruz"],
     foto: fotoLivre("Cruz do Anhanguera (Cidade de Goiás, Brasil) .jpg"),
     // foto em pé: mostra a parte de cima (a cruz), não o meio
@@ -107,6 +116,7 @@ var lugares = [
   },
   {
     nome: "Igreja do Rosário",
+    tipo: "igreja",
     apelidos: ["Igreja de Nossa Senhora do Rosário", "Rosário"],
     foto: fotoLivre("Igreja Belíssima de Nossa Senhora do Rosário Cidade de Goiás.jpg"),
     // foto em pé: mostra a torre (a parte mais marcante da igreja)
@@ -121,6 +131,7 @@ var lugares = [
   },
   {
     nome: "Igreja de São Francisco de Paula",
+    tipo: "igreja",
     apelidos: ["São Francisco de Paula", "São Francisco"],
     foto: fotoLivre("PabloRegino IgrejaSaoFranciscoDePaula Goias GO (40077745015).jpg"),
     credito: "Foto: Pablo Regino / MTur Destinos (Ministério do Turismo), domínio público, via Wikimedia Commons",
@@ -133,6 +144,7 @@ var lugares = [
   },
   {
     nome: "Ponte da Lapa e Rio Vermelho",
+    tipo: "natureza",
     apelidos: ["Ponte da Lapa", "Rio Vermelho"],
     foto: fotoLivre("Ponte da Lapa (Cidade de Goiás, Brasil) 0.jpg"),
     credito: "Foto: Eugenio Hansen, OFS, CC BY-SA 4.0, via Wikimedia Commons",
@@ -148,6 +160,7 @@ var lugares = [
   // Braziliense (Santa Bárbara), Jornal Opção e FLACSO (Mercado), Curta Mais (Cachoeira).
   {
     nome: "Catedral de Sant'Ana",
+    tipo: "igreja",
     apelidos: ["Catedral", "Matriz", "Igreja Matriz", "Sant'Ana", "Santana", "Catedral de Santana"],
     foto: fotoLivre("PabloRegino IgrejaMatrizDeSantana Goias GO (39162533580).jpg"),
     credito: "Foto: Pablo Regino / MTur Destinos (Ministério do Turismo), domínio público, via Wikimedia Commons",
@@ -160,6 +173,7 @@ var lugares = [
   },
   {
     nome: "Igreja de Santa Bárbara",
+    tipo: "igreja",
     apelidos: ["Santa Bárbara", "Santa Barbara"],
     foto: fotoLivre("PabloRegino IgrejaSantaBarbara Goias GO (40971034151).jpg"),
     credito: "Foto: Pablo Regino / MTur Destinos (Ministério do Turismo), domínio público, via Wikimedia Commons",
@@ -172,6 +186,7 @@ var lugares = [
   },
   {
     nome: "Mercado Municipal",
+    tipo: "predio",
     apelidos: ["Mercado"],
     foto: fotoLivre("PabloRegino MercadoMunicipal Goias GO (40262169744).jpg"),
     credito: "Foto: Pablo Regino / MTur Destinos (Ministério do Turismo), domínio público, via Wikimedia Commons",
@@ -184,6 +199,7 @@ var lugares = [
   },
   {
     nome: "Cachoeira das Andorinhas",
+    tipo: "natureza",
     apelidos: ["Andorinhas", "Cachoeira"],
     foto: fotoLivre("PabloRegino CachoeiraDasAndorinhas Goias GO (40929521972).jpg"),
     credito: "Foto: Pablo Regino / MTur Destinos (Ministério do Turismo), domínio público, via Wikimedia Commons",
@@ -195,3 +211,14 @@ var lugares = [
     info: "Uma das cachoeiras mais famosas da Cidade de Goiás. Fica na zona rural, a uns 6 km do centro por estrada de terra, e depois é só uma trilha leve de uns 450 metros. Não é das maiores, mas é um refúgio tranquilo no meio do cerrado."
   }
 ];
+
+// Nomes de OUTROS lugares reais da Cidade de Goiás (que ainda não estão no jogo),
+// usados só como opção errada no Passeio Turístico, junto com os do mesmo tipo.
+// Fontes: Wikipédia (Goiás, Goiás), Governo de Goiás (Cine Teatro São Joaquim e
+// Inventário Turístico do Caminho de Cora Coralina), Mais Goiás (Igreja do Ferreiro).
+var DISTRATORES = {
+  igreja: ["Igreja do Carmo", "Igreja da Abadia", "Igreja de São João Batista do Ferreiro"],
+  predio: ["Cine Teatro São Joaquim", "Casa do Bispo"],
+  monumento: ["Largo do Rosário", "Praça Castelo Branco"],
+  natureza: ["Poço do Sucuri", "Poço da Sota", "Rio Bacalhau", "Balneário Santo Antônio"]
+};

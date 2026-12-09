@@ -251,18 +251,26 @@ function montarOpcoes(lugar) {
   var caixa = pegar("opcoes");
   caixa.innerHTML = "";
 
-  // 3 nomes errados sorteados + o certo, tudo embaralhado
-  var erradas = embaralhar(lugares.filter(function (l) {
-    return l !== lugar;
-  })).slice(0, 3);
-  var todas = embaralhar(erradas.concat([lugar]));
+  // 3 nomes errados + o certo. Os errados são do MESMO TIPO do certo
+  // (igreja com igreja, natureza com natureza...), misturando outros lugares
+  // do jogo com nomes de lugares reais da cidade (DISTRATORES, em dados.js).
+  var parecidos = lugares.filter(function (l) {
+    return l !== lugar && l.tipo === lugar.tipo;
+  }).map(function (l) { return l.nome; });
+  parecidos = parecidos.concat(DISTRATORES[lugar.tipo] || []);
+  var erradas = embaralhar(parecidos).slice(0, 3);
+  // se faltar parecido, completa com outros lugares do jogo
+  embaralhar(lugares).forEach(function (l) {
+    if (erradas.length < 3 && l !== lugar && erradas.indexOf(l.nome) === -1) erradas.push(l.nome);
+  });
+  var todas = embaralhar(erradas.concat([lugar.nome]));
 
-  todas.forEach(function (opcao) {
+  todas.forEach(function (nome) {
     var botao = document.createElement("button");
-    botao.textContent = opcao.nome;
+    botao.textContent = nome;
     botao.addEventListener("click", function () {
       if (respondeu) return;
-      var acertou = opcao === lugar;
+      var acertou = nome === lugar.nome;
       botao.classList.add(acertou ? "certa" : "errada");
       marcarCerta(lugar);
       responder(acertou);
