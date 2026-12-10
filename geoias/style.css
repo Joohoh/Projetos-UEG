@@ -458,7 +458,8 @@ header p {
   color: #f4ebdd;
 }
 
-.marca {
+/* (o nome .marca é usado pela legenda do calendário, por isso este tem nome próprio) */
+.marca-login {
   display: flex;
   align-items: center;
   gap: 16px;
