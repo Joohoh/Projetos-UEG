@@ -218,8 +218,17 @@ function musicaRelogio() {
   }
 }
 
+// telas de entrar, criar conta e confirmar e-mail: sem música
+var TELAS_SEM_MUSICA = ["tela-login", "tela-cadastro", "tela-verificar", "tela-carregando"];
+function emTelaSemMusica() {
+  return TELAS_SEM_MUSICA.some(function (id) {
+    var t = document.getElementById(id);
+    return t && !t.classList.contains("escondido");
+  });
+}
+
 function musicaIniciar() {
-  if (!Musica.ligada) return;
+  if (!Musica.ligada || emTelaSemMusica()) return;
   if (!Musica.ctx) {
     var AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
@@ -303,6 +312,18 @@ function atualizarBotaoMusica() {
     new MutationObserver(function () {
       musicaTrocarTema(telaFogareu.classList.contains("escondido") ? "seresta" : "fogareu");
     }).observe(telaFogareu, { attributes: true, attributeFilter: ["class"] });
+  }
+
+  // entrou numa tela de conta: para; saiu dela (já logado): volta a tocar
+  if (window.MutationObserver) {
+    TELAS_SEM_MUSICA.forEach(function (id) {
+      var t = document.getElementById(id);
+      if (!t) return;
+      new MutationObserver(function () {
+        if (emTelaSemMusica()) musicaParar();
+        else if (Musica.ctx) musicaIniciar();
+      }).observe(t, { attributes: true, attributeFilter: ["class"] });
+    });
   }
 
   // aba escondida: pausa; voltou: continua
