@@ -3236,7 +3236,7 @@ img {
 #perfil-topo .titulo-selo { box-shadow: 0 2px 0 rgba(0, 0, 0, 0.12); }
 
 /* selinho do topo: no próprio perfil é um botão que abre o painel */
-#perfil-topo .titulo-selo { font: inherit; font-size: 13px; font-weight: 800; cursor: default; }
+#perfil-topo .titulo-selo { cursor: default; }
 #perfil-topo .titulo-selo.trocavel { cursor: pointer; }
 #perfil-topo .titulo-selo.trocavel::after {
   content: "";
@@ -3244,7 +3244,7 @@ img {
   border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
   transform: rotate(45deg) translateY(-2px);
 }
-#perfil-topo .titulo-selo.trocavel:hover { filter: brightness(1.04); transform: translateY(-1px); }
+#perfil-topo .titulo-selo.trocavel:hover span { text-decoration: underline; text-underline-offset: 3px; }
 
 .painel-titulos {
   margin: 0 0 24px;
@@ -3289,8 +3289,21 @@ img {
 .aviso-titulo small { font-size: 12px; opacity: 0.85; }
 .aviso-titulo.saindo { opacity: 0; transform: translate(-50%, 16px); transition: opacity 0.5s, transform 0.5s; }
 @keyframes aviso-titulo-entra { from { opacity: 0; transform: translate(-50%, 24px); } to { opacity: 1; transform: translate(-50%, 0); } }
-/* no topo do perfil o texto é creme; o selo precisa da cor dele */
-#perfil-topo .titulo-selo.bronze { color: #7a2a14; }
-#perfil-topo .titulo-selo.prata { color: #3e463e; }
-#perfil-topo .titulo-selo.ouro { color: #6a4410; }
-#perfil-topo .titulo-selo { margin: 6px 0 4px; }
+/* no topo do perfil o título é só texto (sem pílula): pequeno, em caixa alta,
+   na cor do nível, com o iconezinho */
+#perfil-topo .titulo-selo {
+  margin: 2px 0 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+#perfil-topo .titulo-selo svg { width: 14px; height: 14px; }
+#perfil-topo .titulo-selo.bronze { color: #f0b48e; }
+#perfil-topo .titulo-selo.prata { color: #dfe3dc; }
+#perfil-topo .titulo-selo.ouro { color: #f2c230; }
