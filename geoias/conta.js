@@ -3,7 +3,6 @@
 // ============================================
 
 var usuarioAtual = null;    // { uid, email, apelido, cidade, avatar, criadoEm }
-var apelidoEditado = false; // se a pessoa já mexeu no apelido, para de sugerir
 
 // a lista de avatares (ícones da região) fica em avatares.js
 
@@ -31,6 +30,15 @@ function nomeDoEmail(email) {
 }
 
 // apelido: 2 a 20 caracteres, só letras, números, espaço, ponto, traço e sublinhado
+// apelido de quem acabou de criar a conta: vem do e-mail; se não servir, vira "Vilaboense 123"
+function apelidoAutomatico(email) {
+  var apelido = nomeDoEmail(email);
+  if (conferirApelido(apelido)) {
+    apelido = "Vilaboense " + (100 + Math.floor(Math.random() * 900));
+  }
+  return apelido;
+}
+
 function conferirApelido(apelido) {
   if (apelido.length < 2 || apelido.length > 20) {
     return "O apelido precisa ter de 2 a 20 caracteres.";
@@ -119,7 +127,6 @@ function irParaLogin() {
 
 function irParaCadastro() {
   pegar("erro-cadastro").textContent = "";
-  apelidoEditado = false;
   montarLocal("cad", "");
   mostrarTela("tela-cadastro");
 }
@@ -215,13 +222,10 @@ function sair() {
 
 function conferirCadastro() {
   var email = pegar("cad-email").value.trim();
-  var apelido = pegar("cad-apelido").value.trim();
   var nascimento = pegar("cad-nascimento").value;
   var senha = pegar("cad-senha").value;
 
   if (!emailValido(email)) return "Digite um e-mail válido.";
-  var problemaApelido = conferirApelido(apelido);
-  if (problemaApelido) return problemaApelido;
   if (textoOfensivo(valorLocal("cad"))) return "Confira o nome da cidade.";
   if (!nascimento) return "Preencha sua data de nascimento.";
   var idade = calcularIdade(nascimento);
@@ -245,7 +249,7 @@ function cadastrar(evento) {
 
   var nascimento = pegar("cad-nascimento").value;
   var publico = {
-    apelido: pegar("cad-apelido").value.trim(),
+    apelido: apelidoAutomatico(pegar("cad-email").value.trim()),
     cidade: valorLocal("cad"),
     avatar: AVATAR_PADRAO // todo mundo começa com o ipê; troca depois no perfil
   };
@@ -324,17 +328,6 @@ document.querySelectorAll(".ver-senha").forEach(function (botao) {
   });
 });
 
-// sugere o apelido a partir do e-mail, até a pessoa escrever o dela
-pegar("cad-email").addEventListener("input", function () {
-  if (!apelidoEditado) {
-    var sugestao = nomeDoEmail(pegar("cad-email").value);
-    pegar("cad-apelido").value = textoOfensivo(sugestao) ? "" : sugestao;
-  }
-});
-pegar("cad-apelido").addEventListener("input", function () {
-  apelidoEditado = true;
-  avisarApelido("cad-apelido", "dica-apelido");
-});
 
 // menores de 12 anos: pede a autorização do responsável
 pegar("cad-nascimento").addEventListener("change", function () {
