@@ -46,7 +46,7 @@ function desenharAvatar(elemento, codigo) {
   var avatar = acharAvatar(codigo) || acharAvatar(AVATAR_PADRAO);
   elemento.textContent = "";
   var img = document.createElement("img");
-  img.src = "img/avatares/" + avatar.codigo + ".svg?v=7";
+  img.src = "img/avatares/" + avatar.codigo + ".svg?v=8";
   img.alt = "";
   elemento.appendChild(img);
   elemento.title = avatar.nome;
