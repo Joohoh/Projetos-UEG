@@ -373,7 +373,40 @@ var Efeito = {
   // peça do quebra-cabeça encaixou: "toc" de madeira
   encaixe: function () { efeitoNota(880, 0, 0.07, 0.16, "triangle"); efeitoNota(440, 0, 0.05, 0.12, "square"); },
   // pegou chaminha: brilhinho subindo
-  chaminha: function () { efeitoNota(784, 0, 0.12, 0.12); efeitoNota(1175, 0.05, 0.12, 0.1); efeitoNota(1568, 0.1, 0.2, 0.08); },
+  // pegou chaminha: "fuuum" de fogo acendendo + estalinhos de brasa
+  chaminha: function () {
+    var c = efeitoContexto();
+    if (!c) return;
+    if (!Musica.ruido) {
+      var buf = c.createBuffer(1, c.sampleRate * 0.3, c.sampleRate), d = buf.getChannelData(0);
+      for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      Musica.ruido = buf;
+    }
+    var t = c.currentTime;
+    // sopro da chama: ruído grave que abre e fecha
+    var src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    src.buffer = Musica.ruido;
+    f.type = "lowpass"; f.Q.value = 2;
+    f.frequency.setValueAtTime(300, t);
+    f.frequency.exponentialRampToValueAtTime(1400, t + 0.08);
+    f.frequency.exponentialRampToValueAtTime(250, t + 0.28);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.35, t + 0.05);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
+    src.connect(f); f.connect(g); g.connect(Musica.efeitos);
+    src.start(t); src.stop(t + 0.3);
+    // estalinhos (cliques curtíssimos e agudos)
+    for (var k = 0; k < 4; k++) {
+      var e = c.createBufferSource(), fe = c.createBiquadFilter(), ge = c.createGain();
+      var q = t + 0.04 + Math.random() * 0.22;
+      e.buffer = Musica.ruido;
+      fe.type = "highpass"; fe.frequency.value = 2500 + Math.random() * 2500;
+      ge.gain.setValueAtTime(0.12 + Math.random() * 0.08, q);
+      ge.gain.exponentialRampToValueAtTime(0.0001, q + 0.015);
+      e.connect(fe); fe.connect(ge); ge.connect(Musica.efeitos);
+      e.start(q, Math.random() * 0.2); e.stop(q + 0.02);
+    }
+  },
   // pulo: blip bem baixinho
   pulo: function () { efeitoNota(392, 0, 0.08, 0.06, "triangle"); },
   // próximo lugar/pergunta: "virar a página" (sopro curtinho + duas notas)
