@@ -20,8 +20,10 @@ var AVATARES = [
   { codigo: "ipe",       nome: "Ipê-amarelo" },
   { codigo: "buriti",    nome: "Buriti" },
   { codigo: "cachoeira", nome: "Cachoeira" },
+  { codigo: "ponte",     nome: "Ponte da Lapa" },
   { codigo: "pamonha",   nome: "Pamonha" },
   { codigo: "empadao",   nome: "Empadão goiano" },
+  { codigo: "pastelinho", nome: "Pastelinho" },
   { codigo: "alfenim",   nome: "Alfenim" },
   { codigo: "viola",     nome: "Viola caipira" },
   { codigo: "chapeu",    nome: "Chapéu de vaqueiro" },
@@ -44,7 +46,7 @@ function desenharAvatar(elemento, codigo) {
   var avatar = acharAvatar(codigo) || acharAvatar(AVATAR_PADRAO);
   elemento.textContent = "";
   var img = document.createElement("img");
-  img.src = "img/avatares/" + avatar.codigo + ".svg?v=6";
+  img.src = "img/avatares/" + avatar.codigo + ".svg?v=7";
   img.alt = "";
   elemento.appendChild(img);
   elemento.title = avatar.nome;

@@ -26,7 +26,7 @@ service cloud.firestore {
       return ['loboguara', 'tucano', 'arara', 'seriema', 'coruja', 'tamandua',
               'capivara', 'sabia', 'pequi', 'ipe', 'buriti', 'cachoeira', 'pamonha',
               'empadao', 'alfenim', 'viola', 'chapeu', 'coreto', 'chafariz', 'tocha',
-              'farricoco', 'mascarado'];
+              'farricoco', 'mascarado', 'ponte', 'pastelinho'];
     }
 
     match /usuarios/{uid} {
