@@ -1,16 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
-  <!-- paisagem simples para os lugares ainda não descobertos -->
-  <defs>
-    <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#cfe0e6"/>
-      <stop offset="1" stop-color="#f4ebdd"/>
-    </linearGradient>
-  </defs>
-  <rect width="400" height="300" fill="url(#ceu)"/>
-  <circle cx="292" cy="92" r="30" fill="#f6dc8a"/>
-  <circle cx="292" cy="92" r="46" fill="#f6dc8a" opacity="0.25"/>
-  <path d="M0 178 L60 146 L110 162 L170 128 L236 158 L296 136 L352 152 L400 140 V300 H0 Z" fill="#c9b8a0"/>
-  <path d="M0 210 Q100 180 200 198 Q300 214 400 192 V300 H0 Z" fill="#b8c49a"/>
-  <path d="M0 246 Q120 222 230 238 Q320 250 400 232 V300 H0 Z" fill="#9aab7a"/>
-  <path d="M0 272 Q200 258 400 270 V300 H0 Z" fill="#d9c3a0"/>
+  <!-- lugar ainda não descoberto: o mesmo verde, serra e graminha das faixas do site -->
+  <rect width="400" height="300" fill="#3f5e3a"/>
+  <circle cx="300" cy="86" r="26" fill="#f2c230" opacity="0.9"/>
+  <circle cx="300" cy="86" r="40" fill="#f2c230" opacity="0.12"/>
+  <path fill="#44663e" d="M0 300 V196 L40 182 L70 190 L120 158 L150 168 L175 152 L215 178 L250 170 L300 192 L345 162 L370 170 L400 150 V300 Z"/>
+  <path fill="#4a6d43" d="M0 300 V230 L60 214 L110 224 L170 206 L230 224 L290 216 L350 228 L400 212 V300 Z"/>
+  <g fill="#4f7347">
+    <path d="M20 300 Q18 284 12 276 Q22 284 25 300 Z"/><path d="M25 300 Q27 280 31 272 Q31 286 30 300 Z"/>
+    <path d="M110 300 Q108 287 103 281 Q112 288 114 300 Z"/><path d="M114 300 Q116 283 120 276 Q119 289 118 300 Z"/>
+    <path d="M200 300 Q198 284 192 277 Q202 285 205 300 Z"/><path d="M205 300 Q207 281 211 273 Q211 287 210 300 Z"/><path d="M210 300 Q214 287 220 282 Q215 291 214 300 Z"/>
+    <path d="M290 300 Q288 287 283 281 Q292 288 294 300 Z"/><path d="M294 300 Q296 283 300 276 Q299 289 298 300 Z"/>
+    <path d="M372 300 Q370 284 364 277 Q374 285 377 300 Z"/><path d="M377 300 Q379 281 383 273 Q383 287 382 300 Z"/>
+  </g>
+  <!-- marcador com interrogação: ainda falta descobrir -->
+  <g transform="translate(200 118)">
+    <path d="M0 -40 C-20 -40 -32 -26 -32 -10 C-32 12 0 40 0 40 C0 40 32 12 32 -10 C32 -26 20 -40 0 -40 Z" fill="#f4ebdd" opacity="0.92"/>
+    <text x="0" y="2" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-weight="900" font-size="34" fill="#3f5e3a">?</text>
+  </g>
 </svg>
