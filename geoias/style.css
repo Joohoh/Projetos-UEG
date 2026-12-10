@@ -3398,3 +3398,51 @@ img {
 .cf-meta small { color: #7a6a58; font-size: 12px; font-weight: 800; }
 .cf-meta:not(.feita) .titulo-selo { background: #f1ece3; border-color: #ddd3c2; color: #a89a86; }
 .cf-meta.feita small { color: #3f5e3a; }
+
+/* ---------- lugares: descobertos e para descobrir ---------- */
+.bloco-lugares { margin: 24px 0 8px; }
+.titulo-bloco { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; }
+.titulo-bloco span {
+  min-width: 26px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f4ebdd;
+  color: #a8442a;
+  font-size: 14px;
+  text-align: center;
+}
+.dica-faltam { margin: 0 0 12px; color: #7a6a58; font-size: 14px; }
+.bloco-lugares .lista-lugares { margin-top: 12px; }
+.lista-faltam {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.linha-falta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 2px solid #efe4cf;
+  border-radius: 14px;
+  background: #fffaf2;
+}
+.pista-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #f4ebdd;
+  color: #a8442a;
+}
+.pista-icone svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pista-textos { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.pista-textos strong { color: #2b2118; font-size: 15px; }
+.pista-textos span { color: #7a6a58; font-size: 13px; }
+.botao-pequeno { min-height: 40px; padding: 0 14px; font-size: 14px; flex-shrink: 0; }

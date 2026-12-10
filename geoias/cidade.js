@@ -89,56 +89,96 @@ function desenharCidade() {
 
 // ---------- Lista de lugares ----------
 
+var PISTAS = {
+  igreja: { texto: "Uma igreja", icone: '<path d="M12 2v4M10 4h4"/><path d="M7 21V11l5-4 5 4v10"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/><path d="M4 21h16"/>' },
+  predio: { texto: "Um casarão histórico", icone: '<path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-5h6v5"/><path d="M9 11h.01M15 11h.01"/>' },
+  monumento: { texto: "Um monumento", icone: '<path d="M8 21h8"/><path d="M10 21V9h4v12"/><path d="M9 9l3-6 3 6"/><path d="M6 21h12"/>' },
+  natureza: { texto: "Um lugar de natureza", icone: '<path d="M3 20h18"/><path d="M6 20l5-8 3 4 2-3 4 7"/><circle cx="17" cy="6" r="2"/>' }
+};
+
+function textoDistancia(lugar) {
+  if (!minhaPosicao || !temCoordenada(lugar)) return "";
+  var m = distanciaEmMetros(minhaPosicao[0], minhaPosicao[1], lugar.lat, lugar.lng);
+  return m < 1000 ? "a " + Math.round(m / 10) * 10 + " m de você" : "a " + (m / 1000).toFixed(1).replace(".", ",") + " km de você";
+}
+
+function clicarLugar(lugar) {
+  if (visitas[lugar.nome]) {
+    // já esteve lá: troca a foto direto, sem conferir o GPS de novo
+    lugarDoCheckin = lugar;
+    pegar("foto-checkin").click();
+  } else {
+    comecarCheckin(lugar);
+  }
+}
+
 function desenharLista() {
   var lista = pegar("lista-lugares");
+  var faltam = pegar("lista-faltam");
   lista.innerHTML = "";
+  faltam.innerHTML = "";
+  var nDescobertos = 0, nFaltam = 0;
 
   lugares.forEach(function (lugar) {
     var visita = visitas[lugar.nome];
-    var item = document.createElement("li");
-    item.className = "cartao-lugar" + (visita ? " visitado" : "");
-
-    // foto: a sua, se já visitou. Lugar misterioso mostra só o desenho
-    // da cidade (a foto do lugar entregaria qual é)
-    var img = document.createElement("img");
-    img.alt = "";
-    img.src = visita ? visita.foto : "img/lugar-misterioso.svg?v=4";
-    if (!visita) img.className = "sem-foto";
-
-    var texto = document.createElement("div");
-    texto.className = "texto-lugar";
-    var nome = document.createElement("strong");
-    nome.textContent = nomeVisivel(lugar);
-    var situacao = document.createElement("span");
-    situacao.className = "situacao";
     if (visita) {
+      // descoberto: cartão com a sua foto
+      nDescobertos++;
+      var item = document.createElement("li");
+      item.className = "cartao-lugar visitado";
+      var img = document.createElement("img");
+      img.alt = "";
+      img.src = visita.foto;
+      var texto = document.createElement("div");
+      texto.className = "texto-lugar";
+      var nome = document.createElement("strong");
+      nome.textContent = lugar.nome;
+      var situacao = document.createElement("span");
+      situacao.className = "situacao";
       situacao.textContent = "✓ Visitado em " + visita.data.toLocaleDateString("pt-BR");
-    } else if (!temCoordenada(lugar)) {
-      situacao.textContent = "Coordenada ainda não cadastrada";
-    } else {
-      situacao.textContent = "Ainda não visitado";
+      var botao = document.createElement("button");
+      botao.className = "botao-leve";
+      botao.textContent = "Trocar foto";
+      botao.addEventListener("click", function () { clicarLugar(lugar); });
+      texto.appendChild(nome);
+      texto.appendChild(situacao);
+      texto.appendChild(botao);
+      item.appendChild(img);
+      item.appendChild(texto);
+      lista.appendChild(item);
+      return;
     }
-    texto.appendChild(nome);
-    texto.appendChild(situacao);
-
-    var botao = document.createElement("button");
-    botao.className = visita ? "botao-leve" : "botao";
-    botao.textContent = visita ? "Trocar foto" : "Estou aqui";
-    botao.addEventListener("click", function () {
-      if (visitas[lugar.nome]) {
-        // já esteve lá: troca a foto direto, sem conferir o GPS de novo
-        lugarDoCheckin = lugar;
-        pegar("foto-checkin").click();
-      } else {
-        comecarCheckin(lugar);
-      }
-    });
-    texto.appendChild(botao);
-
-    item.appendChild(img);
-    item.appendChild(texto);
-    lista.appendChild(item);
+    // ainda não descoberto: uma linha compacta com a pista
+    nFaltam++;
+    var pista = PISTAS[lugar.tipo] || PISTAS.predio;
+    var linha = document.createElement("li");
+    linha.className = "linha-falta";
+    var icone = document.createElement("span");
+    icone.className = "pista-icone";
+    icone.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + pista.icone + "</svg>";
+    var textos = document.createElement("div");
+    textos.className = "pista-textos";
+    var titulo = document.createElement("strong");
+    titulo.textContent = pista.texto;
+    var sub = document.createElement("span");
+    sub.textContent = !temCoordenada(lugar) ? "Ainda sem localização no mapa"
+      : (textoDistancia(lugar) || "Ainda não visitado");
+    textos.appendChild(titulo);
+    textos.appendChild(sub);
+    var botao2 = document.createElement("button");
+    botao2.className = "botao botao-pequeno";
+    botao2.textContent = "Estou aqui";
+    botao2.addEventListener("click", function () { clicarLugar(lugar); });
+    linha.appendChild(icone);
+    linha.appendChild(textos);
+    linha.appendChild(botao2);
+    faltam.appendChild(linha);
   });
+
+  pegar("conta-descobertos").textContent = nDescobertos;
+  pegar("conta-faltam").textContent = nFaltam;
+  pegar("bloco-descobertos").classList.toggle("escondido", nDescobertos === 0);
+  pegar("bloco-faltam").classList.toggle("escondido", nFaltam === 0);
 }
 
 
@@ -311,7 +351,9 @@ function seguirLocalizacao() {
       // saiu da tela? desliga o GPS pra não gastar bateria
       if (!telaCidadeAberta()) { pararLocalizacao(); return; }
       var lat = posicao.coords.latitude, lng = posicao.coords.longitude;
+      var primeira = !minhaPosicao;
       minhaPosicao = [lat, lng];
+      if (primeira) desenharLista(); // mostra a distância até cada lugar
       desenharVoce(lat, lng, posicao.coords.accuracy);
       conferirSeEstaPerto(lat, lng);
     },

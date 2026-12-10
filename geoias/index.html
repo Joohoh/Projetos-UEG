@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
-  <link rel="stylesheet" href="style.css?v=135">
+  <link rel="stylesheet" href="style.css?v=136">
 </head>
 <body>
 
@@ -474,7 +474,16 @@
       <div id="aviso-perto" class="aviso-perto" role="status"></div>
 
       <p id="msg-checkin" class="msg-checkin" role="status"></p>
-      <ul id="lista-lugares" class="lista-lugares"></ul>
+      <!-- lugares: os que você já descobriu (com a sua foto) e os que faltam (só uma pista) -->
+      <div id="bloco-descobertos" class="bloco-lugares escondido">
+        <h3 class="titulo-bloco">Descobertos <span id="conta-descobertos"></span></h3>
+        <ul id="lista-lugares" class="lista-lugares"></ul>
+      </div>
+      <div id="bloco-faltam" class="bloco-lugares escondido">
+        <h3 class="titulo-bloco">Para descobrir <span id="conta-faltam"></span></h3>
+        <p class="dica-faltam">O nome só aparece quando você chega lá. A pista diz que tipo de lugar é.</p>
+        <ul id="lista-faltam" class="lista-faltam"></ul>
+      </div>
 
       <!-- campo escondido que abre a câmera do celular (ou a galeria, no computador) -->
       <input type="file" id="foto-checkin" accept="image/*" capture="environment" class="escondido">
@@ -574,30 +583,30 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-  <!-- o "?v=135" é a versão: quando mudar algum .js ou o style.css, aumente o
+  <!-- o "?v=136" é a versão: quando mudar algum .js ou o style.css, aumente o
        número (17, 18...) para o navegador baixar os arquivos novos sozinho -->
-  <script src="config.js?v=135"></script>
-  <script src="avatares.js?v=135"></script>
-  <script src="filtro.js?v=135"></script>
-  <script src="fotos-livres.js?v=135"></script>
-  <script src="dados.js?v=135"></script>
-  <script src="perguntas.js?v=135"></script>
-  <script src="servidor.js?v=135"></script>
-  <script src="script.js?v=135"></script>
-  <script src="mapa-geoias.js?v=135"></script>
-  <script src="eventos.js?v=135"></script>
-  <script src="carrossel.js?v=135"></script>
-  <script src="calendario.js?v=135"></script>
-  <script src="quebra-cabeca.js?v=135"></script>
-  <script src="corrida-fogareu.js?v=135"></script>
-  <script src="curiosidades.js?v=135"></script>
-  <script src="cidade.js?v=135"></script>
-  <script src="selos.js?v=135"></script>
-  <script src="ranking.js?v=135"></script>
-  <script src="perfil.js?v=135"></script>
-  <script src="titulos.js?v=135"></script>
-  <script src="localidades.js?v=135"></script>
-  <script src="conta.js?v=135"></script>
-  <script src="musica.js?v=135"></script>
+  <script src="config.js?v=136"></script>
+  <script src="avatares.js?v=136"></script>
+  <script src="filtro.js?v=136"></script>
+  <script src="fotos-livres.js?v=136"></script>
+  <script src="dados.js?v=136"></script>
+  <script src="perguntas.js?v=136"></script>
+  <script src="servidor.js?v=136"></script>
+  <script src="script.js?v=136"></script>
+  <script src="mapa-geoias.js?v=136"></script>
+  <script src="eventos.js?v=136"></script>
+  <script src="carrossel.js?v=136"></script>
+  <script src="calendario.js?v=136"></script>
+  <script src="quebra-cabeca.js?v=136"></script>
+  <script src="corrida-fogareu.js?v=136"></script>
+  <script src="curiosidades.js?v=136"></script>
+  <script src="cidade.js?v=136"></script>
+  <script src="selos.js?v=136"></script>
+  <script src="ranking.js?v=136"></script>
+  <script src="perfil.js?v=136"></script>
+  <script src="titulos.js?v=136"></script>
+  <script src="localidades.js?v=136"></script>
+  <script src="conta.js?v=136"></script>
+  <script src="musica.js?v=136"></script>
 </body>
 </html>

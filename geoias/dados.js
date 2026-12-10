@@ -205,8 +205,9 @@ var lugares = [
     credito: "Foto: Pablo Regino / MTur Destinos (Ministério do Turismo), domínio público, via Wikimedia Commons",
     foto360: "",
     rodada360: false,
-    lat: null, // [FALTA] coordenada da cachoeira (fica na zona rural)
-    lng: null,
+    // queda d'água, ~7 km do centro (Tripadvisor e trilha do Wikiloc batem: -15.8858, -50.1867)
+    lat: -15.88577,
+    lng: -50.18660,
     detalhes: [],
     info: "Uma das cachoeiras mais famosas da Cidade de Goiás. Fica na zona rural, a uns 6 km do centro por estrada de terra, e depois é só uma trilha leve de uns 450 metros. Não é das maiores, mas é um refúgio tranquilo no meio do cerrado."
   }
