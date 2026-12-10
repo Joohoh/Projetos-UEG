@@ -25,7 +25,7 @@ function abrirPerfil(uid) {
   pegar("perfil-cidade").textContent = "";
   pegar("perfil-desde").textContent = "";
   esconder("perfil-titulo");
-  esconder("area-titulos");
+  esconder("painel-titulos");
   pegar("perfil-partidas").innerHTML = "";
   pegar("perfil-status").textContent = "";
   ["num-partidas", "num-melhor", "num-selos"].forEach(function (id) {

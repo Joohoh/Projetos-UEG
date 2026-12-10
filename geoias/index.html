@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
-  <link rel="stylesheet" href="style.css?v=120">
+  <link rel="stylesheet" href="style.css?v=121">
 </head>
 <body>
 
@@ -488,7 +488,7 @@
       <button id="perfil-avatar" class="avatar grande" type="button" disabled></button>
       <div>
         <h2 id="perfil-apelido"></h2>
-        <p id="perfil-titulo" class="titulo-selo escondido"></p>
+        <button id="perfil-titulo" type="button" class="titulo-selo escondido"></button>
         <p id="perfil-cidade"></p>
         <p id="perfil-desde"></p>
       </div>
@@ -498,20 +498,24 @@
 
     <div class="conteudo">
 
+    <!-- escolher título: abre ao clicar no selinho embaixo do nome (titulos.js) -->
+    <div id="painel-titulos" class="painel-titulos escondido">
+      <div class="painel-titulos-topo">
+        <strong>Seu título</strong>
+        <span id="titulos-contagem"></span>
+        <button id="fechar-titulos" type="button" class="link">Fechar</button>
+      </div>
+      <div id="lista-titulos" class="titulos-pilulas"></div>
+      <details class="titulos-faltam">
+        <summary id="titulos-faltam-resumo">Ver como ganhar os outros</summary>
+        <div id="lista-titulos-faltam" class="titulos-pilulas"></div>
+      </details>
+    </div>
+
     <div id="perfil-numeros">
       <div><strong id="num-partidas">0</strong><span>partidas</span></div>
       <div><strong id="num-melhor">0</strong><span>melhor pontuação</span></div>
       <div><strong id="num-selos">0</strong><span>selos</span></div>
-    </div>
-
-    <!-- TÍTULOS: conquistas dos jogos; o escolhido aparece embaixo do nome (titulos.js) -->
-    <div id="area-titulos" class="escondido">
-      <div class="titulos-topo">
-        <h3>Títulos</h3>
-        <p class="selos-dica">Jogue para conquistar e escolha qual aparece embaixo do seu nome.</p>
-        <span id="titulos-contagem" class="selos-contagem"></span>
-      </div>
-      <ul id="lista-titulos" class="lista-titulos"></ul>
     </div>
 
     <!-- SELOS: um para cada lugar onde a pessoa fez check-in de verdade (selos.js) -->
@@ -572,30 +576,30 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-  <!-- o "?v=120" é a versão: quando mudar algum .js ou o style.css, aumente o
+  <!-- o "?v=121" é a versão: quando mudar algum .js ou o style.css, aumente o
        número (17, 18...) para o navegador baixar os arquivos novos sozinho -->
-  <script src="config.js?v=120"></script>
-  <script src="avatares.js?v=120"></script>
-  <script src="filtro.js?v=120"></script>
-  <script src="fotos-livres.js?v=120"></script>
-  <script src="dados.js?v=120"></script>
-  <script src="perguntas.js?v=120"></script>
-  <script src="servidor.js?v=120"></script>
-  <script src="script.js?v=120"></script>
-  <script src="mapa-geoias.js?v=120"></script>
-  <script src="eventos.js?v=120"></script>
-  <script src="carrossel.js?v=120"></script>
-  <script src="calendario.js?v=120"></script>
-  <script src="quebra-cabeca.js?v=120"></script>
-  <script src="corrida-fogareu.js?v=120"></script>
-  <script src="curiosidades.js?v=120"></script>
-  <script src="cidade.js?v=120"></script>
-  <script src="selos.js?v=120"></script>
-  <script src="ranking.js?v=120"></script>
-  <script src="perfil.js?v=120"></script>
-  <script src="titulos.js?v=120"></script>
-  <script src="localidades.js?v=120"></script>
-  <script src="conta.js?v=120"></script>
-  <script src="musica.js?v=120"></script>
+  <script src="config.js?v=121"></script>
+  <script src="avatares.js?v=121"></script>
+  <script src="filtro.js?v=121"></script>
+  <script src="fotos-livres.js?v=121"></script>
+  <script src="dados.js?v=121"></script>
+  <script src="perguntas.js?v=121"></script>
+  <script src="servidor.js?v=121"></script>
+  <script src="script.js?v=121"></script>
+  <script src="mapa-geoias.js?v=121"></script>
+  <script src="eventos.js?v=121"></script>
+  <script src="carrossel.js?v=121"></script>
+  <script src="calendario.js?v=121"></script>
+  <script src="quebra-cabeca.js?v=121"></script>
+  <script src="corrida-fogareu.js?v=121"></script>
+  <script src="curiosidades.js?v=121"></script>
+  <script src="cidade.js?v=121"></script>
+  <script src="selos.js?v=121"></script>
+  <script src="ranking.js?v=121"></script>
+  <script src="perfil.js?v=121"></script>
+  <script src="titulos.js?v=121"></script>
+  <script src="localidades.js?v=121"></script>
+  <script src="conta.js?v=121"></script>
+  <script src="musica.js?v=121"></script>
 </body>
 </html>

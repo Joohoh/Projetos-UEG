@@ -121,48 +121,49 @@ function titulosConquistados(dados) {
   return TITULOS.filter(function (t) { return t.regra(dados); }).map(function (t) { return t.id; });
 }
 
-// lista de títulos no próprio perfil: os conquistados dá pra escolher
+// no próprio perfil, o selinho embaixo do nome abre um painel pequeno
+// com os títulos conquistados (e, escondidos, os que faltam)
 function mostrarTitulos(uid, escolhido) {
-  var area = pegar("area-titulos");
   var ehMeu = usuarioAtual && uid === usuarioAtual.uid;
-  if (!ehMeu) { esconder("area-titulos"); return; }
-  mostrar("area-titulos");
-  var lista = pegar("lista-titulos");
-  lista.innerHTML = "";
+  var selo = pegar("perfil-titulo");
+  selo.disabled = !ehMeu;
+  if (ehMeu) {
+    selo.title = "Trocar título";
+    selo.classList.add("trocavel");
+  }
+  esconder("painel-titulos");
+  if (!ehMeu) return;
   dadosDosTitulos(uid).then(function (dados) {
     if (perfilAberto !== uid) return;
     var tem = titulosConquistados(dados);
     marcarTitulosVistos(uid, tem);
-    pegar("titulos-contagem").textContent = tem.length + " de " + TITULOS.length;
-    var grupoAtual = "";
+    pegar("titulos-contagem").textContent = tem.length + " de " + TITULOS.length + " conquistados";
+    var lista = pegar("lista-titulos"), faltam = pegar("lista-titulos-faltam");
+    lista.innerHTML = ""; faltam.innerHTML = "";
     TITULOS.forEach(function (t) {
-      if (t.jogo !== grupoAtual) {
-        grupoAtual = t.jogo;
-        var cab = document.createElement("li");
-        cab.className = "titulos-grupo";
-        cab.textContent = t.jogo;
-        lista.appendChild(cab);
-      }
-      var item = document.createElement("li");
-      var botao = document.createElement("button");
-      botao.type = "button";
       var conquistado = tem.indexOf(t.id) !== -1;
-      botao.className = "titulo-opcao" + (conquistado ? "" : " bloqueado") + (t.id === escolhido ? " escolhido" : "");
-      var selo = document.createElement("span");
-      desenharTitulo(selo, t.id);
-      var dica = document.createElement("small");
-      dica.textContent = t.id === escolhido ? "Usando agora" : (conquistado ? "Clique para usar" : t.dica);
-      botao.appendChild(selo);
-      botao.appendChild(dica);
+      var b = document.createElement("button");
+      b.type = "button";
+      desenharTitulo(b, t.id);
       if (conquistado) {
-        botao.addEventListener("click", function () { escolherTitulo(t.id); });
+        if (t.id === escolhido) b.classList.add("escolhido");
+        b.title = t.id === escolhido ? "Usando agora" : "Usar este título";
+        b.addEventListener("click", function () { escolherTitulo(t.id); });
+        lista.appendChild(b);
       } else {
-        botao.disabled = true;
-        botao.setAttribute("aria-label", t.nome + " (bloqueado: " + t.dica + ")");
+        b.disabled = true;
+        b.classList.add("bloqueado");
+        var linha = document.createElement("span");
+        linha.className = "titulo-falta";
+        var dica = document.createElement("small");
+        dica.textContent = t.dica;
+        linha.appendChild(b);
+        linha.appendChild(dica);
+        faltam.appendChild(linha);
       }
-      item.appendChild(botao);
-      lista.appendChild(item);
     });
+    var n = TITULOS.length - tem.length;
+    pegar("titulos-faltam-resumo").textContent = n ? "Ver como ganhar os outros " + n : "Você tem todos!";
   });
 }
 
@@ -172,7 +173,8 @@ function escolherTitulo(id) {
     usuarioAtual.titulo = id;
     desenharTitulo(pegar("perfil-titulo"), id);
     mostrar("perfil-titulo");
-    mostrarTitulos(usuarioAtual.uid, id);
+    pegar("perfil-titulo").classList.add("trocavel");
+    esconder("painel-titulos");
   }).catch(function (erro) {
     pegar("perfil-status").textContent = traduzirErro(erro);
   });
@@ -222,3 +224,11 @@ function avisoTitulo(id) {
   setTimeout(function () { aviso.classList.add("saindo"); }, 3800);
   setTimeout(function () { aviso.remove(); }, 4400);
 }
+
+pegar("perfil-titulo").addEventListener("click", function () {
+  if (this.disabled) return;
+  var painel = pegar("painel-titulos");
+  painel.classList.toggle("escondido");
+  if (!painel.classList.contains("escondido")) painel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
+pegar("fechar-titulos").addEventListener("click", function () { esconder("painel-titulos"); });
