@@ -65,7 +65,7 @@ var EVENTOS = [
     nome: "Aniversário e capital simbólica",
     meses: [7],
     texto: "No aniversário da cidade, fundada em 1727, o governo do estado se muda para lá e ela volta a ser a capital de Goiás por alguns dias.",
-    imagem: "img/eventos/capital.svg?v=4",
+    imagem: "img/eventos/capital.svg?v=5",
     credito: ""
   },
   {
@@ -73,7 +73,7 @@ var EVENTOS = [
     nome: "Festa de Sant'Ana",
     meses: [7],
     texto: "Dia da padroeira da cidade, celebrada com missa na Catedral de Sant'Ana. O arraial que deu origem a Vila Boa nasceu com o nome de Arraial de Sant'Anna.",
-    imagem: "img/eventos/santana.svg?v=4",
+    imagem: "img/eventos/santana.svg?v=5",
     credito: ""
   },
   {
@@ -82,7 +82,7 @@ var EVENTOS = [
     meses: [10],
     periodo: "Em outubro (os dias mudam a cada ano)",
     texto: "Celebração de Nossa Senhora do Rosário, ligada à igreja erguida em 1734 pela irmandade de pessoas negras escravizadas.",
-    imagem: "img/eventos/rosario.svg?v=4",
+    imagem: "img/eventos/rosario.svg?v=5",
     credito: ""
   },
   {
