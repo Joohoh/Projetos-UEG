@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 6 74 110" width="74" height="110">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -10 96 126" width="96" height="126">
   <title>Geoiás</title>
-  <path d="M8 116 V44 Q8 6 45 6 Q82 6 82 44 V116 Z" fill="#2f5a8a"/>
-  <path d="M16 116 V46 Q16 15 45 15 Q74 15 74 46 V116 Z" fill="#f4ebdd"/>
-  <path d="M22 116 V50 Q22 24 45 24 Q68 24 68 50 V116 Z" fill="#2f4a2b"/>
-  <path d="M45 24 V116" stroke="#2b2118" stroke-width="2"/>
-  <path d="M45 58 C38 58 34 63 34 69 C34 77 45 90 45 90 C45 90 56 77 56 69 C56 63 52 58 45 58 Z" fill="#f2c230"/>
-  <circle cx="45" cy="69" r="4" fill="#3f5e3a"/>
-</svg>
+  <!-- porta colonial com telhado de telhas (o ícone anterior está em logo-simbolo-antigo.svg) -->
+<path d="M8 116 V44 Q8 6 45 6 Q82 6 82 44 V116 Z" fill="#2f5a8a"/>
+<path d="M16 116 V46 Q16 15 45 15 Q74 15 74 46 V116 Z" fill="#f4ebdd"/>
+<path d="M22 116 V50 Q22 24 45 24 Q68 24 68 50 V116 Z" fill="#2f4a2b"/>
+<path d="M45 24 V116" stroke="#2b2118" stroke-width="2"/>
+<path d="M45 58 C38 58 34 63 34 69 C34 77 45 90 45 90 C45 90 56 77 56 69 C56 63 52 58 45 58 Z" fill="#f2c230"/>
+<circle cx="45" cy="69" r="4" fill="#3f5e3a"/><path d="M-1 38 Q45 -18 91 38 L83 42 Q45 -4 7 42 Z" fill="#a8442a"/><path d="M-1 38 Q45 -18 91 38" stroke="#c8563a" stroke-width="2" fill="none"/><g stroke="#7a2a1a" stroke-width="1.4"><path d="M8 30 L13 35"/><path d="M17 20 L21 27"/><path d="M28 12 L31 20"/><path d="M39 8 L40 16"/><path d="M51 8 L50 16"/><path d="M62 12 L59 20"/><path d="M73 20 L69 27"/><path d="M82 30 L77 35"/></g></svg>
