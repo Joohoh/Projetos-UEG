@@ -40,7 +40,7 @@ var EVENTOS = [
     nome: "Procissão do Fogaréu",
     meses: [3, 4],
     texto: "Na Semana Santa, à meia-noite, a cidade apaga as luzes e os farricocos saem com tochas pelas ruas de pedra. A data muda com a Páscoa.",
-    imagem: "img/eventos/fogareu.svg?v=4",
+    imagem: "img/eventos/fogareu.svg?v=5",
     credito: ""
   },
   {
@@ -48,7 +48,7 @@ var EVENTOS = [
     nome: "Festa do Divino Espírito Santo",
     meses: [5, 6],
     texto: "Na Cidade de Goiás, a festa da bandeira vermelha do Divino começa logo depois da Semana Santa e vai até o Pentecostes. Aqui ela acontece sem as cavalhadas.",
-    imagem: "img/eventos/divino.svg?v=4",
+    imagem: "img/eventos/divino.svg?v=5",
     credito: ""
   },
   {
@@ -57,7 +57,7 @@ var EVENTOS = [
     meses: [6],
     periodo: "Em junho (os dias mudam a cada ano)",
     texto: "Uma semana de filmes sobre meio ambiente, oficinas, debates e shows de graça.",
-    imagem: "img/eventos/fica.svg?v=4",
+    imagem: "img/eventos/fica.svg?v=5",
     credito: ""
   },
   {
@@ -90,7 +90,7 @@ var EVENTOS = [
     nome: "Cavalhadas",
     meses: [],
     texto: "Cavaleiros de azul e de vermelho encenam a batalha entre cristãos e mouros. Na Cidade de Goiás, elas aconteceram pela primeira vez em 1820.",
-    imagem: "img/eventos/cavalhadas.svg?v=4",
+    imagem: "img/eventos/cavalhadas.svg?v=5",
     credito: ""
   }
 ];
