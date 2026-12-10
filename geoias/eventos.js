@@ -90,7 +90,7 @@ var EVENTOS = [
     nome: "Cavalhadas",
     meses: [],
     texto: "Cavaleiros de azul e de vermelho encenam a batalha entre cristãos e mouros. Na Cidade de Goiás, elas aconteceram pela primeira vez em 1820.",
-    imagem: "img/eventos/cavalhadas.svg?v=5",
+    imagem: "img/eventos/cavalhadas.svg?v=6",
     credito: ""
   }
 ];
