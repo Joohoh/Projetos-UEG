@@ -280,6 +280,14 @@ function atualizarBotaoMusica() {
   }
   atualizarBotaoMusica();
 
+  // botão "Próximo lugar" / "Próxima pergunta" (o "Ver resultado" já tem a fanfarra)
+  var proximo = document.getElementById("btn-proximo");
+  if (proximo) {
+    proximo.addEventListener("click", function () {
+      if (proximo.textContent.indexOf("resultado") === -1) Efeito.proximo();
+    });
+  }
+
   // começa no primeiro toque/tecla na página
   function primeiroToque() {
     musicaIniciar();
@@ -364,6 +372,24 @@ var Efeito = {
   chaminha: function () { efeitoNota(784, 0, 0.12, 0.12); efeitoNota(1175, 0.05, 0.12, 0.1); efeitoNota(1568, 0.1, 0.2, 0.08); },
   // pulo: blip bem baixinho
   pulo: function () { efeitoNota(392, 0, 0.08, 0.06, "triangle"); },
+  // próximo lugar/pergunta: "virar a página" (sopro curtinho + duas notas)
+  proximo: function () {
+    var c = efeitoContexto();
+    if (!c) return;
+    if (!Musica.ruido) {
+      var buf = c.createBuffer(1, c.sampleRate * 0.3, c.sampleRate), d = buf.getChannelData(0);
+      for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      Musica.ruido = buf;
+    }
+    var t = c.currentTime, src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    src.buffer = Musica.ruido;
+    f.type = "bandpass"; f.Q.value = 1.2;
+    f.frequency.setValueAtTime(600, t); f.frequency.exponentialRampToValueAtTime(3000, t + 0.15);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.08, t + 0.04); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+    src.connect(f); f.connect(g); g.connect(Musica.efeitos);
+    src.start(t); src.stop(t + 0.2);
+    efeitoNota(523, 0.05, 0.14, 0.1, "triangle"); efeitoNota(784, 0.11, 0.2, 0.1, "triangle");
+  },
   // tropeçou / tocha apagou
   tropeco: function () { efeitoNota(147, 0, 0.35, 0.2, "triangle"); efeitoNota(110, 0.08, 0.45, 0.18, "triangle"); }
 };
