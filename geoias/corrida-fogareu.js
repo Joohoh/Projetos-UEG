@@ -756,7 +756,6 @@ function cfDesenhar() {
 function cfMostrarRecorde() {
   var caixa = pegar("cf-recorde");
   if (caixa) caixa.textContent = CF.recorde > 0 ? CF.recorde + " m" : "Ainda sem recorde";
-  cfMostrarMetas();
 }
 
 // metas da corrida = os títulos do Fogaréu (bronze, prata e ouro), em metros
@@ -765,56 +764,57 @@ function cfMetas() {
   return TITULOS.filter(function (t) { return t.meta; });
 }
 
-function cfMostrarMetas() {
-  var caixa = pegar("cf-metas");
-  if (!caixa) return;
-  caixa.innerHTML = "";
-  cfMetas().forEach(function (t) {
-    var feita = CF.recorde >= t.meta;
-    var item = document.createElement("li");
-    item.className = "cf-meta" + (feita ? " feita" : "");
-    var selo = document.createElement("span");
-    desenharTitulo(selo, t.id);
-    var metros = document.createElement("small");
-    metros.textContent = (feita ? "✓ " : "") + t.meta.toLocaleString("pt-BR") + " m";
-    item.appendChild(selo);
-    item.appendChild(metros);
-    caixa.appendChild(item);
-  });
-}
+// durante a corrida: a cada marca (200, 800, 2.000 m) aparece a medalha no alto
+// da tela, pra pessoa ter noção de até onde chegou
+var CF_MEDALHA = { bronze: "bronze", prata: "prata", ouro: "ouro" };
+var CF_COR_MEDALHA = { bronze: ["#d9895a", "#8a4a22"], prata: ["#dfe3e6", "#8a9298"], ouro: ["#f6d04a", "#b8801a"] };
 
-// durante a corrida: passou de uma meta nova? aviso no alto da tela
 function cfConferirMeta() {
   var metros = Math.floor(CF.distancia / 10);
   cfMetas().forEach(function (t) {
     if (metros >= t.meta && CF.metasAvisadas.indexOf(t.id) === -1) {
       CF.metasAvisadas.push(t.id);
-      if (CF.recordeNoComeco < t.meta) {
-        CF.aviso = { texto: t.nome + "!", sub: t.meta.toLocaleString("pt-BR") + " m", ate: CF.quadro + 150, nivel: t.nivel };
-        if (typeof Efeito !== "undefined") Efeito.final();
-      }
+      CF.medalha = t.nivel;
+      CF.aviso = { texto: "Medalha de " + CF_MEDALHA[t.nivel], sub: t.meta.toLocaleString("pt-BR") + " m", ate: CF.quadro + 150, nivel: t.nivel };
+      if (typeof Efeito !== "undefined") Efeito.final();
     }
   });
 }
 
+function cfDesenharMedalha(ctx, x, y, r, nivel) {
+  var cor = CF_COR_MEDALHA[nivel];
+  ctx.fillStyle = "#c0392b";
+  ctx.beginPath(); ctx.moveTo(x - r * 0.7, y - r * 2); ctx.lineTo(x - r * 0.1, y - r * 0.6); ctx.lineTo(x - r * 0.9, y - r * 0.6); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = "#2f5a8a";
+  ctx.beginPath(); ctx.moveTo(x + r * 0.7, y - r * 2); ctx.lineTo(x + r * 0.9, y - r * 0.6); ctx.lineTo(x + r * 0.1, y - r * 0.6); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = cor[1];
+  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = cor[0];
+  ctx.beginPath(); ctx.arc(x, y, r * 0.78, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "rgba(255,255,255,0.35)";
+  ctx.beginPath(); ctx.arc(x - r * 0.25, y - r * 0.25, r * 0.3, 0, Math.PI * 2); ctx.fill();
+}
+
 function cfDesenharAviso(ctx) {
+  // medalha pequena ao lado da distância, enquanto corre
+  if (CF.medalha && CF.estado === "correndo") cfDesenharMedalha(ctx, CF.L - 130, 25, 8, CF.medalha);
   if (!CF.aviso || CF.quadro > CF.aviso.ate) return;
   var falta = CF.aviso.ate - CF.quadro;
-  var alfa = Math.min(1, falta / 30, (150 - falta) / 15 + 0.2);
-  var cor = { bronze: "#f0b48e", prata: "#dfe3dc", ouro: "#f2c230" }[CF.aviso.nivel] || "#f2c230";
+  var alfa = Math.max(0, Math.min(1, falta / 30, (150 - falta) / 15 + 0.2));
   ctx.save();
-  ctx.globalAlpha = Math.max(0, alfa);
-  ctx.fillStyle = "rgba(20,15,25,0.7)";
+  ctx.globalAlpha = alfa;
+  ctx.fillStyle = "rgba(20,15,25,0.72)";
   ctx.beginPath();
-  if (ctx.roundRect) ctx.roundRect(CF.L / 2 - 150, 62, 300, 52, 16); else ctx.rect(CF.L / 2 - 150, 62, 300, 52);
+  if (ctx.roundRect) ctx.roundRect(CF.L / 2 - 120, 58, 240, 56, 16); else ctx.rect(CF.L / 2 - 120, 58, 240, 56);
   ctx.fill();
-  ctx.textAlign = "center";
-  ctx.fillStyle = cor;
+  cfDesenharMedalha(ctx, CF.L / 2 - 82, 90, 14, CF.aviso.nivel);
+  ctx.textAlign = "left";
+  ctx.fillStyle = CF_COR_MEDALHA[CF.aviso.nivel][0];
   ctx.font = "900 18px Nunito, Arial, sans-serif";
-  ctx.fillText("Título novo: " + CF.aviso.texto, CF.L / 2, 86);
+  ctx.fillText(CF.aviso.texto, CF.L / 2 - 58, 84);
   ctx.fillStyle = "#f4ebdd";
-  ctx.font = "700 12px Nunito, Arial, sans-serif";
-  ctx.fillText("Você passou de " + CF.aviso.sub, CF.L / 2, 104);
+  ctx.font = "700 13px Nunito, Arial, sans-serif";
+  ctx.fillText("Você passou de " + CF.aviso.sub, CF.L / 2 - 58, 103);
   ctx.restore();
 }
 
@@ -851,7 +851,7 @@ function cfComecar() {
   CF.ultimoTempo = 0; CF.sobra = 0;
   CF.obstaculos = []; CF.chaminhas = [];
   CF.proxObstaculo = 90; CF.proxChaminha = 100;
-  CF.metasAvisadas = []; CF.aviso = null; CF.recordeNoComeco = CF.recorde;
+  CF.metasAvisadas = []; CF.aviso = null; CF.medalha = null;
   CF.corManto = CF_CORES_MANTO[Math.floor(Math.random() * CF_CORES_MANTO.length)];
   cancelAnimationFrame(CF.animacao);
   CF.animacao = requestAnimationFrame(cfPasso);
