@@ -16,6 +16,12 @@ function formatarData(data) {
   return data ? data.toLocaleDateString("pt-BR") : "";
 }
 
+// "Explorando Goiás Velho desde dezembro de 2026"
+function desdeQuando(data) {
+  var mes = data.toLocaleDateString("pt-BR", { month: "long" });
+  return "Explorando Goiás Velho desde " + mes + " de " + data.getFullYear();
+}
+
 function abrirPerfil(uid) {
   perfilAberto = uid;
   mostrarTela("tela-perfil");
@@ -57,7 +63,7 @@ function abrirPerfil(uid) {
       mostrarTitulos(uid, p.titulo || TITULO_PADRAO);
       desenharAvatar(pegar("perfil-avatar"), p.avatar);
       pegar("perfil-cidade").textContent = p.cidade ? "📍 " + p.cidade : "";
-      pegar("perfil-desde").textContent = p.criadoEm ? "Jogando desde " + formatarData(p.criadoEm) : "";
+      pegar("perfil-desde").textContent = p.criadoEm ? desdeQuando(p.criadoEm) : "";
     })
     .catch(function (erro) {
       pegar("perfil-status").textContent = traduzirErro(erro);

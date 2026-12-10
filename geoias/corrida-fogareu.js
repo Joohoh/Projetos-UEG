@@ -814,6 +814,27 @@ function abrirFogareu() {
   CF.estado = "parado";
   cfAjustarTamanho();
   cfMostrarRecorde();
+  cfRecalcularRecorde();
+}
+
+// uma vez só: o recorde antigo era da versão com 3 vidas (bem mais fácil).
+// Recalcula só com as corridas da versão atual.
+function cfRecalcularRecorde() {
+  try { if (localStorage.getItem("geoias-recorde-fogareu-v") === "2") return; } catch (e) { return; }
+  if (!usuarioAtual || typeof INICIO_FOGAREU_SEM_VIDAS === "undefined") return;
+  Servidor.resultadosDe(usuarioAtual.uid).then(function (lista) {
+    var melhor = 0;
+    lista.forEach(function (r) {
+      if (r.modo === "fogareu" && r.data >= INICIO_FOGAREU_SEM_VIDAS) melhor = Math.max(melhor, r.pontos);
+    });
+    CF.recorde = melhor;
+    try {
+      localStorage.setItem("geoias-recorde-fogareu", melhor);
+      localStorage.setItem("geoias-recorde-fogareu-v", "2");
+    } catch (e) {}
+    cfMostrarRecorde();
+    if (CF.estado !== "correndo") cfDesenhar();
+  }).catch(function () {});
 }
 
 // ---------- controles ----------

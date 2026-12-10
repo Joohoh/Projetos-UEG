@@ -3387,3 +3387,6 @@ img {
 }
 #perfil-topo .nome-linha .titulo-selo.trocavel:hover { background: rgba(244, 235, 221, 0.2); }
 #perfil-topo .nome-linha .titulo-selo.trocavel:hover span { text-decoration: none; }
+
+/* linha "Explorando Goiás Velho desde..." mais discreta */
+#perfil-desde { font-size: 14px; opacity: 0.8; }

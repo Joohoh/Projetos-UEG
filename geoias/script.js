@@ -529,7 +529,10 @@ function preencherFim(maximo) {
 }
 
 function terminarPartida() {
-  var maximo = 8 * PONTOS_ZOOM[0] + 2 * PONTOS_ZOOM[0] * 2;
+  // Passeio: 8 fotos normais + 2 fotos 360° (valem dobrado); Desafio: 10 perguntas.
+  // Tudo ×2 se responder rápido.
+  var maximo = modo === "digitar" ? TOTAL_RODADAS * PONTOS_ZOOM[0] * 2
+    : (8 * PONTOS_ZOOM[0] + 2 * PONTOS_ZOOM[0] * 2) * 2;
   preencherFim(maximo);
   pegar("curiosidade-fim").textContent = sortearCuriosidade();
   pegar("salvando").textContent = "Salvando no ranking...";

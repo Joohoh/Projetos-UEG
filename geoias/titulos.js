@@ -36,16 +36,16 @@ var TITULOS = [
   { id: "turista", nome: "Turista de primeira viagem", nivel: "bronze", icone: "camera", jogo: "Passeio Turístico",
     dica: "Jogue uma partida", regra: function (d) { return !!d.modos.opcoes; } },
   { id: "guia", nome: "Guia do Centro Histórico", nivel: "prata", icone: "mapa", jogo: "Passeio Turístico",
-    dica: "Faça 80 pontos", regra: function (d) { return d.melhor.opcoes >= 80; } },
+    dica: "Faça 150 pontos numa partida", regra: function (d) { return d.melhor.opcoes >= 150; } },
   { id: "beco", nome: "Conhece cada beco", nivel: "ouro", icone: "rota", jogo: "Passeio Turístico",
-    dica: "Faça 100 pontos", regra: function (d) { return d.melhor.opcoes >= 100; } },
+    dica: "Faça 200 pontos numa partida", regra: function (d) { return d.melhor.opcoes >= 200; } },
 
   { id: "faro", nome: "Faro pra história", nivel: "bronze", icone: "livro", jogo: "Desafio Vilaboense",
     dica: "Jogue uma partida", regra: function (d) { return !!d.modos.digitar; } },
   { id: "cronista", nome: "Cronista de Vila Boa", nivel: "prata", icone: "pena", jogo: "Desafio Vilaboense",
-    dica: "Faça 80 pontos", regra: function (d) { return d.melhor.digitar >= 80; } },
+    dica: "Faça 130 pontos numa partida", regra: function (d) { return d.melhor.digitar >= 130; } },
   { id: "memoria", nome: "Memória viva da cidade", nivel: "ouro", icone: "livros", jogo: "Desafio Vilaboense",
-    dica: "Faça 100 pontos", regra: function (d) { return d.melhor.digitar >= 100; } },
+    dica: "Faça 170 pontos numa partida", regra: function (d) { return d.melhor.digitar >= 170; } },
 
   { id: "peca", nome: "Peça por peça", nivel: "bronze", icone: "peca", jogo: "Quebra-cabeça",
     dica: "Monte um quadro", regra: function (d) { return d.qcQuadros >= 1; } },
@@ -55,11 +55,11 @@ var TITULOS = [
     dica: "Monte um quadro no Difícil", regra: function (d) { return d.qcDificil; } },
 
   { id: "aprendiz", nome: "Farricoco aprendiz", nivel: "bronze", icone: "vela", jogo: "Corrida do Fogaréu",
-    dica: "Corra 100 m", regra: function (d) { return d.melhor.fogareu >= 100; } },
+    dica: "Corra 200 m", regra: function (d) { return d.melhor.fogareu >= 200; } },
   { id: "tocha", nome: "Tocha firme", nivel: "prata", icone: "tocha", jogo: "Corrida do Fogaréu",
-    dica: "Corra 500 m", regra: function (d) { return d.melhor.fogareu >= 500; } },
+    dica: "Corra 800 m", regra: function (d) { return d.melhor.fogareu >= 800; } },
   { id: "chama", nome: "Chama do Fogaréu", nivel: "ouro", icone: "chama", jogo: "Corrida do Fogaréu",
-    dica: "Corra 1.500 m", regra: function (d) { return d.melhor.fogareu >= 1500; } },
+    dica: "Corra 2.000 m", regra: function (d) { return d.melhor.fogareu >= 2000; } },
 
   { id: "pedra", nome: "Pé na pedra", nivel: "bronze", icone: "pegada", jogo: "Sobre a cidade",
     dica: "Ganhe 1 selo de check-in", regra: function (d) { return d.selos >= 1; } },
@@ -68,6 +68,8 @@ var TITULOS = [
 ];
 
 var TITULO_PADRAO = "visitante";
+// a Corrida do Fogaréu ficou sem vidas (e mais difícil) nesta data
+var INICIO_FOGAREU_SEM_VIDAS = new Date("2026-12-09T23:12:00Z");
 
 function acharTitulo(id) {
   return TITULOS.filter(function (t) { return t.id === id; })[0] || null;
@@ -99,15 +101,12 @@ function dadosDosTitulos(uid) {
     dados.qcQuadros = Object.keys(nomes).length;
   } catch (e) {}
   if (typeof QUADROS !== "undefined") dados.qcTotal = QUADROS.length;
-  try {
-    var recorde = Number(localStorage.getItem("geoias-recorde-fogareu")) || 0;
-    dados.melhor.fogareu = recorde;
-    if (recorde > 0) dados.modos.fogareu = true;
-  } catch (e) {}
 
   var partidas = Servidor.resultadosDe(uid).then(function (lista) {
     lista.forEach(function (r) {
       dados.modos[r.modo] = true;
+      // na Corrida só valem as corridas da versão sem vidas (mais difícil)
+      if (r.modo === "fogareu" && r.data && r.data < INICIO_FOGAREU_SEM_VIDAS) return;
       if (r.modo in dados.melhor) dados.melhor[r.modo] = Math.max(dados.melhor[r.modo], r.pontos);
     });
   }).catch(function () {});
