@@ -121,50 +121,65 @@ function titulosConquistados(dados) {
   return TITULOS.filter(function (t) { return t.regra(dados); }).map(function (t) { return t.id; });
 }
 
-// no próprio perfil, o selinho embaixo do nome abre um painel pequeno
-// com os títulos conquistados (e, escondidos, os que faltam)
+var NIVEL_NOME = { bronze: "Bronze", prata: "Prata", ouro: "Ouro" };
+
+// uma linha do painel: bolinha com o ícone, nome e nível (ou a dica, se falta)
+function linhaTitulo(t, escolhido, conquistado) {
+  var b = document.createElement("button");
+  b.type = "button";
+  b.className = "titulo-linha " + t.nivel + (conquistado ? "" : " bloqueado") + (t.id === escolhido ? " escolhido" : "");
+  b.innerHTML = '<span class="titulo-bolinha"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICONES_TITULO[t.icone] + "</svg></span>";
+  var textos = document.createElement("span");
+  textos.className = "titulo-textos";
+  var nome = document.createElement("strong");
+  nome.textContent = t.nome;
+  var sub = document.createElement("small");
+  sub.textContent = conquistado ? NIVEL_NOME[t.nivel] + " · " + t.jogo : t.dica;
+  textos.appendChild(nome);
+  textos.appendChild(sub);
+  b.appendChild(textos);
+  if (t.id === escolhido) {
+    var ok = document.createElement("span");
+    ok.className = "titulo-check";
+    ok.setAttribute("aria-label", "usando agora");
+    b.appendChild(ok);
+  }
+  if (conquistado) b.addEventListener("click", function () { escolherTitulo(t.id); });
+  else b.disabled = true;
+  return b;
+}
+
+// no próprio perfil, a etiqueta ao lado do nome abre um painel flutuante
 function mostrarTitulos(uid, escolhido) {
   var ehMeu = usuarioAtual && uid === usuarioAtual.uid;
   var selo = pegar("perfil-titulo");
   selo.disabled = !ehMeu;
-  if (ehMeu) {
-    selo.title = "Trocar título";
-    selo.classList.add("trocavel");
-  }
-  esconder("painel-titulos");
+  selo.classList.toggle("trocavel", !!ehMeu);
+  selo.title = ehMeu ? "Trocar título" : "";
+  fecharPainelTitulos();
   if (!ehMeu) return;
   dadosDosTitulos(uid).then(function (dados) {
     if (perfilAberto !== uid) return;
     var tem = titulosConquistados(dados);
     marcarTitulosVistos(uid, tem);
-    pegar("titulos-contagem").textContent = tem.length + " de " + TITULOS.length + " conquistados";
+    pegar("titulos-contagem").textContent = tem.length + " de " + TITULOS.length;
     var lista = pegar("lista-titulos"), faltam = pegar("lista-titulos-faltam");
     lista.innerHTML = ""; faltam.innerHTML = "";
     TITULOS.forEach(function (t) {
       var conquistado = tem.indexOf(t.id) !== -1;
-      var b = document.createElement("button");
-      b.type = "button";
-      desenharTitulo(b, t.id);
-      if (conquistado) {
-        if (t.id === escolhido) b.classList.add("escolhido");
-        b.title = t.id === escolhido ? "Usando agora" : "Usar este título";
-        b.addEventListener("click", function () { escolherTitulo(t.id); });
-        lista.appendChild(b);
-      } else {
-        b.disabled = true;
-        b.classList.add("bloqueado");
-        var linha = document.createElement("span");
-        linha.className = "titulo-falta";
-        var dica = document.createElement("small");
-        dica.textContent = t.dica;
-        linha.appendChild(b);
-        linha.appendChild(dica);
-        faltam.appendChild(linha);
-      }
+      (conquistado ? lista : faltam).appendChild(linhaTitulo(t, escolhido, conquistado));
     });
     var n = TITULOS.length - tem.length;
-    pegar("titulos-faltam-resumo").textContent = n ? "Ver como ganhar os outros " + n : "Você tem todos!";
+    var botao = pegar("titulos-faltam-botao");
+    botao.textContent = n ? "Ver os " + n + " que faltam" : "Você conquistou todos!";
+    botao.disabled = !n;
+    esconder("lista-titulos-faltam");
   });
+}
+
+function fecharPainelTitulos() {
+  esconder("painel-titulos");
+  pegar("perfil-titulo").setAttribute("aria-expanded", "false");
 }
 
 function escolherTitulo(id) {
@@ -174,7 +189,7 @@ function escolherTitulo(id) {
     desenharTitulo(pegar("perfil-titulo"), id);
     mostrar("perfil-titulo");
     pegar("perfil-titulo").classList.add("trocavel");
-    esconder("painel-titulos");
+    mostrarTitulos(usuarioAtual.uid, id);
   }).catch(function (erro) {
     pegar("perfil-status").textContent = traduzirErro(erro);
   });
@@ -225,10 +240,20 @@ function avisoTitulo(id) {
   setTimeout(function () { aviso.remove(); }, 4400);
 }
 
-pegar("perfil-titulo").addEventListener("click", function () {
+pegar("perfil-titulo").addEventListener("click", function (e) {
   if (this.disabled) return;
-  var painel = pegar("painel-titulos");
-  painel.classList.toggle("escondido");
-  if (!painel.classList.contains("escondido")) painel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  e.stopPropagation();
+  var aberto = !pegar("painel-titulos").classList.contains("escondido");
+  if (aberto) { fecharPainelTitulos(); return; }
+  mostrar("painel-titulos");
+  this.setAttribute("aria-expanded", "true");
 });
-pegar("fechar-titulos").addEventListener("click", function () { esconder("painel-titulos"); });
+pegar("titulos-faltam-botao").addEventListener("click", function () {
+  var lista = pegar("lista-titulos-faltam");
+  lista.classList.toggle("escondido");
+  var n = lista.children.length;
+  this.textContent = lista.classList.contains("escondido") ? "Ver os " + n + " que faltam" : "Esconder os que faltam";
+});
+pegar("painel-titulos").addEventListener("click", function (e) { e.stopPropagation(); });
+document.addEventListener("click", fecharPainelTitulos);
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") fecharPainelTitulos(); });
