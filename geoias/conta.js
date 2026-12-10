@@ -121,6 +121,7 @@ function irParaCadastro() {
   pegar("erro-cadastro").textContent = "";
   apelidoEditado = false;
   montarAvatares("cad-avatares", AVATAR_PADRAO);
+  montarLocal("cad", "");
   mostrarTela("tela-cadastro");
 }
 
@@ -214,19 +215,15 @@ function sair() {
 // ---------- Cadastro ----------
 
 function conferirCadastro() {
-  var nome = pegar("cad-nome").value.trim();
-  var sobrenome = pegar("cad-sobrenome").value.trim();
   var email = pegar("cad-email").value.trim();
   var apelido = pegar("cad-apelido").value.trim();
   var nascimento = pegar("cad-nascimento").value;
   var senha = pegar("cad-senha").value;
 
-  if (nome.length < 2) return "Digite seu nome.";
-  if (sobrenome.length < 2) return "Digite seu sobrenome.";
   if (!emailValido(email)) return "Digite um e-mail válido.";
   var problemaApelido = conferirApelido(apelido);
   if (problemaApelido) return problemaApelido;
-  if (textoOfensivo(pegar("cad-cidade").value)) return "Confira o nome da cidade.";
+  if (textoOfensivo(valorLocal("cad"))) return "Confira o nome da cidade.";
   if (!nascimento) return "Preencha sua data de nascimento.";
   var idade = calcularIdade(nascimento);
   if (idade < 0 || idade > 120) return "Confira sua data de nascimento.";
@@ -250,12 +247,10 @@ function cadastrar(evento) {
   var nascimento = pegar("cad-nascimento").value;
   var publico = {
     apelido: pegar("cad-apelido").value.trim(),
-    cidade: pegar("cad-cidade").value.trim(),
+    cidade: valorLocal("cad"),
     avatar: pegar("cad-avatares").dataset.escolhido
   };
   var privado = {
-    nome: pegar("cad-nome").value.trim(),
-    sobrenome: pegar("cad-sobrenome").value.trim(),
     nascimento: nascimento,
     responsavel: calcularIdade(nascimento) < 12
   };
@@ -333,11 +328,13 @@ document.querySelectorAll(".ver-senha").forEach(function (botao) {
 // sugere o apelido a partir do e-mail, até a pessoa escrever o dela
 pegar("cad-email").addEventListener("input", function () {
   if (!apelidoEditado) {
-    pegar("cad-apelido").value = nomeDoEmail(pegar("cad-email").value);
+    var sugestao = nomeDoEmail(pegar("cad-email").value);
+    pegar("cad-apelido").value = textoOfensivo(sugestao) ? "" : sugestao;
   }
 });
 pegar("cad-apelido").addEventListener("input", function () {
   apelidoEditado = true;
+  avisarApelido("cad-apelido", "dica-apelido");
 });
 
 // menores de 12 anos: pede a autorização do responsável
@@ -360,3 +357,15 @@ if (MODO_LOCAL) {
 }
 
 Servidor.observarLogin(quandoMudarLogin);
+
+// avisa na hora, enquanto a pessoa digita, se o apelido não pode
+var DICAS_APELIDO = {};
+function avisarApelido(idCampo, idDica) {
+  var dica = pegar(idDica);
+  if (!(idDica in DICAS_APELIDO)) DICAS_APELIDO[idDica] = dica.textContent;
+  var valor = pegar(idCampo).value.trim();
+  var problema = valor.length >= 2 ? conferirApelido(valor) : "";
+  dica.textContent = problema || DICAS_APELIDO[idDica];
+  dica.classList.toggle("erro-campo", !!problema);
+  pegar(idCampo).classList.toggle("campo-invalido", !!problema);
+}

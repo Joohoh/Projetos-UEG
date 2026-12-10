@@ -2,7 +2,7 @@
 // Cole este arquivo inteiro em: Console do Firebase > Firestore Database > Regras > Publicar.
 //
 // usuarios/{uid}   -> perfil público (apelido, cidade, avatar). Quem tem e-mail confirmado lê; só o dono escreve.
-// privado/{uid}    -> nome, sobrenome e nascimento. Só o dono lê e escreve.
+// privado/{uid}    -> data de nascimento. Só o dono lê e escreve.
 // resultados/{id}  -> uma partida (modo "opcoes" = Passeio Turístico, "digitar" = Desafio Vilaboense). Só o dono cria, com a pontuação entre 0 e 120. Ninguém edita nem apaga.
 
 rules_version = '2';
@@ -45,11 +45,7 @@ service cloud.firestore {
     match /privado/{uid} {
       allow read: if dono(uid);
       allow create, update: if dono(uid)
-        && request.resource.data.keys().hasOnly(['nome', 'sobrenome', 'nascimento', 'responsavel'])
-        && request.resource.data.nome is string
-        && request.resource.data.nome.size() <= 40
-        && request.resource.data.sobrenome is string
-        && request.resource.data.sobrenome.size() <= 60;
+        && request.resource.data.keys().hasOnly(['nascimento', 'responsavel']);
       allow delete: if false;
     }
 

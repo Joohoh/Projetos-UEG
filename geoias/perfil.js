@@ -121,24 +121,14 @@ function carregarEstatisticas(uid) {
 
 function abrirEdicao() {
   pegar("edit-apelido").value = usuarioAtual.apelido;
-  pegar("edit-cidade").value = usuarioAtual.cidade;
-  pegar("edit-nome").value = "";
-  pegar("edit-sobrenome").value = "";
+  montarLocal("edit", usuarioAtual.cidade || "");
+  avisarApelido("edit-apelido", "dica-edit-apelido");
   pegar("erro-editar").textContent = "";
   montarAvatares("edit-avatares", usuarioAtual.avatar, trocarFoto);
   esconder("btn-editar");
   mostrar("form-editar");
   pegar("form-editar").scrollIntoView({ behavior: "smooth", block: "start" });
 
-  // o nome completo fica na parte privada
-  Servidor.lerPrivado(usuarioAtual.uid).then(function (privado) {
-    if (privado && privado.nome) {
-      pegar("edit-nome").value = privado.nome;
-    }
-    if (privado && privado.sobrenome) {
-      pegar("edit-sobrenome").value = privado.sobrenome;
-    }
-  });
 }
 
 // a foto troca e salva na hora, sem precisar clicar em "Salvar"
@@ -166,23 +156,17 @@ function salvarEdicao(evento) {
   evento.preventDefault();
   var publico = {
     apelido: pegar("edit-apelido").value.trim(),
-    cidade: pegar("edit-cidade").value.trim(),
+    cidade: valorLocal("edit"),
     avatar: pegar("edit-avatares").dataset.escolhido
-  };
-  var nomes = {
-    nome: pegar("edit-nome").value.trim(),
-    sobrenome: pegar("edit-sobrenome").value.trim()
   };
 
   var problema = conferirApelido(publico.apelido);
   if (!problema && textoOfensivo(publico.cidade)) problema = "Confira o nome da cidade.";
-  if (!problema && nomes.nome.length < 2) problema = "Digite seu nome.";
-  if (!problema && nomes.sobrenome.length < 2) problema = "Digite seu sobrenome.";
   pegar("erro-editar").textContent = problema;
   if (problema) return;
 
   travar("form-editar", true);
-  Servidor.salvarPerfil(usuarioAtual.uid, publico, nomes)
+  Servidor.salvarPerfil(usuarioAtual.uid, publico)
     .then(function () {
       usuarioAtual.apelido = publico.apelido;
       usuarioAtual.cidade = publico.cidade;
@@ -209,3 +193,5 @@ pegar("btn-cancelar-editar").addEventListener("click", function () {
   mostrar("btn-editar");
 });
 pegar("form-editar").addEventListener("submit", salvarEdicao);
+
+pegar("edit-apelido").addEventListener("input", function () { avisarApelido("edit-apelido", "dica-edit-apelido"); });

@@ -3177,3 +3177,23 @@ img {
   .fim-numeros { justify-content: center; }
 }
 .botao-secundario:hover { background-color: #a8442a; color: #fffaf2; }
+
+/* estado + cidade no cadastro e no perfil */
+.linha-local .campo-uf { flex: 0 1 150px; }
+.linha-local select { width: 100%; }
+.formulario select {
+  box-sizing: border-box;
+  height: 50px;
+  padding: 0 12px;
+  border: 2px solid #e2d4bc;
+  border-radius: 12px;
+  background-color: #ffffff;
+  color: #2b2118;
+  font-size: 16px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.formulario select:focus { outline: none; border-color: #3f5e3a; box-shadow: 0 0 0 4px rgba(63, 94, 58, 0.15); }
+.formulario select:disabled { opacity: 0.6; }
+.erro-campo { color: #c0392b; font-weight: 800; }
+.campo-invalido { border-color: #c0392b !important; }

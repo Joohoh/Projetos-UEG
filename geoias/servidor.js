@@ -122,11 +122,8 @@ function criarServidorFirebase() {
       return db.collection("usuarios").doc(uid).update({ avatar: avatar });
     },
 
-    salvarPerfil: function (uid, publico, nomes) {
-      var lote = db.batch();
-      lote.update(db.collection("usuarios").doc(uid), publico);
-      lote.set(db.collection("privado").doc(uid), { nome: nomes.nome, sobrenome: nomes.sobrenome }, { merge: true });
-      return lote.commit().then(function () {
+    salvarPerfil: function (uid, publico) {
+      return db.collection("usuarios").doc(uid).update(publico).then(function () {
         return auth.currentUser.updateProfile({ displayName: publico.apelido });
       });
     },
@@ -393,18 +390,12 @@ function criarServidorLocal() {
       return Promise.resolve();
     },
 
-    salvarPerfil: function (uid, publico, nomes) {
+    salvarPerfil: function (uid, publico) {
       var usuarios = ler("geoias-usuarios", {});
       usuarios[uid].apelido = publico.apelido;
       usuarios[uid].cidade = publico.cidade;
       usuarios[uid].avatar = publico.avatar;
       gravar("geoias-usuarios", usuarios);
-
-      var privados = ler("geoias-privado", {});
-      privados[uid] = privados[uid] || {};
-      privados[uid].nome = nomes.nome;
-      privados[uid].sobrenome = nomes.sobrenome;
-      gravar("geoias-privado", privados);
       return Promise.resolve();
     },
 

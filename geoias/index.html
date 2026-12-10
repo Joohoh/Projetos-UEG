@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
-  <link rel="stylesheet" href="style.css?v=106">
+  <link rel="stylesheet" href="style.css?v=107">
 </head>
 <body>
 
@@ -97,7 +97,7 @@
       </div>
       <ul>
         <li>Seu apelido e sua foto aparecem no ranking</li>
-        <li>Nome, sobrenome e nascimento ficam só com você</li>
+        <li>Sua data de nascimento fica só com você</li>
         <li>Confirme o e-mail e já pode jogar</li>
       </ul>
     </div>
@@ -107,32 +107,25 @@
       <p class="subtitulo">Leva menos de um minuto.</p>
 
       <form id="form-cadastro" class="formulario">
-        <div class="linha">
-          <div>
-            <label for="cad-nome">Nome</label>
-            <input type="text" id="cad-nome" placeholder="Maria" autocomplete="given-name" maxlength="40" required>
-          </div>
-          <div>
-            <label for="cad-sobrenome">Sobrenome</label>
-            <input type="text" id="cad-sobrenome" placeholder="da Silva" autocomplete="family-name" maxlength="60" required>
-          </div>
-        </div>
-
         <label for="cad-email">E-mail</label>
         <input type="email" id="cad-email" placeholder="voce@email.com" autocomplete="email" required>
 
         <label for="cad-apelido">Apelido</label>
         <input type="text" id="cad-apelido" placeholder="Como quer ser chamado" autocomplete="nickname" minlength="2" maxlength="20" required>
-        <small>É o nome que aparece no ranking. Sugerimos um pelo seu e-mail.</small>
+        <small id="dica-apelido">É o nome que aparece no ranking. Já sugerimos um pelo seu e-mail, mas pode trocar.</small>
 
-        <div class="linha">
-          <div>
-            <label for="cad-nascimento">Data de nascimento</label>
-            <input type="date" id="cad-nascimento" required>
+        <label for="cad-nascimento">Data de nascimento</label>
+        <input type="date" id="cad-nascimento" required>
+
+        <div class="linha linha-local">
+          <div class="campo-uf">
+            <label for="cad-uf">Estado</label>
+            <select id="cad-uf"></select>
           </div>
           <div>
             <label for="cad-cidade">Cidade <span class="opcional">(opcional)</span></label>
-            <input type="text" id="cad-cidade" placeholder="Cidade de Goiás" autocomplete="address-level2" maxlength="60">
+            <select id="cad-cidade"></select>
+            <input type="text" id="cad-cidade-texto" class="escondido" placeholder="Digite sua cidade" maxlength="50" aria-label="Cidade">
           </div>
         </div>
 
@@ -528,23 +521,23 @@
       <form id="form-editar" class="formulario escondido">
         <label for="edit-apelido">Apelido</label>
         <input type="text" id="edit-apelido" minlength="2" maxlength="20" required>
+        <small id="dica-edit-apelido">Sem palavrão ou ofensa: ele aparece no ranking.</small>
 
-        <label for="edit-cidade">Cidade <span class="opcional">(opcional)</span></label>
-        <input type="text" id="edit-cidade" maxlength="60">
+        <div class="linha linha-local">
+          <div class="campo-uf">
+            <label for="edit-uf">Estado</label>
+            <select id="edit-uf"></select>
+          </div>
+          <div>
+            <label for="edit-cidade">Cidade <span class="opcional">(opcional)</span></label>
+            <select id="edit-cidade"></select>
+            <input type="text" id="edit-cidade-texto" class="escondido" placeholder="Digite sua cidade" maxlength="50" aria-label="Cidade">
+          </div>
+        </div>
 
         <span class="rotulo">Foto de perfil</span>
         <div id="edit-avatares" class="avatares"></div>
 
-        <div class="linha">
-          <div>
-            <label for="edit-nome">Nome <span class="opcional">(só você vê)</span></label>
-            <input type="text" id="edit-nome" autocomplete="given-name" maxlength="40" required>
-          </div>
-          <div>
-            <label for="edit-sobrenome">Sobrenome <span class="opcional">(só você vê)</span></label>
-            <input type="text" id="edit-sobrenome" autocomplete="family-name" maxlength="60" required>
-          </div>
-        </div>
 
         <p id="erro-editar" class="erro"></p>
         <button type="submit" class="botao">Salvar</button>
@@ -568,28 +561,29 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-  <!-- o "?v=106" é a versão: quando mudar algum .js ou o style.css, aumente o
+  <!-- o "?v=107" é a versão: quando mudar algum .js ou o style.css, aumente o
        número (17, 18...) para o navegador baixar os arquivos novos sozinho -->
-  <script src="config.js?v=106"></script>
-  <script src="avatares.js?v=106"></script>
-  <script src="filtro.js?v=106"></script>
-  <script src="fotos-livres.js?v=106"></script>
-  <script src="dados.js?v=106"></script>
-  <script src="perguntas.js?v=106"></script>
-  <script src="servidor.js?v=106"></script>
-  <script src="script.js?v=106"></script>
-  <script src="mapa-geoias.js?v=106"></script>
-  <script src="eventos.js?v=106"></script>
-  <script src="carrossel.js?v=106"></script>
-  <script src="calendario.js?v=106"></script>
-  <script src="quebra-cabeca.js?v=106"></script>
-  <script src="corrida-fogareu.js?v=106"></script>
-  <script src="curiosidades.js?v=106"></script>
-  <script src="cidade.js?v=106"></script>
-  <script src="selos.js?v=106"></script>
-  <script src="ranking.js?v=106"></script>
-  <script src="perfil.js?v=106"></script>
-  <script src="conta.js?v=106"></script>
-  <script src="musica.js?v=106"></script>
+  <script src="config.js?v=107"></script>
+  <script src="avatares.js?v=107"></script>
+  <script src="filtro.js?v=107"></script>
+  <script src="fotos-livres.js?v=107"></script>
+  <script src="dados.js?v=107"></script>
+  <script src="perguntas.js?v=107"></script>
+  <script src="servidor.js?v=107"></script>
+  <script src="script.js?v=107"></script>
+  <script src="mapa-geoias.js?v=107"></script>
+  <script src="eventos.js?v=107"></script>
+  <script src="carrossel.js?v=107"></script>
+  <script src="calendario.js?v=107"></script>
+  <script src="quebra-cabeca.js?v=107"></script>
+  <script src="corrida-fogareu.js?v=107"></script>
+  <script src="curiosidades.js?v=107"></script>
+  <script src="cidade.js?v=107"></script>
+  <script src="selos.js?v=107"></script>
+  <script src="ranking.js?v=107"></script>
+  <script src="perfil.js?v=107"></script>
+  <script src="localidades.js?v=107"></script>
+  <script src="conta.js?v=107"></script>
+  <script src="musica.js?v=107"></script>
 </body>
 </html>
