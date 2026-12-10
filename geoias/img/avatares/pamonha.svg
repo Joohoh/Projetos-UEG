@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<defs><clipPath id="c"><circle cx="50" cy="50" r="50"/></clipPath>
+<radialGradient id="luz" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#fff" stop-opacity="0.22"/><stop offset="0.6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.18"/></radialGradient></defs>
+<g clip-path="url(#c)">
+<rect width="100" height="100" fill="#a8442a"/>
+<rect width="100" height="100" fill="url(#luz)"/>
+
+<ellipse cx="50" cy="80" rx="34" ry="7" fill="#000" opacity="0.2"/>
+<path d="M18 74 Q14 46 30 30 Q50 18 70 30 Q86 46 82 74 Q50 86 18 74 Z" fill="#c9d88a"/>
+<path d="M50 22 Q70 30 82 46 Q86 62 82 74 Q66 80 50 80 Z" fill="#a8b86a"/>
+<path d="M28 34 Q40 54 36 78 M50 24 Q54 52 50 80 M72 34 Q62 54 66 78" stroke="#8a9a4a" stroke-width="1.4" fill="none"/>
+<path d="M22 54 Q50 64 78 54" stroke="#e3c47e" stroke-width="4" fill="none"/>
+<path d="M48 58 Q44 66 40 70 M52 58 Q56 66 60 70" stroke="#e3c47e" stroke-width="3" stroke-linecap="round" fill="none"/>
+<path d="M42 30 Q50 16 58 30 Q50 26 42 30 Z" fill="#f2e3a0"/>
+
+</g>
+</svg>

@@ -24,8 +24,9 @@ service cloud.firestore {
     // os mesmos códigos da lista em avatares.js
     function avataresValidos() {
       return ['loboguara', 'tucano', 'arara', 'seriema', 'coruja', 'tamandua',
-              'capivara', 'pequi', 'ipe', 'buriti', 'pamonha', 'empadao',
-              'viola', 'chapeu', 'coreto', 'tocha'];
+              'capivara', 'sabia', 'pequi', 'ipe', 'buriti', 'cachoeira', 'pamonha',
+              'empadao', 'alfenim', 'viola', 'chapeu', 'coreto', 'chafariz', 'tocha',
+              'farricoco', 'mascarado'];
     }
 
     match /usuarios/{uid} {

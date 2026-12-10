@@ -926,14 +926,19 @@ header p {
   width: 100%;
   height: auto;
   aspect-ratio: 1;
-  border: 3px solid transparent;
-  background-color: #f4ebdd;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
   cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
 }
 
+.opcao-avatar:hover { transform: scale(1.06); }
+
+/* escolhido: anel creme + anel terracota POR FORA, sem sobrar fundo por dentro */
 .opcao-avatar.escolhido {
-  border-color: #a8442a;
-  background-color: #f2c230;
+  box-shadow: 0 0 0 3px #fffaf2, 0 0 0 6px #a8442a;
+  transform: scale(1.04);
 }
 
 /* =========================================

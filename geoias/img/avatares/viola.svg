@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<defs><clipPath id="c"><circle cx="50" cy="50" r="50"/></clipPath>
+<radialGradient id="luz" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#fff" stop-opacity="0.22"/><stop offset="0.6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.18"/></radialGradient></defs>
+<g clip-path="url(#c)">
+<rect width="100" height="100" fill="#f2c230"/>
+<rect width="100" height="100" fill="url(#luz)"/>
+
+<g transform="rotate(-35 50 50)">
+<rect x="46.5" y="2" width="7" height="46" fill="#5a3d24"/>
+<path d="M44 -2 H56 L55 8 H45 Z" fill="#3b2a1c"/>
+<g fill="#e6d6bb"><circle cx="43" cy="1" r="1.8"/><circle cx="43" cy="5" r="1.8"/><circle cx="57" cy="1" r="1.8"/><circle cx="57" cy="5" r="1.8"/></g>
+<path d="M50 44 Q34 44 34 56 Q34 62 38 64 Q30 68 30 78 Q30 94 50 94 Q70 94 70 78 Q70 68 62 64 Q66 62 66 56 Q66 44 50 44 Z" fill="#c9862a"/>
+<path d="M50 44 Q66 44 66 56 Q66 62 62 64 Q70 68 70 78 Q70 94 50 94 Z" fill="#000" opacity="0.12"/>
+<circle cx="50" cy="66" r="6" fill="#3b2a1c"/><circle cx="50" cy="66" r="8" fill="none" stroke="#f4ebdd" stroke-width="1"/>
+<rect x="42" y="82" width="16" height="3.4" fill="#3b2a1c"/>
+<g stroke="#f4ebdd" stroke-width="0.6"><path d="M48 8 V83"/><path d="M49.3 8 V83"/><path d="M50.6 8 V83"/><path d="M52 8 V83"/></g>
+</g>
+
+</g>
+</svg>
