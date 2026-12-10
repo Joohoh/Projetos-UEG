@@ -8,6 +8,7 @@
 */
 
 body {
+  min-height: 100vh;
   margin: 0;
   background-color: #f4ebdd;
   background-image: url("img/padrao-azulejo.svg");
@@ -178,7 +179,7 @@ header p {
   min-height: 170px;
   padding: 40px 440px 36px 40px;
   background-color: #3f5e3a;
-  background-image: url("img/vitrine-cidade.svg");
+  background-image: url("img/vitrine-cidade.svg?v=2");
   background-repeat: no-repeat;
   background-position: right 20px bottom;
   background-size: auto 210px;
@@ -451,7 +452,7 @@ header p {
   min-height: 420px;
   padding: 56px 40px 230px;
   background-color: #3f5e3a;
-  background-image: url("img/vitrine-cidade.svg");
+  background-image: url("img/vitrine-cidade.svg?v=2");
   background-repeat: no-repeat;
   background-position: center bottom;
   background-size: 100% auto;
@@ -2301,7 +2302,10 @@ figcaption {
 }
 
 /* rodapé */
+/* fica sempre no pé da janela, mesmo quando a página é curta (login) */
 #rodape {
+  position: sticky;
+  top: 100vh;
   margin-top: 40px;
   padding: 22px 16px;
   background-color: #3f5e3a;
