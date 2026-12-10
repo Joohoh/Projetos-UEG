@@ -3070,3 +3070,10 @@ img {
 @media (max-width: 760px) {
   .cf-regras { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* botão de ligar/desligar a música */
+.botao-musica {
+  padding: 0 10px;
+  font-size: 16px;
+  line-height: 1;
+}

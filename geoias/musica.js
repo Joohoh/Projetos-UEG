@@ -1,0 +1,305 @@
+// =========================================================
+// Musiquinhas do Geoiás, tocadas pelo próprio navegador (Web Audio API).
+// Não tem arquivo de áudio: as notas são geradas na hora, então
+// não há direitos autorais de gravação. As melodias são originais.
+//
+//  - "seresta": tema do site, uma valsinha de seresta (tradição das
+//    serenatas da Cidade de Goiás) com viola em terças, bem caipira.
+//  - "fogareu": tema da Corrida do Fogaréu, solene, em tom menor,
+//    com tambor marcando o passo da procissão.
+//
+// O navegador só deixa tocar som depois de um clique, então a música
+// começa no primeiro toque na página (se o botão 🔊 estiver ligado).
+// =========================================================
+
+var Musica = {
+  ctx: null, mestre: null,
+  ligada: true, tema: "seresta",
+  proximaNota: 0, compasso: 0, tempoDoCompasso: 0,
+  relogio: null, ruido: null
+};
+
+try { Musica.ligada = localStorage.getItem("geoias-musica") !== "desligada"; } catch (e) {}
+
+// nome da nota -> frequência ("G4", "F#4", "Bb3")
+function freqDaNota(nome) {
+  var partes = nome.match(/^([A-G])(#|b)?(\d)$/);
+  var base = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[partes[1]];
+  if (partes[2] === "#") base++;
+  if (partes[2] === "b") base--;
+  var midi = (Number(partes[3]) + 1) * 12 + base;
+  return 440 * Math.pow(2, (midi - 69) / 12);
+}
+
+// ---------- os temas ----------
+// melodia: [nota, tempos] ("r" = pausa); acorde: notas do acompanhamento
+var TEMAS = {
+  seresta: {
+    bpm: 104, tempos: 3, volume: 0.9,
+    escala: ["G", "A", "B", "C", "D", "E", "F#"], // Sol maior (pra fazer as terças)
+    compassos: [
+      { acorde: ["G2", "B3", "D4", "G3"], melodia: [["D5", 1], ["B4", 1], ["G4", 1]] },
+      { acorde: ["G2", "B3", "D4", "G3"], melodia: [["A4", 1], ["B4", 1], ["D5", 1]] },
+      { acorde: ["D2", "C4", "F#3", "A3"], melodia: [["C5", 2], ["A4", 1]] },
+      { acorde: ["D2", "C4", "F#3", "A3"], melodia: [["F#4", 3]] },
+      { acorde: ["D2", "C4", "F#3", "A3"], melodia: [["A4", 1], ["C5", 1], ["E5", 1]] },
+      { acorde: ["D2", "C4", "F#3", "A3"], melodia: [["D5", 2], ["C5", 1]] },
+      { acorde: ["G2", "B3", "D4", "G3"], melodia: [["B4", 1], ["A4", 1], ["G4", 1]] },
+      { acorde: ["G2", "B3", "D4", "G3"], melodia: [["B4", 3]] },
+      { acorde: ["G2", "B3", "F4", "D4"], melodia: [["D5", 1], ["F5", 1], ["D5", 1]] },
+      { acorde: ["C3", "C4", "E4", "G3"], melodia: [["E5", 2], ["C5", 1]] },
+      { acorde: ["C3", "C4", "E4", "G3"], melodia: [["A4", 1], ["C5", 1], ["E5", 1]] },
+      { acorde: ["G2", "B3", "D4", "G3"], melodia: [["D5", 2], ["B4", 1]] },
+      { acorde: ["D2", "C4", "F#3", "A3"], melodia: [["A4", 1], ["B4", 1], ["C5", 1]] },
+      { acorde: ["D2", "C4", "F#3", "A3"], melodia: [["F#4", 1], ["A4", 1], ["D5", 1]] },
+      { acorde: ["G2", "B3", "D4", "G3"], melodia: [["B4", 2], ["A4", 1]] },
+      { acorde: ["G2", "B3", "D4", "G3"], melodia: [["G4", 2], ["r", 1]] }
+    ]
+  },
+  fogareu: {
+    bpm: 92, tempos: 4, volume: 1,
+    compassos: [
+      { acorde: ["E2", "B2"], melodia: [["E4", 2], ["G4", 1], ["F#4", 1]] },
+      { acorde: ["E2", "B2"], melodia: [["E4", 1], ["D#4", 1], ["E4", 2]] },
+      { acorde: ["C2", "G2"], melodia: [["B4", 2], ["A4", 1], ["G4", 1]] },
+      { acorde: ["B1", "F#2"], melodia: [["F#4", 3], ["r", 1]] },
+      { acorde: ["C2", "G2"], melodia: [["G4", 1], ["A4", 1], ["B4", 1], ["C5", 1]] },
+      { acorde: ["A1", "E2"], melodia: [["B4", 2], ["A4", 1], ["G4", 1]] },
+      { acorde: ["B1", "F#2"], melodia: [["F#4", 1], ["G4", 1], ["A4", 1], ["D#4", 1]] },
+      { acorde: ["E2", "B2"], melodia: [["E4", 3], ["r", 1]] }
+    ]
+  }
+};
+
+// ---------- instrumentos ----------
+// viola: corda dedilhada (onda triangular + dente-de-serra filtrada, som que some rápido)
+function tocarViola(freq, quando, dur, vol) {
+  var c = Musica.ctx;
+  var g = c.createGain();
+  var filtro = c.createBiquadFilter();
+  filtro.type = "lowpass";
+  filtro.frequency.setValueAtTime(freq * 6, quando);
+  filtro.frequency.exponentialRampToValueAtTime(freq * 1.5, quando + 0.4);
+  g.gain.setValueAtTime(0.0001, quando);
+  g.gain.exponentialRampToValueAtTime(vol, quando + 0.008);
+  g.gain.exponentialRampToValueAtTime(0.0001, quando + Math.max(0.5, dur * 1.4));
+  [["triangle", 1, 1], ["sawtooth", 1.003, 0.35]].forEach(function (o) {
+    var osc = c.createOscillator();
+    var go = c.createGain();
+    osc.type = o[0];
+    osc.frequency.value = freq * o[1];
+    go.gain.value = o[2];
+    osc.connect(go); go.connect(filtro);
+    osc.start(quando); osc.stop(quando + Math.max(0.6, dur * 1.5));
+  });
+  filtro.connect(g); g.connect(Musica.mestre);
+}
+
+// flauta: seno com vibrato e entrada suave (o "canto" do Fogaréu)
+function tocarFlauta(freq, quando, dur, vol) {
+  var c = Musica.ctx;
+  var osc = c.createOscillator(), vib = c.createOscillator(), vibG = c.createGain(), g = c.createGain();
+  osc.type = "sine"; osc.frequency.value = freq;
+  vib.frequency.value = 5; vibG.gain.value = freq * 0.006;
+  vib.connect(vibG); vibG.connect(osc.frequency);
+  g.gain.setValueAtTime(0.0001, quando);
+  g.gain.linearRampToValueAtTime(vol, quando + 0.08);
+  g.gain.setValueAtTime(vol, quando + dur * 0.8);
+  g.gain.linearRampToValueAtTime(0.0001, quando + dur);
+  osc.connect(g); g.connect(Musica.mestre);
+  osc.start(quando); vib.start(quando);
+  osc.stop(quando + dur + 0.05); vib.stop(quando + dur + 0.05);
+}
+
+// bordão grave contínuo (som de órgão baixinho)
+function tocarBordao(freq, quando, dur, vol) {
+  var c = Musica.ctx;
+  var osc = c.createOscillator(), g = c.createGain(), f = c.createBiquadFilter();
+  osc.type = "sawtooth"; osc.frequency.value = freq;
+  f.type = "lowpass"; f.frequency.value = 400;
+  g.gain.setValueAtTime(0.0001, quando);
+  g.gain.linearRampToValueAtTime(vol, quando + 0.3);
+  g.gain.linearRampToValueAtTime(0.0001, quando + dur);
+  osc.connect(f); f.connect(g); g.connect(Musica.mestre);
+  osc.start(quando); osc.stop(quando + dur + 0.05);
+}
+
+// tambor grave (bumbo da procissão)
+function tocarTambor(quando, vol) {
+  var c = Musica.ctx;
+  var osc = c.createOscillator(), g = c.createGain();
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(110, quando);
+  osc.frequency.exponentialRampToValueAtTime(45, quando + 0.25);
+  g.gain.setValueAtTime(vol, quando);
+  g.gain.exponentialRampToValueAtTime(0.0001, quando + 0.45);
+  osc.connect(g); g.connect(Musica.mestre);
+  osc.start(quando); osc.stop(quando + 0.5);
+}
+
+// caixa (ruído curtinho)
+function tocarCaixa(quando, vol) {
+  var c = Musica.ctx;
+  if (!Musica.ruido) {
+    var buf = c.createBuffer(1, c.sampleRate * 0.3, c.sampleRate);
+    var d = buf.getChannelData(0);
+    for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    Musica.ruido = buf;
+  }
+  var src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+  src.buffer = Musica.ruido;
+  f.type = "bandpass"; f.frequency.value = 1800; f.Q.value = 0.8;
+  g.gain.setValueAtTime(vol, quando);
+  g.gain.exponentialRampToValueAtTime(0.0001, quando + 0.12);
+  src.connect(f); f.connect(g); g.connect(Musica.mestre);
+  src.start(quando); src.stop(quando + 0.15);
+}
+
+// terça abaixo dentro da escala (o jeitinho da dupla caipira)
+function tercaAbaixo(nota, escala) {
+  var partes = nota.match(/^([A-G][#b]?)(\d)$/);
+  var i = escala.indexOf(partes[1]);
+  if (i < 0) return null;
+  var j = i - 2, oitava = Number(partes[2]);
+  if (j < 0) { j += 7; }
+  // se passou do Dó pra baixo, desce a oitava
+  if ("CDEFGAB".indexOf(escala[j][0]) > "CDEFGAB".indexOf(partes[1][0])) oitava--;
+  return escala[j] + oitava;
+}
+
+// ---------- agenda as notas de um compasso ----------
+function agendarCompasso(tema, comp, inicio) {
+  var t = TEMAS[tema], batida = 60 / t.bpm, v = t.volume;
+  if (tema === "seresta") {
+    // valsa: baixo no 1, viola no 2 e no 3
+    tocarViola(freqDaNota(comp.acorde[0]), inicio, batida, 0.28 * v);
+    for (var b = 1; b < 3; b++) {
+      comp.acorde.slice(1).forEach(function (n, k) {
+        tocarViola(freqDaNota(n), inicio + b * batida + k * 0.012, batida * 0.8, 0.07 * v);
+      });
+    }
+    var x = inicio;
+    comp.melodia.forEach(function (m) {
+      var dur = m[1] * batida;
+      if (m[0] !== "r") {
+        tocarViola(freqDaNota(m[0]), x, dur, 0.22 * v);
+        var terca = tercaAbaixo(m[0], t.escala);
+        if (terca) tocarViola(freqDaNota(terca), x + 0.01, dur, 0.13 * v);
+      }
+      x += dur;
+    });
+  } else {
+    // procissão: bordão grave, tambor no 1 e no 3, caixa rufando no 4
+    var dur = t.tempos * batida;
+    comp.acorde.forEach(function (n) { tocarBordao(freqDaNota(n), inicio, dur, 0.05 * v); });
+    tocarTambor(inicio, 0.55 * v);
+    tocarTambor(inicio + 2 * batida, 0.4 * v);
+    tocarCaixa(inicio + 1 * batida, 0.1 * v);
+    tocarCaixa(inicio + 3 * batida, 0.12 * v);
+    tocarCaixa(inicio + 3.5 * batida, 0.08 * v);
+    tocarCaixa(inicio + 3.75 * batida, 0.08 * v);
+    var y = inicio;
+    comp.melodia.forEach(function (m) {
+      var d = m[1] * batida;
+      if (m[0] !== "r") tocarFlauta(freqDaNota(m[0]), y, d * 0.95, 0.12 * v);
+      y += d;
+    });
+  }
+}
+
+// relógio: a cada 50 ms agenda o que vai tocar no próximo pedacinho de tempo
+function musicaRelogio() {
+  var t = TEMAS[Musica.tema];
+  while (Musica.proximaNota < Musica.ctx.currentTime + 0.3) {
+    var comp = t.compassos[Musica.compasso % t.compassos.length];
+    agendarCompasso(Musica.tema, comp, Musica.proximaNota);
+    Musica.proximaNota += t.tempos * 60 / t.bpm;
+    Musica.compasso++;
+  }
+}
+
+function musicaIniciar() {
+  if (!Musica.ligada) return;
+  if (!Musica.ctx) {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    Musica.ctx = new AC();
+    Musica.mestre = Musica.ctx.createGain();
+    Musica.mestre.gain.value = 0.0001;
+    Musica.mestre.connect(Musica.ctx.destination);
+  }
+  if (Musica.ctx.state === "suspended") Musica.ctx.resume();
+  if (Musica.relogio) return;
+  Musica.mestre.gain.cancelScheduledValues(Musica.ctx.currentTime);
+  Musica.mestre.gain.setValueAtTime(0.0001, Musica.ctx.currentTime);
+  Musica.mestre.gain.linearRampToValueAtTime(0.35, Musica.ctx.currentTime + 1.2);
+  Musica.proximaNota = Musica.ctx.currentTime + 0.1;
+  Musica.compasso = 0;
+  Musica.relogio = setInterval(musicaRelogio, 50);
+}
+
+function musicaParar() {
+  if (!Musica.ctx || !Musica.relogio) return;
+  clearInterval(Musica.relogio);
+  Musica.relogio = null;
+  var agora = Musica.ctx.currentTime;
+  Musica.mestre.gain.cancelScheduledValues(agora);
+  Musica.mestre.gain.setValueAtTime(Musica.mestre.gain.value, agora);
+  Musica.mestre.gain.linearRampToValueAtTime(0.0001, agora + 0.4);
+}
+
+// troca de tema com uma pausinha (some, troca, volta)
+function musicaTrocarTema(tema) {
+  if (Musica.tema === tema) return;
+  Musica.tema = tema;
+  if (Musica.relogio) {
+    musicaParar();
+    setTimeout(musicaIniciar, 450);
+  }
+}
+
+function atualizarBotaoMusica() {
+  var b = document.getElementById("btn-musica");
+  if (!b) return;
+  b.textContent = Musica.ligada ? "🔊" : "🔇";
+  b.title = Musica.ligada ? "Desligar a música" : "Ligar a música";
+  b.setAttribute("aria-label", b.title);
+  b.setAttribute("aria-pressed", Musica.ligada ? "true" : "false");
+}
+
+(function () {
+  var botao = document.getElementById("btn-musica");
+  if (botao) {
+    botao.addEventListener("click", function (e) {
+      e.stopPropagation();
+      Musica.ligada = !Musica.ligada;
+      try { localStorage.setItem("geoias-musica", Musica.ligada ? "ligada" : "desligada"); } catch (err) {}
+      if (Musica.ligada) musicaIniciar(); else musicaParar();
+      atualizarBotaoMusica();
+    });
+  }
+  atualizarBotaoMusica();
+
+  // começa no primeiro toque/tecla na página
+  function primeiroToque() {
+    musicaIniciar();
+    document.removeEventListener("pointerdown", primeiroToque);
+    document.removeEventListener("keydown", primeiroToque);
+  }
+  document.addEventListener("pointerdown", primeiroToque);
+  document.addEventListener("keydown", primeiroToque);
+
+  // tela da Corrida do Fogaréu visível = tema do Fogaréu; senão, a seresta
+  var telaFogareu = document.getElementById("tela-fogareu");
+  if (telaFogareu && window.MutationObserver) {
+    new MutationObserver(function () {
+      musicaTrocarTema(telaFogareu.classList.contains("escondido") ? "seresta" : "fogareu");
+    }).observe(telaFogareu, { attributes: true, attributeFilter: ["class"] });
+  }
+
+  // aba escondida: pausa; voltou: continua
+  document.addEventListener("visibilitychange", function () {
+    if (!Musica.ctx) return;
+    if (document.hidden) Musica.ctx.suspend(); else if (Musica.ligada) Musica.ctx.resume();
+  });
+})();
