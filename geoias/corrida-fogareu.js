@@ -734,6 +734,7 @@ function cfAtualizar() {
     });
     // tocha quase apagando: tique de aviso
     if (CF.chama > 0 && CF.chama < 0.2 && CF.quadro % 30 === 0 && typeof Efeito !== "undefined") Efeito.tique(CF.chama < 0.1);
+    cfConferirMeta();
     if (CF.chama <= 0) cfFim("A tocha apagou!");
   }
 }
@@ -747,6 +748,7 @@ function cfDesenhar() {
   CF.obstaculos.forEach(function (o) { cfDesenharObstaculo(ctx, o); });
   cfDesenharFarricoco(ctx);
   cfDesenharPlacar(ctx);
+  cfDesenharAviso(ctx);
   if (CF.estado === "parado") cfDesenharMensagem(ctx, "Corrida do Fogaréu", "Toque na tela ou aperte espaço para começar");
   if (CF.estado === "fim") cfDesenharMensagem(ctx, CF.motivo, "Toque na tela ou aperte espaço para correr de novo", Math.floor(CF.distancia / 10) + " m");
 }
@@ -754,6 +756,66 @@ function cfDesenhar() {
 function cfMostrarRecorde() {
   var caixa = pegar("cf-recorde");
   if (caixa) caixa.textContent = CF.recorde > 0 ? CF.recorde + " m" : "Ainda sem recorde";
+  cfMostrarMetas();
+}
+
+// metas da corrida = os títulos do Fogaréu (bronze, prata e ouro), em metros
+function cfMetas() {
+  if (typeof TITULOS === "undefined") return [];
+  return TITULOS.filter(function (t) { return t.meta; });
+}
+
+function cfMostrarMetas() {
+  var caixa = pegar("cf-metas");
+  if (!caixa) return;
+  caixa.innerHTML = "";
+  cfMetas().forEach(function (t) {
+    var feita = CF.recorde >= t.meta;
+    var item = document.createElement("li");
+    item.className = "cf-meta" + (feita ? " feita" : "");
+    var selo = document.createElement("span");
+    desenharTitulo(selo, t.id);
+    var metros = document.createElement("small");
+    metros.textContent = (feita ? "✓ " : "") + t.meta.toLocaleString("pt-BR") + " m";
+    item.appendChild(selo);
+    item.appendChild(metros);
+    caixa.appendChild(item);
+  });
+}
+
+// durante a corrida: passou de uma meta nova? aviso no alto da tela
+function cfConferirMeta() {
+  var metros = Math.floor(CF.distancia / 10);
+  cfMetas().forEach(function (t) {
+    if (metros >= t.meta && CF.metasAvisadas.indexOf(t.id) === -1) {
+      CF.metasAvisadas.push(t.id);
+      if (CF.recordeNoComeco < t.meta) {
+        CF.aviso = { texto: t.nome + "!", sub: t.meta.toLocaleString("pt-BR") + " m", ate: CF.quadro + 150, nivel: t.nivel };
+        if (typeof Efeito !== "undefined") Efeito.final();
+      }
+    }
+  });
+}
+
+function cfDesenharAviso(ctx) {
+  if (!CF.aviso || CF.quadro > CF.aviso.ate) return;
+  var falta = CF.aviso.ate - CF.quadro;
+  var alfa = Math.min(1, falta / 30, (150 - falta) / 15 + 0.2);
+  var cor = { bronze: "#f0b48e", prata: "#dfe3dc", ouro: "#f2c230" }[CF.aviso.nivel] || "#f2c230";
+  ctx.save();
+  ctx.globalAlpha = Math.max(0, alfa);
+  ctx.fillStyle = "rgba(20,15,25,0.7)";
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(CF.L / 2 - 150, 62, 300, 52, 16); else ctx.rect(CF.L / 2 - 150, 62, 300, 52);
+  ctx.fill();
+  ctx.textAlign = "center";
+  ctx.fillStyle = cor;
+  ctx.font = "900 18px Nunito, Arial, sans-serif";
+  ctx.fillText("Título novo: " + CF.aviso.texto, CF.L / 2, 86);
+  ctx.fillStyle = "#f4ebdd";
+  ctx.font = "700 12px Nunito, Arial, sans-serif";
+  ctx.fillText("Você passou de " + CF.aviso.sub, CF.L / 2, 104);
+  ctx.restore();
 }
 
 function cfFim(motivo) {
@@ -789,6 +851,7 @@ function cfComecar() {
   CF.ultimoTempo = 0; CF.sobra = 0;
   CF.obstaculos = []; CF.chaminhas = [];
   CF.proxObstaculo = 90; CF.proxChaminha = 100;
+  CF.metasAvisadas = []; CF.aviso = null; CF.recordeNoComeco = CF.recorde;
   CF.corManto = CF_CORES_MANTO[Math.floor(Math.random() * CF_CORES_MANTO.length)];
   cancelAnimationFrame(CF.animacao);
   CF.animacao = requestAnimationFrame(cfPasso);

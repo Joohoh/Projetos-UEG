@@ -54,11 +54,11 @@ var TITULOS = [
   { id: "azulejista", nome: "Olho de azulejista", nivel: "ouro", icone: "azulejo", jogo: "Quebra-cabeça",
     dica: "Monte um quadro no Difícil", regra: function (d) { return d.qcDificil; } },
 
-  { id: "aprendiz", nome: "Farricoco aprendiz", nivel: "bronze", icone: "vela", jogo: "Corrida do Fogaréu",
+  { id: "aprendiz", nome: "Farricoco aprendiz", meta: 200, nivel: "bronze", icone: "vela", jogo: "Corrida do Fogaréu",
     dica: "Corra 200 m", regra: function (d) { return d.melhor.fogareu >= 200; } },
-  { id: "tocha", nome: "Tocha firme", nivel: "prata", icone: "tocha", jogo: "Corrida do Fogaréu",
+  { id: "tocha", nome: "Tocha firme", meta: 800, nivel: "prata", icone: "tocha", jogo: "Corrida do Fogaréu",
     dica: "Corra 800 m", regra: function (d) { return d.melhor.fogareu >= 800; } },
-  { id: "chama", nome: "Chama do Fogaréu", nivel: "ouro", icone: "chama", jogo: "Corrida do Fogaréu",
+  { id: "chama", nome: "Chama do Fogaréu", meta: 2000, nivel: "ouro", icone: "chama", jogo: "Corrida do Fogaréu",
     dica: "Corra 2.000 m", regra: function (d) { return d.melhor.fogareu >= 2000; } },
 
   { id: "pedra", nome: "Pé na pedra", nivel: "bronze", icone: "pegada", jogo: "Sobre a cidade",
