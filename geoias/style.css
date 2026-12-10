@@ -1905,8 +1905,8 @@ figcaption {
 }
 
 .cartao-lugar img.sem-foto {
-  object-fit: contain;
-  object-position: center bottom;
+  object-fit: cover;
+  background-color: #f4ebdd;
 }
 
 .texto-lugar {

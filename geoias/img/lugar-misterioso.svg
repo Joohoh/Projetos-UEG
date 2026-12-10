@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <!-- paisagem simples para os lugares ainda não descobertos -->
+  <defs>
+    <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfe0e6"/>
+      <stop offset="1" stop-color="#f4ebdd"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#ceu)"/>
+  <circle cx="292" cy="92" r="30" fill="#f6dc8a"/>
+  <circle cx="292" cy="92" r="46" fill="#f6dc8a" opacity="0.25"/>
+  <path d="M0 178 L60 146 L110 162 L170 128 L236 158 L296 136 L352 152 L400 140 V300 H0 Z" fill="#c9b8a0"/>
+  <path d="M0 210 Q100 180 200 198 Q300 214 400 192 V300 H0 Z" fill="#b8c49a"/>
+  <path d="M0 246 Q120 222 230 238 Q320 250 400 232 V300 H0 Z" fill="#9aab7a"/>
+  <path d="M0 272 Q200 258 400 270 V300 H0 Z" fill="#d9c3a0"/>
+</svg>
