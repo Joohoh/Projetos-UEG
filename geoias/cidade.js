@@ -223,12 +223,13 @@ function desenharMapa() {
 
   if (!mapaCidade) {
     // a cidade inteira, com nomes das ruas pra pessoa se achar (ver mapa-geoias.js)
-    mapaCidade = criarMapaGeoias("mapa-cidade", { minZoom: 12, nomes: true, cidadeToda: true, limites: areaDosLugares() });
+    mapaCidade = criarMapaGeoias("mapa-cidade", { minZoom: 12, zoomSnap: 0.25, nomes: true, cidadeToda: true, limites: areaDosLugares() });
     camadaMarcadores = L.layerGroup().addTo(mapaCidade);
     criarBotaoOndeEstou();
   }
   mapaCidade.invalidateSize(); // o mapa estava escondido
-  mapaCidade.fitBounds(areaDosLugares()); // mostra todos os lugares, até os de fora da cidade
+  // mostra todos os lugares, até os de fora da cidade (folga em cima pro desenho do pino)
+  mapaCidade.fitBounds(areaDosLugares(), { paddingTopLeft: [10, 40], paddingBottomRight: [10, 10] });
   seguirLocalizacao();
   camadaMarcadores.clearLayers();
 

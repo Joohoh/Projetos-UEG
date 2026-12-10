@@ -218,6 +218,7 @@ function criarMapaGeoias(idDaCaixa, opcoes) {
   var mapa = L.map(idDaCaixa, {
     minZoom: opcoes.minZoom || 14,
     maxZoom: 18,
+    zoomSnap: opcoes.zoomSnap || 1,
     maxBounds: limites.pad(0.05),   // não deixa arrastar pra longe da cidade
     maxBoundsViscosity: 1.0
   });
