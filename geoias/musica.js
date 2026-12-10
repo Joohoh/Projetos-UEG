@@ -303,3 +303,67 @@ function atualizarBotaoMusica() {
     if (document.hidden) Musica.ctx.suspend(); else if (Musica.ligada) Musica.ctx.resume();
   });
 })();
+
+// =========================================================
+// Efeitos sonoros leves (usam o mesmo botão 🔊 da música)
+// =========================================================
+function efeitoContexto() {
+  if (!Musica.ligada) return null;
+  if (!Musica.ctx) {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    Musica.ctx = new AC();
+    Musica.mestre = Musica.ctx.createGain();
+    Musica.mestre.gain.value = 0.0001;
+    Musica.mestre.connect(Musica.ctx.destination);
+  }
+  if (Musica.ctx.state === "suspended") Musica.ctx.resume();
+  if (!Musica.efeitos) {
+    Musica.efeitos = Musica.ctx.createGain();
+    Musica.efeitos.gain.value = 0.5;
+    Musica.efeitos.connect(Musica.ctx.destination);
+  }
+  return Musica.ctx;
+}
+
+// uma notinha de sininho (seno + harmônico, some rápido)
+function efeitoNota(freq, atraso, dur, vol, tipo) {
+  var c = efeitoContexto();
+  if (!c) return;
+  var t = c.currentTime + (atraso || 0);
+  var osc = c.createOscillator(), osc2 = c.createOscillator(), g = c.createGain(), g2 = c.createGain();
+  osc.type = tipo || "sine"; osc.frequency.value = freq;
+  osc2.type = "sine"; osc2.frequency.value = freq * 2;
+  g2.gain.value = 0.25;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  osc.connect(g); osc2.connect(g2); g2.connect(g); g.connect(Musica.efeitos);
+  osc.start(t); osc2.start(t); osc.stop(t + dur + 0.05); osc2.stop(t + dur + 0.05);
+}
+
+var Efeito = {
+  // acertou: duas notinhas subindo
+  acerto: function () { efeitoNota(659, 0, 0.25, 0.22); efeitoNota(988, 0.09, 0.4, 0.2); },
+  // errou: duas notas descendo, bem suaves
+  erro: function () { efeitoNota(330, 0, 0.22, 0.14, "triangle"); efeitoNota(247, 0.12, 0.35, 0.14, "triangle"); },
+  // tempo acabou: nota grave mais longa
+  tempoAcabou: function () { efeitoNota(196, 0, 0.6, 0.16, "triangle"); efeitoNota(185, 0.02, 0.6, 0.08, "triangle"); },
+  // tique-taque dos últimos segundos (o último fica mais agudo)
+  tique: function (urgente) { efeitoNota(urgente ? 1320 : 1046, 0, 0.08, urgente ? 0.13 : 0.09, "square"); },
+  // pontuação final: fanfarrinha
+  final: function () {
+    [[523, 0], [659, 0.12], [784, 0.24], [1046, 0.38]].forEach(function (n, i) {
+      efeitoNota(n[0], n[1], i === 3 ? 0.9 : 0.3, 0.18);
+    });
+    efeitoNota(784, 0.38, 0.9, 0.1);
+  },
+  // peça do quebra-cabeça encaixou: "toc" de madeira
+  encaixe: function () { efeitoNota(880, 0, 0.07, 0.16, "triangle"); efeitoNota(440, 0, 0.05, 0.12, "square"); },
+  // pegou chaminha: brilhinho subindo
+  chaminha: function () { efeitoNota(784, 0, 0.12, 0.12); efeitoNota(1175, 0.05, 0.12, 0.1); efeitoNota(1568, 0.1, 0.2, 0.08); },
+  // pulo: blip bem baixinho
+  pulo: function () { efeitoNota(392, 0, 0.08, 0.06, "triangle"); },
+  // tropeçou / tocha apagou
+  tropeco: function () { efeitoNota(147, 0, 0.35, 0.2, "triangle"); efeitoNota(110, 0.08, 0.45, 0.18, "triangle"); }
+};

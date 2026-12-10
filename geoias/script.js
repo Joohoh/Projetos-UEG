@@ -383,9 +383,13 @@ function comecarRelogio() {
   tempoTotal = TEMPO_RODADA[modo];
   tempoInicio = Date.now();
   multiplicador = 2;
+  ultimoTique = null;
+  tempoEsgotou = false;
   atualizarRelogio();
   relogio = setInterval(atualizarRelogio, 100);
 }
+
+var ultimoTique = null, tempoEsgotou = false;
 
 function pararRelogio() {
   clearInterval(relogio);
@@ -403,6 +407,13 @@ function atualizarRelogio() {
   multiplicador = multiplicadorAgora(restante);
 
   pegar("segundos").textContent = Math.ceil(restante);
+  // tique-taque nos últimos 5 segundos
+  var inteiro = Math.ceil(restante);
+  if (inteiro <= 5 && inteiro > 0 && inteiro !== ultimoTique && !respondeu) {
+    ultimoTique = inteiro;
+    if (typeof Efeito !== "undefined") Efeito.tique(inteiro <= 2);
+  }
+  pegar("relogio").classList.toggle("esgotando", inteiro <= 5 && restante > 0);
   pegar("multi").textContent = "×" + String(multiplicador).replace(".", ",");
   var barra = pegar("barra-cheia");
   barra.style.width = (restante / tempoTotal * 100) + "%";
@@ -416,6 +427,8 @@ function atualizarRelogio() {
 
 function acabouTempo() {
   if (respondeu) return;
+  tempoEsgotou = true;
+  if (typeof Efeito !== "undefined") Efeito.tempoAcabou();
   var lugar = partida[rodada];
   if (modo === "opcoes") marcarCerta(lugar);
   responder(false);
@@ -431,6 +444,10 @@ function responder(acertou) {
     pegar("btn-letra").disabled = true;
   }
 
+  pegar("relogio").classList.remove("esgotando");
+  if (typeof Efeito !== "undefined") {
+    if (acertou) Efeito.acerto(); else if (!tempoEsgotou) Efeito.erro();
+  }
   if (acertou) {
     var ganhou = calcularPontos();
     pontos = pontos + ganhou;
@@ -470,6 +487,7 @@ function terminarPartida() {
   pegar("salvando").textContent = "Salvando no ranking...";
   modoRanking = modo; // o ranking abre no modo que acabou de ser jogado
   mostrarTela("tela-fim");
+  if (typeof Efeito !== "undefined") Efeito.final();
 
   Servidor.salvarResultado({
     uid: usuarioAtual.uid,

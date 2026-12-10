@@ -606,7 +606,9 @@ function soltarPeca() {
     peca.el.style.zIndex = 1;
     posicionarPeca(peca, m);
     atualizarPlacarQC();
-    if (qcPecas.every(function (p) { return p.certa; })) terminarQC();
+    var todas = qcPecas.every(function (p) { return p.certa; });
+    if (typeof Efeito !== "undefined" && !todas) Efeito.encaixe();
+    if (todas) terminarQC();
   }
 }
 
@@ -657,6 +659,7 @@ function terminarQC() {
     " · seu total: " + soma.total + " pts";
   pegar("qc-fim-texto").textContent = qcQuadro.texto;
   mostrar("qc-fim");
+  if (typeof Efeito !== "undefined") Efeito.final();
   atualizarResumoQC();
   pegar("qc-fim").scrollIntoView({ behavior: "smooth", block: "center" });
 }

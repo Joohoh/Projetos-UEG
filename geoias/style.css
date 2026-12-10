@@ -3077,3 +3077,13 @@ img {
   font-size: 16px;
   line-height: 1;
 }
+
+/* últimos 5 segundos: relógio piscando em vermelho */
+#relogio.esgotando {
+  color: #c0392b;
+  animation: relogio-pisca 1s ease-in-out infinite;
+}
+@keyframes relogio-pisca {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}

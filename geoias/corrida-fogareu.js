@@ -729,9 +729,11 @@ function cfAtualizar() {
     if (tropecou) { cfFim("Ops! Tropeçou!"); return; }
     CF.chaminhas = CF.chaminhas.filter(function (c) {
       var dx = c.x - (px + 10), dy = c.y - (pyBase - 45);
-      if (dx * dx + dy * dy < 34 * 34) { CF.chama = Math.min(1, CF.chama + cfRecarga()); return false; }
+      if (dx * dx + dy * dy < 34 * 34) { CF.chama = Math.min(1, CF.chama + cfRecarga()); if (typeof Efeito !== "undefined") Efeito.chaminha(); return false; }
       return c.x > -20;
     });
+    // tocha quase apagando: tique de aviso
+    if (CF.chama > 0 && CF.chama < 0.2 && CF.quadro % 30 === 0 && typeof Efeito !== "undefined") Efeito.tique(CF.chama < 0.1);
     if (CF.chama <= 0) cfFim("A tocha apagou!");
   }
 }
@@ -758,6 +760,7 @@ function cfFim(motivo) {
   if (CF.estado !== "correndo") return;
   CF.estado = "fim";
   CF.motivo = motivo;
+  if (typeof Efeito !== "undefined" && motivo !== "Pausa!") Efeito.tropeco();
   var metros = Math.floor(CF.distancia / 10);
   if (metros > CF.recorde) {
     CF.recorde = metros;
@@ -792,7 +795,7 @@ function cfComecar() {
 
 function cfPular() {
   if (CF.estado !== "correndo") { cfComecar(); return; }
-  if (CF.noChao) { CF.vy = 12; CF.noChao = false; }
+  if (CF.noChao) { CF.vy = 12; CF.noChao = false; if (typeof Efeito !== "undefined") Efeito.pulo(); }
 }
 
 // deixa o canvas nítido em qualquer tela
