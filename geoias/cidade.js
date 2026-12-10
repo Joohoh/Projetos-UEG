@@ -11,6 +11,15 @@
 // Para funcionar no celular, o site precisa estar em https (o GitHub Pages já é).
 // ============================================
 
+// só os lugares dentro do contorno da cidade (LIMITES_CIDADE) entram no passaporte;
+// os de fora (como a Cachoeira das Andorinhas) ficam só no jogo de fotos
+function lugaresDaCidade() {
+  return lugares.filter(function (l) {
+    return !temCoordenada(l) || (l.lat <= LIMITES_CIDADE.norte && l.lat >= LIMITES_CIDADE.sul &&
+      l.lng >= LIMITES_CIDADE.oeste && l.lng <= LIMITES_CIDADE.leste);
+  });
+}
+
 var mapaCidade = null;
 var camadaMarcadores = null;
 var visitas = {};          // { "Nome do lugar": { foto, data } }
@@ -78,8 +87,8 @@ function abrirCidade() {
 }
 
 function desenharCidade() {
-  var total = lugares.length;
-  var feitas = lugares.filter(function (l) { return visitas[l.nome]; }).length;
+  var total = lugaresDaCidade().length;
+  var feitas = lugaresDaCidade().filter(function (l) { return visitas[l.nome]; }).length;
   pegar("progresso-visitas").textContent = "Você visitou " + feitas + " de " + total + " lugares";
   pegar("barra-visitas-cheia").style.width = Math.round((feitas / total) * 100) + "%";
   desenharLista();
@@ -120,7 +129,7 @@ function desenharLista() {
   var nDescobertos = 0, nFaltam = 0;
   var porTipo = { igreja: [], predio: [], monumento: [], natureza: [] };
 
-  lugares.forEach(function (lugar) {
+  lugaresDaCidade().forEach(function (lugar) {
     var visita = visitas[lugar.nome];
     if (visita) {
       // descoberto: cartão com a sua foto
@@ -207,13 +216,6 @@ function desenharLista() {
 
 // ---------- Mapa ----------
 
-// a cidade mais os lugares que ficam fora dela (como a Cachoeira das Andorinhas)
-function areaDosLugares() {
-  var area = limitesDaCidade();
-  lugares.forEach(function (l) { if (temCoordenada(l)) area.extend([l.lat, l.lng]); });
-  return area.pad(0.06);
-}
-
 function desenharMapa() {
   if (typeof L === "undefined") {
     esconder("mapa-cidade");
@@ -223,18 +225,17 @@ function desenharMapa() {
 
   if (!mapaCidade) {
     // a cidade inteira, com nomes das ruas pra pessoa se achar (ver mapa-geoias.js)
-    mapaCidade = criarMapaGeoias("mapa-cidade", { minZoom: 12, zoomSnap: 0.25, nomes: true, cidadeToda: true, limites: areaDosLugares() });
+    mapaCidade = criarMapaGeoias("mapa-cidade", { minZoom: 13, nomes: true, cidadeToda: true });
     camadaMarcadores = L.layerGroup().addTo(mapaCidade);
     criarBotaoOndeEstou();
   }
   mapaCidade.invalidateSize(); // o mapa estava escondido
-  // mostra todos os lugares, até os de fora da cidade (folga em cima pro desenho do pino)
-  mapaCidade.fitBounds(areaDosLugares(), { paddingTopLeft: [10, 40], paddingBottomRight: [10, 10] });
+  mapaCidade.fitBounds(limitesDaCidade()); // mostra a cidade toda
   seguirLocalizacao();
   camadaMarcadores.clearLayers();
 
   var semCoordenada = 0;
-  lugares.forEach(function (lugar) {
+  lugaresDaCidade().forEach(function (lugar) {
     if (!temCoordenada(lugar)) {
       semCoordenada++;
       return;
@@ -271,7 +272,7 @@ function desenharMapa() {
   });
 
   pegar("aviso-mapa-cidade").textContent = semCoordenada > 0
-    ? semCoordenada + " de " + lugares.length + " lugares ainda não têm coordenada no dados.js, então não aparecem no mapa."
+    ? semCoordenada + " de " + lugaresDaCidade().length + " lugares ainda não têm coordenada no dados.js, então não aparecem no mapa."
     : "";
 }
 
@@ -415,7 +416,7 @@ function desenharVoce(lat, lng, margem) {
     circuloVoce.setLatLng([lat, lng]).setRadius(margem);
   }
   // na primeira vez, se a pessoa estiver dentro da cidade, o mapa vai até ela
-  if (!jaCentralizou && areaDosLugares().contains([lat, lng])) {
+  if (!jaCentralizou && limitesDaCidade().contains([lat, lng])) {
     jaCentralizou = true;
     mapaCidade.setView([lat, lng], 17);
   }
@@ -425,7 +426,7 @@ function desenharVoce(lat, lng, margem) {
 function conferirSeEstaPerto(lat, lng) {
   var caixa = pegar("aviso-perto");
   var maisPerto = null, menor = Infinity;
-  lugares.forEach(function (lugar) {
+  lugaresDaCidade().forEach(function (lugar) {
     if (!temCoordenada(lugar)) return;
     var m = distanciaEmMetros(lat, lng, lugar.lat, lugar.lng);
     if (m < menor) { menor = m; maisPerto = lugar; }
@@ -463,7 +464,7 @@ function criarBotaoOndeEstou() {
       L.DomEvent.disableClickPropagation(b);
       L.DomEvent.on(b, "click", function () {
         if (minhaPosicao) {
-          if (areaDosLugares().contains(minhaPosicao)) {
+          if (limitesDaCidade().contains(minhaPosicao)) {
             mapaCidade.setView(minhaPosicao, 17);
           } else {
             avisarLocalizacao("Você está fora da Cidade de Goiás agora. O mapa mostra só a cidade.");

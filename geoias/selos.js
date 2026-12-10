@@ -40,7 +40,7 @@ function desenharSelos(visitadas) {
   var ganhos = 0;
 
   // só aparecem os selos conquistados (os outros seriam só poluição visual)
-  lugares.forEach(function (lugar, i) {
+  (typeof lugaresDaCidade === "function" ? lugaresDaCidade() : lugares).forEach(function (lugar, i) {
     var visita = visitadas[lugar.nome];
     if (!visita) return;
     ganhos++;

@@ -192,15 +192,14 @@ function limitesDaCidade() {
 }
 
 // cobre tudo o que fica fora da cidade com bege, deixando só a cidade "aberta"
-function cobrirForaDaCidade(mapa, limites) {
-  limites = limites || limitesDaCidade();
+function cobrirForaDaCidade(mapa) {
   var mundo = [[-89, -179], [-89, 179], [89, 179], [89, -179]];
-  var s = limites.getSouth(), n = limites.getNorth(), o = limites.getWest(), l = limites.getEast();
-  var cidade = [[s, o], [n, o], [n, l], [s, l]];
+  var cidade = [[LIMITES.sul, LIMITES.oeste], [LIMITES.norte, LIMITES.oeste],
+                [LIMITES.norte, LIMITES.leste], [LIMITES.sul, LIMITES.leste]];
   L.polygon([mundo, cidade], {
     stroke: false, fillColor: CORES_MAPA.papel, fillOpacity: 0.92, interactive: false
   }).addTo(mapa);
-  L.rectangle(limites, {
+  L.rectangle(limitesDaCidade(), {
     color: "#3f5e3a", weight: 2, dashArray: "6 6", fill: false, interactive: false
   }).addTo(mapa);
 }
@@ -209,16 +208,13 @@ function cobrirForaDaCidade(mapa, limites) {
 // ---------- Montar o mapa ----------
 // idDaCaixa: onde o mapa aparece. opcoes.nomes: mostrar nomes das ruas.
 
-// opcoes.limites: área do mapa (padrão: só a cidade). O mapa de "Sobre a cidade"
-// passa uma área maior, que inclui os lugares fora da cidade (ex.: a cachoeira).
 function criarMapaGeoias(idDaCaixa, opcoes) {
   opcoes = opcoes || {};
-  var limites = opcoes.limites || limitesDaCidade();
+  var limites = limitesDaCidade();
 
   var mapa = L.map(idDaCaixa, {
     minZoom: opcoes.minZoom || 14,
     maxZoom: 18,
-    zoomSnap: opcoes.zoomSnap || 1,
     maxBounds: limites.pad(0.05),   // não deixa arrastar pra longe da cidade
     maxBoundsViscosity: 1.0
   });
@@ -268,7 +264,7 @@ function criarMapaGeoias(idDaCaixa, opcoes) {
   }
   if (!deuCerto) usarMapaReserva(mapa, opcoes);
 
-  cobrirForaDaCidade(mapa, limites);
+  cobrirForaDaCidade(mapa);
   return mapa;
 }
 
