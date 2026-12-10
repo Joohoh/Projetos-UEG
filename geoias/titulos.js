@@ -56,10 +56,10 @@ var TITULOS = [
 
   { id: "aprendiz", nome: "Farricoco aprendiz", meta: 1000, nivel: "bronze", icone: "vela", jogo: "Corrida do Fogaréu",
     dica: "Corra 1.000 m", regra: function (d) { return d.melhor.fogareu >= 1000; } },
-  { id: "tocha", nome: "Tocha firme", meta: 2500, nivel: "prata", icone: "tocha", jogo: "Corrida do Fogaréu",
-    dica: "Corra 2.500 m", regra: function (d) { return d.melhor.fogareu >= 2500; } },
-  { id: "chama", nome: "Chama do Fogaréu", meta: 5000, nivel: "ouro", icone: "chama", jogo: "Corrida do Fogaréu",
+  { id: "tocha", nome: "Tocha firme", meta: 5000, nivel: "prata", icone: "tocha", jogo: "Corrida do Fogaréu",
     dica: "Corra 5.000 m", regra: function (d) { return d.melhor.fogareu >= 5000; } },
+  { id: "chama", nome: "Chama do Fogaréu", meta: 10000, nivel: "ouro", icone: "chama", jogo: "Corrida do Fogaréu",
+    dica: "Corra 10.000 m", regra: function (d) { return d.melhor.fogareu >= 10000; } },
 
   { id: "pedra", nome: "Pé na pedra", nivel: "bronze", icone: "pegada", jogo: "Sobre a cidade",
     dica: "Ganhe 1 selo de check-in", regra: function (d) { return d.selos >= 1; } },
