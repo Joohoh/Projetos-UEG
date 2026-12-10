@@ -24,7 +24,7 @@ var EVENTOS = [
     periodo: "De dezembro até o Dia de Reis, 6 de janeiro",
     ate: { dia: 6, mes: 1 }, // no calendário de dezembro aparece "até 6 jan"
     texto: "Nas casas e ruas da Cidade de Goiás, foliões com bandeira, viola e cantoria lembram a visita dos Reis Magos, até o Dia de Reis, em 6 de janeiro.",
-    imagem: "img/eventos/folia-reis.svg?v=3",
+    imagem: "img/eventos/folia-reis.svg?v=4",
     credito: ""
   },
   {
@@ -32,7 +32,7 @@ var EVENTOS = [
     nome: "Carnaval de marchinhas",
     meses: [2, 3],
     texto: "As três escolas de samba e os blocos da cidade tomam o centro histórico. O Carnaval do Largo do Rosário, criado em 2003, mantém viva a tradição das marchinhas.",
-    imagem: "img/eventos/carnaval.svg?v=3",
+    imagem: "img/eventos/carnaval.svg?v=4",
     credito: ""
   },
   {
@@ -40,7 +40,7 @@ var EVENTOS = [
     nome: "Procissão do Fogaréu",
     meses: [3, 4],
     texto: "Na Semana Santa, à meia-noite, a cidade apaga as luzes e os farricocos saem com tochas pelas ruas de pedra. A data muda com a Páscoa.",
-    imagem: "img/eventos/fogareu.svg",
+    imagem: "img/eventos/fogareu.svg?v=4",
     credito: ""
   },
   {
@@ -48,7 +48,7 @@ var EVENTOS = [
     nome: "Festa do Divino Espírito Santo",
     meses: [5, 6],
     texto: "Na Cidade de Goiás, a festa da bandeira vermelha do Divino começa logo depois da Semana Santa e vai até o Pentecostes. Aqui ela acontece sem as cavalhadas.",
-    imagem: "img/eventos/divino.svg?v=3",
+    imagem: "img/eventos/divino.svg?v=4",
     credito: ""
   },
   {
@@ -57,7 +57,7 @@ var EVENTOS = [
     meses: [6],
     periodo: "Em junho (os dias mudam a cada ano)",
     texto: "Uma semana de filmes sobre meio ambiente, oficinas, debates e shows de graça.",
-    imagem: "img/eventos/fica.svg",
+    imagem: "img/eventos/fica.svg?v=4",
     credito: ""
   },
   {
@@ -65,7 +65,7 @@ var EVENTOS = [
     nome: "Aniversário e capital simbólica",
     meses: [7],
     texto: "No aniversário da cidade, fundada em 1727, o governo do estado se muda para lá e ela volta a ser a capital de Goiás por alguns dias.",
-    imagem: "img/eventos/capital.svg",
+    imagem: "img/eventos/capital.svg?v=4",
     credito: ""
   },
   {
@@ -73,7 +73,7 @@ var EVENTOS = [
     nome: "Festa de Sant'Ana",
     meses: [7],
     texto: "Dia da padroeira da cidade, celebrada com missa na Catedral de Sant'Ana. O arraial que deu origem a Vila Boa nasceu com o nome de Arraial de Sant'Anna.",
-    imagem: "img/eventos/santana.svg?v=3",
+    imagem: "img/eventos/santana.svg?v=4",
     credito: ""
   },
   {
@@ -82,7 +82,7 @@ var EVENTOS = [
     meses: [10],
     periodo: "Em outubro (os dias mudam a cada ano)",
     texto: "Celebração de Nossa Senhora do Rosário, ligada à igreja erguida em 1734 pela irmandade de pessoas negras escravizadas.",
-    imagem: "img/eventos/rosario.svg?v=3",
+    imagem: "img/eventos/rosario.svg?v=4",
     credito: ""
   },
   {
@@ -90,7 +90,7 @@ var EVENTOS = [
     nome: "Cavalhadas",
     meses: [],
     texto: "Cavaleiros de azul e de vermelho encenam a batalha entre cristãos e mouros. Na Cidade de Goiás, elas aconteceram pela primeira vez em 1820.",
-    imagem: "img/eventos/cavalhadas.svg?v=3",
+    imagem: "img/eventos/cavalhadas.svg?v=4",
     credito: ""
   }
 ];
