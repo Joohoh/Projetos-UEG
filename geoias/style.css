@@ -3414,13 +3414,43 @@ img {
 .dica-faltam { margin: 0 0 12px; color: #7a6a58; font-size: 14px; }
 .bloco-lugares .lista-lugares { margin-top: 12px; }
 .lista-faltam {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-  gap: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
+.grupo-faltam {
+  padding: 12px 14px 14px;
+  border-radius: 16px;
+  background: #f8f1e4;
+}
+.grupo-faltam h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  color: #3f5e3a;
+  font-size: 15px;
+}
+.grupo-faltam h4 svg { width: 20px; height: 20px; fill: none; stroke: #a8442a; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.grupo-faltam h4 small {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #fffaf2;
+  color: #a8442a;
+  font-size: 12px;
+}
+.linhas-grupo {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.linhas-grupo .linha-falta { background: #fffdf8; }
 .linha-falta {
   display: flex;
   align-items: center;

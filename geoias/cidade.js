@@ -90,10 +90,10 @@ function desenharCidade() {
 // ---------- Lista de lugares ----------
 
 var PISTAS = {
-  igreja: { texto: "Uma igreja", icone: '<path d="M12 2v4M10 4h4"/><path d="M7 21V11l5-4 5 4v10"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/><path d="M4 21h16"/>' },
-  predio: { texto: "Um casarão histórico", icone: '<path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-5h6v5"/><path d="M9 11h.01M15 11h.01"/>' },
-  monumento: { texto: "Um monumento", icone: '<path d="M8 21h8"/><path d="M10 21V9h4v12"/><path d="M9 9l3-6 3 6"/><path d="M6 21h12"/>' },
-  natureza: { texto: "Um lugar de natureza", icone: '<path d="M3 20h18"/><path d="M6 20l5-8 3 4 2-3 4 7"/><circle cx="17" cy="6" r="2"/>' }
+  igreja: { grupo: "Igrejas", texto: "Uma igreja", icone: '<path d="M12 2v4M10 4h4"/><path d="M7 21V11l5-4 5 4v10"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/><path d="M4 21h16"/>' },
+  predio: { grupo: "Casarões e prédios", texto: "Um casarão histórico", icone: '<path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-5h6v5"/><path d="M9 11h.01M15 11h.01"/>' },
+  monumento: { grupo: "Monumentos", texto: "Um monumento", icone: '<path d="M8 21h8"/><path d="M10 21V9h4v12"/><path d="M9 9l3-6 3 6"/><path d="M6 21h12"/>' },
+  natureza: { grupo: "Natureza", texto: "Um lugar de natureza", icone: '<path d="M3 20h18"/><path d="M6 20l5-8 3 4 2-3 4 7"/><circle cx="17" cy="6" r="2"/>' }
 };
 
 function textoDistancia(lugar) {
@@ -118,6 +118,7 @@ function desenharLista() {
   lista.innerHTML = "";
   faltam.innerHTML = "";
   var nDescobertos = 0, nFaltam = 0;
+  var porTipo = { igreja: [], predio: [], monumento: [], natureza: [] };
 
   lugares.forEach(function (lugar) {
     var visita = visitas[lugar.nome];
@@ -172,7 +173,29 @@ function desenharLista() {
     linha.appendChild(icone);
     linha.appendChild(textos);
     linha.appendChild(botao2);
-    faltam.appendChild(linha);
+    (porTipo[lugar.tipo] || porTipo.predio).push(linha);
+  });
+
+  // "Para descobrir" separado por tipo de lugar, cada grupo com o seu título
+  Object.keys(porTipo).forEach(function (tipo) {
+    var linhas = porTipo[tipo];
+    if (!linhas.length) return;
+    var grupo = document.createElement("li");
+    grupo.className = "grupo-faltam";
+    var cab = document.createElement("h4");
+    cab.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + PISTAS[tipo].icone + "</svg>";
+    var nomeGrupo = document.createElement("span");
+    nomeGrupo.textContent = PISTAS[tipo].grupo;
+    var qtd = document.createElement("small");
+    qtd.textContent = linhas.length;
+    cab.appendChild(nomeGrupo);
+    cab.appendChild(qtd);
+    var ul = document.createElement("ul");
+    ul.className = "linhas-grupo";
+    linhas.forEach(function (l) { ul.appendChild(l); });
+    grupo.appendChild(cab);
+    grupo.appendChild(ul);
+    faltam.appendChild(grupo);
   });
 
   pegar("conta-descobertos").textContent = nDescobertos;
