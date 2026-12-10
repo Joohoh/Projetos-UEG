@@ -3298,3 +3298,8 @@ img {
 .aviso-titulo small { font-size: 12px; opacity: 0.85; }
 .aviso-titulo.saindo { opacity: 0; transform: translate(-50%, 16px); transition: opacity 0.5s, transform 0.5s; }
 @keyframes aviso-titulo-entra { from { opacity: 0; transform: translate(-50%, 24px); } to { opacity: 1; transform: translate(-50%, 0); } }
+/* no topo do perfil o texto é creme; o selo precisa da cor dele */
+#perfil-topo .titulo-selo.bronze { color: #7a2a14; }
+#perfil-topo .titulo-selo.prata { color: #3e463e; }
+#perfil-topo .titulo-selo.ouro { color: #6a4410; }
+#perfil-topo .titulo-selo { margin: 6px 0 4px; }
