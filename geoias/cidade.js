@@ -207,6 +207,13 @@ function desenharLista() {
 
 // ---------- Mapa ----------
 
+// a cidade mais os lugares que ficam fora dela (como a Cachoeira das Andorinhas)
+function areaDosLugares() {
+  var area = limitesDaCidade();
+  lugares.forEach(function (l) { if (temCoordenada(l)) area.extend([l.lat, l.lng]); });
+  return area.pad(0.06);
+}
+
 function desenharMapa() {
   if (typeof L === "undefined") {
     esconder("mapa-cidade");
@@ -216,12 +223,12 @@ function desenharMapa() {
 
   if (!mapaCidade) {
     // a cidade inteira, com nomes das ruas pra pessoa se achar (ver mapa-geoias.js)
-    mapaCidade = criarMapaGeoias("mapa-cidade", { minZoom: 13, nomes: true, cidadeToda: true });
+    mapaCidade = criarMapaGeoias("mapa-cidade", { minZoom: 12, nomes: true, cidadeToda: true, limites: areaDosLugares() });
     camadaMarcadores = L.layerGroup().addTo(mapaCidade);
     criarBotaoOndeEstou();
   }
   mapaCidade.invalidateSize(); // o mapa estava escondido
-  mapaCidade.fitBounds(limitesDaCidade()); // mostra a cidade toda
+  mapaCidade.fitBounds(areaDosLugares()); // mostra todos os lugares, até os de fora da cidade
   seguirLocalizacao();
   camadaMarcadores.clearLayers();
 
@@ -407,7 +414,7 @@ function desenharVoce(lat, lng, margem) {
     circuloVoce.setLatLng([lat, lng]).setRadius(margem);
   }
   // na primeira vez, se a pessoa estiver dentro da cidade, o mapa vai até ela
-  if (!jaCentralizou && limitesDaCidade().contains([lat, lng])) {
+  if (!jaCentralizou && areaDosLugares().contains([lat, lng])) {
     jaCentralizou = true;
     mapaCidade.setView([lat, lng], 17);
   }
@@ -455,7 +462,7 @@ function criarBotaoOndeEstou() {
       L.DomEvent.disableClickPropagation(b);
       L.DomEvent.on(b, "click", function () {
         if (minhaPosicao) {
-          if (limitesDaCidade().contains(minhaPosicao)) {
+          if (areaDosLugares().contains(minhaPosicao)) {
             mapaCidade.setView(minhaPosicao, 17);
           } else {
             avisarLocalizacao("Você está fora da Cidade de Goiás agora. O mapa mostra só a cidade.");
