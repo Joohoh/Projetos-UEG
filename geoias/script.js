@@ -10,6 +10,7 @@ var modo = "";          // "opcoes" ou "digitar"
 var partida = [];       // os 10 lugares sorteados
 var rodada = 0;         // índice da rodada atual (0 a 9)
 var pontos = 0;
+var acertos = 0, rapidas = 0; // pra tela final
 var etapaZoom = 0;
 var zoomInicial = 4;
 var usouMapa = false;
@@ -149,6 +150,8 @@ function iniciarPartida(modoEscolhido) {
   partida = modo === "digitar" ? embaralhar(PERGUNTAS).slice(0, TOTAL_RODADAS) : montarPartida();
   rodada = 0;
   pontos = 0;
+  acertos = 0;
+  rapidas = 0;
 
   mostrarTela("tela-jogo");
   mostrarRodada();
@@ -451,6 +454,8 @@ function responder(acertou) {
   if (acertou) {
     var ganhou = calcularPontos();
     pontos = pontos + ganhou;
+    acertos++;
+    if (multiplicador === 2) rapidas++;
     var bonus = multiplicador > 1 ? " (×" + String(multiplicador).replace(".", ",") + " pela rapidez)" : "";
     pegar("mensagem").textContent = "Acertou! +" + ganhou + " pontos" + bonus;
   } else {
@@ -479,10 +484,53 @@ function proximaRodada() {
   }
 }
 
+// monta a parte de cima da tela final: medalha, estrelas, barra e números
+function preencherFim(maximo) {
+  var fracao = Math.min(1, pontos / maximo);
+  var estrelas = fracao >= 0.7 ? 3 : fracao >= 0.4 ? 2 : pontos > 0 ? 1 : 0;
+  var nome = usuarioAtual ? usuarioAtual.apelido : "Você";
+  var titulos = ["Não foi dessa vez!", "Bom começo!", "Muito bem!", "Que vilaboense!"];
+  var frases = [
+    nome + ", acontece! Jogue de novo: cada rodada ensina um pouquinho mais sobre a cidade.",
+    nome + ", você já está pegando o jeito. Mais uma partida e esse placar sobe!",
+    nome + ", mandou bem! Você conhece bastante da Cidade de Goiás.",
+    nome + ", parece até que mora em Goiás Velho! Agora é ir conhecer esses lugares de perto."
+  ];
+  pegar("fim-titulo").textContent = titulos[estrelas];
+  pegar("resultado").textContent = frases[estrelas];
+  pegar("fim-modo-nome").textContent = modo === "digitar" ? "Desafio Vilaboense" : "Passeio Turístico";
+  pegar("fim-icone").src = modo === "digitar" ? "img/modos/desafio.svg?v=2" : "img/modos/passeio.svg";
+  pegar("pontos-final").textContent = pontos;
+  pegar("fim-maximo").textContent = maximo;
+  pegar("fim-acertos").textContent = acertos + " de " + TOTAL_RODADAS;
+  pegar("fim-rapidas").textContent = rapidas;
+  var e = pegar("fim-estrelas");
+  e.innerHTML = "";
+  for (var i = 0; i < 3; i++) {
+    var span = document.createElement("span");
+    span.textContent = "★";
+    if (i < estrelas) span.className = "acesa";
+    span.style.animationDelay = (0.3 + i * 0.25) + "s";
+    e.appendChild(span);
+  }
+  e.setAttribute("aria-label", estrelas + " de 3 estrelas");
+  var barra = pegar("fim-barra-cheia");
+  barra.style.width = "0%";
+  setTimeout(function () { barra.style.width = Math.round(fracao * 100) + "%"; }, 150);
+  // contagem dos pontos subindo
+  var alvo = pontos, inicio = null, el = pegar("pontos-final");
+  function contar(t) {
+    if (!inicio) inicio = t;
+    var p = Math.min(1, (t - inicio) / 900);
+    el.textContent = Math.round(alvo * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) requestAnimationFrame(contar);
+  }
+  requestAnimationFrame(contar);
+}
+
 function terminarPartida() {
   var maximo = 8 * PONTOS_ZOOM[0] + 2 * PONTOS_ZOOM[0] * 2;
-  pegar("resultado").textContent = usuarioAtual.apelido + ", você fez " + pontos + " de " + maximo + " pontos possíveis. Agora é ir conhecer esses lugares de perto!";
-  pegar("pontos-final").textContent = pontos;
+  preencherFim(maximo);
   pegar("curiosidade-fim").textContent = sortearCuriosidade();
   pegar("salvando").textContent = "Salvando no ranking...";
   modoRanking = modo; // o ranking abre no modo que acabou de ser jogado
@@ -812,7 +860,8 @@ function alternarInfo() {
 
 pegar("btn-opcoes").addEventListener("click", function () { iniciarPartida("opcoes"); });
 pegar("btn-digitar").addEventListener("click", function () { iniciarPartida("digitar"); });
-pegar("btn-novamente").addEventListener("click", function () { mostrarTela("tela-inicio"); });
+pegar("btn-novamente").addEventListener("click", function () { iniciarPartida(modo); });
+pegar("btn-outro-jogo").addEventListener("click", function () { mostrarTela("tela-inicio"); });
 pegar("form-digitar").addEventListener("submit", conferirDigitado);
 pegar("btn-zoom").addEventListener("click", afastarZoom);
 pegar("btn-mapa").addEventListener("click", mostrarMapa);
