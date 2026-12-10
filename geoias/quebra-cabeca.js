@@ -581,6 +581,7 @@ function pegarPeca(e, peca) {
   peca.el.style.zIndex = qcCamada;
   peca.el.classList.add("arrastando");
   qcArrastando = { peca: peca, m: m, inicioX: e.clientX, inicioY: e.clientY, x: peca.x, y: peca.y };
+  if (typeof Efeito !== "undefined") Efeito.pegarPeca();
   peca.el.setPointerCapture(e.pointerId);
 }
 
@@ -609,6 +610,8 @@ function soltarPeca() {
     var todas = qcPecas.every(function (p) { return p.certa; });
     if (typeof Efeito !== "undefined" && !todas) Efeito.encaixe();
     if (todas) terminarQC();
+  } else if (typeof Efeito !== "undefined") {
+    Efeito.soltarPeca(); // soltou fora do lugar
   }
 }
 

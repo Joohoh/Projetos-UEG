@@ -366,6 +366,10 @@ var Efeito = {
     });
     efeitoNota(784, 0.38, 0.9, 0.1);
   },
+  // pegou uma peça do quebra-cabeça: "tic" de papelão subindo
+  pegarPeca: function () { efeitoNota(1200, 0, 0.04, 0.07, "triangle"); efeitoNota(1600, 0.025, 0.05, 0.05, "triangle"); },
+  // soltou fora do lugar: "pof" baixinho
+  soltarPeca: function () { efeitoNota(520, 0, 0.06, 0.07, "triangle"); },
   // peça do quebra-cabeça encaixou: "toc" de madeira
   encaixe: function () { efeitoNota(880, 0, 0.07, 0.16, "triangle"); efeitoNota(440, 0, 0.05, 0.12, "square"); },
   // pegou chaminha: brilhinho subindo
