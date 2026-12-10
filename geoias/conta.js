@@ -120,7 +120,6 @@ function irParaLogin() {
 function irParaCadastro() {
   pegar("erro-cadastro").textContent = "";
   apelidoEditado = false;
-  montarAvatares("cad-avatares", AVATAR_PADRAO);
   montarLocal("cad", "");
   mostrarTela("tela-cadastro");
 }
@@ -248,7 +247,7 @@ function cadastrar(evento) {
   var publico = {
     apelido: pegar("cad-apelido").value.trim(),
     cidade: valorLocal("cad"),
-    avatar: pegar("cad-avatares").dataset.escolhido
+    avatar: AVATAR_PADRAO // todo mundo começa com o ipê; troca depois no perfil
   };
   var privado = {
     nascimento: nascimento,
