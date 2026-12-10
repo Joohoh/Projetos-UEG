@@ -32,7 +32,7 @@ var EVENTOS = [
     nome: "Carnaval de marchinhas",
     meses: [2, 3],
     texto: "As três escolas de samba e os blocos da cidade tomam o centro histórico. O Carnaval do Largo do Rosário, criado em 2003, mantém viva a tradição das marchinhas.",
-    imagem: "img/eventos/carnaval.svg?v=4",
+    imagem: "img/eventos/carnaval.svg?v=5",
     credito: ""
   },
   {
