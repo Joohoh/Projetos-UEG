@@ -536,6 +536,7 @@ function terminarPartida() {
   modoRanking = modo; // o ranking abre no modo que acabou de ser jogado
   mostrarTela("tela-fim");
   if (typeof Efeito !== "undefined") Efeito.final();
+  if (typeof conferirTitulosNovos !== "undefined") conferirTitulosNovos();
 
   Servidor.salvarResultado({
     uid: usuarioAtual.uid,

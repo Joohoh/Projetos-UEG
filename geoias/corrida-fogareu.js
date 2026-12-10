@@ -767,6 +767,7 @@ function cfFim(motivo) {
     try { localStorage.setItem("geoias-recorde-fogareu", metros); } catch (e) {}
   }
   cfMostrarRecorde();
+  if (typeof conferirTitulosNovos !== "undefined" && motivo !== "Pausa!") conferirTitulosNovos();
   // vai pro ranking da Corrida do Fogaréu (em metros)
   if (metros > 0 && typeof usuarioAtual !== "undefined" && usuarioAtual) {
     Servidor.salvarResultado({

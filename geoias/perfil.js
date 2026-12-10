@@ -24,6 +24,8 @@ function abrirPerfil(uid) {
   pegar("perfil-avatar").textContent = "";
   pegar("perfil-cidade").textContent = "";
   pegar("perfil-desde").textContent = "";
+  esconder("perfil-titulo");
+  esconder("area-titulos");
   pegar("perfil-partidas").innerHTML = "";
   pegar("perfil-status").textContent = "";
   ["num-partidas", "num-melhor", "num-selos"].forEach(function (id) {
@@ -50,6 +52,9 @@ function abrirPerfil(uid) {
         return;
       }
       pegar("perfil-apelido").textContent = p.apelido;
+      desenharTitulo(pegar("perfil-titulo"), p.titulo || TITULO_PADRAO);
+      mostrar("perfil-titulo");
+      mostrarTitulos(uid, p.titulo || TITULO_PADRAO);
       desenharAvatar(pegar("perfil-avatar"), p.avatar);
       pegar("perfil-cidade").textContent = p.cidade ? "📍 " + p.cidade : "";
       pegar("perfil-desde").textContent = p.criadoEm ? "Jogando desde " + formatarData(p.criadoEm) : "";

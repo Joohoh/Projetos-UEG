@@ -33,7 +33,8 @@ service cloud.firestore {
       allow read: if confirmado() || dono(uid);
       // o perfil é criado no cadastro, antes de o e-mail ser confirmado
       allow create, update: if dono(uid)
-        && request.resource.data.keys().hasOnly(['apelido', 'cidade', 'avatar', 'criadoEm'])
+        && request.resource.data.keys().hasOnly(['apelido', 'cidade', 'avatar', 'criadoEm', 'titulo'])
+        && (!('titulo' in request.resource.data) || (request.resource.data.titulo is string && request.resource.data.titulo.size() <= 20))
         && request.resource.data.apelido is string
         && request.resource.data.apelido.size() >= 2
         && request.resource.data.apelido.size() <= 20

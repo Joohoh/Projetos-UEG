@@ -96,7 +96,7 @@ function criarServidorFirebase() {
       return db.collection("usuarios").doc(uid).get().then(function (doc) {
         if (!doc.exists) return null;
         var p = doc.data();
-        return { apelido: p.apelido, cidade: p.cidade, avatar: p.avatar, criadoEm: p.criadoEm ? p.criadoEm.toDate() : null };
+        return { apelido: p.apelido, cidade: p.cidade, avatar: p.avatar, titulo: p.titulo || "", criadoEm: p.criadoEm ? p.criadoEm.toDate() : null };
       });
     },
 
@@ -120,6 +120,10 @@ function criarServidorFirebase() {
 
     salvarAvatar: function (uid, avatar) {
       return db.collection("usuarios").doc(uid).update({ avatar: avatar });
+    },
+
+    salvarTitulo: function (uid, titulo) {
+      return db.collection("usuarios").doc(uid).update({ titulo: titulo });
     },
 
     salvarPerfil: function (uid, publico) {
@@ -366,7 +370,7 @@ function criarServidorLocal() {
         if (p) p = { apelido: p.apelido, cidade: p.cidade, avatar: p.avatar, criadoEm: new Date(p.data) };
       }
       if (!p) return Promise.resolve(null);
-      return Promise.resolve({ apelido: p.apelido, cidade: p.cidade, avatar: p.avatar, criadoEm: new Date(p.criadoEm) });
+      return Promise.resolve({ apelido: p.apelido, cidade: p.cidade, avatar: p.avatar, titulo: p.titulo || "", criadoEm: new Date(p.criadoEm) });
     },
 
     criarPerfil: function (uid, publico) {
@@ -379,6 +383,15 @@ function criarServidorLocal() {
 
     lerPrivado: function (uid) {
       return Promise.resolve(ler("geoias-privado", {})[uid] || null);
+    },
+
+    salvarTitulo: function (uid, titulo) {
+      var usuarios = ler("geoias-usuarios", {});
+      if (usuarios[uid]) {
+        usuarios[uid].titulo = titulo;
+        gravar("geoias-usuarios", usuarios);
+      }
+      return Promise.resolve();
     },
 
     salvarAvatar: function (uid, avatar) {

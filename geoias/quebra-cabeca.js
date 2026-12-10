@@ -664,6 +664,7 @@ function terminarQC() {
   mostrar("qc-fim");
   if (typeof Efeito !== "undefined") Efeito.final();
   atualizarResumoQC();
+  if (typeof conferirTitulosNovos !== "undefined") conferirTitulosNovos();
   pegar("qc-fim").scrollIntoView({ behavior: "smooth", block: "center" });
 }
 

@@ -277,6 +277,7 @@ function quandoEscolherFoto() {
   diminuirFoto(arquivo)
     .then(function (foto) {
       return Servidor.salvarVisita(usuarioAtual.uid, lugar.nome, foto).then(function () {
+        if (typeof conferirTitulosNovos !== "undefined") conferirTitulosNovos();
         visitas[lugar.nome] = { lugar: lugar.nome, foto: foto, data: new Date() };
         desenharCidade();
         avisarCheckin(trocando ? "Foto de " + lugar.nome + " trocada! 📸" : "Check-in feito em " + lugar.nome + "! 📸");
