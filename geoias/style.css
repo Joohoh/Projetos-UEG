@@ -3476,3 +3476,13 @@ img {
 .pista-textos strong { color: #2b2118; font-size: 15px; }
 .pista-textos span { color: #7a6a58; font-size: 13px; }
 .botao-pequeno { min-height: 40px; padding: 0 14px; font-size: 14px; flex-shrink: 0; }
+
+/* Sobre a cidade: mapa, descobertos e para descobrir em seções separadas */
+.secao-cidade {
+  margin: 28px 0 0;
+  padding: 26px 0 0;
+  border-top: 2px dashed #e2d4bc;
+}
+.secao-cidade .titulo-bloco { font-size: 20px; color: #3f5e3a; }
+.secao-cidade .dica-checkin { margin-top: 4px; }
+.bloco-lugares { margin: 28px 0 0; }
