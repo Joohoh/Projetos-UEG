@@ -102,7 +102,7 @@ function desenharLista() {
     // da cidade (a foto do lugar entregaria qual é)
     var img = document.createElement("img");
     img.alt = "";
-    img.src = visita ? visita.foto : "img/lugar-misterioso.svg?v=3";
+    img.src = visita ? visita.foto : "img/lugar-misterioso.svg?v=4";
     if (!visita) img.className = "sem-foto";
 
     var texto = document.createElement("div");
