@@ -502,6 +502,10 @@ header p {
   line-height: 1.4;
 }
 
+.vitrine li strong {
+  color: #f2c230;
+}
+
 .vitrine li::before {
   content: "";
   position: absolute;
