@@ -3307,3 +3307,22 @@ img {
 #perfil-topo .titulo-selo.bronze { color: #f0b48e; }
 #perfil-topo .titulo-selo.prata { color: #dfe3dc; }
 #perfil-topo .titulo-selo.ouro { color: #f2c230; }
+
+/* título ao lado do nome, como uma etiqueta discreta */
+.nome-linha {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.nome-linha h2 { margin: 0; }
+#perfil-topo .nome-linha .titulo-selo {
+  margin: 0;
+  padding: 4px 10px 4px 8px;
+  border-radius: 999px;
+  background: rgba(244, 235, 221, 0.12);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+#perfil-topo .nome-linha .titulo-selo.trocavel:hover { background: rgba(244, 235, 221, 0.2); }
+#perfil-topo .nome-linha .titulo-selo.trocavel:hover span { text-decoration: none; }
