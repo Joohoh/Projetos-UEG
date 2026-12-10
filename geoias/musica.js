@@ -299,6 +299,7 @@ function atualizarBotaoMusica() {
 
   // começa no primeiro toque/tecla na página
   function primeiroToque() {
+    Musica.gesto = true; // o navegador já deixa tocar daqui em diante
     musicaIniciar();
     document.removeEventListener("pointerdown", primeiroToque);
     document.removeEventListener("keydown", primeiroToque);
@@ -321,7 +322,7 @@ function atualizarBotaoMusica() {
       if (!t) return;
       new MutationObserver(function () {
         if (emTelaSemMusica()) musicaParar();
-        else if (Musica.ctx) musicaIniciar();
+        else if (Musica.gesto) musicaIniciar();
       }).observe(t, { attributes: true, attributeFilter: ["class"] });
     });
   }
