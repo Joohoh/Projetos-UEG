@@ -65,6 +65,7 @@ function mostrarTela(id) {
   TELAS.forEach(esconder);
   mostrar(id);
   if (!jaAberta) suavizarEntrada(pegar(id));
+  if (!jaAberta && typeof revelarTela === "function") revelarTela(pegar(id));
 
   // o cabeçalho só aparece depois do login
   if (TELAS_CONTA.indexOf(id) !== -1) {

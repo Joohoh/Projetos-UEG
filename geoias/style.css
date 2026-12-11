@@ -3510,16 +3510,60 @@ img {
 .bloco-lugares { margin: 28px 0 0; }
 
 /* =========================================
-   PASSAGEM DE TELA: a página nova surge devagar, inteira de uma vez
-   (os itens de dentro já vêm carregados junto)
+   PASSAGEM DE TELA: a tela nova vai aparecendo aos poucos,
+   um bloco depois do outro (em cascata)
    ========================================= */
 .tela-entrando {
-  animation: tela-entra 0.35s ease-out;
+  animation: tela-esmaece 0.7s ease-out;
+}
+
+.tela-entrando > * {
+  animation: tela-entra 1s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.tela-entrando > *:nth-child(2) { animation-delay: 0.14s; }
+.tela-entrando > *:nth-child(3) { animation-delay: 0.28s; }
+.tela-entrando > *:nth-child(4) { animation-delay: 0.42s; }
+.tela-entrando > *:nth-child(5) { animation-delay: 0.56s; }
+.tela-entrando > *:nth-child(n+6) { animation-delay: 0.7s; }
+
+@keyframes tela-esmaece {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes tela-entra {
-  from { opacity: 0; translate: 0 10px; }
+  from { opacity: 0; translate: 0 20px; }
   to { opacity: 1; translate: 0 0; }
+}
+
+/* blocos que aparecem conforme entram na tela (revelar.js) */
+.revelar {
+  opacity: 0;
+  translate: 0 28px;
+  transition: opacity 1.3s ease, translate 1.3s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.revelar.revelado {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Sobre a cidade: os tópicos de baixo chegam mais rápido */
+#tela-cidade.tela-entrando > * {
+  animation-duration: 0.45s;
+}
+
+#tela-cidade.tela-entrando > *:nth-child(2) { animation-delay: 0.05s; }
+#tela-cidade.tela-entrando > *:nth-child(3) { animation-delay: 0.1s; }
+#tela-cidade.tela-entrando > *:nth-child(4) { animation-delay: 0.15s; }
+#tela-cidade.tela-entrando > *:nth-child(5) { animation-delay: 0.2s; }
+#tela-cidade.tela-entrando > *:nth-child(n+6) { animation-delay: 0.25s; }
+
+#tela-cidade .revelar {
+  translate: 0 12px;
+  transition-duration: 0.45s, 0.45s, 0.2s, 0.2s, 0.2s;
 }
 
 /* links e botões que levam a outra parte da mesma página rolam devagar */
@@ -3528,7 +3572,8 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tela-entrando {
+  .tela-entrando,
+  .tela-entrando > * {
     animation: none;
   }
 
