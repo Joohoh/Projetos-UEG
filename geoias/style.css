@@ -2332,9 +2332,14 @@ figcaption {
 }
 
 .selos-nenhum {
+  grid-column: 1 / -1; /* ocupa a linha toda da grade de selos */
+  padding: 14px 16px;
+  border: 2px dashed #e2d4ba;
+  border-radius: 12px;
   color: #5c4c3c;
   font-style: italic;
   list-style: none;
+  text-align: center;
 }
 
 /* =========================================
