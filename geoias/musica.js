@@ -219,21 +219,44 @@ function agendarCompasso(tema, comp, inicio) {
   }
 }
 
-// relógio: a cada 50 ms agenda o que vai tocar no próximo pedacinho de tempo
-function musicaRelogio() {
-  var t = TEMAS[Musica.tema];
-  var agora = Musica.ctx.currentTime;
-  if (Musica.ctx.state !== "running") return; // celular pausou o som: espera voltar
-  // no celular o relógio às vezes atrasa (tela pesada, aparelho economizando bateria).
-  // Se ficou para trás, pula para o agora em vez de tocar as notas atrasadas todas juntas.
-  if (Musica.proximaNota < agora) Musica.proximaNota = agora + 0.05;
-  var limite = 2; // nunca agenda mais de 2 compassos de uma vez
-  while (Musica.proximaNota < agora + 0.6 && limite-- > 0) {
-    var comp = t.compassos[Musica.compasso % t.compassos.length];
-    agendarCompasso(Musica.tema, comp, Musica.proximaNota);
-    Musica.proximaNota += t.tempos * 60 / t.bpm;
-    Musica.compasso++;
-  }
+// A música é "gravada" uma vez em memória (OfflineAudioContext) e depois só repetida.
+// Assim o celular não precisa gerar dezenas de notas ao vivo, que é o que causava
+// os estalos no alto-falante (o aparelho não dava conta a tempo, mesmo com volume baixo).
+var GRAVACOES = {};     // tema -> AudioBuffer pronto
+var GRAVANDO = {};      // tema -> Promise da gravação em andamento
+
+function gravarTema(tema) {
+  if (GRAVACOES[tema]) return Promise.resolve(GRAVACOES[tema]);
+  if (GRAVANDO[tema]) return GRAVANDO[tema];
+  var OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  if (!OAC) return Promise.reject(new Error("sem OfflineAudioContext"));
+  var t = TEMAS[tema];
+  var taxa = 44100;
+  var compasso = t.tempos * 60 / t.bpm;
+  var duracao = compasso * t.compassos.length;   // uma volta completa da música
+  var cauda = 2;                                  // som que ainda soa depois da última nota
+  var off = new OAC(1, Math.ceil((duracao + cauda) * taxa), taxa);
+
+  // os instrumentos usam Musica.ctx/Musica.mestre: aponta para o "gravador" por um instante
+  var ctxReal = Musica.ctx, mestreReal = Musica.mestre, ruidoReal = Musica.ruido;
+  Musica.ctx = off;
+  Musica.mestre = off.createGain();
+  Musica.mestre.connect(off.destination);
+  Musica.ruido = null;
+  t.compassos.forEach(function (comp, i) { agendarCompasso(tema, comp, i * compasso); });
+  Musica.ctx = ctxReal; Musica.mestre = mestreReal; Musica.ruido = ruidoReal;
+
+  GRAVANDO[tema] = off.startRendering().then(function (gravado) {
+    // junta a "cauda" no começo, para a volta da música não dar estalo
+    var total = Math.floor(duracao * taxa);
+    var final = off.createBuffer(1, total, taxa);
+    var origem = gravado.getChannelData(0), destino = final.getChannelData(0);
+    destino.set(origem.subarray(0, total));
+    for (var i = total; i < origem.length; i++) destino[i - total] += origem[i];
+    GRAVACOES[tema] = final;
+    return final;
+  });
+  return GRAVANDO[tema];
 }
 
 // telas de entrar, criar conta e confirmar e-mail: sem música
@@ -271,29 +294,42 @@ function musicaIniciar() {
   if (!Musica.ctx) {
     var AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
-    Musica.ctx = new AC();
+    Musica.ctx = new AC({ latencyHint: "playback" }); // buffer maior: menos falhas no celular
     Musica.mestre = Musica.ctx.createGain();
     Musica.mestre.gain.value = 0.0001;
     Musica.mestre.connect(saidaDeSom(Musica.ctx));
   }
   if (Musica.ctx.state === "suspended") Musica.ctx.resume();
   if (Musica.relogio) return;
-  Musica.mestre.gain.cancelScheduledValues(Musica.ctx.currentTime);
-  Musica.mestre.gain.setValueAtTime(0.0001, Musica.ctx.currentTime);
-  Musica.mestre.gain.linearRampToValueAtTime(SOM_CELULAR ? 0.1 : 0.26, Musica.ctx.currentTime + 1.2); // celular bem mais baixo
-  Musica.proximaNota = Musica.ctx.currentTime + 0.1;
-  Musica.compasso = 0;
-  Musica.relogio = setInterval(musicaRelogio, 50);
+  Musica.relogio = true; // "tocando" (ou carregando a gravação)
+  var tema = Musica.tema;
+  gravarTema(tema).then(function (gravacao) {
+    // parou ou trocou de tema enquanto gravava
+    if (!Musica.relogio || Musica.tema !== tema || Musica.fonte) return;
+    var c = Musica.ctx, agora = c.currentTime;
+    var fonte = c.createBufferSource();
+    fonte.buffer = gravacao;
+    fonte.loop = true;
+    fonte.connect(Musica.mestre);
+    Musica.mestre.gain.cancelScheduledValues(agora);
+    Musica.mestre.gain.setValueAtTime(0.0001, agora);
+    Musica.mestre.gain.linearRampToValueAtTime(SOM_CELULAR ? 0.14 : 0.26, agora + 1.2);
+    fonte.start(agora + 0.05);
+    Musica.fonte = fonte;
+  }).catch(function () { Musica.relogio = null; });
 }
 
 function musicaParar() {
   if (!Musica.ctx || !Musica.relogio) return;
-  clearInterval(Musica.relogio);
   Musica.relogio = null;
   var agora = Musica.ctx.currentTime;
   Musica.mestre.gain.cancelScheduledValues(agora);
   Musica.mestre.gain.setValueAtTime(Musica.mestre.gain.value, agora);
   Musica.mestre.gain.linearRampToValueAtTime(0.0001, agora + 0.4);
+  if (Musica.fonte) {
+    try { Musica.fonte.stop(agora + 0.45); } catch (e) {}
+    Musica.fonte = null;
+  }
 }
 
 // troca de tema com uma pausinha (some, troca, volta)
@@ -381,7 +417,7 @@ function efeitoContexto() {
   if (!Musica.ctx) {
     var AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
-    Musica.ctx = new AC();
+    Musica.ctx = new AC({ latencyHint: "playback" }); // buffer maior: menos falhas no celular
     Musica.mestre = Musica.ctx.createGain();
     Musica.mestre.gain.value = 0.0001;
     Musica.mestre.connect(saidaDeSom(Musica.ctx));
