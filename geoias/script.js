@@ -53,9 +53,18 @@ function esconder(id) {
 }
 
 // esconde todas as telas e mostra só uma
+// a tela nova aparece com um esmaecer suave (sem pulo seco)
+function suavizarEntrada(elemento) {
+  elemento.classList.remove("tela-entrando");
+  void elemento.offsetWidth; // reinicia a animação
+  elemento.classList.add("tela-entrando");
+}
+
 function mostrarTela(id) {
+  var jaAberta = !pegar(id).classList.contains("escondido");
   TELAS.forEach(esconder);
   mostrar(id);
+  if (!jaAberta) suavizarEntrada(pegar(id));
 
   // o cabeçalho só aparece depois do login
   if (TELAS_CONTA.indexOf(id) !== -1) {
@@ -67,6 +76,7 @@ function mostrarTela(id) {
   // o ranking aparece junto com a tela inicial e a final
   if (id === "tela-inicio" || id === "tela-fim") {
     mostrarRanking();
+    if (!jaAberta) suavizarEntrada(pegar("ranking"));
   } else {
     esconder("ranking");
   }
