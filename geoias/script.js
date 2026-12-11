@@ -924,3 +924,30 @@ document.addEventListener("dragstart", function (e) {
   if (e.target.tagName === "IMG") e.preventDefault();
 });
 
+
+
+// ===== Menu do celular (☰) =====
+(function () {
+  var topo = pegar("topo");
+  var botao = pegar("btn-menu");
+  function fechar() {
+    topo.classList.remove("menu-aberto");
+    botao.setAttribute("aria-expanded", "false");
+    botao.setAttribute("aria-label", "Abrir o menu");
+  }
+  botao.addEventListener("click", function (e) {
+    e.stopPropagation();
+    var abrir = !topo.classList.contains("menu-aberto");
+    topo.classList.toggle("menu-aberto", abrir);
+    botao.setAttribute("aria-expanded", abrir ? "true" : "false");
+    botao.setAttribute("aria-label", abrir ? "Fechar o menu" : "Abrir o menu");
+  });
+  // escolheu uma opção (menos a música) ou tocou fora: fecha
+  topo.addEventListener("click", function (e) {
+    var b = e.target.closest("button, a");
+    if (b && b !== botao && b.id !== "btn-musica") fechar();
+  });
+  document.addEventListener("click", function (e) {
+    if (!topo.contains(e.target)) fechar();
+  });
+})();

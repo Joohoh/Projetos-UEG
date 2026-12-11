@@ -264,16 +264,37 @@ function criarMapaGeoias(idDaCaixa, opcoes) {
   }
   if (!deuCerto) usarMapaReserva(mapa, opcoes);
 
+  acompanharTamanho(mapa);
   cobrirForaDaCidade(mapa);
   return mapa;
 }
 
-// mapa antigo (imagens prontas da CARTO), pintado com tom de Cerrado pelo CSS
+// mapa antigo (imagens prontas da CARTO). Se nem ele carregar, usa o do próprio OpenStreetMap.
 function usarMapaReserva(mapa, opcoes) {
   var tipo = opcoes.nomes ? "voyager" : "voyager_nolabels";
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/" + tipo + "/{z}/{x}/{y}{r}.png", {
+  var camada = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/" + tipo + "/{z}/{x}/{y}{r}.png", {
     attribution: "&copy; OpenStreetMap &copy; CARTO",
     subdomains: "abcd",
     className: "mapa-reserva"
   }).addTo(mapa);
+  var erros = 0, algumaCarregou = false;
+  camada.on("tileload", function () { algumaCarregou = true; });
+  camada.on("tileerror", function () {
+    erros++;
+    if (erros === 4 && !algumaCarregou) {
+      mapa.removeLayer(camada);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "&copy; OpenStreetMap", maxZoom: 19, className: "mapa-reserva"
+      }).addTo(mapa);
+    }
+  });
+}
+
+// quando a caixa do mapa muda de tamanho (aparece, gira o celular...), o mapa se ajusta
+function acompanharTamanho(mapa) {
+  if (!("ResizeObserver" in window)) return;
+  var caixa = mapa.getContainer();
+  new ResizeObserver(function () {
+    if (caixa.offsetWidth > 0) mapa.invalidateSize();
+  }).observe(caixa);
 }
