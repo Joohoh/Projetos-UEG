@@ -12,8 +12,9 @@
 //              verdade, coloque a foto em img/eventos/ e troque o caminho.
 //   credito -> autor e licença da foto (deixe "" se a imagem for nossa)
 //
-// Fontes: Governo de Goiás (goias.gov.br), Jornal Opção, O Hoje, Mais Goiás
-// e o Atlas de Festas Populares de Goiás (UFG). Pesquisa de dez/2026.
+// Fontes: Governo de Goiás (goias.gov.br), Jornal Opção, O Hoje, Mais Goiás, O Popular
+// e Curta Mais. Conferido em dez/2026 (a Festa do Divino saiu: não achamos fonte
+// de que ela aconteça na Cidade de Goiás hoje).
 // ============================================
 
 var EVENTOS = [
@@ -44,14 +45,6 @@ var EVENTOS = [
     credito: ""
   },
   {
-    mes: "Maio ou junho",
-    nome: "Festa do Divino Espírito Santo",
-    meses: [5, 6],
-    texto: "Na Cidade de Goiás, a festa da bandeira vermelha do Divino começa logo depois da Semana Santa e vai até o Pentecostes. Hoje as cavalhadas da cidade acontecem em outra época do ano.",
-    imagem: "img/eventos/divino.svg?v=5",
-    credito: ""
-  },
-  {
     mes: "Junho",
     nome: "FICA: Festival de Cinema Ambiental",
     meses: [6],
@@ -77,21 +70,30 @@ var EVENTOS = [
     credito: ""
   },
   {
-    mes: "Outubro",
-    nome: "Nossa Senhora do Rosário",
-    meses: [10],
-    periodo: "Outubro, mês da santa (o dia dela é 7 de outubro)",
-    texto: "Outubro é o mês de Nossa Senhora do Rosário. Na cidade, ela é a santa da igreja erguida em 1734 pela irmandade de pessoas negras escravizadas, hoje Santuário do Rosário.",
-    imagem: "img/eventos/rosario.svg?v=5",
-    credito: ""
-  },
-  {
     mes: "Agosto a outubro",
     nome: "Cavalhadas",
     meses: [8, 9, 10],
     periodo: "Entre agosto e outubro (a data muda a cada ano)",
     texto: "Cavaleiros de azul e de vermelho encenam a batalha entre cristãos e mouros. Na Cidade de Goiás, elas aconteceram pela primeira vez em 1820, na festa do Divino, e voltaram de vez em 2022.",
     imagem: "img/eventos/cavalhadas.svg?v=6",
+    credito: ""
+  },
+  {
+    mes: "Outubro",
+    nome: "Nossa Senhora do Rosário",
+    meses: [10],
+    periodo: "7 de outubro, dia de Nossa Senhora do Rosário",
+    texto: "No dia 7 de outubro, dia da santa, o Santuário do Rosário celebra com missa e coroação de Nossa Senhora. A igreja nasceu em 1734, erguida pela irmandade de pessoas negras escravizadas.",
+    imagem: "img/eventos/rosario.svg?v=5",
+    credito: ""
+  },
+  {
+    mes: "3 a 12 de outubro",
+    nome: "Nossa Senhora Aparecida",
+    meses: [10],
+    periodo: "De 3 a 12 de outubro, no Santuário de Areias",
+    texto: "No povoado de Areias, a uns 9 km do centro, o santuário faz a festa da padroeira do Brasil. Na noite de 11 de outubro, romeiros saem da Catedral de Sant'Ana e vão a pé até lá na Caminhada da Fé.",
+    imagem: "img/eventos/aparecida.svg?v=1",
     credito: ""
   }
 ];

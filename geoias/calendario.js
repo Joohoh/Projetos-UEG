@@ -87,16 +87,15 @@ function datasDoAno(ano) {
     marcar(maisDias(p, d), "evento", "Carnaval de marchinhas", indiceEvento("Carnaval de marchinhas"));
   }
   marcar(maisDias(p, -4), "evento", "Procissão do Fogaréu (meia-noite)", indiceEvento("Procissão do Fogaréu"));
-  marcar(maisDias(p, 49), "evento", "Pentecostes: Festa do Divino", indiceEvento("Festa do Divino Espírito Santo"));
   marcar("7-25", "evento", "Aniversário da cidade", indiceEvento("Aniversário e capital simbólica"));
   marcar("7-26", "evento", "Festa de Sant'Ana, padroeira", indiceEvento("Festa de Sant'Ana"));
   return datas;
 }
 
 // eventos que valem pro mês todo (sem dia certo naquele mês):
-// FICA, Rosário, Folia de Reis em dezembro, Cavalhadas...
-// os de data calculada (Carnaval, Fogaréu, Divino) já aparecem pelos dias.
-var EVENTOS_COM_DATA_CALCULADA = ["Carnaval de marchinhas", "Procissão do Fogaréu", "Festa do Divino Espírito Santo"];
+// FICA, Rosário, Aparecida, Folia de Reis em dezembro, Cavalhadas...
+// os de data calculada (Carnaval, Fogaréu) já aparecem pelos dias.
+var EVENTOS_COM_DATA_CALCULADA = ["Carnaval de marchinhas", "Procissão do Fogaréu"];
 
 function eventosSoDoMes(mes, datas) {
   var jaTem = {};
