@@ -14,16 +14,14 @@ var observadorRevelar = null;
 var filaRevelar = 0; // quantos já entraram nesta leva (para o efeito cascata)
 
 function revelarAgora(elemento) {
-  // em Sobre a cidade a cascata é bem mais curta
-  var passo = elemento.closest("#tela-cidade") ? 0.04 : 0.13;
-  elemento.style.transitionDelay = Math.min(filaRevelar, 6) * passo + "s";
+  elemento.style.transitionDelay = Math.min(filaRevelar, 6) * 0.04 + "s";
   filaRevelar++;
   elemento.classList.add("revelado");
   // depois que aparece, tira as classes para não atrapalhar outras animações do bloco
   setTimeout(function () {
     elemento.classList.remove("revelar", "revelado");
     elemento.style.transitionDelay = "";
-  }, 2400);
+  }, 900);
 }
 
 function prepararRevelar(elemento) {

@@ -3540,8 +3540,8 @@ img {
 /* blocos que aparecem conforme entram na tela (revelar.js) */
 .revelar {
   opacity: 0;
-  translate: 0 28px;
-  transition: opacity 1.3s ease, translate 1.3s cubic-bezier(0.22, 0.61, 0.36, 1),
+  translate: 0 12px;
+  transition: opacity 0.45s ease, translate 0.45s cubic-bezier(0.22, 0.61, 0.36, 1),
     transform 0.2s, box-shadow 0.2s, background-color 0.2s;
 }
 
@@ -3560,11 +3560,6 @@ img {
 #tela-cidade.tela-entrando > *:nth-child(4) { animation-delay: 0.15s; }
 #tela-cidade.tela-entrando > *:nth-child(5) { animation-delay: 0.2s; }
 #tela-cidade.tela-entrando > *:nth-child(n+6) { animation-delay: 0.25s; }
-
-#tela-cidade .revelar {
-  translate: 0 12px;
-  transition-duration: 0.45s, 0.45s, 0.2s, 0.2s, 0.2s;
-}
 
 /* links e botões que levam a outra parte da mesma página rolam devagar */
 html {
