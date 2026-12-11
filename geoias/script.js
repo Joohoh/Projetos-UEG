@@ -65,6 +65,7 @@ function mostrarTela(id) {
   TELAS.forEach(esconder);
   mostrar(id);
   if (!jaAberta) suavizarEntrada(pegar(id));
+  if (!jaAberta && typeof revelarTela === "function") revelarTela(pegar(id));
 
   // o cabeçalho só aparece depois do login
   if (TELAS_CONTA.indexOf(id) !== -1) {
@@ -88,7 +89,7 @@ function mostrarTela(id) {
   if (id !== "tela-jogo") {
     pegar("placar").textContent = "";
   }
-  window.scrollTo(0, 0);
+  window.scrollTo({ top: 0, behavior: "instant" }); // troca de tela começa do topo, sem rolar
 }
 
 // número aleatório entre min e max
