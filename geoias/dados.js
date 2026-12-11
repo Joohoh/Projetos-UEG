@@ -28,7 +28,7 @@ var lugares = [
     lat: -15.93224,
     lng: -50.14017,
     detalhes: [],
-    info: "Construída por volta de 1770, a casa foi comprada pelo trisavô de Cora em 1825 e nunca saiu da família. Cora nasceu ali em 1889, voltou viúva em 1956 e fazia doces cristalizados para se sustentar. Virou museu em 1989, no centenário dela."
+    info: "Construída por volta de 1770, a casa foi arrematada em leilão pela família de Cora em 1825 e ficou com ela até 1985. Cora nasceu ali em 1889, voltou viúva em 1956 e fazia doces cristalizados para se sustentar. Virou museu em 1989, no centenário dela."
   },
   {
     nome: "Chafariz de Cauda",
@@ -67,7 +67,7 @@ var lugares = [
     lat: -15.93481,
     lng: -50.13982,
     detalhes: [],
-    info: "Começou a ser erguida em 1779 e é o grande exemplo do barroco na cidade. Um incêndio em 1921 destruiu o altar-mor. Desde 1969 abriga o Museu de Arte Sacra, com a maior coleção do escultor Veiga Valle, chamado de \"Aleijadinho goiano\". É dela que sai a Procissão do Fogaréu."
+    info: "É de 1779 e é o grande exemplo do barroco na cidade. Um incêndio em 1921 destruiu o altar-mor. Desde 1969 abriga o Museu de Arte Sacra, com a maior coleção do escultor Veiga Valle, chamado de \"Aleijadinho goiano\". É dela que sai a Procissão do Fogaréu."
   },
   {
     nome: "Praça do Coreto",
@@ -112,7 +112,7 @@ var lugares = [
     lat: -15.93258,
     lng: -50.14003,
     detalhes: [],
-    info: "A cruz de madeira atribuída à bandeira do Anhanguera estava em Catalão e foi trazida para cá em 1916. Em 1918 ganhou um monumento à beira do Rio Vermelho. Conta a lenda que o bandeirante ganhou o apelido (\"diabo velho\", em tupi) ao pôr fogo em aguardente e ameaçar queimar os rios."
+    info: "A cruz de madeira atribuída à bandeira do Anhanguera estava em Catalão e foi trazida para cá em 1916. Em 1918 ganhou um monumento à beira do Rio Vermelho, onde ficou por quase um século; hoje a cruz original fica guardada no Museu das Bandeiras. Conta a lenda que o bandeirante ganhou o apelido (\"diabo velho\", em tupi) ao pôr fogo em aguardente e ameaçar queimar os rios."
   },
   {
     nome: "Igreja do Rosário",

@@ -125,16 +125,16 @@ var PERGUNTAS = [
     info: "Começou em 1909 e exibiu filmes até 1926. A sala de cinema só foi modernizada em 2025. Fonte: Governo de Goiás (Secult)."
   },
   {
-    pergunta: "Qual artista vilaboense ficou conhecida no mundo todo por pintar com as areias coloridas da Serra Dourada?",
+    pergunta: "Qual artista, nascida em Catalão mas criada na Cidade de Goiás, ficou conhecida no mundo todo por pintar com as areias coloridas da Serra Dourada?",
     nome: "Goiandira do Couto",
     apelidos: ["Goiandira", "Goiandira Ayres do Couto", "Goiandira Couto"],
-    info: "Goiandira Ayres do Couto (1915-2011) viveu na cidade desde criança. A casa dela hoje é o Espaço Cultural Goiandira do Couto. Fonte: Governo de Goiás; O Popular."
+    info: "Goiandira Ayres do Couto (1915-2011) nasceu em Catalão e viveu na Cidade de Goiás desde criança. A casa dela hoje é o Espaço Cultural Goiandira do Couto. Fonte: Governo de Goiás; O Popular."
   },
   {
-    pergunta: "Em que ano Goiandira do Couto criou a técnica de pintar com as areias da Serra Dourada?",
+    pergunta: "Em que ano Goiandira do Couto criou a sua técnica de pintar com as areias da Serra Dourada?",
     nome: "1967",
     apelidos: [],
-    info: "A técnica foi criada em 1967 e ganhou reconhecimento internacional. Fonte: Governo de Goiás (Educação)."
+    info: "Segundo a própria artista, a técnica nasceu na manhã de 18 de dezembro de 1967, e ganhou reconhecimento internacional. Fonte: entrevista a Renata Morais da Luz (Revista Temporis, UEG)."
   },
   {
     pergunta: "Qual pintor primitivista, nascido em Vila Boa em 1915, é chamado de \"Van Gogh do Cerrado\"?",
@@ -155,10 +155,10 @@ var PERGUNTAS = [
     info: "Era a igreja da irmandade de pessoas negras escravizadas, e a segunda igreja da cidade. Fonte: Revista Nós (UEG, 2021)."
   },
   {
-    pergunta: "A Igreja do Carmo, de 1759, foi doada em 1786 à Confraria de...",
-    nome: "São Benedito",
-    apelidos: ["Sao Benedito", "Benedito"],
-    info: "Foi construída por iniciativa de Diogo Luís Peleja e tombada em 1950. Fonte: Acervo Digital da UNESP (Barroco Memória Viva)."
+    pergunta: "Qual governador sancionou, em 1983, a lei que tornou a Cidade de Goiás a Capital Simbólica do Estado?",
+    nome: "Iris Rezende",
+    apelidos: ["Iris", "Iris Rezende Machado", "Íris Rezende", "Íris"],
+    info: "A Lei 9.314, de 21 de junho de 1983, manda os Poderes do Estado funcionarem ali, simbolicamente, na semana do dia 25 de julho. Fonte: Casa Civil de Goiás (legisla.casacivil.go.gov.br)."
   },
   {
     pergunta: "A Igreja de Nossa Senhora d'Abadia foi construída entre 1794 e qual ano?",

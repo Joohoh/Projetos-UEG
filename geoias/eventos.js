@@ -47,7 +47,7 @@ var EVENTOS = [
     mes: "Maio ou junho",
     nome: "Festa do Divino Espírito Santo",
     meses: [5, 6],
-    texto: "Na Cidade de Goiás, a festa da bandeira vermelha do Divino começa logo depois da Semana Santa e vai até o Pentecostes. Aqui ela acontece sem as cavalhadas.",
+    texto: "Na Cidade de Goiás, a festa da bandeira vermelha do Divino começa logo depois da Semana Santa e vai até o Pentecostes. Hoje as cavalhadas da cidade acontecem em outra época do ano.",
     imagem: "img/eventos/divino.svg?v=5",
     credito: ""
   },
@@ -78,18 +78,19 @@ var EVENTOS = [
   },
   {
     mes: "Outubro",
-    nome: "Festa do Rosário",
+    nome: "Nossa Senhora do Rosário",
     meses: [10],
-    periodo: "Em outubro (os dias mudam a cada ano)",
-    texto: "Celebração de Nossa Senhora do Rosário, ligada à igreja erguida em 1734 pela irmandade de pessoas negras escravizadas.",
+    periodo: "Outubro, mês da santa (o dia dela é 7 de outubro)",
+    texto: "Outubro é o mês de Nossa Senhora do Rosário. Na cidade, ela é a santa da igreja erguida em 1734 pela irmandade de pessoas negras escravizadas, hoje Santuário do Rosário.",
     imagem: "img/eventos/rosario.svg?v=5",
     credito: ""
   },
   {
-    mes: "Data varia",
+    mes: "Agosto a outubro",
     nome: "Cavalhadas",
-    meses: [],
-    texto: "Cavaleiros de azul e de vermelho encenam a batalha entre cristãos e mouros. Na Cidade de Goiás, elas aconteceram pela primeira vez em 1820.",
+    meses: [8, 9, 10],
+    periodo: "Entre agosto e outubro (a data muda a cada ano)",
+    texto: "Cavaleiros de azul e de vermelho encenam a batalha entre cristãos e mouros. Na Cidade de Goiás, elas aconteceram pela primeira vez em 1820, na festa do Divino, e voltaram de vez em 2022.",
     imagem: "img/eventos/cavalhadas.svg?v=6",
     credito: ""
   }
