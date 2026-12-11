@@ -92,7 +92,9 @@ function tocarViola(freq, quando, dur, vol) {
   g.gain.setValueAtTime(0.0001, quando);
   g.gain.exponentialRampToValueAtTime(vol, quando + 0.008);
   g.gain.exponentialRampToValueAtTime(0.0001, quando + Math.max(0.5, dur * 1.4));
-  [["triangle", 1, 1], ["sawtooth", 1.003, 0.35]].forEach(function (o) {
+  // no celular só a onda suave (a "rasgada" chia no alto-falante pequeno)
+  var ondas = SOM_CELULAR ? [["triangle", 1, 1]] : [["triangle", 1, 1], ["sawtooth", 1.003, 0.35]];
+  ondas.forEach(function (o) {
     var osc = c.createOscillator();
     var go = c.createGain();
     osc.type = o[0];
@@ -258,7 +260,7 @@ function saidaDeSom(c) {
   limitador.attack.value = 0.003;
   limitador.release.value = 0.25;
   var volume = c.createGain();
-  volume.gain.value = celular ? 0.8 : 1;
+  volume.gain.value = celular ? 0.6 : 1;
   grave.connect(limitador); limitador.connect(volume); volume.connect(c.destination);
   Musica.saida = grave;
   return grave;
@@ -278,7 +280,7 @@ function musicaIniciar() {
   if (Musica.relogio) return;
   Musica.mestre.gain.cancelScheduledValues(Musica.ctx.currentTime);
   Musica.mestre.gain.setValueAtTime(0.0001, Musica.ctx.currentTime);
-  Musica.mestre.gain.linearRampToValueAtTime(0.26, Musica.ctx.currentTime + 1.2);
+  Musica.mestre.gain.linearRampToValueAtTime(SOM_CELULAR ? 0.1 : 0.26, Musica.ctx.currentTime + 1.2); // celular bem mais baixo
   Musica.proximaNota = Musica.ctx.currentTime + 0.1;
   Musica.compasso = 0;
   Musica.relogio = setInterval(musicaRelogio, 50);
@@ -387,7 +389,7 @@ function efeitoContexto() {
   if (Musica.ctx.state === "suspended") Musica.ctx.resume();
   if (!Musica.efeitos) {
     Musica.efeitos = Musica.ctx.createGain();
-    Musica.efeitos.gain.value = 0.5;
+    Musica.efeitos.gain.value = SOM_CELULAR ? 0.25 : 0.5;
     Musica.efeitos.connect(saidaDeSom(Musica.ctx));
   }
   return Musica.ctx;
