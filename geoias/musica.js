@@ -527,3 +527,9 @@ var Efeito = {
   // tropeçou / tocha apagou
   tropeco: function () { efeitoNota(147, 0, 0.35, 0.2, "triangle"); efeitoNota(110, 0.08, 0.45, 0.18, "triangle"); }
 };
+
+// já deixa as músicas gravadas logo depois que a página abre (não precisa de toque pra gravar),
+// assim quando a pessoa entra no jogo a música começa na hora
+setTimeout(function () {
+  gravarTema("seresta").then(function () { return gravarTema("fogareu"); }).catch(function () {});
+}, 1500);
