@@ -19,6 +19,15 @@ var Musica = {
   relogio: null, ruido: null
 };
 
+// celular/tablet: alto-falante pequeno não aguenta grave forte (o som "racha")
+var SOM_CELULAR = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+// no celular, as notas graves sobem uma oitava (soam iguais na música, sem estourar)
+function graveSeguro(freq) {
+  if (!SOM_CELULAR) return freq;
+  while (freq < 160) freq *= 2;
+  return freq;
+}
+
 try { Musica.ligada = localStorage.getItem("geoias-musica") !== "desligada"; } catch (e) {}
 
 // nome da nota -> frequência ("G4", "F#4", "Bb3")
@@ -129,9 +138,10 @@ function tocarTambor(quando, vol) {
   var c = Musica.ctx;
   var osc = c.createOscillator(), g = c.createGain();
   osc.type = "sine";
-  osc.frequency.setValueAtTime(110, quando);
-  osc.frequency.exponentialRampToValueAtTime(45, quando + 0.25);
-  g.gain.setValueAtTime(vol, quando);
+  // no celular o tambor fica mais "seco" e agudo, senão o alto-falante racha
+  osc.frequency.setValueAtTime(SOM_CELULAR ? 220 : 110, quando);
+  osc.frequency.exponentialRampToValueAtTime(SOM_CELULAR ? 130 : 45, quando + 0.25);
+  g.gain.setValueAtTime(SOM_CELULAR ? vol * 0.45 : vol, quando);
   g.gain.exponentialRampToValueAtTime(0.0001, quando + 0.45);
   osc.connect(g); g.connect(Musica.mestre);
   osc.start(quando); osc.stop(quando + 0.5);
@@ -172,7 +182,7 @@ function agendarCompasso(tema, comp, inicio) {
   var t = TEMAS[tema], batida = 60 / t.bpm, v = t.volume;
   if (tema === "seresta") {
     // valsa: baixo no 1, viola no 2 e no 3
-    tocarViola(freqDaNota(comp.acorde[0]), inicio, batida, 0.28 * v);
+    tocarViola(graveSeguro(freqDaNota(comp.acorde[0])), inicio, batida, (SOM_CELULAR ? 0.15 : 0.28) * v);
     for (var b = 1; b < 3; b++) {
       comp.acorde.slice(1).forEach(function (n, k) {
         tocarViola(freqDaNota(n), inicio + b * batida + k * 0.012, batida * 0.8, 0.07 * v);
@@ -191,7 +201,7 @@ function agendarCompasso(tema, comp, inicio) {
   } else {
     // procissão: bordão grave, tambor no 1 e no 3, caixa rufando no 4
     var dur = t.tempos * batida;
-    comp.acorde.forEach(function (n) { tocarBordao(freqDaNota(n), inicio, dur, 0.05 * v); });
+    comp.acorde.forEach(function (n) { tocarBordao(graveSeguro(freqDaNota(n)), inicio, dur, (SOM_CELULAR ? 0.03 : 0.05) * v); });
     tocarTambor(inicio, 0.55 * v);
     tocarTambor(inicio + 2 * batida, 0.4 * v);
     tocarCaixa(inicio + 1 * batida, 0.1 * v);
@@ -237,10 +247,10 @@ function emTelaSemMusica() {
 // e segura os picos (quando várias notas somam) para não estourar
 function saidaDeSom(c) {
   if (Musica.saida) return Musica.saida;
-  var celular = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+  var celular = SOM_CELULAR;
   var grave = c.createBiquadFilter();
   grave.type = "highpass";
-  grave.frequency.value = celular ? 140 : 40;
+  grave.frequency.value = celular ? 170 : 40;
   var limitador = c.createDynamicsCompressor();
   limitador.threshold.value = -16;
   limitador.knee.value = 10;
@@ -389,8 +399,8 @@ function efeitoNota(freq, atraso, dur, vol, tipo) {
   if (!c) return;
   var t = c.currentTime + (atraso || 0);
   var osc = c.createOscillator(), osc2 = c.createOscillator(), g = c.createGain(), g2 = c.createGain();
-  osc.type = tipo || "sine"; osc.frequency.value = freq;
-  osc2.type = "sine"; osc2.frequency.value = freq * 2;
+  osc.type = tipo || "sine"; osc.frequency.value = graveSeguro(freq);
+  osc2.type = "sine"; osc2.frequency.value = graveSeguro(freq) * 2;
   g2.gain.value = 0.25;
   g.gain.setValueAtTime(0.0001, t);
   g.gain.exponentialRampToValueAtTime(vol, t + 0.01);
