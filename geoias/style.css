@@ -3501,19 +3501,36 @@ img {
 .bloco-lugares { margin: 28px 0 0; }
 
 /* =========================================
-   PASSAGEM DE TELA: a tela nova surge devagarinho
+   PASSAGEM DE TELA: a tela nova vai aparecendo aos poucos,
+   um bloco depois do outro (em cascata)
    ========================================= */
 .tela-entrando {
-  animation: tela-entra 0.35s ease-out;
+  animation: tela-esmaece 0.4s ease-out;
+}
+
+.tela-entrando > * {
+  animation: tela-entra 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.tela-entrando > *:nth-child(2) { animation-delay: 0.08s; }
+.tela-entrando > *:nth-child(3) { animation-delay: 0.16s; }
+.tela-entrando > *:nth-child(4) { animation-delay: 0.24s; }
+.tela-entrando > *:nth-child(5) { animation-delay: 0.32s; }
+.tela-entrando > *:nth-child(n+6) { animation-delay: 0.4s; }
+
+@keyframes tela-esmaece {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes tela-entra {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tela-entrando {
+  .tela-entrando,
+  .tela-entrando > * {
     animation: none;
   }
 }
