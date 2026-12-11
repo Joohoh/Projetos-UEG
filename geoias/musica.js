@@ -233,6 +233,27 @@ function emTelaSemMusica() {
   });
 }
 
+// saída única de som: corta o grave que faz o alto-falante do celular "rachar"
+// e segura os picos (quando várias notas somam) para não estourar
+function saidaDeSom(c) {
+  if (Musica.saida) return Musica.saida;
+  var celular = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+  var grave = c.createBiquadFilter();
+  grave.type = "highpass";
+  grave.frequency.value = celular ? 140 : 40;
+  var limitador = c.createDynamicsCompressor();
+  limitador.threshold.value = -16;
+  limitador.knee.value = 10;
+  limitador.ratio.value = 12;
+  limitador.attack.value = 0.003;
+  limitador.release.value = 0.25;
+  var volume = c.createGain();
+  volume.gain.value = celular ? 0.8 : 1;
+  grave.connect(limitador); limitador.connect(volume); volume.connect(c.destination);
+  Musica.saida = grave;
+  return grave;
+}
+
 function musicaIniciar() {
   if (!Musica.ligada || emTelaSemMusica()) return;
   if (!Musica.ctx) {
@@ -241,13 +262,13 @@ function musicaIniciar() {
     Musica.ctx = new AC();
     Musica.mestre = Musica.ctx.createGain();
     Musica.mestre.gain.value = 0.0001;
-    Musica.mestre.connect(Musica.ctx.destination);
+    Musica.mestre.connect(saidaDeSom(Musica.ctx));
   }
   if (Musica.ctx.state === "suspended") Musica.ctx.resume();
   if (Musica.relogio) return;
   Musica.mestre.gain.cancelScheduledValues(Musica.ctx.currentTime);
   Musica.mestre.gain.setValueAtTime(0.0001, Musica.ctx.currentTime);
-  Musica.mestre.gain.linearRampToValueAtTime(0.35, Musica.ctx.currentTime + 1.2);
+  Musica.mestre.gain.linearRampToValueAtTime(0.26, Musica.ctx.currentTime + 1.2);
   Musica.proximaNota = Musica.ctx.currentTime + 0.1;
   Musica.compasso = 0;
   Musica.relogio = setInterval(musicaRelogio, 50);
@@ -351,13 +372,13 @@ function efeitoContexto() {
     Musica.ctx = new AC();
     Musica.mestre = Musica.ctx.createGain();
     Musica.mestre.gain.value = 0.0001;
-    Musica.mestre.connect(Musica.ctx.destination);
+    Musica.mestre.connect(saidaDeSom(Musica.ctx));
   }
   if (Musica.ctx.state === "suspended") Musica.ctx.resume();
   if (!Musica.efeitos) {
     Musica.efeitos = Musica.ctx.createGain();
     Musica.efeitos.gain.value = 0.5;
-    Musica.efeitos.connect(Musica.ctx.destination);
+    Musica.efeitos.connect(saidaDeSom(Musica.ctx));
   }
   return Musica.ctx;
 }
