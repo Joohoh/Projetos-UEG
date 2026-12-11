@@ -3505,18 +3505,18 @@ img {
    um bloco depois do outro (em cascata)
    ========================================= */
 .tela-entrando {
-  animation: tela-esmaece 0.4s ease-out;
+  animation: tela-esmaece 0.7s ease-out;
 }
 
 .tela-entrando > * {
-  animation: tela-entra 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation: tela-entra 1s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
-.tela-entrando > *:nth-child(2) { animation-delay: 0.08s; }
-.tela-entrando > *:nth-child(3) { animation-delay: 0.16s; }
-.tela-entrando > *:nth-child(4) { animation-delay: 0.24s; }
-.tela-entrando > *:nth-child(5) { animation-delay: 0.32s; }
-.tela-entrando > *:nth-child(n+6) { animation-delay: 0.4s; }
+.tela-entrando > *:nth-child(2) { animation-delay: 0.14s; }
+.tela-entrando > *:nth-child(3) { animation-delay: 0.28s; }
+.tela-entrando > *:nth-child(4) { animation-delay: 0.42s; }
+.tela-entrando > *:nth-child(5) { animation-delay: 0.56s; }
+.tela-entrando > *:nth-child(n+6) { animation-delay: 0.7s; }
 
 @keyframes tela-esmaece {
   from { opacity: 0; }
@@ -3524,15 +3524,15 @@ img {
 }
 
 @keyframes tela-entra {
-  from { opacity: 0; translate: 0 14px; }
+  from { opacity: 0; translate: 0 20px; }
   to { opacity: 1; translate: 0 0; }
 }
 
 /* blocos que aparecem conforme entram na tela (revelar.js) */
 .revelar {
   opacity: 0;
-  translate: 0 22px;
-  transition: opacity 0.8s ease, translate 0.8s cubic-bezier(0.22, 0.61, 0.36, 1),
+  translate: 0 28px;
+  transition: opacity 1.3s ease, translate 1.3s cubic-bezier(0.22, 0.61, 0.36, 1),
     transform 0.2s, box-shadow 0.2s, background-color 0.2s;
 }
 

@@ -14,14 +14,14 @@ var observadorRevelar = null;
 var filaRevelar = 0; // quantos já entraram nesta leva (para o efeito cascata)
 
 function revelarAgora(elemento) {
-  elemento.style.transitionDelay = Math.min(filaRevelar, 6) * 0.07 + "s";
+  elemento.style.transitionDelay = Math.min(filaRevelar, 6) * 0.13 + "s";
   filaRevelar++;
   elemento.classList.add("revelado");
   // depois que aparece, tira as classes para não atrapalhar outras animações do bloco
   setTimeout(function () {
     elemento.classList.remove("revelar", "revelado");
     elemento.style.transitionDelay = "";
-  }, 1300);
+  }, 2400);
 }
 
 function prepararRevelar(elemento) {
