@@ -210,7 +210,13 @@ function agendarCompasso(tema, comp, inicio) {
 // relógio: a cada 50 ms agenda o que vai tocar no próximo pedacinho de tempo
 function musicaRelogio() {
   var t = TEMAS[Musica.tema];
-  while (Musica.proximaNota < Musica.ctx.currentTime + 0.3) {
+  var agora = Musica.ctx.currentTime;
+  if (Musica.ctx.state !== "running") return; // celular pausou o som: espera voltar
+  // no celular o relógio às vezes atrasa (tela pesada, aparelho economizando bateria).
+  // Se ficou para trás, pula para o agora em vez de tocar as notas atrasadas todas juntas.
+  if (Musica.proximaNota < agora) Musica.proximaNota = agora + 0.05;
+  var limite = 2; // nunca agenda mais de 2 compassos de uma vez
+  while (Musica.proximaNota < agora + 0.6 && limite-- > 0) {
     var comp = t.compassos[Musica.compasso % t.compassos.length];
     agendarCompasso(Musica.tema, comp, Musica.proximaNota);
     Musica.proximaNota += t.tempos * 60 / t.bpm;
