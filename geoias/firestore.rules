@@ -3,7 +3,7 @@
 //
 // usuarios/{uid}   -> perfil público (apelido, cidade, avatar). Quem tem e-mail confirmado lê; só o dono escreve.
 // privado/{uid}    -> data de nascimento. Só o dono lê e escreve.
-// resultados/{id}  -> uma partida (modo "opcoes" = Passeio Turístico, "digitar" = Desafio Vilaboense). Só o dono cria, com a pontuação entre 0 e 120. Ninguém edita nem apaga.
+// resultados/{id}  -> uma partida (modo "opcoes" = Passeio Turístico, "digitar" = Desafio Vilaboense). Só o dono cria, com a pontuação dentro do máximo de cada modo (Passeio 240, Desafio 200). Ninguém edita nem apaga.
 
 rules_version = '2';
 service cloud.firestore {
@@ -21,6 +21,12 @@ service cloud.firestore {
       return logado() && request.auth.uid == uid;
     }
 
+    // os mesmos códigos da lista TITULOS em titulos.js ('' = sem título)
+    function titulosValidos() {
+      return ['', 'visitante', 'coracao', 'turista', 'guia', 'beco', 'faro', 'cronista', 'memoria',
+              'peca', 'acervo', 'azulejista', 'aprendiz', 'tocha', 'chama', 'pedra', 'rio'];
+    }
+
     // os mesmos códigos da lista em avatares.js
     function avataresValidos() {
       return ['loboguara', 'tucano', 'arara', 'seriema', 'coruja', 'tamandua',
@@ -34,7 +40,7 @@ service cloud.firestore {
       // o perfil é criado no cadastro, antes de o e-mail ser confirmado
       allow create, update: if dono(uid)
         && request.resource.data.keys().hasOnly(['apelido', 'cidade', 'avatar', 'criadoEm', 'titulo'])
-        && (!('titulo' in request.resource.data) || (request.resource.data.titulo is string && request.resource.data.titulo.size() <= 20))
+        && (!('titulo' in request.resource.data) || request.resource.data.titulo in titulosValidos())
         && request.resource.data.apelido is string
         && request.resource.data.apelido.size() >= 2
         && request.resource.data.apelido.size() <= 20
@@ -78,7 +84,7 @@ service cloud.firestore {
         && request.resource.data.modo in ['opcoes', 'digitar']
         && request.resource.data.pontos is int
         && request.resource.data.pontos >= 0
-        && request.resource.data.pontos <= 120
+        && request.resource.data.pontos <= (request.resource.data.modo == 'opcoes' ? 240 : 200)
         && request.resource.data.data == request.time;
       allow update, delete: if false;
     }
