@@ -26,6 +26,7 @@ function revelarAgora(elemento) {
 
 function prepararRevelar(elemento) {
   if (!observadorRevelar || elemento.classList.contains("revelar")) return;
+  if (elemento.closest("#tela-cidade")) return; // em Sobre a cidade tudo já vem carregado
   elemento.classList.add("revelar");
   observadorRevelar.observe(elemento);
 }
