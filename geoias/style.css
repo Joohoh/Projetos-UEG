@@ -1771,6 +1771,15 @@ figcaption {
 
 .carrossel-pontos {
   bottom: 20px;
+  pointer-events: none; /* a faixa das bolinhas não cobre as setas */
+}
+
+.carrossel-pontos button {
+  pointer-events: auto;
+}
+
+.carrossel-seta {
+  z-index: 2;
 }
 
 /* =========================================
