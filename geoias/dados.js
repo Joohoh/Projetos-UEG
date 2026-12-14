@@ -247,6 +247,23 @@ var lugares = [
     fonte: "Governo de Goiás (Secult e Ocupa Goiás), Jornal Opção e Mais Goiás"
   },
   {
+    nome: "Igreja de São João Batista do Ferreiro",
+    tipo: "igreja",
+    apelidos: ["Igreja do Ferreiro", "São João Batista", "Ferreiro", "Igreja de São João Batista"],
+    foto: "img/fotos/igreja-do-ferreiro.jpg",
+    // foto em pé: mostra as janelas e a porta
+    enquadrar: "50% 70%",
+    credito: "Foto: Turismo da Cidade de Goiás, cedida ao Geoiás",
+    detalhes: [{ x: 31, y: 18 }, { x: 74, y: 18 }, { x: 52, y: 60 }],
+    foto360: "",
+    rodada360: false,
+    // centro do antigo Arraial do Ferreiro (OpenStreetMap), zona rural, fora do contorno da cidade
+    lat: -15.91221,
+    lng: -50.10220,
+    info: "Fica no antigo Arraial do Ferreiro, um dos primeiros da região, na zona rural da Cidade de Goiás. Foi erguida em 1761 pelo tenente José Gomes, em taipa de pilão, e tombada em 1953. É uma das poucas igrejas da cidade que ainda têm um cemitério ao lado.",
+    fonte: "Jornal Opção, O Hoje (out/2023) e Iphan (Panrotas, 2012)"
+  },
+  {
     nome: "Cachoeira das Andorinhas",
     tipo: "natureza",
     apelidos: ["Andorinhas", "Cachoeira"],
@@ -269,7 +286,7 @@ var lugares = [
 // Fontes: Wikipédia (Goiás, Goiás), Governo de Goiás (Cine Teatro São Joaquim e
 // Inventário Turístico do Caminho de Cora Coralina), Mais Goiás (Igreja do Ferreiro).
 var DISTRATORES = {
-  igreja: ["Igreja do Carmo", "Igreja da Abadia", "Igreja de São João Batista do Ferreiro"],
+  igreja: ["Igreja do Carmo", "Igreja da Abadia"],
   predio: ["Casa do Bispo"],
   monumento: ["Largo do Rosário", "Praça Castelo Branco"],
   natureza: ["Poço do Sucuri", "Poço da Sota", "Rio Bacalhau", "Balneário Santo Antônio"]

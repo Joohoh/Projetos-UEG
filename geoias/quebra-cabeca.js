@@ -105,6 +105,15 @@ var QUADROS = [
     texto: "Homenagem à poeta Anna Lins dos Guimarães Peixoto Bretas, a Cora Coralina, que nasceu na Cidade de Goiás em 1889 e viveu os últimos anos na casa velha da ponte, à beira do Rio Vermelho."
   },
   {
+    foto: "img/fotos/fonte-da-carioca.jpg", // foto local (não é do Commons)
+    credito: "Foto original: Turismo da Cidade de Goiás, cedida ao Geoiás",
+    reserva: "img/quadros/azulejo-boamorte.svg",
+    efeito: "azulejo",
+    nome: "Fonte da Carioca",
+    tecnica: "Painel de azulejo",
+    texto: "Construída em 1772, a Fonte da Carioca foi a primeira fonte pública de Vila Boa: era ali que os vilaboenses pegavam água. Em 1778 o Chafariz de Cauda veio dividir com ela o abastecimento. Hoje fica no Parque da Carioca."
+  },
+  {
     foto: "Vila Boa de Goiás 1782 Luís da Cunha Meneses GO 01b.jpg",
     credito: "Planta de Vila Boa (1782), de Luís da Cunha Meneses, cópia de Manoel Ribeiro Guimarães. Domínio público, via Wikimedia Commons",
     reserva: "img/quadros/areias-chafariz.svg",
