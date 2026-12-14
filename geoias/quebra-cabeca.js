@@ -40,15 +40,6 @@ var QUADROS = [
     texto: "Homenagem à poeta Anna Lins dos Guimarães Peixoto Bretas, a Cora Coralina, que nasceu na Cidade de Goiás em 1889 e viveu os últimos anos na casa velha da ponte, à beira do Rio Vermelho."
   },
   {
-    foto: "Ponte da Lapa (Cidade de Goiás, Brasil) 0.jpg",
-    credito: "Foto original: Eugenio Hansen, OFS, CC BY-SA 4.0, via Wikimedia Commons",
-    reserva: "img/quadros/naif-casario.svg",
-    efeito: "naif",
-    nome: "Ponte da Lapa",
-    tecnica: "Pintura naïf",
-    texto: "A pintura naïf (\"ingênua\", em francês) usa cores vivas e chapadas, perspectiva simples e muitos detalhes do dia a dia. Combina com o casario colorido e a Ponte da Lapa sobre o Rio Vermelho."
-  },
-  {
     foto: "Vila Boa de Goiás 1782 Luís da Cunha Meneses GO 01b.jpg",
     credito: "Planta de Vila Boa (1782), de Luís da Cunha Meneses, cópia de Manoel Ribeiro Guimarães. Domínio público, via Wikimedia Commons",
     reserva: "img/quadros/areias-chafariz.svg",
