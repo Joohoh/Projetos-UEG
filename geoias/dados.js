@@ -139,11 +139,6 @@ var lugares = [
         foto: fotoLivre("PabloRegino IgrejaNossaSenhoraDoRosario Goias GO (40262193214).jpg"),
         credito: "Foto: Pablo Regino / MTur Destinos (Ministério do Turismo), domínio público, via Wikimedia Commons",
         detalhes: [{ x: 78, y: 22 }, { x: 26, y: 45 }, { x: 43, y: 14 }]
-      },
-      {
-        foto: fotoLivre("PabloRegino IgrejaNossaSenhoraDoRosario Goias GO (40971051821).jpg"),
-        credito: "Foto: Pablo Regino / MTur Destinos (Ministério do Turismo), domínio público, via Wikimedia Commons",
-        detalhes: [{ x: 50, y: 30 }, { x: 50, y: 48 }, { x: 42, y: 57 }]
       }
     ],
     info: "A primeira igreja foi erguida em 1734 pela irmandade de pessoas negras escravizadas. Era a segunda da cidade. Nos anos 1930 os frades dominicanos franceses a demoliram e construíram a atual, em estilo neogótico. Lá dentro está o primeiro órgão de tubos de Goiás, encomendado em 1947.",

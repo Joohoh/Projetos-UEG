@@ -104,6 +104,15 @@ var QUADROS = [
     texto: "Homenagem à poeta Anna Lins dos Guimarães Peixoto Bretas, a Cora Coralina, que nasceu na Cidade de Goiás em 1889 e viveu os últimos anos na casa velha da ponte, à beira do Rio Vermelho."
   },
   {
+    foto: "PabloRegino IgrejaNossaSenhoraDoRosario Goias GO (40971051821).jpg",
+    credito: "Foto: Pablo Regino / MTur Destinos (Ministério do Turismo), domínio público, via Wikimedia Commons",
+    reserva: "img/quadros/naif-casario.svg",
+    efeito: "original",
+    nome: "Vista do alto, com a Igreja do Rosário",
+    tecnica: "Fotografia aérea",
+    texto: "A cidade vista de cima, com os telhados coloniais e a torre neogótica da Igreja do Rosário, erguida nos anos 1930 pelos frades dominicanos franceses no lugar da igreja de 1734. Em volta, o verde dos morros que cercam a antiga Vila Boa."
+  },
+  {
     foto: "Vila Boa de Goiás 1782 Luís da Cunha Meneses GO 01b.jpg",
     credito: "Planta de Vila Boa (1782), de Luís da Cunha Meneses, cópia de Manoel Ribeiro Guimarães. Domínio público, via Wikimedia Commons",
     reserva: "img/quadros/areias-chafariz.svg",
