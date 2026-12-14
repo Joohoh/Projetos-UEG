@@ -179,6 +179,7 @@ function mostrarRodada() {
   var lugar = partida[rodada];
   respondeu = false;
   usouMapa = false;
+  pegar("moldura").classList.remove("acertou");
   etapaZoom = 0;
 
   // rodadas 5 e 10 (índices 4 e 9) são 360°, se o lugar tiver a foto panorâmica
@@ -462,6 +463,7 @@ function responder(acertou) {
   if (typeof Efeito !== "undefined") {
     if (acertou) Efeito.acerto(); else if (!tempoEsgotou) Efeito.erro();
   }
+  if (acertou && modo !== "digitar") pegar("moldura").classList.add("acertou");
   if (acertou) {
     var ganhou = calcularPontos();
     pontos = pontos + ganhou;
