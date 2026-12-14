@@ -904,6 +904,8 @@ function cfRecalcularRecorde() {
 var cfTela = cfCanvas();
 cfTela.addEventListener("pointerdown", function (e) { e.preventDefault(); CF.segurando = true; cfPular(); });
 window.addEventListener("pointerup", function () { CF.segurando = false; });
+// no iPhone, segurar o dedo na tela não abre seleção nem lupa
+cfTela.addEventListener("touchstart", function (e) { e.preventDefault(); }, { passive: false });
 window.addEventListener("keydown", function (e) {
   if (pegar("tela-fogareu").classList.contains("escondido")) return;
   if (e.code === "Space" || e.code === "ArrowUp") {

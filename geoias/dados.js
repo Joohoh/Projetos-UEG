@@ -10,8 +10,10 @@
 //   foto360    -> caminho da foto panorâmica 360° (deixe "" se não tiver)
 //   rodada360  -> true se o lugar pode cair nas rodadas 5 e 10
 //   lat, lng   -> coordenadas (botão direito no Google Maps). null = ainda não tem
-//   detalhes   -> pontos bons pro zoom inicial, em % da foto (opcional)
+//   detalhes   -> pontos bons pro zoom inicial (beiral, janela, sino...), em % de
+//                 uma moldura de 1200x640 (o script converte para o tamanho da tela)
 //   info       -> texto do botão "i"
+//   fonte      -> de onde veio o texto do "i" (aparece em letra miudinha)
 //
 // Regras: pelo menos 10 lugares no total e pelo menos 2 com rodada360: true.
 // Textos marcados com [ESCREVER] ainda precisam ser feitos.
@@ -27,8 +29,9 @@ var lugares = [
     rodada360: false,
     lat: -15.93224,
     lng: -50.14017,
-    detalhes: [],
-    info: "Construída por volta de 1770, a casa foi arrematada em leilão pela família de Cora em 1825 e ficou com ela até 1985. Cora nasceu ali em 1889, voltou viúva em 1956 e fazia doces cristalizados para se sustentar. Virou museu em 1989, no centenário dela."
+    detalhes: [{ x: 22, y: 73 }, { x: 47, y: 73 }, { x: 38, y: 52 }],
+    info: "Construída por volta de 1770, a casa foi arrematada em leilão pela família de Cora em 1825 e ficou com ela até 1985. Cora nasceu ali em 1889, voltou viúva em 1956 e fazia doces cristalizados para se sustentar. Virou museu em 1989, no centenário dela.",
+    fonte: "Museu Casa de Cora Coralina (Google Arts & Culture)"
   },
   {
     nome: "Chafariz de Cauda",
@@ -40,8 +43,9 @@ var lugares = [
     rodada360: false,
     lat: -15.93691,
     lng: -50.13978,
-    detalhes: [],
-    info: "Foi erguido em 1778 para dividir com o Chafariz da Carioca a tarefa de abastecer a vila de água. O nome vem do aqueduto que chega por trás dele, comprido como uma cauda."
+    detalhes: [{ x: 32, y: 45 }, { x: 33, y: 28 }, { x: 54, y: 53 }],
+    info: "Foi erguido em 1778 para dividir com o Chafariz da Carioca a tarefa de abastecer a vila de água. O nome vem do aqueduto que chega por trás dele, comprido como uma cauda.",
+    fonte: "Unesco/Embratur (Google Arts & Culture) e Lonely Planet"
   },
   {
     nome: "Museu das Bandeiras",
@@ -53,8 +57,9 @@ var lugares = [
     rodada360: false,
     lat: -15.93786,
     lng: -50.14025,
-    detalhes: [],
-    info: "O prédio, de 1766, foi o único da cidade construído a partir de uma planta desenhada em Portugal. Embaixo funcionava a cadeia e em cima a Câmara. Foi presídio até 1950 e virou museu, aberto ao público em 1954."
+    detalhes: [{ x: 53, y: 23 }, { x: 40, y: 33 }, { x: 53, y: 44 }],
+    info: "O prédio, de 1766, foi o único da cidade construído a partir de uma planta desenhada em Portugal. Embaixo funcionava a cadeia e em cima a Câmara. Foi presídio até 1950 e virou museu, aberto ao público em 1954.",
+    fonte: "Ibram (Plano Museológico do Museu das Bandeiras), Jornal Opção e InfoEscola"
   },
   {
     nome: "Igreja da Boa Morte",
@@ -66,8 +71,9 @@ var lugares = [
     rodada360: false,
     lat: -15.93481,
     lng: -50.13982,
-    detalhes: [],
-    info: "É de 1779 e é o grande exemplo do barroco na cidade. Um incêndio em 1921 destruiu o altar-mor. Desde 1969 abriga o Museu de Arte Sacra, com a maior coleção do escultor Veiga Valle, chamado de \"Aleijadinho goiano\". É dela que sai a Procissão do Fogaréu."
+    detalhes: [{ x: 59, y: 39 }, { x: 81, y: 38 }, { x: 70, y: 68 }],
+    info: "É de 1779 e é o grande exemplo do barroco na cidade. Um incêndio em 1921 destruiu o altar-mor. Desde 1969 abriga o Museu de Arte Sacra, com a maior coleção do escultor Veiga Valle, chamado de \"Aleijadinho goiano\". É dela que sai a Procissão do Fogaréu.",
+    fonte: "Ibram/MPF, Revista Patrimônio e Memória (Unesp) e Governo de Goiás"
   },
   {
     nome: "Praça do Coreto",
@@ -79,12 +85,9 @@ var lugares = [
     rodada360: true,
     lat: -15.93396,
     lng: -50.14014,
-    detalhes: [
-      { x: 45, y: 66 },
-      { x: 45, y: 40 },
-      { x: 29, y: 64 }
-    ],
-    info: "O nome oficial é Praça Tasso de Camargo, mas todo mundo chama de Praça do Coreto. Tomar picolé ou sorvete de baru sentado ali é tradição de moradores e visitantes. Foi reformada e reaberta em janeiro de 2026."
+    detalhes: [{ x: 65, y: 67 }, { x: 68, y: 22 }, { x: 51, y: 58 }],
+    info: "O nome oficial é Praça Tasso de Camargo, mas todo mundo chama de Praça do Coreto. Tomar picolé ou sorvete de baru sentado ali é tradição de moradores e visitantes. Foi reformada e reaberta em janeiro de 2026.",
+    fonte: "Curta Mais e O Popular (jan/2026)"
   },
   {
     nome: "Palácio Conde dos Arcos",
@@ -96,8 +99,9 @@ var lugares = [
     rodada360: false,
     lat: -15.93447,
     lng: -50.14001,
-    detalhes: [],
-    info: "Começou a ser construído em 1751 para ser a casa de Dom Marcos de Noronha, o Conde dos Arcos, primeiro governador da Capitania de Goiás. Daí o nome. Foi sede do governo por mais de 180 anos, e todo mês de julho a capital do estado volta simbolicamente para cá."
+    detalhes: [{ x: 36, y: 45 }, { x: 52, y: 44 }, { x: 72, y: 47 }],
+    info: "Começou a ser construído em 1751 para ser a casa de Dom Marcos de Noronha, o Conde dos Arcos, primeiro governador da Capitania de Goiás. Daí o nome. Foi sede do governo por mais de 180 anos, e todo mês de julho a capital do estado volta simbolicamente para cá.",
+    fonte: "Governo de Goiás (goias.gov.br/cultura) e Jornal Opção"
   },
   {
     nome: "Cruz do Anhanguera",
@@ -111,8 +115,9 @@ var lugares = [
     rodada360: false,
     lat: -15.93258,
     lng: -50.14003,
-    detalhes: [],
-    info: "A cruz de madeira atribuída à bandeira do Anhanguera estava em Catalão e foi trazida para cá em 1916. Em 1918 ganhou um monumento à beira do Rio Vermelho, onde ficou por quase um século; hoje a cruz original fica guardada no Museu das Bandeiras. Conta a lenda que o bandeirante ganhou o apelido (\"diabo velho\", em tupi) ao pôr fogo em aguardente e ameaçar queimar os rios."
+    detalhes: [{ x: 42, y: 30 }, { x: 48, y: 78 }, { x: 31, y: 21 }],
+    info: "A cruz de madeira atribuída à bandeira do Anhanguera estava em Catalão e foi trazida para cá em 1916. Em 1918 ganhou um monumento à beira do Rio Vermelho, onde ficou por quase um século; hoje a cruz original fica guardada no Museu das Bandeiras. Conta a lenda que o bandeirante ganhou o apelido (\"diabo velho\", em tupi) ao pôr fogo em aguardente e ameaçar queimar os rios.",
+    fonte: "Jornal Opção"
   },
   {
     nome: "Igreja do Rosário",
@@ -126,8 +131,9 @@ var lugares = [
     rodada360: false,
     lat: -15.93104,
     lng: -50.14,
-    detalhes: [],
-    info: "A primeira igreja foi erguida em 1734 pela irmandade de pessoas negras escravizadas. Era a segunda da cidade. Nos anos 1930 os frades dominicanos franceses a demoliram e construíram a atual, em estilo neogótico. Lá dentro está o primeiro órgão de tubos de Goiás, encomendado em 1947."
+    detalhes: [{ x: 43, y: 53 }, { x: 54, y: 54 }, { x: 44, y: 82 }],
+    info: "A primeira igreja foi erguida em 1734 pela irmandade de pessoas negras escravizadas. Era a segunda da cidade. Nos anos 1930 os frades dominicanos franceses a demoliram e construíram a atual, em estilo neogótico. Lá dentro está o primeiro órgão de tubos de Goiás, encomendado em 1947.",
+    fonte: "Revista Nós (UEG), Revista Em Tempo de Histórias (UnB) e Governo de Goiás"
   },
   {
     nome: "Igreja de São Francisco de Paula",
@@ -139,8 +145,9 @@ var lugares = [
     rodada360: false,
     lat: -15.93386,
     lng: -50.1418,
-    detalhes: [],
-    info: "Construída em 1761, foi a terceira igreja da cidade. O forro da capela-mor tem pinturas do século XIX feitas pelo goiano André Antônio da Conceição."
+    detalhes: [{ x: 58, y: 41 }, { x: 51, y: 55 }, { x: 24, y: 63 }],
+    info: "Construída em 1761, foi a terceira igreja da cidade. O forro da capela-mor tem pinturas do século XIX feitas pelo goiano André Antônio da Conceição.",
+    fonte: "Revista UniAraguaia e Sinfrônio (UnB, 2021)"
   },
   {
     nome: "Ponte da Lapa e Rio Vermelho",
@@ -152,8 +159,9 @@ var lugares = [
     rodada360: true,
     lat: -15.93235,
     lng: -50.14,
-    detalhes: [],
-    info: "O nome vem da Igreja da Lapa, que ficava na beira do rio. Na grande enchente de 1839 o Rio Vermelho arrastou a igreja inteira, e contam que ela rodou com os sinos tocando. Cora Coralina, que morava ao lado, se chamava num poema de menina da ponte da Lapa."
+    detalhes: [{ x: 74, y: 48 }, { x: 42, y: 67 }, { x: 61, y: 26 }],
+    info: "O nome vem da Igreja da Lapa, que ficava na beira do rio. Na grande enchente de 1839 o Rio Vermelho arrastou a igreja inteira, e contam que ela rodou com os sinos tocando. Cora Coralina, que morava ao lado, se chamava num poema de menina da ponte da Lapa.",
+    fonte: "Caderno Virtual de Turismo (UFRJ) e O Popular"
   },
   // ---- lugares novos (dez/2026) ----
   // Fontes: Jornal Opção e Mais Goiás (Catedral), Revista UniAraguaia e Correio
@@ -168,8 +176,9 @@ var lugares = [
     rodada360: false,
     lat: -15.93431,
     lng: -50.14051,
-    detalhes: [],
-    info: "Começou a ser erguida em 1743, por ordem do ouvidor-geral Manoel Antunes da Fonseca, no lugar de uma capelinha. O teto desabou em 1759 e, depois de muitas quedas e reconstruções, o prédio de hoje é mais ou menos da década de 1930. Ganhou uma grande restauração, entregue em abril de 2025."
+    detalhes: [{ x: 27, y: 30 }, { x: 42, y: 38 }, { x: 78, y: 40 }],
+    info: "Começou a ser erguida em 1743, por ordem do ouvidor-geral Manoel Antunes da Fonseca, no lugar de uma capelinha. O teto desabou em 1759 e, depois de muitas quedas e reconstruções, o prédio de hoje é mais ou menos da década de 1930. Ganhou uma grande restauração, entregue em abril de 2025.",
+    fonte: "Jornal Opção e Mais Goiás"
   },
   {
     nome: "Igreja de Santa Bárbara",
@@ -181,8 +190,9 @@ var lugares = [
     rodada360: false,
     lat: -15.92673,
     lng: -50.14637,
-    detalhes: [],
-    info: "Construída entre 1775 e 1780 por Cristóvão José Ferreira, com adobe e pedra-sabão. Fica no alto de uma escadaria de 87 degraus e, lá de cima, dá pra ver o vale da cidade e a Serra Dourada."
+    detalhes: [{ x: 46, y: 55 }, { x: 62, y: 55 }, { x: 53, y: 27 }],
+    info: "Construída entre 1775 e 1780 por Cristóvão José Ferreira, com adobe e pedra-sabão. Fica no alto de uma escadaria de 87 degraus e, lá de cima, dá pra ver o vale da cidade e a Serra Dourada.",
+    fonte: "Revista UniAraguaia e Correio Braziliense"
   },
   {
     nome: "Mercado Municipal",
@@ -194,8 +204,9 @@ var lugares = [
     rodada360: false,
     lat: -15.93366,
     lng: -50.14262,
-    detalhes: [],
-    info: "Com suas galerias de arcos, foi restaurado entre 2014 e 2016 com recursos do Iphan e reinaugurado na festa dos 15 anos do título de Patrimônio Mundial. Lá dentro fica a loja das Mulheres Coralinas, com doces e artesanato feitos por mulheres da cidade."
+    detalhes: [{ x: 24, y: 52 }, { x: 51, y: 58 }, { x: 81, y: 20 }],
+    info: "Com suas galerias de arcos, foi restaurado entre 2014 e 2016 com recursos do Iphan e reinaugurado na festa dos 15 anos do título de Patrimônio Mundial. Lá dentro fica a loja das Mulheres Coralinas, com doces e artesanato feitos por mulheres da cidade.",
+    fonte: "Jornal Opção e FLACSO"
   },
   {
     nome: "Cachoeira das Andorinhas",
@@ -208,8 +219,9 @@ var lugares = [
     // queda d'água, ~7 km do centro (Tripadvisor e trilha do Wikiloc batem: -15.8858, -50.1867)
     lat: -15.88577,
     lng: -50.18660,
-    detalhes: [],
-    info: "Uma das cachoeiras mais famosas da Cidade de Goiás. Fica na zona rural, a uns 6 km do centro por estrada de terra, e depois é só uma trilha leve de uns 450 metros. Não é das maiores, mas é um refúgio tranquilo no meio do cerrado."
+    detalhes: [{ x: 55, y: 14 }, { x: 49, y: 58 }, { x: 30, y: 40 }],
+    info: "Uma das cachoeiras mais famosas da Cidade de Goiás. Fica na zona rural, a uns 6 km do centro por estrada de terra, e depois é só uma trilha leve de uns 450 metros. Não é das maiores, mas é um refúgio tranquilo no meio do cerrado.",
+    fonte: "Curta Mais"
   }
 ];
 

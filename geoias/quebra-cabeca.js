@@ -556,6 +556,8 @@ function montarQC(quadro) {
     peca.x = (vaga.x - m.tabX) / m.casa + (Math.random() - 0.5) * mexe;
     peca.y = (vaga.y - m.tabY) / m.casa + (Math.random() - 0.5) * mexe;
     el.addEventListener("pointerdown", function (e) { pegarPeca(e, peca); });
+    // no iPhone, segurar a peça não abre seleção nem lupa
+    el.addEventListener("touchstart", function (e) { e.preventDefault(); }, { passive: false });
     mesa.appendChild(el);
     qcPecas.push(peca);
   });

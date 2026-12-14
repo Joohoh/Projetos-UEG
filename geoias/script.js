@@ -321,6 +321,26 @@ function conferirDigitado(evento) {
   responder(acertou);
 }
 
+// texto do "i" com a fonte embaixo, em letra miudinha
+function mostrarInfo(lugar) {
+  var caixa = pegar("info");
+  var texto = lugar.info;
+  var fonte = lugar.fonte || "";
+  // as perguntas do Desafio trazem a fonte no fim do texto ("Fonte: ...")
+  var achou = texto.match(/\s*Fontes?: (.*)$/);
+  if (!fonte && achou) {
+    fonte = achou[1].replace(/\.$/, "");
+    texto = texto.slice(0, achou.index);
+  }
+  caixa.textContent = texto;
+  if (fonte) {
+    var miudo = document.createElement("small");
+    miudo.className = "fonte-info";
+    miudo.textContent = "Fonte: " + fonte;
+    caixa.appendChild(miudo);
+  }
+}
+
 function calcularPontos() {
   var valor = eh360 ? PONTOS_ZOOM[0] : PONTOS_ZOOM[etapaZoom];
   if (usouMapa) {
@@ -479,7 +499,7 @@ function responder(acertou) {
   pegar("foto").style.transform = "scale(1)";
   pegar("btn-zoom").disabled = true;
 
-  pegar("info").textContent = lugar.info;
+  mostrarInfo(lugar);
   mostrar("btn-info");
 
   pegar("btn-proximo").textContent = rodada === TOTAL_RODADAS - 1 ? "Ver resultado"
@@ -591,6 +611,48 @@ function iniciarZoom(lugar) {
   zoomInicial = sortear(3, 5);
   foto.style.transformOrigin = x + "% " + y + "%";
   foto.style.transform = "scale(" + zoomInicial + ")";
+
+  // os detalhes foram marcados numa moldura de 1200x640; no celular a moldura
+  // é mais estreita e corta outra parte da foto, então converte o ponto
+  if (lugar.detalhes.length > 0) {
+    var ponto = { x: x, y: y };
+    var ajustar = function () {
+      var p = pontoNaMoldura(foto, ponto, lugar.enquadrar);
+      foto.style.transformOrigin = p.x + "% " + p.y + "%";
+    };
+    if (foto.complete && foto.naturalWidth) ajustar();
+    else foto.addEventListener("load", ajustar, { once: true });
+  }
+}
+
+// onde a foto aparece numa moldura (object-fit: cover + object-position)
+function encaixe(fotoL, fotoA, caixaL, caixaA, px, py) {
+  var escala = Math.max(caixaL / fotoL, caixaA / fotoA);
+  return {
+    escala: escala,
+    x: (caixaL - fotoL * escala) * px,
+    y: (caixaA - fotoA * escala) * py
+  };
+}
+
+// converte um ponto marcado na moldura de 1200x640 para a moldura da tela
+function pontoNaMoldura(foto, ponto, enquadrar) {
+  var fl = foto.naturalWidth, fa = foto.naturalHeight;
+  var cl = foto.clientWidth, ca = foto.clientHeight;
+  if (!fl || !fa || !cl || !ca) return ponto;
+  var pos = (enquadrar || "50% 50%").split(" ").map(function (v) { return parseFloat(v) / 100; });
+  var ref = encaixe(fl, fa, 1200, 640, pos[0], pos[1]);
+  var tela = encaixe(fl, fa, cl, ca, pos[0], pos[1]);
+  // ponto na foto original, em pixels
+  var fx = (ponto.x / 100 * 1200 - ref.x) / ref.escala;
+  var fy = (ponto.y / 100 * 640 - ref.y) / ref.escala;
+  // o mesmo ponto na moldura da tela, em %
+  var x = (fx * tela.escala + tela.x) / cl * 100;
+  var y = (fy * tela.escala + tela.y) / ca * 100;
+  return {
+    x: Math.min(95, Math.max(5, x)),
+    y: Math.min(95, Math.max(5, y))
+  };
 }
 
 function afastarZoom() {
