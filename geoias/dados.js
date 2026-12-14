@@ -251,10 +251,10 @@ var lugares = [
     tipo: "igreja",
     apelidos: ["Igreja do Ferreiro", "São João Batista", "Ferreiro", "Igreja de São João Batista"],
     foto: "img/fotos/igreja-do-ferreiro.jpg",
-    // foto em pé: mostra as janelas e a porta
-    enquadrar: "50% 70%",
+    // foto em pé: mostra o telhado, as janelas e o alto da porta
+    enquadrar: "50% 52%",
     credito: "Foto: Turismo da Cidade de Goiás, cedida ao Geoiás",
-    detalhes: [{ x: 31, y: 18 }, { x: 74, y: 18 }, { x: 52, y: 60 }],
+    detalhes: [{ x: 31, y: 55 }, { x: 74, y: 55 }, { x: 52, y: 21 }],
     foto360: "",
     rodada360: false,
     // centro do antigo Arraial do Ferreiro (OpenStreetMap), zona rural, fora do contorno da cidade
