@@ -225,6 +225,28 @@ var lugares = [
     fonte: "Jornal Opção e FLACSO"
   },
   {
+    nome: "Cine Teatro São Joaquim",
+    tipo: "predio",
+    apelidos: ["Teatro São Joaquim", "Cine Teatro", "São Joaquim"],
+    foto: "img/fotos/cine-teatro-1.jpg",
+    credito: "Foto: Turismo da Cidade de Goiás, cedida ao Geoiás (letreiro apagado para o jogo)",
+    detalhes: [{ x: 45, y: 64 }, { x: 52, y: 30 }, { x: 15, y: 53 }],
+    outrasFotos: [
+      {
+        foto: "img/fotos/cine-teatro-2.jpg",
+        credito: "Foto: Turismo da Cidade de Goiás, cedida ao Geoiás (letreiro apagado para o jogo)",
+        detalhes: [{ x: 41, y: 64 }, { x: 49, y: 28 }, { x: 68, y: 64 }]
+      }
+    ],
+    foto360: "",
+    rodada360: false,
+    // OpenStreetMap (Rua Moretti Foggia, 17)
+    lat: -15.93275,
+    lng: -50.13977,
+    info: "É o teatro mais antigo de Goiás. Foi inaugurado em 1857, no Beco da Lapa, por comerciantes da cidade, e em 1909 exibiu o primeiro filme de Vila Boa. Voltou a funcionar em 1992, no prédio atual, e em 2024 ganhou uma sala de cinema com projeção 4K. É o palco principal do FICA.",
+    fonte: "Governo de Goiás (Secult e Ocupa Goiás), Jornal Opção e Mais Goiás"
+  },
+  {
     nome: "Cachoeira das Andorinhas",
     tipo: "natureza",
     apelidos: ["Andorinhas", "Cachoeira"],
@@ -248,7 +270,7 @@ var lugares = [
 // Inventário Turístico do Caminho de Cora Coralina), Mais Goiás (Igreja do Ferreiro).
 var DISTRATORES = {
   igreja: ["Igreja do Carmo", "Igreja da Abadia", "Igreja de São João Batista do Ferreiro"],
-  predio: ["Cine Teatro São Joaquim", "Casa do Bispo"],
+  predio: ["Casa do Bispo"],
   monumento: ["Largo do Rosário", "Praça Castelo Branco"],
   natureza: ["Poço do Sucuri", "Poço da Sota", "Rio Bacalhau", "Balneário Santo Antônio"]
 };

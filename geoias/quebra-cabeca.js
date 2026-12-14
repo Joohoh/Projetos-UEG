@@ -10,13 +10,14 @@
 
 var QUADROS = [
   {
-    foto: "Largo do Chafariz frontal.jpg",
-    credito: "Foto original: Antônio Ricardo Gomes de Souza, CC BY-SA 4.0, via Wikimedia Commons",
+    foto: "img/fotos/chafariz-farricocos.jpg", // foto local (não é do Commons)
+    recorte: [0.4, 0.5, 1], // pega o chafariz e os farricocos da frente
+    credito: "Foto original: Turismo da Cidade de Goiás, cedida ao Geoiás",
     reserva: "img/quadros/areias-chafariz.svg",
     efeito: "areias",
-    nome: "Chafariz de Cauda",
+    nome: "Chafariz de Cauda com os farricocos",
     tecnica: "Areias da Serra Dourada",
-    texto: "Este quadro imita a pintura com areias coloridas da Serra Dourada, uma tradição da Cidade de Goiás que ficou famosa com a artista Goiandira do Couto. As cores vêm da própria terra da serra, em tons de ocre, vermelho e bege."
+    texto: "Os farricocos do Fogaréu diante do Chafariz de Cauda. Este quadro imita a pintura com areias coloridas da Serra Dourada, uma tradição da Cidade de Goiás que ficou famosa com a artista Goiandira do Couto. As cores vêm da própria terra da serra, em tons de ocre, vermelho e bege."
   },
   {
     foto: "Igreja Nossa Senhora do Rosário de Goias velho.jpg",
@@ -28,8 +29,8 @@ var QUADROS = [
     texto: "Na xilogravura, o desenho é entalhado num bloco de madeira e depois carimbado no papel. Por isso o preto e branco forte e os riscos de goiva. Na cidade, o vilaboense Octo Marques foi escritor, desenhista e gravador."
   },
   {
-    foto: "Ponte da Lapa (Cidade de Goiás, Brasil) 0.jpg",
-    credito: "Foto original: Eugenio Hansen, OFS, CC BY-SA 4.0, via Wikimedia Commons",
+    foto: "img/fotos/ponte-da-lapa.jpg", // foto local (não é do Commons)
+    credito: "Foto original: Turismo da Cidade de Goiás, cedida ao Geoiás",
     reserva: "img/quadros/naif-casario.svg",
     efeito: "naif",
     nome: "Ponte da Lapa",
@@ -102,15 +103,6 @@ var QUADROS = [
     nome: "Busto de Cora Coralina",
     tecnica: "Escultura recriada em painel de azulejo",
     texto: "Homenagem à poeta Anna Lins dos Guimarães Peixoto Bretas, a Cora Coralina, que nasceu na Cidade de Goiás em 1889 e viveu os últimos anos na casa velha da ponte, à beira do Rio Vermelho."
-  },
-  {
-    foto: "PabloRegino IgrejaNossaSenhoraDoRosario Goias GO (40971051821).jpg",
-    credito: "Foto: Pablo Regino / MTur Destinos (Ministério do Turismo), domínio público, via Wikimedia Commons",
-    reserva: "img/quadros/naif-casario.svg",
-    efeito: "original",
-    nome: "Vista do alto, com a Igreja do Rosário",
-    tecnica: "Fotografia aérea",
-    texto: "A cidade vista de cima, com os telhados coloniais e a torre neogótica da Igreja do Rosário, erguida nos anos 1930 pelos frades dominicanos franceses no lugar da igreja de 1734. Em volta, o verde dos morros que cercam a antiga Vila Boa."
   },
   {
     foto: "Vila Boa de Goiás 1782 Luís da Cunha Meneses GO 01b.jpg",
@@ -216,10 +208,22 @@ var EFEITOS = {
   }
 };
 
+// carrega uma foto guardada no próprio projeto
+function carregarFotoLocal(caminho) {
+  return new Promise(function (resolve, rejeita) {
+    var img = new Image();
+    img.onload = function () { resolve(img); };
+    img.onerror = rejeita;
+    img.src = caminho;
+  });
+}
+
 // gera (uma vez só) a arte do quadro a partir da foto; se falhar, usa o desenho
 function arteDoQuadro(quadro) {
   if (quadro.arte) return Promise.resolve(quadro.arte);
-  return carregarFotoLivre(quadro.foto, 1200)
+  // foto guardada no projeto (img/...) ou foto do Wikimedia Commons
+  var carregar = quadro.foto.indexOf("img/") === 0 ? carregarFotoLocal(quadro.foto) : carregarFotoLivre(quadro.foto, 1200);
+  return carregar
     .then(function (img) {
       var c = document.createElement("canvas");
       c.width = QC_TAMANHO;
