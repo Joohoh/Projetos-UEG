@@ -109,15 +109,22 @@ var lugares = [
     nome: "Cruz do Anhanguera",
     tipo: "monumento",
     apelidos: ["Cruz"],
-    foto: fotoLivre("Cruz do Anhanguera (Cidade de Goiás, Brasil) .jpg"),
-    // foto em pé: mostra a parte de cima (a cruz), não o meio
-    enquadrar: "50% 6%",
-    credito: "Foto: Eugenio Hansen, OFS, CC BY-SA 4.0, via Wikimedia Commons",
+    foto: fotoLivre("Goiás, GO, Brazil - panoramio (36).jpg"),
+    credito: "Foto: Josue Marinho, CC BY 3.0, via Wikimedia Commons",
+    detalhes: [{ x: 43, y: 20 }, { x: 43, y: 38 }, { x: 44, y: 85 }],
+    outrasFotos: [
+      {
+        foto: fotoLivre("Cruz do Anhanguera (Cidade de Goiás, Brasil).jpg"),
+        // foto em pé: mostra a cruz e o monumento inteiro
+        enquadrar: "50% 40%",
+        credito: "Foto: Eugenio Hansen, OFS, CC BY-SA 4.0, via Wikimedia Commons",
+        detalhes: [{ x: 47, y: 15 }, { x: 48, y: 38 }, { x: 49, y: 71 }]
+      }
+    ],
     foto360: "",
     rodada360: false,
     lat: -15.93258,
     lng: -50.14003,
-    detalhes: [{ x: 42, y: 30 }, { x: 48, y: 78 }, { x: 31, y: 21 }],
     info: "A cruz de madeira atribuída à bandeira do Anhanguera estava em Catalão e foi trazida para cá em 1916. Em 1918 ganhou um monumento à beira do Rio Vermelho, onde ficou por quase um século; hoje a cruz original fica guardada no Museu das Bandeiras. Conta a lenda que o bandeirante ganhou o apelido (\"diabo velho\", em tupi) ao pôr fogo em aguardente e ameaçar queimar os rios.",
     fonte: "Jornal Opção"
   },
