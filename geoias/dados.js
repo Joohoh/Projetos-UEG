@@ -7,6 +7,8 @@
 //   apelidos   -> outros nomes que também valem no modo "digitar"
 //   foto       -> caminho da foto normal (deixe "" se ainda não tiver)
 //   credito    -> autor e licença da foto
+//   outrasFotos -> (opcional) mais fotos do mesmo lugar, cada uma com foto,
+//                  credito, enquadrar e detalhes; a rodada sorteia uma delas
 //   foto360    -> caminho da foto panorâmica 360° (deixe "" se não tiver)
 //   rodada360  -> true se o lugar pode cair nas rodadas 5 e 10
 //   lat, lng   -> coordenadas (botão direito no Google Maps). null = ainda não tem
@@ -132,6 +134,18 @@ var lugares = [
     lat: -15.93104,
     lng: -50.14,
     detalhes: [{ x: 43, y: 53 }, { x: 54, y: 54 }, { x: 44, y: 82 }],
+    outrasFotos: [
+      {
+        foto: fotoLivre("PabloRegino IgrejaNossaSenhoraDoRosario Goias GO (40262193214).jpg"),
+        credito: "Foto: Pablo Regino / MTur Destinos (Ministério do Turismo), domínio público, via Wikimedia Commons",
+        detalhes: [{ x: 78, y: 22 }, { x: 26, y: 45 }, { x: 43, y: 14 }]
+      },
+      {
+        foto: fotoLivre("PabloRegino IgrejaNossaSenhoraDoRosario Goias GO (40971051821).jpg"),
+        credito: "Foto: Pablo Regino / MTur Destinos (Ministério do Turismo), domínio público, via Wikimedia Commons",
+        detalhes: [{ x: 50, y: 30 }, { x: 50, y: 48 }, { x: 42, y: 57 }]
+      }
+    ],
     info: "A primeira igreja foi erguida em 1734 pela irmandade de pessoas negras escravizadas. Era a segunda da cidade. Nos anos 1930 os frades dominicanos franceses a demoliram e construíram a atual, em estilo neogótico. Lá dentro está o primeiro órgão de tubos de Goiás, encomendado em 1947.",
     fonte: "Revista Nós (UEG), Revista Em Tempo de Histórias (UnB) e Governo de Goiás"
   },

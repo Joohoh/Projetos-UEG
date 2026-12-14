@@ -14,6 +14,7 @@ var acertos = 0, rapidas = 0; // pra tela final
 var etapaZoom = 0;
 var zoomInicial = 4;
 var usouMapa = false;
+var fotoDaRodada = null;  // a foto sorteada para a rodada (o lugar pode ter várias)
 var respondeu = false;
 var eh360 = false;
 
@@ -181,6 +182,8 @@ function mostrarRodada() {
   usouMapa = false;
   pegar("moldura").classList.remove("acertou");
   etapaZoom = 0;
+  // o lugar pode ter mais de uma foto: sorteia qual aparece nesta rodada
+  fotoDaRodada = modo === "digitar" ? lugar : sortearFoto(lugar);
 
   // rodadas 5 e 10 (índices 4 e 9) são 360°, se o lugar tiver a foto panorâmica
   eh360 = modo !== "digitar" && (rodada === 4 || rodada === 9) && lugar.foto360 !== "";
@@ -232,14 +235,14 @@ function mostrarRodada() {
     } else {
       esconder("sem-foto");
       mostrar("foto");
-      pegar("foto").src = lugar.foto;
+      pegar("foto").src = fotoDaRodada.foto;
       // qual parte da foto aparece no quadro (fotos em pé precisam mostrar o alto)
-      pegar("foto").style.objectPosition = lugar.enquadrar || "50% 50%";
-      iniciarZoom(lugar);
+      pegar("foto").style.objectPosition = fotoDaRodada.enquadrar || "50% 50%";
+      iniciarZoom(fotoDaRodada);
     }
   }
 
-  pegar("credito").textContent = lugar.credito;
+  pegar("credito").textContent = ehPergunta ? lugar.credito : fotoDaRodada.credito;
 
   // área de resposta
   if (modo === "opcoes") {
@@ -592,6 +595,15 @@ function terminarPartida() {
 
 
 // ---------- Zoom aleatório ----------
+
+// cada lugar tem a foto principal e, às vezes, outrasFotos (cada uma com o seu crédito)
+function sortearFoto(lugar) {
+  var opcoes = [{ foto: lugar.foto, credito: lugar.credito, enquadrar: lugar.enquadrar, detalhes: lugar.detalhes }];
+  (lugar.outrasFotos || []).forEach(function (f) {
+    opcoes.push({ foto: f.foto, credito: f.credito, enquadrar: f.enquadrar, detalhes: f.detalhes || [] });
+  });
+  return opcoes[Math.floor(Math.random() * opcoes.length)];
+}
 
 function iniciarZoom(lugar) {
   var foto = pegar("foto");
