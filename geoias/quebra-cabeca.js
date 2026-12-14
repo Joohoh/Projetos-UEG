@@ -29,8 +29,8 @@ var QUADROS = [
     texto: "Na xilogravura, o desenho é entalhado num bloco de madeira e depois carimbado no papel. Por isso o preto e branco forte e os riscos de goiva. Na cidade, o vilaboense Octo Marques foi escritor, desenhista e gravador."
   },
   {
-    foto: "img/fotos/ponte-da-lapa.jpg", // foto local (não é do Commons)
-    credito: "Foto original: Turismo da Cidade de Goiás, cedida ao Geoiás",
+    foto: "Ponte da Lapa (Cidade de Goiás, Brasil) 0.jpg",
+    credito: "Foto original: Eugenio Hansen, OFS, CC BY-SA 4.0, via Wikimedia Commons",
     reserva: "img/quadros/naif-casario.svg",
     efeito: "naif",
     nome: "Ponte da Lapa",
