@@ -9,13 +9,14 @@
 // ============================================
 
 var QUADROS = [
+  // ordem pensada pra não deixar a mesma técnica nem o mesmo tipo de quadro lado a lado
   {
     foto: "img/fotos/chafariz-farricocos.jpg", // foto local (não é do Commons)
     recorte: [0.4, 0.5, 1], // pega o chafariz e os farricocos da frente
     credito: "Foto original: Turismo da Cidade de Goiás, cedida ao Geoiás",
     reserva: "img/quadros/areias-chafariz.svg",
     efeito: "areias",
-    nome: "Chafariz de Cauda com os farricocos",
+    nome: "Chafariz de Cauda",
     tecnica: "Areias da Serra Dourada",
     texto: "Os farricocos do Fogaréu diante do Chafariz de Cauda. Este quadro imita a pintura com areias coloridas da Serra Dourada, uma tradição da Cidade de Goiás que ficou famosa com a artista Goiandira do Couto. As cores vêm da própria terra da serra, em tons de ocre, vermelho e bege."
   },
@@ -29,6 +30,16 @@ var QUADROS = [
     texto: "Na xilogravura, o desenho é entalhado num bloco de madeira e depois carimbado no papel. Por isso o preto e branco forte e os riscos de goiva. Na cidade, o vilaboense Octo Marques foi escritor, desenhista e gravador."
   },
   {
+    foto: "Busto Cora Coralina (Cidade de Goiás, Brasil) .jpg",
+    cortarDoAlto: 0.04, // foto em pé: o recorte começa no alto (pega a cabeça)
+    credito: "Foto original: Eugenio Hansen, OFS, CC BY-SA 4.0, via Wikimedia Commons",
+    reserva: "img/quadros/azulejo-boamorte.svg",
+    efeito: "azulejo",
+    nome: "Busto de Cora Coralina",
+    tecnica: "Escultura recriada em painel de azulejo",
+    texto: "Homenagem à poeta Anna Lins dos Guimarães Peixoto Bretas, a Cora Coralina, que nasceu na Cidade de Goiás em 1889 e viveu os últimos anos na casa velha da ponte, à beira do Rio Vermelho."
+  },
+  {
     foto: "Ponte da Lapa (Cidade de Goiás, Brasil) 0.jpg",
     credito: "Foto original: Eugenio Hansen, OFS, CC BY-SA 4.0, via Wikimedia Commons",
     reserva: "img/quadros/naif-casario.svg",
@@ -38,13 +49,13 @@ var QUADROS = [
     texto: "A pintura naïf (\"ingênua\", em francês) usa cores vivas e chapadas, perspectiva simples e muitos detalhes do dia a dia. Combina com o casario colorido e a Ponte da Lapa sobre o Rio Vermelho."
   },
   {
-    foto: "Boa morte de Goiás.jpg",
-    credito: "Foto original: Fernando Stankuns, CC BY-SA 4.0, via Wikimedia Commons",
-    reserva: "img/quadros/azulejo-boamorte.svg",
-    efeito: "azulejo",
-    nome: "Igreja da Boa Morte",
-    tecnica: "Painel de azulejo",
-    texto: "Os painéis de azulejo azul e branco vêm da tradição portuguesa, que chegou ao Brasil colonial. Aqui, a Igreja da Boa Morte, de 1779, aparece como num painel."
+    foto: "Vila Boa de Goiás 1782 Luís da Cunha Meneses GO 01b.jpg",
+    credito: "Planta de Vila Boa (1782), de Luís da Cunha Meneses, cópia de Manoel Ribeiro Guimarães. Domínio público, via Wikimedia Commons",
+    reserva: "img/quadros/areias-chafariz.svg",
+    efeito: "original",
+    nome: "Planta de Vila Boa, 1782",
+    tecnica: "Desenho original do século XVIII",
+    texto: "Planta da capital da Capitania de Goiás levantada em 1782 a mando do governador Luís da Cunha Meneses e copiada à mão pelo soldado dragão Manoel Ribeiro Guimarães. Segundo a própria planta, Vila Boa tinha então 554 casas e cerca de 3.000 moradores. Embaixo aparecem o Palácio e os uniformes dos soldados."
   },
   {
     foto: "SMiguel1.jpg",
@@ -66,6 +77,15 @@ var QUADROS = [
     texto: "A cruz de madeira atribuída à bandeira do Anhanguera ficou quase dois séculos em Catalão, foi trazida de trem em 1916 e ganhou este monumento em 1918, em frente à Ponte da Lapa."
   },
   {
+    foto: "Boa morte de Goiás.jpg",
+    credito: "Foto original: Fernando Stankuns, CC BY-SA 4.0, via Wikimedia Commons",
+    reserva: "img/quadros/azulejo-boamorte.svg",
+    efeito: "azulejo",
+    nome: "Igreja da Boa Morte",
+    tecnica: "Painel de azulejo",
+    texto: "Os painéis de azulejo azul e branco vêm da tradição portuguesa, que chegou ao Brasil colonial. Aqui, a Igreja da Boa Morte, de 1779, aparece como num painel."
+  },
+  {
     foto: "Paredões da Serra Dourada.JPG",
     credito: "Foto original: Carla de Deus, CC BY-SA 3.0, via Wikimedia Commons",
     reserva: "img/quadros/areias-chafariz.svg",
@@ -73,16 +93,6 @@ var QUADROS = [
     nome: "Serra Dourada",
     tecnica: "Paisagem recriada em areias da própria serra",
     texto: "A serra cerca a Cidade de Goiás como uma muralha natural e fica dourada com o pôr do sol. Suas areias coloridas viraram técnica de pintura na cidade. Desde 2003 ela é protegida pelo Parque Estadual da Serra Dourada, de uns 30 mil hectares."
-  },
-  {
-    foto: "Busto de Epitacio Pessoa (Cidade de Goiás, Brasil) .jpg",
-    cortarDoAlto: 0, // foto em pé: o recorte quadrado começa no alto (pega a cabeça)
-    credito: "Foto original: Eugenio Hansen, OFS, CC BY-SA 4.0, via Wikimedia Commons",
-    reserva: "img/quadros/xilo-rosario.svg",
-    efeito: "xilogravura",
-    nome: "Busto de Epitácio Pessoa",
-    tecnica: "Escultura recriada em xilogravura",
-    texto: "Busto em homenagem a Epitácio Pessoa, presidente do Brasil de 1919 a 1922. Fica na Rua Coronel Joaquim Cunha Bastos, no centro histórico da Cidade de Goiás."
   },
   {
     foto: "Busto de Agenor Alves de Castro (Mercado Municipal, Cidade de Goiás, Brasil).jpg",
@@ -95,16 +105,6 @@ var QUADROS = [
     texto: "Busto em homenagem a Agenor Alves de Castro, no Mercado Municipal, em frente às galerias de arcos que foram restauradas entre 2014 e 2016."
   },
   {
-    foto: "Busto Cora Coralina (Cidade de Goiás, Brasil) .jpg",
-    cortarDoAlto: 0.04, // foto em pé: o recorte começa no alto (pega a cabeça)
-    credito: "Foto original: Eugenio Hansen, OFS, CC BY-SA 4.0, via Wikimedia Commons",
-    reserva: "img/quadros/azulejo-boamorte.svg",
-    efeito: "azulejo",
-    nome: "Busto de Cora Coralina",
-    tecnica: "Escultura recriada em painel de azulejo",
-    texto: "Homenagem à poeta Anna Lins dos Guimarães Peixoto Bretas, a Cora Coralina, que nasceu na Cidade de Goiás em 1889 e viveu os últimos anos na casa velha da ponte, à beira do Rio Vermelho."
-  },
-  {
     foto: "img/fotos/fonte-da-carioca.jpg", // foto local (não é do Commons)
     credito: "Foto original: Turismo da Cidade de Goiás, cedida ao Geoiás",
     reserva: "img/quadros/azulejo-boamorte.svg",
@@ -114,13 +114,14 @@ var QUADROS = [
     texto: "Construída em 1772, a Fonte da Carioca foi a primeira fonte pública de Vila Boa: era ali que os vilaboenses pegavam água. Em 1778 o Chafariz de Cauda veio dividir com ela o abastecimento. Hoje fica no Parque da Carioca."
   },
   {
-    foto: "Vila Boa de Goiás 1782 Luís da Cunha Meneses GO 01b.jpg",
-    credito: "Planta de Vila Boa (1782), de Luís da Cunha Meneses, cópia de Manoel Ribeiro Guimarães. Domínio público, via Wikimedia Commons",
-    reserva: "img/quadros/areias-chafariz.svg",
-    efeito: "original",
-    nome: "Planta de Vila Boa, 1782",
-    tecnica: "Desenho original do século XVIII",
-    texto: "Planta da capital da Capitania de Goiás levantada em 1782 a mando do governador Luís da Cunha Meneses e copiada à mão pelo soldado dragão Manoel Ribeiro Guimarães. Segundo a própria planta, Vila Boa tinha então 554 casas e cerca de 3.000 moradores. Embaixo aparecem o Palácio e os uniformes dos soldados."
+    foto: "Busto de Epitacio Pessoa (Cidade de Goiás, Brasil) .jpg",
+    cortarDoAlto: 0, // foto em pé: o recorte quadrado começa no alto (pega a cabeça)
+    credito: "Foto original: Eugenio Hansen, OFS, CC BY-SA 4.0, via Wikimedia Commons",
+    reserva: "img/quadros/xilo-rosario.svg",
+    efeito: "xilogravura",
+    nome: "Busto de Epitácio Pessoa",
+    tecnica: "Escultura recriada em xilogravura",
+    texto: "Busto em homenagem a Epitácio Pessoa, presidente do Brasil de 1919 a 1922. Fica na Rua Coronel Joaquim Cunha Bastos, no centro histórico da Cidade de Goiás."
   },
   {
     foto: "Cidade de Goyaz, früher Villa Boa, Hauptstadt der gleichnahmigen Capitanie, da Coleção Brasiliana Iconográfica.jpg",
