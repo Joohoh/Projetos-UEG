@@ -257,8 +257,10 @@ function mostrarRodada() {
     esconder("opcoes");
     mostrar("form-digitar");
     letrasAbertas = [];
+    preenchidas = {};
+    pegar("campo").value = "";
+    montarBanco(lugar);
     desenharForca(lugar, false);
-    pegar("campo").focus({ preventScroll: true });
   }
   // o botão de abrir letra só existe no modo de escrever
   if (modo === "digitar") {
@@ -409,8 +411,10 @@ function desenharForca(lugar, tudo) {
       if (ehLetra(c)) {
         casa.className = "letra";
         var aberta = tudo || letrasAbertas.indexOf(posicao) !== -1;
-        casa.textContent = aberta ? c.toUpperCase() : "";
+        var montada = !aberta && preenchidas[posicao];
+        casa.textContent = aberta ? c.toUpperCase() : (montada || "");
         if (aberta && !tudo) casa.classList.add("dica");
+        if (montada) casa.classList.add("montada");
       } else {
         casa.className = "sinal";
         casa.textContent = c; // hífen, apóstrofo... já aparecem
@@ -423,7 +427,7 @@ function desenharForca(lugar, tudo) {
   });
 }
 
-// abre uma letra sorteada (sempre deixa pelo menos uma escondida)
+// leva uma letra sorteada para o lugar certo (sempre deixa pelo menos uma escondida)
 function abrirLetra() {
   if (respondeu) return;
   var lugar = partida[rodada];
@@ -432,9 +436,99 @@ function abrirLetra() {
     if (ehLetra(lugar.nome[i]) && letrasAbertas.indexOf(i) === -1) fechadas.push(i);
   }
   if (fechadas.length <= 1) return;
-  letrasAbertas.push(fechadas[Math.floor(Math.random() * fechadas.length)]);
-  desenharForca(lugar, false);
+  var pos = fechadas[Math.floor(Math.random() * fechadas.length)];
+  letrasAbertas.push(pos);
+  tirarDoBanco(lugar.nome[pos].toUpperCase());
+  atualizarMontagem();
   if (fechadas.length - 1 <= 1) pegar("btn-letra").disabled = true;
+}
+
+// ---------- letrinhas embaralhadas da forca ----------
+// banco: as letras da resposta, embaralhadas, para tocar e montar o nome
+var banco = [];        // [{ch: "A", usada: false, el: botão}]
+var montadas = [];     // índices do banco, na ordem em que foram tocadas
+var preenchidas = {};  // posição no nome -> letra montada (para desenhar a forca)
+
+function montarBanco(lugar) {
+  banco = []; montadas = []; preenchidas = {};
+  var letras = [];
+  for (var i = 0; i < lugar.nome.length; i++) {
+    if (ehLetra(lugar.nome[i]) && letrasAbertas.indexOf(i) === -1) letras.push(lugar.nome[i].toUpperCase());
+  }
+  var mistura = embaralhar(letras);
+  for (var t = 0; t < 6 && letras.length > 2 && mistura.join("") === letras.join(""); t++) mistura = embaralhar(letras);
+  banco = mistura.map(function (ch) { return { ch: ch, usada: false, el: null }; });
+  desenharBanco();
+}
+
+function desenharBanco() {
+  var caixa = pegar("banco-letras");
+  caixa.innerHTML = "";
+  banco.forEach(function (item, i) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "ficha";
+    b.textContent = item.ch;
+    b.disabled = item.usada || respondeu;
+    b.setAttribute("aria-label", "Letra " + item.ch);
+    b.addEventListener("click", function () { tocarFicha(i); });
+    item.el = b;
+    caixa.appendChild(b);
+  });
+  var apagar = document.createElement("button");
+  apagar.type = "button";
+  apagar.className = "ficha ficha-apagar";
+  apagar.textContent = "⌫";
+  apagar.setAttribute("aria-label", "Apagar a última letra");
+  apagar.disabled = montadas.length === 0 || respondeu;
+  apagar.addEventListener("click", apagarFicha);
+  caixa.appendChild(apagar);
+}
+
+function tocarFicha(i) {
+  if (respondeu || banco[i].usada) return;
+  banco[i].usada = true;
+  montadas.push(i);
+  atualizarMontagem();
+}
+
+function apagarFicha() {
+  if (respondeu || montadas.length === 0) return;
+  banco[montadas.pop()].usada = false;
+  atualizarMontagem();
+}
+
+// quando uma letra vai pro lugar pela ajuda, sai uma ficha igual do banco
+function tirarDoBanco(ch) {
+  var achou = -1;
+  for (var i = 0; i < banco.length; i++) if (banco[i].ch === ch && !banco[i].usada) { achou = i; break; }
+  if (achou === -1) {
+    for (var j = montadas.length - 1; j >= 0; j--) if (banco[montadas[j]].ch === ch) { achou = montadas[j]; montadas.splice(j, 1); break; }
+  }
+  if (achou === -1) return;
+  banco.splice(achou, 1);
+  montadas = montadas.map(function (m) { return m > achou ? m - 1 : m; });
+}
+
+// encaixa as fichas tocadas nos espaços livres, em ordem, e escreve no campo
+function atualizarMontagem() {
+  var lugar = partida[rodada];
+  preenchidas = {};
+  var k = 0, texto = "", ultimo = -1;
+  for (var p = 0; p < lugar.nome.length; p++) {
+    var c = lugar.nome[p];
+    if (!ehLetra(c)) { texto += c; continue; }
+    if (letrasAbertas.indexOf(p) !== -1) { texto += c; ultimo = texto.length; continue; }
+    if (k < montadas.length) {
+      var ch = banco[montadas[k]].ch;
+      preenchidas[p] = ch; texto += ch; k++; ultimo = texto.length;
+    } else {
+      break;
+    }
+  }
+  if (montadas.length > 0 || letrasAbertas.length > 0) pegar("campo").value = montadas.length > 0 ? texto.slice(0, ultimo) : pegar("campo").value;
+  desenharForca(lugar, false);
+  desenharBanco();
 }
 
 // ---------- Tempo da rodada ----------
@@ -511,6 +605,7 @@ function responder(acertou) {
   pararRelogio();
   if (modo === "digitar") {
     desenharForca(lugar, true); // mostra o nome completo
+    desenharBanco();
     pegar("btn-letra").disabled = true;
   }
 
@@ -997,6 +1092,13 @@ pegar("btn-digitar").addEventListener("click", function () { iniciarPartida("dig
 pegar("btn-novamente").addEventListener("click", function () { iniciarPartida(modo); });
 pegar("btn-outro-jogo").addEventListener("click", function () { mostrarTela("tela-inicio"); });
 pegar("form-digitar").addEventListener("submit", conferirDigitado);
+pegar("campo").addEventListener("input", function () {
+  if (montadas.length === 0) return;
+  montadas.forEach(function (m) { banco[m].usada = false; });
+  montadas = []; preenchidas = {};
+  desenharForca(partida[rodada], false);
+  desenharBanco();
+});
 pegar("btn-zoom").addEventListener("click", afastarZoom);
 pegar("btn-mapa").addEventListener("click", mostrarMapa);
 pegar("btn-letra").addEventListener("click", abrirLetra);
