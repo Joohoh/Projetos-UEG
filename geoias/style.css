@@ -4080,3 +4080,43 @@ html {
 #resultado-rodada.erro .fim-numeros strong {
   color: #a8452b;
 }
+
+/* tela final dos mini games: fundo verde, mas sem o amarelo no título,
+   nas estrelas e na barra (só a medalha leva amarelo) */
+.fim-topo h2 {
+  color: #fffaf2;
+}
+.fim-estrelas span.acesa {
+  color: #f0b39f;
+}
+#fim-barra-cheia {
+  background: #e9a58f;
+}
+.fim-numeros strong {
+  color: #fffaf2;
+}
+
+/* vitória do Quebra-cabeça: fundo branco e borda verde */
+.qc-fim {
+  border: 2px solid #3f5e3a;
+  background-color: #ffffff;
+  color: #2b2118;
+}
+.qc-fim-chapeu {
+  color: #3f5e3a;
+  opacity: 1;
+}
+.qc-fim h3 {
+  color: #2b2118;
+}
+.qc-fim .fim-numeros li {
+  background-color: #f3ead6;
+  color: #2b2118;
+}
+.qc-fim .fim-numeros strong {
+  color: #3f5e3a;
+}
+#qc-fim-texto {
+  opacity: 1;
+  color: #4a3b2e;
+}
