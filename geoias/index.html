@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
-  <link rel="stylesheet" href="style.css?v=198">
+  <link rel="stylesheet" href="style.css?v=199">
 </head>
 <body>
 
@@ -310,7 +310,7 @@
     </div>
     <div class="conteudo">
       <p id="resultado"></p>
-      <p class="curiosidade-fim"><strong>Você sabia?</strong> <span id="curiosidade-fim"></span></p>
+      <span id="curiosidade-fim" class="escondido"></span>
       <p id="salvando"></p>
       <div class="fim-botoes">
         <button id="btn-novamente" class="botao">Jogar de novo</button>
@@ -377,7 +377,7 @@
           <div class="fim-medalha" id="qc-fim-medalha"></div>
           <span id="qc-fim-pontos" class="escondido">0</span>
           <div class="qc-fim-corpo">
-            <p class="qc-fim-chapeu"><img src="img/modos/quebra.svg" alt=""> Quadro montado! <span id="qc-fim-recorde" class="qc-fim-recorde escondido">Novo recorde</span></p>
+            <p id="qc-fim-chapeu" class="qc-fim-chapeu escondido"><span id="qc-fim-recorde" class="qc-fim-recorde escondido">Novo recorde</span></p>
             <h3 id="qc-fim-titulo"></h3>
             <ul class="fim-numeros">
               <li><strong id="qc-fim-pecas"></strong> peças</li>
@@ -601,32 +601,32 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-  <!-- o "?v=198" é a versão: quando mudar algum .js ou o style.css, aumente o
+  <!-- o "?v=199" é a versão: quando mudar algum .js ou o style.css, aumente o
        número (17, 18...) para o navegador baixar os arquivos novos sozinho -->
-  <script src="config.js?v=198"></script>
-  <script src="avatares.js?v=198"></script>
-  <script src="filtro.js?v=198"></script>
-  <script src="fotos-livres.js?v=198"></script>
-  <script src="dados.js?v=198"></script>
-  <script src="perguntas.js?v=198"></script>
-  <script src="servidor.js?v=198"></script>
-  <script src="medalha.js?v=198"></script>
-  <script src="script.js?v=198"></script>
-  <script src="mapa-geoias.js?v=198"></script>
-  <script src="eventos.js?v=198"></script>
-  <script src="carrossel.js?v=198"></script>
-  <script src="calendario.js?v=198"></script>
-  <script src="quebra-cabeca.js?v=198"></script>
-  <script src="corrida-fogareu.js?v=198"></script>
-  <script src="curiosidades.js?v=198"></script>
-  <script src="cidade.js?v=198"></script>
-  <script src="selos.js?v=198"></script>
-  <script src="ranking.js?v=198"></script>
-  <script src="perfil.js?v=198"></script>
-  <script src="titulos.js?v=198"></script>
-  <script src="localidades.js?v=198"></script>
-  <script src="conta.js?v=198"></script>
-  <script src="revelar.js?v=198"></script>
-  <script src="musica.js?v=198"></script>
+  <script src="config.js?v=199"></script>
+  <script src="avatares.js?v=199"></script>
+  <script src="filtro.js?v=199"></script>
+  <script src="fotos-livres.js?v=199"></script>
+  <script src="dados.js?v=199"></script>
+  <script src="perguntas.js?v=199"></script>
+  <script src="servidor.js?v=199"></script>
+  <script src="medalha.js?v=199"></script>
+  <script src="script.js?v=199"></script>
+  <script src="mapa-geoias.js?v=199"></script>
+  <script src="eventos.js?v=199"></script>
+  <script src="carrossel.js?v=199"></script>
+  <script src="calendario.js?v=199"></script>
+  <script src="quebra-cabeca.js?v=199"></script>
+  <script src="corrida-fogareu.js?v=199"></script>
+  <script src="curiosidades.js?v=199"></script>
+  <script src="cidade.js?v=199"></script>
+  <script src="selos.js?v=199"></script>
+  <script src="ranking.js?v=199"></script>
+  <script src="perfil.js?v=199"></script>
+  <script src="titulos.js?v=199"></script>
+  <script src="localidades.js?v=199"></script>
+  <script src="conta.js?v=199"></script>
+  <script src="revelar.js?v=199"></script>
+  <script src="musica.js?v=199"></script>
 </body>
 </html>

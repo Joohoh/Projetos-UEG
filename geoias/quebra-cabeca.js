@@ -675,6 +675,7 @@ function terminarQC() {
   pegar("qc-guia").classList.add("espiando");
   pegar("qc-fim-titulo").textContent = qcQuadro.nome;
   pegar("qc-fim-recorde").classList.toggle("escondido", !soma.melhorou);
+  pegar("qc-fim-chapeu").classList.toggle("escondido", !soma.melhorou);
   pegar("qc-fim-pecas").textContent = qcPecas.length;
   pegar("qc-fim-tempo").textContent = tempoQC();
   pegar("qc-fim-pontos").textContent = conta.pontos;
