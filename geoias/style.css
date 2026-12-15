@@ -4027,3 +4027,14 @@ html {
 .qc-fim .fim-numeros strong {
   color: #fffaf2;
 }
+
+/* medalhas: fundo branco, borda e número em amarelo (o amarelo mais escuro no número para ler bem no branco) */
+.fim-medalha,
+#resultado-rodada.acerto #moeda-rodada {
+  background: #ffffff;
+  box-shadow: 0 0 0 5px #f2c230, 0 8px 18px rgba(0, 0, 0, 0.25);
+  color: #d49a12;
+}
+.fim-medalha span {
+  color: #8a6a2a;
+}
