@@ -673,12 +673,12 @@ function terminarQC() {
   }
   atualizarPlacarQC();
   pegar("qc-guia").classList.add("espiando");
-  pegar("qc-fim-titulo").textContent = qcQuadro.nome + " · " + qcQuadro.tecnica;
+  pegar("qc-fim-titulo").textContent = qcQuadro.nome;
   pegar("qc-fim-recorde").classList.toggle("escondido", !soma.melhorou);
   pegar("qc-fim-pecas").textContent = qcPecas.length;
   pegar("qc-fim-tempo").textContent = tempoQC();
-  pegar("qc-fim-pontos").textContent = "+" + conta.pontos;
-  pegar("qc-fim-bonus").textContent = "pontos (bônus ×" + conta.bonus.toFixed(2).replace(".", ",") + ")";
+  pegar("qc-fim-pontos").textContent = conta.pontos;
+  pegar("qc-fim-bonus").textContent = "×" + conta.bonus.toFixed(2).replace(".", ",");
   pegar("qc-fim-total").textContent = soma.total;
   pegar("qc-fim-texto").textContent = qcQuadro.texto;
   mostrar("qc-fim");

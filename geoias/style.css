@@ -3861,124 +3861,107 @@ html {
   display: none;
 }
 
-/* vitória do Quebra-cabeça: título, números em cartões e o texto do quadro */
+/* vitória do Quebra-cabeça: igual à tela final dos outros jogos, em tamanho menor */
 .qc-fim {
-  display: flex;
-  gap: 20px;
-  align-items: flex-start;
   max-width: 720px;
-  padding: 20px;
-  border: 0;
-  border-top: 6px solid #f2c230;
-  background-color: #fffaf0;
-  box-shadow: 0 10px 30px rgba(43, 33, 24, 0.15);
+  margin: 24px auto 0;
+  overflow: hidden;
+  border-radius: 22px;
+  background-color: #fffaf2;
+  box-shadow: 0 12px 30px rgba(43, 33, 24, 0.18);
   animation: qc-fim-entra 0.5s ease-out;
 }
 .qc-fim.escondido {
   display: none;
 }
-.qc-fim-arte {
-  flex: 0 0 160px;
-  width: 160px;
-  height: 160px;
-  border: 6px solid #fff;
-  border-radius: 6px;
-  box-shadow: 0 4px 14px rgba(43, 33, 24, 0.25);
-  object-fit: cover;
-  transform: rotate(-2deg);
+.qc-fim .fim-topo {
+  padding: 22px 20px 34px;
 }
-.qc-fim-corpo {
-  flex: 1;
-  min-width: 0;
+.qc-fim .fim-medalha {
+  width: 104px;
+  height: 104px;
 }
-.qc-fim-chapeu {
-  margin: 0;
-  color: #a8452b;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.qc-fim .fim-medalha strong {
+  font-size: 38px;
 }
-.qc-fim h3 {
-  margin: 2px 0 8px;
-  font-size: 22px;
+.qc-fim .conteudo {
+  padding: 18px 24px 22px;
+  text-align: center;
 }
 .qc-fim-recorde {
   display: inline-block;
   margin: 0 0 10px;
-  padding: 3px 10px;
+  padding: 4px 12px;
   border-radius: 999px;
-  background-color: #f2c230;
-  color: #2b2118;
+  background-color: #a8452b;
+  color: #fffaf0;
   font-size: 13px;
   font-weight: 800;
 }
 .qc-fim-recorde.escondido {
   display: none;
 }
-.qc-fim-numeros {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  margin: 0 0 12px;
-  padding: 0;
-  list-style: none;
-}
-.qc-fim-numeros li {
-  padding: 8px 6px;
-  border-radius: 10px;
-  background-color: #f3ead6;
-  text-align: center;
-}
-.qc-fim-numeros strong {
-  display: block;
-  color: #3f5e3a;
-  font-size: 22px;
-  line-height: 1.1;
-}
-.qc-fim-numeros span {
-  display: block;
-  font-size: 12px;
-  opacity: 0.75;
-}
-.qc-fim-corpo p#qc-fim-texto {
-  margin: 0 0 14px;
-  font-size: 15px;
+#qc-fim-texto {
+  margin: 0 0 16px;
+  line-height: 1.5;
 }
 @keyframes qc-fim-entra {
   from { opacity: 0; transform: translateY(12px) scale(0.98); }
   to { opacity: 1; transform: none; }
 }
-@media (max-width: 600px) {
-  .qc-fim-numeros {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .qc-fim { animation: none; }
 }
 
-/* vitória do Quebra-cabeça: cartão branco com detalhes em terracota (sem verde e amarelo juntos) */
-.qc-fim {
-  border: 1px solid #e4d8bf;
-  border-left: 8px solid #a8452b;
-  background-color: #ffffff;
+/* resultado da rodada (Passeio e Desafio): moedinha com os pontos, no estilo da tela final */
+#moeda-rodada {
+  display: none;
+}
+#resultado-rodada.acerto,
+#resultado-rodada.erro {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  animation: qc-fim-entra 0.4s ease-out;
+}
+#resultado-rodada.acerto {
+  background-color: #3f5e3a;
+  color: #f4ebdd;
+}
+#resultado-rodada.erro {
+  background-color: #f3e6dc;
   color: #2b2118;
-  box-shadow: 0 12px 30px rgba(43, 33, 24, 0.18);
 }
-.qc-fim-chapeu {
+#resultado-rodada.acerto #moeda-rodada,
+#resultado-rodada.erro #moeda-rodada {
+  display: flex;
+  flex: 0 0 58px;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  font-size: 20px;
+  font-weight: 900;
+}
+#resultado-rodada.acerto #moeda-rodada {
+  background: radial-gradient(circle at 35% 30%, #ffe27a, #f2c230 55%, #c9862a);
+  box-shadow: 0 0 0 4px rgba(244, 235, 221, 0.2);
+  color: #3b2a12;
+}
+#resultado-rodada.erro #moeda-rodada {
+  background-color: #d9c7b8;
+  color: #6b5444;
+}
+#resultado-rodada.acerto #mensagem {
+  color: #f2c230;
+}
+#resultado-rodada.erro #mensagem {
   color: #a8452b;
+  font-size: 18px;
 }
-.qc-fim h3 {
-  color: #2b2118;
-}
-.qc-fim-recorde {
-  background-color: #a8452b;
-  color: #fffaf0;
-}
-.qc-fim-numeros li {
-  background-color: #f6efe0;
-}
-.qc-fim-numeros strong {
-  color: #a8452b;
+#resultado-rodada #conta {
+  opacity: 0.9;
 }

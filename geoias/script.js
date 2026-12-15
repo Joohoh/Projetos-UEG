@@ -199,6 +199,8 @@ function mostrarRodada() {
 
   // limpa a rodada anterior
   pegar("mensagem").textContent = "";
+  pegar("resultado-rodada").className = "";
+  pegar("moeda-rodada").textContent = "";
   pegar("campo").value = "";
   esconder("btn-info");
   esconder("info");
@@ -518,10 +520,14 @@ function responder(acertou) {
     pontos = pontos + ganhou;
     acertos++;
     if (multiplicador === 2) rapidas++;
-    pegar("mensagem").textContent = "Acertou! +" + ganhou + " pontos";
+    pegar("mensagem").textContent = "Acertou!";
+    pegar("moeda-rodada").textContent = "+" + ganhou;
+    pegar("resultado-rodada").className = "acerto";
     pegar("conta").textContent = explicarPontos(ganhou);
   } else {
     pegar("mensagem").textContent = "Não foi dessa vez. Era: " + lugar.nome;
+    pegar("moeda-rodada").textContent = "0";
+    pegar("resultado-rodada").className = "erro";
     pegar("conta").textContent = "Resposta errada não soma pontos: 0 nesta rodada.";
   }
   // o tempo parou: o bônus e o "vale" deixam de valer
