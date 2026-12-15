@@ -3860,3 +3860,105 @@ html {
 #conta:empty {
   display: none;
 }
+
+/* vitória do Quebra-cabeça: o quadro montado ao lado dos números */
+.qc-fim {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  max-width: 720px;
+  padding: 20px;
+  border: 0;
+  border-top: 6px solid #f2c230;
+  background-color: #fffaf0;
+  box-shadow: 0 10px 30px rgba(43, 33, 24, 0.15);
+  animation: qc-fim-entra 0.5s ease-out;
+}
+.qc-fim.escondido {
+  display: none;
+}
+.qc-fim-arte {
+  flex: 0 0 160px;
+  width: 160px;
+  height: 160px;
+  border: 6px solid #fff;
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(43, 33, 24, 0.25);
+  object-fit: cover;
+  transform: rotate(-2deg);
+}
+.qc-fim-corpo {
+  flex: 1;
+  min-width: 0;
+}
+.qc-fim-chapeu {
+  margin: 0;
+  color: #a8452b;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.qc-fim h3 {
+  margin: 2px 0 8px;
+  font-size: 22px;
+}
+.qc-fim-recorde {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background-color: #f2c230;
+  color: #2b2118;
+  font-size: 13px;
+  font-weight: 800;
+}
+.qc-fim-recorde.escondido {
+  display: none;
+}
+.qc-fim-numeros {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.qc-fim-numeros li {
+  padding: 8px 6px;
+  border-radius: 10px;
+  background-color: #f3ead6;
+  text-align: center;
+}
+.qc-fim-numeros strong {
+  display: block;
+  color: #3f5e3a;
+  font-size: 22px;
+  line-height: 1.1;
+}
+.qc-fim-numeros span {
+  display: block;
+  font-size: 12px;
+  opacity: 0.75;
+}
+.qc-fim-corpo p#qc-fim-texto {
+  margin: 0 0 14px;
+  font-size: 15px;
+}
+@keyframes qc-fim-entra {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@media (max-width: 600px) {
+  .qc-fim {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .qc-fim-numeros {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qc-fim { animation: none; }
+}

@@ -673,9 +673,14 @@ function terminarQC() {
   }
   atualizarPlacarQC();
   pegar("qc-guia").classList.add("espiando");
-  pegar("qc-fim-titulo").textContent = "Quadro montado! " + qcPecas.length + " peças em " + tempoQC() +
-    " · " + conta.pontos + " pontos (bônus ×" + conta.bonus.toFixed(2).replace(".", ",") + ")" +
-    " · seu total: " + soma.total + " pts";
+  pegar("qc-fim-arte").src = pegar("qc-guia").src;
+  pegar("qc-fim-titulo").textContent = qcQuadro.nome + " · " + qcQuadro.tecnica;
+  pegar("qc-fim-recorde").classList.toggle("escondido", !soma.melhorou);
+  pegar("qc-fim-pecas").textContent = qcPecas.length;
+  pegar("qc-fim-tempo").textContent = tempoQC();
+  pegar("qc-fim-pontos").textContent = "+" + conta.pontos;
+  pegar("qc-fim-bonus").textContent = "pontos (bônus ×" + conta.bonus.toFixed(2).replace(".", ",") + ")";
+  pegar("qc-fim-total").textContent = soma.total;
   pegar("qc-fim-texto").textContent = qcQuadro.texto;
   mostrar("qc-fim");
   if (typeof Efeito !== "undefined") Efeito.final();
