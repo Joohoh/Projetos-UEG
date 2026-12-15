@@ -209,7 +209,13 @@ function mostrarRodada() {
   pegar("btn-info").classList.remove("aberto");
   pegar("btn-info").setAttribute("aria-expanded", "false");
   esconder("btn-proximo");
-  pegar("btn-mapa").disabled = false;
+  // lugar fora da área do mapa (ex.: natureza longe da cidade): o botão do mapa fica desativado
+  var lugarDaVez = partida[rodada];
+  var fora = !!lugarDaVez && lugares.indexOf(lugarDaVez) !== -1 &&
+    typeof lugaresDaCidade === "function" && lugaresDaCidade().indexOf(lugarDaVez) === -1;
+  pegar("btn-mapa").disabled = fora;
+  pegar("btn-mapa").textContent = fora ? "Fora do mapa" : "Ver no mapa";
+  pegar("btn-mapa").title = fora ? "Esse lugar fica fora da área do mapa" : "";
   // o mapa fica sempre aberto, mas volta pro centro e sem pistas a cada rodada
   prepararMapa(limparMapa);
   // cada rodada começa olhando a foto, lá em cima
