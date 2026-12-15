@@ -503,7 +503,13 @@ function desenharBanco() {
   dica.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a6.5 6.5 0 0 0-3.9 11.7c.6.5.9 1.1.9 1.8V17h6v-1c0-.7.3-1.3.9-1.8A6.5 6.5 0 0 0 12 2.5z" fill="#f2c230" stroke="#c48a10" stroke-width="1.2" stroke-linejoin="round"/><path d="M9.5 19h5M10.3 21.3h3.4" stroke="#6b5a48" stroke-width="1.6" stroke-linecap="round"/><path d="M10 8.2a2.4 2.4 0 0 1 2-1.4" stroke="#fff6d6" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>';
   dica.disabled = respondeu || !podeDarDica();
   dica.addEventListener("click", abrirLetra);
-  caixa.appendChild(dica);
+  var custo = document.createElement("span");
+  custo.className = "ficha-custo";
+  custo.setAttribute("aria-hidden", "true");
+  custo.textContent = "−1";
+  dica.appendChild(custo);
+  // resposta que é data/número: sem lampadinha (seria entregar o ano)
+  if (!/^[0-9]+$/.test(partida[rodada].nome)) caixa.appendChild(dica);
 }
 
 function tocarFicha(i) {

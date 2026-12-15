@@ -1,7 +1,7 @@
 // ============================================
 // CURIOSIDADES DA CIDADE DE GOIÁS
 //
-// Aparecem na tela inicial ("Você sabia?") e no fim da partida.
+// Aparecem na tela inicial ("Você sabia?").
 // (Os eventos do ano ficam em eventos.js e aparecem no carrossel.) Para acrescentar, copie uma linha e troque o texto.
 // Fontes: Governo de Goiás (goias.gov.br), Jornal Opção e Wikipédia (pesquisa de dez/2026).
 // Gastronomia: Lei estadual 21.753/2022 do alfenim (legisla.casacivil.go.gov.br), Metrópoles (doceiras da
