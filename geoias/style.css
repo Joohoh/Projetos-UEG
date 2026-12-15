@@ -4334,3 +4334,10 @@ html {
   line-height: 13px;
   box-shadow: 0 0 0 1.5px #fffaf2;
 }
+
+/* "i" aberto: para de balançar e fica com o fundo clarinho */
+#btn-info.aberto {
+  animation: none;
+  transform: none;
+  background-color: #fff3c4;
+}

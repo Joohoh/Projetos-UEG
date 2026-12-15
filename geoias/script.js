@@ -206,6 +206,8 @@ function mostrarRodada() {
   pegar("campo").value = "";
   esconder("btn-info");
   esconder("info");
+  pegar("btn-info").classList.remove("aberto");
+  pegar("btn-info").setAttribute("aria-expanded", "false");
   esconder("btn-proximo");
   pegar("btn-mapa").disabled = false;
   // o mapa fica sempre aberto, mas volta pro centro e sem pistas a cada rodada
@@ -1113,8 +1115,11 @@ function andarAte(destino) {
 
 // ---------- Botão "i" ----------
 
+// abre/fecha a curiosidade; aberto, o "i" para de balançar e fica clarinho
 function alternarInfo() {
-  pegar("info").classList.toggle("escondido");
+  var fechado = pegar("info").classList.toggle("escondido");
+  pegar("btn-info").classList.toggle("aberto", !fechado);
+  pegar("btn-info").setAttribute("aria-expanded", fechado ? "false" : "true");
 }
 
 
