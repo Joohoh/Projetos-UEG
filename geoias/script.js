@@ -344,6 +344,19 @@ function mostrarInfo(lugar) {
   }
 }
 
+// a conta dos pontos em palavras, mostrada depois de acertar
+function explicarPontos(total) {
+  var base = eh360 ? PONTOS_ZOOM[0] : PONTOS_ZOOM[etapaZoom];
+  var partes = [];
+  if (modo === "digitar") partes.push(base + " pela pergunta");
+  else partes.push(base + (etapaZoom === 0 || eh360 ? " pela foto sem afastar o zoom" : " pela foto (afastou o zoom " + etapaZoom + (etapaZoom === 1 ? " vez)" : " vezes)")));
+  if (usouMapa) partes.push("metade por usar o mapa");
+  if (letrasAbertas.length > 0) partes.push("−" + letrasAbertas.length + (letrasAbertas.length === 1 ? " letra aberta" : " letras abertas"));
+  if (eh360) partes.push("×2 da rodada 360°");
+  partes.push("×" + String(multiplicador).replace(".", ",") + " de bônus de rapidez");
+  return "Conta: " + partes.join(", ") + " = " + total + " pontos.";
+}
+
 function calcularPontos() {
   var valor = eh360 ? PONTOS_ZOOM[0] : PONTOS_ZOOM[etapaZoom];
   if (usouMapa) {
@@ -421,6 +434,8 @@ function comecarRelogio() {
   tempoTotal = TEMPO_RODADA[modo];
   tempoInicio = Date.now();
   multiplicador = 2;
+  pegar("relogio").classList.remove("parado");
+  pegar("conta").textContent = "";
   ultimoTique = null;
   tempoEsgotou = false;
   atualizarRelogio();
@@ -452,7 +467,9 @@ function atualizarRelogio() {
     if (typeof Efeito !== "undefined") Efeito.tique(inteiro <= 2);
   }
   pegar("relogio").classList.toggle("esgotando", inteiro <= 5 && restante > 0);
-  pegar("multi").textContent = "×" + String(multiplicador).replace(".", ",");
+  pegar("multi").textContent = "bônus ×" + String(multiplicador).replace(".", ",");
+  // quanto a rodada vale se acertar agora (muda com o tempo, o zoom, o mapa e as letras)
+  pegar("vale-pontos").textContent = calcularPontos();
   var barra = pegar("barra-cheia");
   barra.style.width = (restante / tempoTotal * 100) + "%";
   barra.className = multiplicador === 2 ? "rapido" : (multiplicador === 1.5 ? "medio" : "lento");
@@ -471,6 +488,7 @@ function acabouTempo() {
   if (modo === "opcoes") marcarCerta(lugar);
   responder(false);
   pegar("mensagem").textContent = "Acabou o tempo! Era: " + lugar.nome;
+  pegar("conta").textContent = "O tempo acabou: 0 pontos nesta rodada.";
 }
 
 function responder(acertou) {
@@ -492,11 +510,14 @@ function responder(acertou) {
     pontos = pontos + ganhou;
     acertos++;
     if (multiplicador === 2) rapidas++;
-    var bonus = multiplicador > 1 ? " (×" + String(multiplicador).replace(".", ",") + " pela rapidez)" : "";
-    pegar("mensagem").textContent = "Acertou! +" + ganhou + " pontos" + bonus;
+    pegar("mensagem").textContent = "Acertou! +" + ganhou + " pontos";
+    pegar("conta").textContent = explicarPontos(ganhou);
   } else {
     pegar("mensagem").textContent = "Não foi dessa vez. Era: " + lugar.nome;
+    pegar("conta").textContent = "Resposta errada não soma pontos: 0 nesta rodada.";
   }
+  // o tempo parou: o bônus e o "vale" deixam de valer
+  pegar("relogio").classList.add("parado");
 
   // mostra a foto inteira no fim da rodada
   pegar("foto").style.transform = "scale(1)";

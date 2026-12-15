@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
-  <link rel="stylesheet" href="style.css?v=181">
+  <link rel="stylesheet" href="style.css?v=182">
 </head>
 <body>
 
@@ -252,7 +252,11 @@
     <section id="painel">
       <h2 id="painel-titulo">Que lugar é esse?</h2>
       <!-- tempo da rodada: quanto mais rápido, maior o multiplicador -->
-      <p id="relogio"><span id="segundos">20</span>s <strong id="multi">×2</strong></p>
+      <p id="relogio">
+        <span id="tempo-texto"><span id="segundos">20</span> s</span>
+        <strong id="multi" title="Bônus de rapidez: no primeiro terço do tempo vale ×2, no segundo ×1,5 e no último ×1">bônus ×2</strong>
+        <span id="vale">vale <b id="vale-pontos">20</b> pts</span>
+      </p>
       <div id="barra-tempo"><span id="barra-cheia"></span></div>
       <p id="aviso-360" class="escondido">Rodada especial 360°: arraste a imagem para olhar em volta. Pontos em dobro!</p>
 
@@ -273,6 +277,7 @@
       </p>
 
       <p id="mensagem"></p>
+      <p id="conta"></p>
 
 
       <button id="btn-proximo" class="botao escondido">Próximo lugar</button>
@@ -584,31 +589,31 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-  <!-- o "?v=181" é a versão: quando mudar algum .js ou o style.css, aumente o
+  <!-- o "?v=182" é a versão: quando mudar algum .js ou o style.css, aumente o
        número (17, 18...) para o navegador baixar os arquivos novos sozinho -->
-  <script src="config.js?v=181"></script>
-  <script src="avatares.js?v=181"></script>
-  <script src="filtro.js?v=181"></script>
-  <script src="fotos-livres.js?v=181"></script>
-  <script src="dados.js?v=181"></script>
-  <script src="perguntas.js?v=181"></script>
-  <script src="servidor.js?v=181"></script>
-  <script src="script.js?v=181"></script>
-  <script src="mapa-geoias.js?v=181"></script>
-  <script src="eventos.js?v=181"></script>
-  <script src="carrossel.js?v=181"></script>
-  <script src="calendario.js?v=181"></script>
-  <script src="quebra-cabeca.js?v=181"></script>
-  <script src="corrida-fogareu.js?v=181"></script>
-  <script src="curiosidades.js?v=181"></script>
-  <script src="cidade.js?v=181"></script>
-  <script src="selos.js?v=181"></script>
-  <script src="ranking.js?v=181"></script>
-  <script src="perfil.js?v=181"></script>
-  <script src="titulos.js?v=181"></script>
-  <script src="localidades.js?v=181"></script>
-  <script src="conta.js?v=181"></script>
-  <script src="revelar.js?v=181"></script>
-  <script src="musica.js?v=181"></script>
+  <script src="config.js?v=182"></script>
+  <script src="avatares.js?v=182"></script>
+  <script src="filtro.js?v=182"></script>
+  <script src="fotos-livres.js?v=182"></script>
+  <script src="dados.js?v=182"></script>
+  <script src="perguntas.js?v=182"></script>
+  <script src="servidor.js?v=182"></script>
+  <script src="script.js?v=182"></script>
+  <script src="mapa-geoias.js?v=182"></script>
+  <script src="eventos.js?v=182"></script>
+  <script src="carrossel.js?v=182"></script>
+  <script src="calendario.js?v=182"></script>
+  <script src="quebra-cabeca.js?v=182"></script>
+  <script src="corrida-fogareu.js?v=182"></script>
+  <script src="curiosidades.js?v=182"></script>
+  <script src="cidade.js?v=182"></script>
+  <script src="selos.js?v=182"></script>
+  <script src="ranking.js?v=182"></script>
+  <script src="perfil.js?v=182"></script>
+  <script src="titulos.js?v=182"></script>
+  <script src="localidades.js?v=182"></script>
+  <script src="conta.js?v=182"></script>
+  <script src="revelar.js?v=182"></script>
+  <script src="musica.js?v=182"></script>
 </body>
 </html>

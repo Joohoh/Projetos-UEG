@@ -3836,3 +3836,27 @@ html {
   font-size: 11px;
   opacity: 0.7;
 }
+
+/* tempo, bônus e quanto a rodada vale agora */
+#relogio {
+  flex-wrap: wrap;
+}
+#vale {
+  font-size: 15px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+/* depois de responder, o bônus e o "vale" não contam mais */
+#relogio.parado #multi,
+#relogio.parado #vale {
+  opacity: 0.35;
+  text-decoration: line-through;
+}
+#conta {
+  margin: 4px 0 0;
+  font-size: 14px;
+  opacity: 0.8;
+}
+#conta:empty {
+  display: none;
+}
