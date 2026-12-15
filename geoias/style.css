@@ -4021,3 +4021,9 @@ html {
   color: #f4ebdd;
   opacity: 0.85;
 }
+#resultado-rodada.acerto #mensagem {
+  color: #fffaf2;
+}
+.qc-fim .fim-numeros strong {
+  color: #fffaf2;
+}
