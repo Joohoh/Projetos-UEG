@@ -159,7 +159,7 @@ function montarPartida() {
 function iniciarPartida(modoEscolhido) {
   modo = modoEscolhido;
   // no Desafio Vilaboense as rodadas são perguntas de história (perguntas.js)
-  partida = modo === "digitar" ? embaralhar(PERGUNTAS).slice(0, TOTAL_RODADAS) : montarPartida();
+  partida = modo === "digitar" ? montarDesafio() : montarPartida();
   rodada = 0;
   pontos = 0;
   acertos = 0;
@@ -355,6 +355,14 @@ function explicarPontos(total) {
   if (eh360) partes.push("×2 da rodada 360°");
   partes.push("×" + String(multiplicador).replace(".", ",") + " de bônus de rapidez");
   return "Conta: " + partes.join(", ") + " = " + total + " pontos.";
+}
+
+// Desafio: 4 perguntas fáceis e o resto das outras, tudo embaralhado
+var FACEIS_POR_PARTIDA = 4;
+function montarDesafio() {
+  var faceis = embaralhar(PERGUNTAS.filter(function (p) { return p.facil; })).slice(0, FACEIS_POR_PARTIDA);
+  var outras = embaralhar(PERGUNTAS.filter(function (p) { return !p.facil; })).slice(0, TOTAL_RODADAS - faceis.length);
+  return embaralhar(faceis.concat(outras));
 }
 
 function calcularPontos() {

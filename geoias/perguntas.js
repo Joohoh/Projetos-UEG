@@ -7,6 +7,7 @@
 //   nome     -> a resposta (é ela que vira os espacinhos da forca)
 //   apelidos -> outros jeitos de escrever que também valem
 //   info     -> explicação que aparece no "i" depois de responder, com a fonte
+//   facil    -> (opcional) pergunta mais fácil; toda partida sorteia algumas delas
 // ============================================
 
 var PERGUNTAS = [
@@ -225,7 +226,72 @@ var PERGUNTAS = [
     nome: "900",
     apelidos: ["novecentas"],
     info: "São mais de 900 peças, e é o maior acervo de Veiga Valle. O museu começou com 20 peças compradas de um antiquário por Dom Cândido. Fonte: Mais Goiás."
+  },
+  // ---------- mais fáceis (facil: true): toda partida traz algumas ----------
+  {
+    facil: true,
+    pergunta: "Qual rio atravessa a Cidade de Goiás e passa embaixo da Ponte da Lapa?",
+    nome: "Rio Vermelho",
+    apelidos: ["Vermelho", "O Rio Vermelho"],
+    info: "Foi nas margens do Rio Vermelho que o Anhanguera achou ouro e fundou o arraial que virou Vila Boa. Fonte: Correio Braziliense."
+  },
+  {
+    facil: true,
+    pergunta: "Em que ano a Unesco reconheceu o centro histórico da Cidade de Goiás como Patrimônio Mundial?",
+    nome: "2001",
+    apelidos: [],
+    info: "O título veio em 16 de dezembro de 2001. Antes disso, o Iphan já tinha tombado o conjunto da cidade, em 1978. Fonte: Unesco e Jornal Opção."
+  },
+  {
+    facil: true,
+    pergunta: "Na Procissão do Fogaréu, os homens encapuzados que correm pelas ruas com tochas acesas são chamados de...",
+    nome: "Farricocos",
+    apelidos: ["Farricoco", "Os farricocos"],
+    info: "À meia-noite as luzes da cidade se apagam e os farricocos saem com as tochas, representando a busca e a prisão de Jesus. Fonte: Governo de Goiás (Secult)."
+  },
+  {
+    facil: true,
+    pergunta: "A Procissão do Fogaréu acontece todo ano durante qual semana?",
+    nome: "Semana Santa",
+    apelidos: ["Santa", "A Semana Santa"],
+    info: "A procissão sai na madrugada da quarta para a quinta-feira da Semana Santa, em frente à Igreja da Boa Morte. Fonte: Governo de Goiás (Secult)."
+  },
+  {
+    facil: true,
+    pergunta: "Em 1937, a Cidade de Goiás deixou de ser a capital do estado. Para qual cidade a capital foi levada?",
+    nome: "Goiânia",
+    apelidos: ["Goiania"],
+    info: "O decreto de 23 de março de 1937 transferiu a capital para Goiânia, cidade nova construída para isso. Fonte: IBGE e Governo de Goiás (Casa Civil)."
+  },
+  {
+    facil: true,
+    pergunta: "Quem foi o interventor que comandou a construção de Goiânia e a mudança da capital?",
+    nome: "Pedro Ludovico",
+    apelidos: ["Pedro Ludovico Teixeira", "Ludovico"],
+    info: "Pedro Ludovico Teixeira foi nomeado interventor de Goiás por Getúlio Vargas e assinou em 1937 o decreto que mudou a capital. Fonte: Jornal Opção e IBGE."
+  },
+  {
+    facil: true,
+    pergunta: "Qual poetisa nasceu em 1889 na Casa Velha da Ponte, que hoje é um museu com o nome dela?",
+    nome: "Cora Coralina",
+    apelidos: ["Cora", "Ana Lins dos Guimarães Peixoto Bretas"],
+    info: "Cora Coralina era o pseudônimo de Ana Lins dos Guimarães Peixoto Bretas. O museu abriu em 20 de agosto de 1989, no centenário dela. Fonte: Museu Casa de Cora Coralina (Google Arts & Culture)."
+  },
+  {
+    facil: true,
+    pergunta: "Qual é a sigla do Festival Internacional de Cinema e Vídeo Ambiental, que acontece na cidade desde 1999?",
+    nome: "FICA",
+    apelidos: ["Fica"],
+    info: "A primeira edição abriu em junho de 1999, no Teatro São Joaquim, e o festival se tornou um dos mais importantes de cinema ambiental. Fonte: Revista UFG e Governo de Goiás."
+  },
+  {
+    facil: true,
+    pergunta: "Qual bandeirante, apelidado de Anhanguera, encontrou ouro no Rio Vermelho e fundou o arraial que virou Vila Boa?",
+    nome: "Bartolomeu Bueno",
+    apelidos: ["Bartolomeu Bueno da Silva", "Anhanguera", "Bartolomeu"],
+    info: "Bartolomeu Bueno da Silva, o Anhanguera, fundou o arraial em 1727. Fonte: Correio Braziliense."
   }
+
 ];
 
 // os campos que o jogo espera de um "lugar" (as perguntas não têm foto nem mapa)
