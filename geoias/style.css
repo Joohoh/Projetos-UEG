@@ -3865,6 +3865,8 @@ html {
 .qc-fim {
   max-width: 720px;
   margin: 24px auto 0;
+  padding: 0;
+  border: 0;
   overflow: hidden;
   border-radius: 22px;
   background-color: #fffaf2;
