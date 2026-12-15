@@ -259,6 +259,7 @@ function mostrarRodada() {
     letrasAbertas = [];
     preenchidas = {};
     pegar("campo").value = "";
+    pegar("campo").maxLength = lugar.nome.length; // não deixa escrever além do tamanho da resposta
     montarBanco(lugar);
     desenharForca(lugar, false);
   }
@@ -1092,12 +1093,24 @@ pegar("btn-digitar").addEventListener("click", function () { iniciarPartida("dig
 pegar("btn-novamente").addEventListener("click", function () { iniciarPartida(modo); });
 pegar("btn-outro-jogo").addEventListener("click", function () { mostrarTela("tela-inicio"); });
 pegar("form-digitar").addEventListener("submit", conferirDigitado);
+// digitando: as fichas voltam pro banco e o que foi digitado aparece nos espaços
 pegar("campo").addEventListener("input", function () {
-  if (montadas.length === 0) return;
-  montadas.forEach(function (m) { banco[m].usada = false; });
-  montadas = []; preenchidas = {};
-  desenharForca(partida[rodada], false);
-  desenharBanco();
+  if (respondeu || modo !== "digitar") return;
+  var lugar = partida[rodada];
+  if (montadas.length > 0) {
+    montadas.forEach(function (m) { banco[m].usada = false; });
+    montadas = [];
+    desenharBanco();
+  }
+  preenchidas = {};
+  var digitadas = pegar("campo").value.split("").filter(ehLetra);
+  var k = 0;
+  for (var p = 0; p < lugar.nome.length && k < digitadas.length; p++) {
+    if (!ehLetra(lugar.nome[p])) continue;
+    preenchidas[p] = digitadas[k].toUpperCase();
+    k++;
+  }
+  desenharForca(lugar, false);
 });
 pegar("btn-zoom").addEventListener("click", afastarZoom);
 pegar("btn-mapa").addEventListener("click", mostrarMapa);
