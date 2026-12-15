@@ -4004,3 +4004,20 @@ html {
 #resultado-rodada #conta {
   opacity: 0.9;
 }
+
+/* medalhas sem o amarelo forte (verde + amarelo lembrava a bandeira):
+   bola creme com o número em terracota, na tela final, na vitória do
+   Quebra-cabeça e na moedinha da rodada */
+.fim-medalha,
+#resultado-rodada.acerto #moeda-rodada {
+  background: radial-gradient(circle at 35% 30%, #fffaf2, #f4ebdd 60%, #e2cfae);
+  box-shadow: 0 0 0 5px rgba(168, 69, 43, 0.55), 0 8px 18px rgba(0, 0, 0, 0.25);
+  color: #a8452b;
+}
+.fim-medalha span {
+  color: #6b5444;
+}
+.qc-fim-chapeu {
+  color: #f4ebdd;
+  opacity: 0.85;
+}
