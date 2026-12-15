@@ -4324,3 +4324,13 @@ html {
 }
 #banco-letras .ficha-dica.apagada { filter: grayscale(1); opacity: 0.4; }
 #banco-letras .ficha-dica.apagada .ficha-custo { display: none; }
+#banco-letras .ficha-custo {
+  top: -5px;
+  right: -5px;
+  min-width: 13px;
+  height: 13px;
+  padding: 0 3px;
+  font-size: 8px;
+  line-height: 13px;
+  box-shadow: 0 0 0 1.5px #fffaf2;
+}
