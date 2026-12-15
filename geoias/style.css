@@ -3957,3 +3957,33 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .qc-fim { animation: none; }
 }
+
+/* vitória do Quebra-cabeça em verde, para destacar do fundo creme do tabuleiro */
+.qc-fim {
+  border-top: 0;
+  background-color: #3f5e3a;
+  color: #fffaf0;
+  box-shadow: 0 12px 30px rgba(43, 33, 24, 0.25);
+}
+.qc-fim-chapeu {
+  color: #f2c230;
+}
+.qc-fim h3 {
+  color: #fffaf0;
+}
+.qc-fim-numeros li {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+.qc-fim-numeros strong {
+  color: #f2c230;
+}
+.qc-fim-numeros span {
+  opacity: 0.85;
+}
+.qc-fim-corpo p#qc-fim-texto {
+  opacity: 0.95;
+}
+.qc-fim .botao {
+  background-color: #f2c230;
+  color: #2b2118;
+}
