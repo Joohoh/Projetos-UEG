@@ -4120,3 +4120,105 @@ html {
   opacity: 1;
   color: #4a3b2e;
 }
+
+/* ===== Vitória nova (dez/2026): medalha de ouro com louro e fitas ===== */
+.fim-medalha,
+.qc-fim .fim-medalha {
+  display: block;
+  width: auto;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.medalha-svg {
+  display: block;
+  width: 150px;
+  height: auto;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.22));
+}
+.medalha-svg text { font-family: Nunito, sans-serif; }
+#fim-medalha { animation: medalha-entra 0.7s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes medalha-entra {
+  from { transform: scale(0.6) rotate(-8deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.fim-topo { padding-top: 26px; }
+.fim-placar { align-items: center; justify-content: center; gap: 30px; }
+.fim-detalhes { text-align: left; min-width: 0; }
+.fim-detalhes .fim-modo {
+  display: inline-flex;
+  margin: 0;
+  padding: 4px 14px 4px 4px;
+  border-radius: 999px;
+  background: rgba(255, 250, 242, 0.14);
+  color: #f4ebdd;
+  font-size: 14px;
+  font-weight: 800;
+}
+.fim-detalhes h2 { margin: 10px 0 6px; font-size: 38px; color: #fffaf2; }
+.fim-estrelas { display: flex; gap: 6px; margin: 0; letter-spacing: 0; }
+.fim-estrelas span { display: inline-block; width: 36px; height: 36px; }
+.fim-estrelas svg { width: 100%; height: 100%; display: block; }
+.fim-estrelas polygon { fill: none; stroke: rgba(244, 235, 221, 0.5); stroke-width: 2; stroke-linejoin: round; }
+.fim-estrelas span.acesa polygon { fill: #fffaf2; stroke: #fffaf2; stroke-width: 1.5; }
+.fim-estrelas span.acesa { color: inherit; }
+.fim-linha { margin: 8px 0 0; font-size: 15px; color: #dfe6d8; }
+.fim-linha strong { color: #dfe6d8; font-weight: 800; }
+@media (max-width: 560px) {
+  .fim-placar { gap: 10px; }
+  .fim-detalhes { text-align: center; }
+  .fim-estrelas { justify-content: center; }
+  .medalha-svg { width: 128px; }
+  .fim-detalhes h2 { font-size: 30px; }
+}
+
+/* Quebra-cabeça: faixa fina branca com borda verde e a medalha pequena */
+.qc-fim .medalha-svg { width: 72px; }
+.qc-fim .fim-medalha { flex: 0 0 72px; }
+.qc-fim-chapeu { display: flex; align-items: center; gap: 6px; }
+.qc-fim-chapeu img { width: 20px; height: 20px; border-radius: 50%; background: #f4ebdd; }
+
+/* Resultado da rodada: discreto, faixa clarinha com ícone e duas linhas */
+#resultado-rodada.acerto,
+#resultado-rodada.erro {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 0;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: none;
+  text-align: left;
+}
+#resultado-rodada.acerto { background: #eef4ea; }
+#resultado-rodada.erro { background: #f8ece6; }
+#resultado-rodada .rr-icone {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #3f5e3a no-repeat center / 14px 14px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23fffaf2' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+#resultado-rodada.erro .rr-icone {
+  background-color: #a8452b;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 6l12 12M18 6L6 18' fill='none' stroke='%23fffaf2' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+#resultado-rodada:not(.acerto):not(.erro) .rr-icone { display: none; }
+#resultado-rodada .rr-texto { min-width: 0; }
+#resultado-rodada #mensagem {
+  margin: 0;
+  padding: 0;
+  background: none;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+#resultado-rodada.acerto #mensagem { color: #3f5e3a; }
+#resultado-rodada.erro #mensagem { color: #a8452b; }
+#pilulas-rodada { margin: 2px 0 0; font-size: 12.5px; color: #6b5a48; }
+#pilulas-rodada:empty { display: none; }

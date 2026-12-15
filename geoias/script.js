@@ -361,18 +361,9 @@ function pilulasPontos() {
   return lista;
 }
 
-// escreve as pílulas (texto em negrito + resto) sem usar innerHTML com texto
+// escreve a conta da rodada numa linha miúda: "10 da foto · ×2 rapidez"
 function mostrarPilulas(lista) {
-  var ul = pegar("pilulas-rodada");
-  ul.innerHTML = "";
-  lista.forEach(function (par) {
-    var li = document.createElement("li");
-    var forte = document.createElement("strong");
-    forte.textContent = par[0];
-    li.appendChild(forte);
-    li.appendChild(document.createTextNode(par[1]));
-    ul.appendChild(li);
-  });
+  pegar("pilulas-rodada").textContent = lista.map(function (par) { return par[0] + par[1]; }).join(" · ");
 }
 
 // Desafio: 4 perguntas fáceis e o resto das outras, tudo embaralhado
@@ -534,14 +525,14 @@ function responder(acertou) {
     acertos++;
     if (multiplicador === 2) rapidas++;
     pegar("chapeu-rodada").textContent = "Acertou!";
-    pegar("mensagem").textContent = "+" + ganhou + " pontos";
+    pegar("mensagem").textContent = "Acertou! +" + ganhou + " pontos";
     pegar("resultado-rodada").className = "acerto";
     mostrarPilulas(pilulasPontos());
   } else {
     pegar("chapeu-rodada").textContent = tempoEsgotou ? "Acabou o tempo" : "Não foi dessa vez";
     pegar("mensagem").textContent = "Era: " + lugar.nome;
     pegar("resultado-rodada").className = "erro";
-    mostrarPilulas([["0", " pontos"]]);
+    mostrarPilulas([[tempoEsgotou ? "Acabou o tempo · 0" : "0", " pontos nesta rodada"]]);
   }
   // depois de responder, o tempo e a barra somem: a faixa do resultado já conta tudo
   pegar("painel").classList.add("respondido");
@@ -586,15 +577,17 @@ function preencherFim(maximo) {
   pegar("resultado").textContent = frases[estrelas];
   pegar("fim-modo-nome").textContent = modo === "digitar" ? "Desafio Vilaboense" : "Passeio Turístico";
   pegar("fim-icone").src = modo === "digitar" ? "img/modos/desafio.svg?v=2" : "img/modos/passeio.svg";
+  pegar("fim-medalha").innerHTML = medalhaSVG(pontos);
   pegar("pontos-final").textContent = pontos;
   pegar("fim-maximo").textContent = maximo;
   pegar("fim-acertos").textContent = acertos + " de " + TOTAL_RODADAS;
   pegar("fim-rapidas").textContent = rapidas;
+  pegar("fim-rapidas-box").classList.toggle("escondido", rapidas === 0);
   var e = pegar("fim-estrelas");
   e.innerHTML = "";
   for (var i = 0; i < 3; i++) {
     var span = document.createElement("span");
-    span.textContent = "★";
+    span.innerHTML = '<svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,5 23.8,14.8 34.3,15.4 26.2,22 28.8,32.1 20,26.5 11.2,32.1 13.8,22 5.7,15.4 16.2,14.8"></polygon></svg>';
     if (i < estrelas) span.className = "acesa";
     span.style.animationDelay = (0.3 + i * 0.25) + "s";
     e.appendChild(span);
@@ -604,7 +597,7 @@ function preencherFim(maximo) {
   barra.style.width = "0%";
   setTimeout(function () { barra.style.width = Math.round(fracao * 100) + "%"; }, 150);
   // contagem dos pontos subindo
-  var alvo = pontos, inicio = null, el = pegar("pontos-final");
+  var alvo = pontos, inicio = null, el = document.querySelector("#fim-medalha .medalha-num");
   function contar(t) {
     if (!inicio) inicio = t;
     var p = Math.min(1, (t - inicio) / 900);

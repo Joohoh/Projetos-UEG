@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
-  <link rel="stylesheet" href="style.css?v=197">
+  <link rel="stylesheet" href="style.css?v=198">
 </head>
 <body>
 
@@ -276,12 +276,14 @@
         <button id="btn-letra" class="botao-leve escondido">Abrir um espaço (-1 ponto)</button>
       </p>
 
-      <!-- resultado da rodada: moedinha com os pontos + recado + a conta -->
       <!-- resultado da rodada: no mesmo estilo da vitória do Quebra-cabeça -->
       <div id="resultado-rodada">
-        <p id="chapeu-rodada" class="qc-fim-chapeu"></p>
-        <p id="mensagem"></p>
-        <ul id="pilulas-rodada" class="fim-numeros"></ul>
+        <span class="rr-icone" aria-hidden="true"></span>
+        <div class="rr-texto">
+          <p id="chapeu-rodada" class="escondido"></p>
+          <p id="mensagem"></p>
+          <p id="pilulas-rodada"></p>
+        </div>
       </div>
 
 
@@ -295,21 +297,14 @@
   <!-- TELA FINAL -->
   <section id="tela-fim" class="cartao-grande escondido">
     <div class="faixa-cidade sem-desenho fim-topo">
-      <p class="fim-modo"><img id="fim-icone" src="img/modos/passeio.svg" alt=""> <span id="fim-modo-nome">Passeio Turístico</span></p>
-      <h2 id="fim-titulo">Fim da partida!</h2>
       <div class="fim-placar">
-        <div class="fim-medalha">
-          <strong id="pontos-final">0</strong>
-          <span>pontos</span>
-        </div>
+        <div class="fim-medalha" id="fim-medalha"></div>
         <div class="fim-detalhes">
+          <p class="fim-modo"><img id="fim-icone" src="img/modos/passeio.svg" alt=""> <span id="fim-modo-nome">Passeio Turístico</span></p>
+          <h2 id="fim-titulo">Fim da partida!</h2>
           <p class="fim-estrelas" id="fim-estrelas" aria-label="0 de 3 estrelas"></p>
-          <div class="fim-barra"><div id="fim-barra-cheia"></div></div>
-          <p class="fim-maximo">de <strong id="fim-maximo">120</strong> possíveis</p>
-          <ul class="fim-numeros">
-            <li><strong id="fim-acertos">0</strong> acertos</li>
-            <li><strong id="fim-rapidas">0</strong> respostas rápidas</li>
-          </ul>
+          <p class="fim-linha"><strong id="pontos-final">0</strong> de <span id="fim-maximo">120</span> pontos · <span id="fim-acertos">0</span> acertos<span id="fim-rapidas-box"> · <span id="fim-rapidas">0</span> rápidas</span></p>
+          <div class="fim-barra escondido"><div id="fim-barra-cheia"></div></div>
         </div>
       </div>
     </div>
@@ -379,12 +374,10 @@
         <p id="qc-credito" class="fontes"></p>
         <div id="qc-fim" class="qc-fim escondido">
           <!-- faixa compacta, no visual da tela final dos outros jogos -->
-          <div class="fim-medalha">
-            <strong id="qc-fim-pontos">0</strong>
-            <span>pontos</span>
-          </div>
+          <div class="fim-medalha" id="qc-fim-medalha"></div>
+          <span id="qc-fim-pontos" class="escondido">0</span>
           <div class="qc-fim-corpo">
-            <p class="qc-fim-chapeu">Quadro montado! <span id="qc-fim-recorde" class="qc-fim-recorde escondido">Novo recorde</span></p>
+            <p class="qc-fim-chapeu"><img src="img/modos/quebra.svg" alt=""> Quadro montado! <span id="qc-fim-recorde" class="qc-fim-recorde escondido">Novo recorde</span></p>
             <h3 id="qc-fim-titulo"></h3>
             <ul class="fim-numeros">
               <li><strong id="qc-fim-pecas"></strong> peças</li>
@@ -608,31 +601,32 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-  <!-- o "?v=197" é a versão: quando mudar algum .js ou o style.css, aumente o
+  <!-- o "?v=198" é a versão: quando mudar algum .js ou o style.css, aumente o
        número (17, 18...) para o navegador baixar os arquivos novos sozinho -->
-  <script src="config.js?v=197"></script>
-  <script src="avatares.js?v=197"></script>
-  <script src="filtro.js?v=197"></script>
-  <script src="fotos-livres.js?v=197"></script>
-  <script src="dados.js?v=197"></script>
-  <script src="perguntas.js?v=197"></script>
-  <script src="servidor.js?v=197"></script>
-  <script src="script.js?v=197"></script>
-  <script src="mapa-geoias.js?v=197"></script>
-  <script src="eventos.js?v=197"></script>
-  <script src="carrossel.js?v=197"></script>
-  <script src="calendario.js?v=197"></script>
-  <script src="quebra-cabeca.js?v=197"></script>
-  <script src="corrida-fogareu.js?v=197"></script>
-  <script src="curiosidades.js?v=197"></script>
-  <script src="cidade.js?v=197"></script>
-  <script src="selos.js?v=197"></script>
-  <script src="ranking.js?v=197"></script>
-  <script src="perfil.js?v=197"></script>
-  <script src="titulos.js?v=197"></script>
-  <script src="localidades.js?v=197"></script>
-  <script src="conta.js?v=197"></script>
-  <script src="revelar.js?v=197"></script>
-  <script src="musica.js?v=197"></script>
+  <script src="config.js?v=198"></script>
+  <script src="avatares.js?v=198"></script>
+  <script src="filtro.js?v=198"></script>
+  <script src="fotos-livres.js?v=198"></script>
+  <script src="dados.js?v=198"></script>
+  <script src="perguntas.js?v=198"></script>
+  <script src="servidor.js?v=198"></script>
+  <script src="medalha.js?v=198"></script>
+  <script src="script.js?v=198"></script>
+  <script src="mapa-geoias.js?v=198"></script>
+  <script src="eventos.js?v=198"></script>
+  <script src="carrossel.js?v=198"></script>
+  <script src="calendario.js?v=198"></script>
+  <script src="quebra-cabeca.js?v=198"></script>
+  <script src="corrida-fogareu.js?v=198"></script>
+  <script src="curiosidades.js?v=198"></script>
+  <script src="cidade.js?v=198"></script>
+  <script src="selos.js?v=198"></script>
+  <script src="ranking.js?v=198"></script>
+  <script src="perfil.js?v=198"></script>
+  <script src="titulos.js?v=198"></script>
+  <script src="localidades.js?v=198"></script>
+  <script src="conta.js?v=198"></script>
+  <script src="revelar.js?v=198"></script>
+  <script src="musica.js?v=198"></script>
 </body>
 </html>

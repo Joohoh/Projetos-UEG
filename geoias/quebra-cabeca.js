@@ -678,6 +678,7 @@ function terminarQC() {
   pegar("qc-fim-pecas").textContent = qcPecas.length;
   pegar("qc-fim-tempo").textContent = tempoQC();
   pegar("qc-fim-pontos").textContent = conta.pontos;
+  pegar("qc-fim-medalha").innerHTML = medalhaSVG(conta.pontos, { brilhos: false });
   pegar("qc-fim-bonus").textContent = "×" + conta.bonus.toFixed(2).replace(".", ",");
   pegar("qc-fim-total").textContent = soma.total;
   pegar("qc-fim-texto").textContent = qcQuadro.texto;
