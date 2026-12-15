@@ -200,7 +200,9 @@ function mostrarRodada() {
   // limpa a rodada anterior
   pegar("mensagem").textContent = "";
   pegar("resultado-rodada").className = "";
-  pegar("moeda-rodada").textContent = "";
+  pegar("chapeu-rodada").textContent = "";
+  pegar("pilulas-rodada").innerHTML = "";
+  pegar("painel").classList.remove("respondido");
   pegar("campo").value = "";
   esconder("btn-info");
   esconder("info");
@@ -346,17 +348,31 @@ function mostrarInfo(lugar) {
   }
 }
 
-// a conta dos pontos em palavras, mostrada depois de acertar
-function explicarPontos(total) {
+// a conta dos pontos em pílulas curtas, mostradas depois de responder
+function pilulasPontos() {
   var base = eh360 ? PONTOS_ZOOM[0] : PONTOS_ZOOM[etapaZoom];
-  var partes = [];
-  if (modo === "digitar") partes.push(base + " pela pergunta");
-  else partes.push(base + (etapaZoom === 0 || eh360 ? " pela foto sem afastar o zoom" : " pela foto (afastou o zoom " + etapaZoom + (etapaZoom === 1 ? " vez)" : " vezes)")));
-  if (usouMapa) partes.push("metade por usar o mapa");
-  if (letrasAbertas.length > 0) partes.push("−" + letrasAbertas.length + (letrasAbertas.length === 1 ? " letra aberta" : " letras abertas"));
-  if (eh360) partes.push("×2 da rodada 360°");
-  partes.push("×" + String(multiplicador).replace(".", ",") + " de bônus de rapidez");
-  return "Conta: " + partes.join(", ") + " = " + total + " pontos.";
+  var lista = [];
+  lista.push([String(base), modo === "digitar" ? " da pergunta" : " da foto"]);
+  if (etapaZoom > 0 && !eh360) lista.push(["zoom", " afastado " + etapaZoom + "x"]);
+  if (usouMapa) lista.push(["½", " por usar o mapa"]);
+  if (letrasAbertas.length > 0) lista.push(["−" + letrasAbertas.length, letrasAbertas.length === 1 ? " letra" : " letras"]);
+  if (eh360) lista.push(["×2", " rodada 360°"]);
+  if (multiplicador > 1) lista.push(["×" + String(multiplicador).replace(".", ","), " rapidez"]);
+  return lista;
+}
+
+// escreve as pílulas (texto em negrito + resto) sem usar innerHTML com texto
+function mostrarPilulas(lista) {
+  var ul = pegar("pilulas-rodada");
+  ul.innerHTML = "";
+  lista.forEach(function (par) {
+    var li = document.createElement("li");
+    var forte = document.createElement("strong");
+    forte.textContent = par[0];
+    li.appendChild(forte);
+    li.appendChild(document.createTextNode(par[1]));
+    ul.appendChild(li);
+  });
 }
 
 // Desafio: 4 perguntas fáceis e o resto das outras, tudo embaralhado
@@ -445,7 +461,6 @@ function comecarRelogio() {
   tempoInicio = Date.now();
   multiplicador = 2;
   pegar("relogio").classList.remove("parado");
-  pegar("conta").textContent = "";
   ultimoTique = null;
   tempoEsgotou = false;
   atualizarRelogio();
@@ -497,8 +512,6 @@ function acabouTempo() {
   var lugar = partida[rodada];
   if (modo === "opcoes") marcarCerta(lugar);
   responder(false);
-  pegar("mensagem").textContent = "Acabou o tempo! Era: " + lugar.nome;
-  pegar("conta").textContent = "O tempo acabou: 0 pontos nesta rodada.";
 }
 
 function responder(acertou) {
@@ -520,16 +533,18 @@ function responder(acertou) {
     pontos = pontos + ganhou;
     acertos++;
     if (multiplicador === 2) rapidas++;
-    pegar("mensagem").textContent = "Acertou!";
-    pegar("moeda-rodada").textContent = "+" + ganhou;
+    pegar("chapeu-rodada").textContent = "Acertou!";
+    pegar("mensagem").textContent = "+" + ganhou + " pontos";
     pegar("resultado-rodada").className = "acerto";
-    pegar("conta").textContent = explicarPontos(ganhou);
+    mostrarPilulas(pilulasPontos());
   } else {
-    pegar("mensagem").textContent = "Não foi dessa vez. Era: " + lugar.nome;
-    pegar("moeda-rodada").textContent = "0";
+    pegar("chapeu-rodada").textContent = tempoEsgotou ? "Acabou o tempo" : "Não foi dessa vez";
+    pegar("mensagem").textContent = "Era: " + lugar.nome;
     pegar("resultado-rodada").className = "erro";
-    pegar("conta").textContent = "Resposta errada não soma pontos: 0 nesta rodada.";
+    mostrarPilulas([["0", " pontos"]]);
   }
+  // depois de responder, o tempo e a barra somem: a faixa do resultado já conta tudo
+  pegar("painel").classList.add("respondido");
   // o tempo parou: o bônus e o "vale" deixam de valer
   pegar("relogio").classList.add("parado");
 

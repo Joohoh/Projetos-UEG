@@ -4041,3 +4041,42 @@ html {
 .fim-medalha span {
   color: #2b2118;
 }
+
+/* resultado da rodada no estilo da vitória do Quebra-cabeça (substitui a moedinha) */
+#painel.respondido #relogio,
+#painel.respondido #barra-tempo {
+  display: none;
+}
+#resultado-rodada.acerto,
+#resultado-rodada.erro {
+  display: block;
+  padding: 12px 16px;
+}
+#resultado-rodada #mensagem {
+  margin: 0 0 6px;
+  font-size: 19px;
+}
+#resultado-rodada.acerto #mensagem {
+  color: #fffaf2;
+}
+#resultado-rodada.erro .qc-fim-chapeu {
+  color: #a8452b;
+  opacity: 1;
+}
+#resultado-rodada.erro #mensagem {
+  color: #2b2118;
+}
+#resultado-rodada .fim-numeros li {
+  padding: 3px 10px;
+  font-size: 12px;
+}
+#resultado-rodada.acerto .fim-numeros strong {
+  color: #fffaf2;
+}
+#resultado-rodada.erro .fim-numeros li {
+  background-color: #e6d6c6;
+  color: #2b2118;
+}
+#resultado-rodada.erro .fim-numeros strong {
+  color: #a8452b;
+}
