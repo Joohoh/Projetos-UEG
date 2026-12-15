@@ -267,8 +267,7 @@ function mostrarRodada() {
   }
   // o botão de abrir letra só existe no modo de escrever
   if (modo === "digitar") {
-    mostrar("btn-letra");
-    pegar("btn-letra").disabled = false;
+    esconder("btn-letra"); // a dica agora é a lampadinha junto das letras
   } else {
     esconder("btn-letra");
   }
@@ -430,6 +429,15 @@ function desenharForca(lugar, tudo) {
   });
 }
 
+// ainda dá para dar dica? (sempre deixa pelo menos uma letra escondida)
+function podeDarDica() {
+  var lugar = partida[rodada], fechadas = 0;
+  for (var i = 0; i < lugar.nome.length; i++) {
+    if (ehLetra(lugar.nome[i]) && letrasAbertas.indexOf(i) === -1) fechadas++;
+  }
+  return fechadas > 1;
+}
+
 // leva uma letra sorteada para o lugar certo (sempre deixa pelo menos uma escondida)
 function abrirLetra() {
   if (respondeu) return;
@@ -486,6 +494,16 @@ function desenharBanco() {
   apagar.disabled = montadas.length === 0 || respondeu;
   apagar.addEventListener("click", apagarFicha);
   caixa.appendChild(apagar);
+  // lampadinha: põe uma letra no lugar certo (custa 1 ponto)
+  var dica = document.createElement("button");
+  dica.type = "button";
+  dica.className = "ficha ficha-dica";
+  dica.title = "Dica: coloca uma letra no lugar (−1 ponto)";
+  dica.setAttribute("aria-label", "Dica: coloca uma letra no lugar, custa 1 ponto");
+  dica.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a6.5 6.5 0 0 0-3.9 11.7c.6.5.9 1.1.9 1.8V17h6v-1c0-.7.3-1.3.9-1.8A6.5 6.5 0 0 0 12 2.5z" fill="#f2c230" stroke="#c48a10" stroke-width="1.2" stroke-linejoin="round"/><path d="M9.5 19h5M10.3 21.3h3.4" stroke="#6b5a48" stroke-width="1.6" stroke-linecap="round"/><path d="M10 8.2a2.4 2.4 0 0 1 2-1.4" stroke="#fff6d6" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>';
+  dica.disabled = respondeu || !podeDarDica();
+  dica.addEventListener("click", abrirLetra);
+  caixa.appendChild(dica);
 }
 
 function tocarFicha(i) {

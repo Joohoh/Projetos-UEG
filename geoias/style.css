@@ -4274,3 +4274,10 @@ html {
 #form-digitar #forca,
 #form-digitar #banco-letras { width: 100%; flex: 0 0 100%; }
 #banco-letras { justify-content: flex-start; margin: 4px 0 10px; }
+#banco-letras .ficha-dica {
+  background: #fff6d6;
+  box-shadow: inset 0 0 0 2px #f2c230, 0 2px 0 #e0b02a;
+  padding: 0 4px;
+}
+#banco-letras .ficha-dica svg { width: 22px; height: 22px; display: block; margin: auto; }
+#banco-letras .ficha-dica:disabled { opacity: 0.35; }
