@@ -508,8 +508,14 @@ function desenharBanco() {
   custo.setAttribute("aria-hidden", "true");
   custo.textContent = "−1";
   dica.appendChild(custo);
-  // resposta que é data/número: sem lampadinha (seria entregar o ano)
-  if (!/^[0-9]+$/.test(partida[rodada].nome)) caixa.appendChild(dica);
+  // resposta que é data/número: a lampadinha fica apagada (seria entregar o ano)
+  if (/^[0-9]+$/.test(partida[rodada].nome)) {
+    dica.disabled = true;
+    dica.classList.add("apagada");
+    dica.title = "Sem dica quando a resposta é uma data";
+    dica.setAttribute("aria-label", "Sem dica quando a resposta é uma data");
+  }
+  caixa.appendChild(dica);
 }
 
 function tocarFicha(i) {

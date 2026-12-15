@@ -4322,3 +4322,5 @@ html {
   text-align: center;
   box-shadow: 0 0 0 2px #fffaf2;
 }
+#banco-letras .ficha-dica.apagada { filter: grayscale(1); opacity: 0.4; }
+#banco-letras .ficha-dica.apagada .ficha-custo { display: none; }
