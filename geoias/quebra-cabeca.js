@@ -673,7 +673,6 @@ function terminarQC() {
   }
   atualizarPlacarQC();
   pegar("qc-guia").classList.add("espiando");
-  pegar("qc-fim-arte").src = pegar("qc-guia").src;
   pegar("qc-fim-titulo").textContent = qcQuadro.nome + " · " + qcQuadro.tecnica;
   pegar("qc-fim-recorde").classList.toggle("escondido", !soma.melhorou);
   pegar("qc-fim-pecas").textContent = qcPecas.length;

@@ -3861,7 +3861,7 @@ html {
   display: none;
 }
 
-/* vitória do Quebra-cabeça: o quadro montado ao lado dos números */
+/* vitória do Quebra-cabeça: título, números em cartões e o texto do quadro */
 .qc-fim {
   display: flex;
   gap: 20px;
@@ -3950,11 +3950,6 @@ html {
   to { opacity: 1; transform: none; }
 }
 @media (max-width: 600px) {
-  .qc-fim {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
   .qc-fim-numeros {
     grid-template-columns: repeat(2, 1fr);
   }
