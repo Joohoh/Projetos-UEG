@@ -260,6 +260,8 @@ function mostrarRodada() {
     preenchidas = {};
     pegar("campo").value = "";
     pegar("campo").maxLength = lugar.nome.length; // não deixa escrever além do tamanho da resposta
+    // resposta só com número (um ano, por ex.): no celular abre o teclado de números
+    pegar("campo").inputMode = /^[0-9]+$/.test(lugar.nome) ? "numeric" : "text";
     montarBanco(lugar);
     desenharForca(lugar, false);
   }
