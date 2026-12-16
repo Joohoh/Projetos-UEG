@@ -89,7 +89,7 @@ function desenharRanking(ranking) {
 }
 
 function mostrarRanking(usarGuardado) {
-  if (!usarGuardado) guardaRanking = {}; // abrir a tela busca de novo; só a troca de aba usa o guardado
+  if (!usarGuardado) { guardaRanking = {}; perfisRanking = {}; } // abrir a tela busca de novo; só a troca de aba usa o guardado
   mostrar("ranking");
   document.querySelectorAll(".aba").forEach(function (aba) {
     aba.classList.toggle("ativa", aba.dataset.periodo === periodoRanking);
@@ -115,8 +115,18 @@ function mostrarRanking(usarGuardado) {
       // cada modo tem o seu ranking, porque a dificuldade é diferente
       var doModo = resultados.filter(function (r) { return r.modo === modoRanking; });
       var todos = montarRanking(doModo);
-      pegar("ranking-top").textContent = todos.length > 0 ? "🏆 Top " + TAMANHO_DO_TOP : "";
-      desenharRanking(todos.slice(0, TAMANHO_DO_TOP));
+      var top = todos.slice(0, TAMANHO_DO_TOP);
+      // nome e avatar vêm do perfil de cada um (se a pessoa trocou o apelido, o ranking mostra o novo)
+      return Promise.all(top.map(perfilDoRanking)).then(function (perfis) {
+        if (meuPedido !== pedidoRanking) return;
+        var lista = top.map(function (r, i) {
+          var p = perfis[i];
+          if (!p) return r;
+          return Object.assign({}, r, { apelido: p.apelido || r.apelido, avatar: p.avatar || r.avatar });
+        });
+        pegar("ranking-top").textContent = lista.length > 0 ? "🏆 Top " + TAMANHO_DO_TOP : "";
+        desenharRanking(lista);
+      });
     })
     .catch(function (erro) {
       clearTimeout(avisoDemora);
@@ -125,6 +135,16 @@ function mostrarRanking(usarGuardado) {
       pegar("lista-ranking").innerHTML = "";
       pegar("ranking-status").textContent = traduzirErro(erro);
     });
+}
+
+// perfis já lidos (some quando o ranking é aberto de novo, para pegar apelidos trocados)
+var perfisRanking = {};
+function perfilDoRanking(r) {
+  if (!r.uid || r.uid.indexOf("exemplo-") === 0) return Promise.resolve(null);
+  if (!(r.uid in perfisRanking)) {
+    perfisRanking[r.uid] = Servidor.lerPerfil(r.uid).catch(function () { return null; });
+  }
+  return perfisRanking[r.uid];
 }
 
 // guarda o que veio do servidor por 30 segundos: trocar de aba ou de modo não busca tudo de novo
