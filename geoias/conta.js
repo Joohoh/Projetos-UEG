@@ -73,6 +73,10 @@ function traduzirErro(erro) {
     "auth/user-disabled": "Esta conta foi desativada.",
     "auth/too-many-requests": "Muitas tentativas. Espere alguns minutos e tente de novo.",
     "auth/network-request-failed": "Sem conexão com a internet.",
+    "auth/popup-blocked": "O navegador bloqueou a janelinha do Google. Libere pop-ups para este site e tente de novo.",
+    "auth/account-exists-with-different-credential": "Esse e-mail já tem conta com senha. Entre com e-mail e senha.",
+    "auth/unauthorized-domain": "Este endereço do site ainda não foi liberado no Firebase.",
+    "geoias/google-sem-firebase": "O login com Google só funciona com o Firebase ligado.",
     "permission-denied": "Sem permissão para isso. Confira se as regras do Firestore foram publicadas (veja o README).",
     "unavailable": "Sem conexão com o servidor. Tente de novo.",
     "local/sem-email": "No modo de teste não há envio de e-mail. Crie outra conta para testar."
@@ -137,13 +141,20 @@ function irParaVerificar(email) {
   mostrarTela("tela-verificar");
 }
 
+// apelido de quem entra pela primeira vez (ex.: pelo Google): o primeiro nome, de 2 a 20 letras
+function apelidoInicial(user) {
+  var base = (user.nome || nomeDoEmail(user.email) || "").trim().split(/\s+/)[0] || "";
+  base = base.slice(0, 20);
+  return base.length >= 2 ? base : "Jogador";
+}
+
 // lê (ou cria, se faltar) o perfil e abre a tela inicial
 function carregarUsuario(user) {
   return Servidor.lerPerfil(user.uid)
     .then(function (perfil) {
       if (perfil) return perfil;
       return Servidor.criarPerfil(user.uid, {
-        apelido: user.nome || nomeDoEmail(user.email) || "Jogador",
+        apelido: apelidoInicial(user),
         cidade: "",
         avatar: AVATAR_PADRAO
       });
@@ -197,6 +208,19 @@ function entrar(evento) {
       pegar("login-senha").value = "";
     });
 }
+
+function entrarComGoogle() {
+  pegar("erro-login").textContent = "";
+  pegar("btn-google").disabled = true;
+  Servidor.entrarComGoogle()
+    .catch(function (erro) {
+      // fechar a janelinha do Google não é erro
+      if (erro && (erro.code === "auth/popup-closed-by-user" || erro.code === "auth/cancelled-popup-request")) return;
+      pegar("erro-login").textContent = traduzirErro(erro);
+    })
+    .then(function () { pegar("btn-google").disabled = false; });
+}
+pegar("btn-google").addEventListener("click", entrarComGoogle);
 
 function esqueciSenha() {
   var email = pegar("login-email").value.trim();

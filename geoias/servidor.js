@@ -49,6 +49,13 @@ function criarServidorFirebase() {
       return auth.signInWithEmailAndPassword(email, senha);
     },
 
+    // entrar com a conta Google (janelinha do Google; o redirecionamento falha no Safari do iPhone)
+    entrarComGoogle: function () {
+      var provedor = new firebase.auth.GoogleAuthProvider();
+      provedor.setCustomParameters({ prompt: "select_account" });
+      return auth.signInWithPopup(provedor);
+    },
+
     sair: function () {
       return auth.signOut();
     },
@@ -330,6 +337,10 @@ function criarServidorLocal() {
       return prontoParaUsar.then(function () {
         return entrarLocal(email, senha);
       });
+    },
+
+    entrarComGoogle: function () {
+      return Promise.reject(criarErro("geoias/google-sem-firebase"));
     },
 
     sair: function () {

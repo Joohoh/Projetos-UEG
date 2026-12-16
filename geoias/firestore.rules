@@ -3,7 +3,9 @@
 //
 // usuarios/{uid}   -> perfil público (apelido, cidade, avatar). Quem tem e-mail confirmado lê; só o dono escreve.
 // privado/{uid}    -> data de nascimento. Só o dono lê e escreve.
-// resultados/{id}  -> uma partida (modo "opcoes" = Passeio Turístico, "digitar" = Desafio Vilaboense). Só o dono cria, com a pontuação dentro do máximo de cada modo (Passeio 240, Desafio 200). Ninguém edita nem apaga.
+// resultados/{id}  -> uma partida. Modos: "opcoes" = Passeio Turístico (máx. 240), "digitar" = Desafio Vilaboense (máx. 200),
+//                     "quebra" = Quebra-cabeça (soma dos recordes, máx. 20000), "fogareu" = Corrida do Fogaréu (metros, máx. 100000).
+//                     Só o dono cria, com a pontuação dentro do máximo de cada modo. Ninguém edita nem apaga.
 
 rules_version = '2';
 service cloud.firestore {
@@ -72,6 +74,10 @@ service cloud.firestore {
       allow delete: if confirmado() && resource.data.uid == request.auth.uid;
     }
 
+    function maximoDoModo(modo) {
+      return modo == 'opcoes' ? 240 : (modo == 'digitar' ? 200 : (modo == 'quebra' ? 20000 : 100000));
+    }
+
     match /resultados/{id} {
       allow read: if confirmado();
       allow create: if confirmado()
@@ -81,10 +87,10 @@ service cloud.firestore {
         && request.resource.data.apelido.size() >= 2
         && request.resource.data.apelido.size() <= 20
         && request.resource.data.avatar in avataresValidos()
-        && request.resource.data.modo in ['opcoes', 'digitar']
+        && request.resource.data.modo in ['opcoes', 'digitar', 'quebra', 'fogareu']
         && request.resource.data.pontos is int
         && request.resource.data.pontos >= 0
-        && request.resource.data.pontos <= (request.resource.data.modo == 'opcoes' ? 240 : 200)
+        && request.resource.data.pontos <= maximoDoModo(request.resource.data.modo)
         && request.resource.data.data == request.time;
       allow update, delete: if false;
     }

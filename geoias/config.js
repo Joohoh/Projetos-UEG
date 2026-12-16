@@ -9,10 +9,10 @@
 // Configurações do projeto > Seus apps > App da Web > Configuração do SDK.
 // (Não são senha: podem ficar no site. Quem protege os dados é o firestore.rules.)
 var firebaseConfig = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  appId: ""
+  apiKey: "AIzaSyCNEcfRsAy9vjgpBl3S5Ir7xZYawqpGOog",
+  authDomain: "geoias.firebaseapp.com",
+  projectId: "geoias",
+  appId: "1:597837869462:web:215deca41d0834e450adb7"
 };
 
 // Conta pronta para o MODO DE TESTE (só vale enquanto o Firebase estiver vazio).
