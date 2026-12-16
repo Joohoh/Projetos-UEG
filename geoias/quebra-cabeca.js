@@ -612,8 +612,21 @@ function moverPeca(e) {
 function soltarPeca() {
   if (!qcArrastando) return;
   var peca = qcArrastando.peca, m = qcArrastando.m;
+  var deOnde = { x: qcArrastando.x, y: qcArrastando.y };
   qcArrastando = null;
   peca.el.classList.remove("arrastando");
+  // jogou pra fora da mesa? a peça volta pro lugar de onde saiu
+  var esq = m.tabX + peca.x * m.casa, topo = m.tabY + peca.y * m.casa;
+  var meia = m.casa / 2, largura = pegar("qc-mesa").clientWidth;
+  if (esq < -meia || topo < -meia || esq + m.casa > largura + meia || topo + m.casa > m.altura + meia) {
+    peca.x = deOnde.x;
+    peca.y = deOnde.y;
+    peca.el.classList.add("voltando");
+    posicionarPeca(peca, m);
+    setTimeout(function () { peca.el.classList.remove("voltando"); }, 260);
+    if (typeof Efeito !== "undefined") Efeito.soltarPeca();
+    return;
+  }
   // perto do lugar certo? gruda!
   if (Math.abs(peca.x - peca.coluna) < 0.3 && Math.abs(peca.y - peca.linha) < 0.3) {
     peca.x = peca.coluna;
