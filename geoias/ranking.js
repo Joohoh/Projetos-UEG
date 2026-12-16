@@ -98,12 +98,19 @@ function mostrarRanking() {
   });
 
   var meuPedido = ++pedidoRanking;
-  pegar("lista-ranking").innerHTML = "";
-  pegar("ranking-status").textContent = "Carregando...";
+  // não pisca: a lista atual fica (clarinha) e o "Carregando..." só aparece se demorar
+  pegar("lista-ranking").classList.add("atualizando");
+  var avisoDemora = setTimeout(function () {
+    if (meuPedido !== pedidoRanking) return;
+    pegar("lista-ranking").innerHTML = "";
+    pegar("ranking-status").textContent = "Carregando...";
+  }, 400);
 
-  Servidor.lerResultados(inicioDoPeriodo(periodoRanking))
+  lerResultadosGuardados(periodoRanking)
     .then(function (resultados) {
+      clearTimeout(avisoDemora);
       if (meuPedido !== pedidoRanking) return;
+      pegar("lista-ranking").classList.remove("atualizando");
       // cada modo tem o seu ranking, porque a dificuldade é diferente
       var doModo = resultados.filter(function (r) { return r.modo === modoRanking; });
       var todos = montarRanking(doModo);
@@ -111,9 +118,23 @@ function mostrarRanking() {
       desenharRanking(todos.slice(0, TAMANHO_DO_TOP));
     })
     .catch(function (erro) {
+      clearTimeout(avisoDemora);
       if (meuPedido !== pedidoRanking) return;
+      pegar("lista-ranking").classList.remove("atualizando");
+      pegar("lista-ranking").innerHTML = "";
       pegar("ranking-status").textContent = traduzirErro(erro);
     });
+}
+
+// guarda o que veio do servidor por 30 segundos: trocar de aba ou de modo não busca tudo de novo
+var guardaRanking = {};
+function lerResultadosGuardados(periodo) {
+  var g = guardaRanking[periodo];
+  if (g && Date.now() - g.quando < 30000) return Promise.resolve(g.lista);
+  return Servidor.lerResultados(inicioDoPeriodo(periodo)).then(function (lista) {
+    guardaRanking[periodo] = { quando: Date.now(), lista: lista };
+    return lista;
+  });
 }
 
 document.querySelectorAll(".aba").forEach(function (aba) {
@@ -129,3 +150,12 @@ document.querySelectorAll(".modo-ranking").forEach(function (botao) {
     mostrarRanking();
   });
 });
+
+// partida nova salva: esquece o que estava guardado para o ranking já mostrar a pontuação
+(function () {
+  var salvarOriginal = Servidor.salvarResultado;
+  Servidor.salvarResultado = function (r) {
+    guardaRanking = {};
+    return salvarOriginal.apply(Servidor, arguments).then(function (x) { guardaRanking = {}; return x; });
+  };
+})();
