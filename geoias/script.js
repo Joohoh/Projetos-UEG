@@ -330,14 +330,35 @@ function conferirDigitado(evento) {
   if (respondeu) return;
 
   var lugar = partida[rodada];
-  var digitado = normalizar(pegar("campo").value);
+  // vale o que foi escrito no campo; se o campo estiver vazio, vale o que foi montado com as fichas
+  var texto = pegar("campo").value;
+  if (soLetras(texto) === "") texto = textoMontado(lugar);
+  var digitado = soLetras(texto);
   if (digitado === "") return;
 
   var nomesAceitos = [lugar.nome].concat(lugar.apelidos);
   var acertou = nomesAceitos.some(function (n) {
-    return normalizar(n) === digitado;
+    return soLetras(n) === digitado;
   });
   responder(acertou);
+}
+
+// compara só letras e números: "sant anna", "Sant'Anna" e "santanna" contam igual
+function soLetras(texto) {
+  return normalizar(texto || "").replace(/[^a-z0-9]/g, "");
+}
+
+// o nome como está nos espaços da forca (letras de dica + fichas tocadas)
+function textoMontado(lugar) {
+  var t = "";
+  for (var p = 0; p < lugar.nome.length; p++) {
+    var c = lugar.nome[p];
+    if (!ehLetra(c)) { t += c; continue; }
+    if (letrasAbertas.indexOf(p) !== -1) t += c;
+    else if (preenchidas[p]) t += preenchidas[p];
+    else t += " ";
+  }
+  return t;
 }
 
 // texto do "i" com a fonte embaixo, em letra miudinha
@@ -459,6 +480,8 @@ function abrirLetra() {
   letrasAbertas.push(pos);
   tirarDoBanco(lugar.nome[pos].toUpperCase());
   atualizarMontagem();
+  // se a pessoa estava digitando, o que ela escreveu continua aparecendo nos espaços
+  if (pegar("campo").value) pegar("campo").dispatchEvent(new Event("input"));
   if (fechadas.length - 1 <= 1) pegar("btn-letra").disabled = true;
 }
 
@@ -528,6 +551,7 @@ function desenharBanco() {
 
 function tocarFicha(i) {
   if (respondeu || banco[i].usada) return;
+  pegar("campo").value = ""; // fichas e digitação não se misturam
   banco[i].usada = true;
   montadas.push(i);
   atualizarMontagem();
@@ -567,7 +591,6 @@ function atualizarMontagem() {
       break;
     }
   }
-  if (montadas.length > 0 || letrasAbertas.length > 0) pegar("campo").value = montadas.length > 0 ? texto.slice(0, ultimo) : pegar("campo").value;
   desenharForca(lugar, false);
   desenharBanco();
 }
