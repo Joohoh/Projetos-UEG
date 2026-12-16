@@ -832,6 +832,14 @@ function iniciarZoom(lugar) {
     var ponto = { x: x, y: y };
     var ajustar = function () {
       var p = pontoNaMoldura(foto, ponto, lugar.enquadrar);
+      if (!p.dentro) {
+        // o ponto sorteado ficou fora da tela (moldura em pé do celular): sorteia outro que apareça
+        var visiveis = lugar.detalhes
+          .map(function (d) { return pontoNaMoldura(foto, d, lugar.enquadrar); })
+          .filter(function (q) { return q.dentro; });
+        if (visiveis.length > 0) p = visiveis[Math.floor(Math.random() * visiveis.length)];
+        else p = { x: sortear(30, 70), y: sortear(35, 70) }; // nenhum aparece: um ponto no meio da foto
+      }
       foto.style.transformOrigin = p.x + "% " + p.y + "%";
     };
     if (foto.complete && foto.naturalWidth) ajustar();
@@ -865,7 +873,9 @@ function pontoNaMoldura(foto, ponto, enquadrar) {
   var y = (fy * tela.escala + tela.y) / ca * 100;
   return {
     x: Math.min(95, Math.max(5, x)),
-    y: Math.min(95, Math.max(5, y))
+    y: Math.min(95, Math.max(5, y)),
+    // o detalhe aparece mesmo nesta moldura? (no celular, pontos do canto da foto ficam de fora)
+    dentro: x >= 5 && x <= 95 && y >= 5 && y <= 95
   };
 }
 
