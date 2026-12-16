@@ -654,7 +654,7 @@ function responder(acertou) {
   if (typeof Efeito !== "undefined") {
     if (acertou) Efeito.acerto(); else if (!tempoEsgotou) Efeito.erro();
   }
-  if (acertou && modo !== "digitar") pegar("moldura").classList.add("acertou");
+  if (acertou) pegar("moldura").classList.add("acertou"); // borda verde no Passeio e nas perguntas
   if (acertou) {
     var ganhou = calcularPontos();
     pontos = pontos + ganhou;
