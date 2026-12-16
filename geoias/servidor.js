@@ -298,6 +298,17 @@ function criarServidorLocal() {
       var contas = ler("geoias-contas", {});
       if (contas[email]) {
         contas[email].senha = resumo;
+        // aparelhos que já abriram o site: a conta de teste antiga se chamava "Jordana"
+        var jaUsados = ler("geoias-usuarios", {});
+        var u = jaUsados[contas[email].uid];
+        if (u && u.apelido === "Jordana" && CONTA_TESTE.apelido && CONTA_TESTE.apelido !== "Jordana") {
+          u.apelido = CONTA_TESTE.apelido;
+          gravar("geoias-usuarios", jaUsados);
+          // e as partidas dessa conta no ranking também passam a mostrar o nome novo
+          var resultadosAntigos = ler("geoias-resultados", []);
+          resultadosAntigos.forEach(function (r) { if (r.uid === contas[email].uid && r.apelido === "Jordana") r.apelido = CONTA_TESTE.apelido; });
+          gravar("geoias-resultados", resultadosAntigos);
+        }
       } else {
         var uid = "teste-" + email.replace(/[^a-z0-9]/g, "");
         contas[email] = { uid: uid, senha: resumo };

@@ -20,7 +20,7 @@ var firebaseConfig = {
 var CONTA_TESTE = {
   email: "teste@geoias.com",
   senha: "teste1234",
-  apelido: "Jordana"
+  apelido: "Visitante"
 };
 
 // RANKING DE EXEMPLO: 9 jogadores de mentira, só pra ver como o ranking fica.
