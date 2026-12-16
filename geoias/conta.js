@@ -209,18 +209,20 @@ function entrar(evento) {
     });
 }
 
-function entrarComGoogle() {
-  pegar("erro-login").textContent = "";
-  pegar("btn-google").disabled = true;
+function entrarComGoogle(idBotao, idErro) {
+  pegar(idErro).textContent = "";
+  pegar(idBotao).disabled = true;
   Servidor.entrarComGoogle()
     .catch(function (erro) {
       // fechar a janelinha do Google não é erro
       if (erro && (erro.code === "auth/popup-closed-by-user" || erro.code === "auth/cancelled-popup-request")) return;
-      pegar("erro-login").textContent = traduzirErro(erro);
+      pegar(idErro).textContent = traduzirErro(erro);
     })
-    .then(function () { pegar("btn-google").disabled = false; });
+    .then(function () { pegar(idBotao).disabled = false; });
 }
-pegar("btn-google").addEventListener("click", entrarComGoogle);
+// no Google não existe "criar conta" separado: a primeira entrada já cria o perfil
+pegar("btn-google").addEventListener("click", function () { entrarComGoogle("btn-google", "erro-login"); });
+pegar("btn-google-cad").addEventListener("click", function () { entrarComGoogle("btn-google-cad", "erro-cadastro"); });
 
 function esqueciSenha() {
   var email = pegar("login-email").value.trim();
