@@ -88,7 +88,8 @@ function desenharRanking(ranking) {
     : "";
 }
 
-function mostrarRanking() {
+function mostrarRanking(usarGuardado) {
+  if (!usarGuardado) guardaRanking = {}; // abrir a tela busca de novo; só a troca de aba usa o guardado
   mostrar("ranking");
   document.querySelectorAll(".aba").forEach(function (aba) {
     aba.classList.toggle("ativa", aba.dataset.periodo === periodoRanking);
@@ -140,14 +141,14 @@ function lerResultadosGuardados(periodo) {
 document.querySelectorAll(".aba").forEach(function (aba) {
   aba.addEventListener("click", function () {
     periodoRanking = aba.dataset.periodo;
-    mostrarRanking();
+    mostrarRanking(true);
   });
 });
 
 document.querySelectorAll(".modo-ranking").forEach(function (botao) {
   botao.addEventListener("click", function () {
     modoRanking = botao.dataset.modo;
-    mostrarRanking();
+    mostrarRanking(true);
   });
 });
 
@@ -156,6 +157,12 @@ document.querySelectorAll(".modo-ranking").forEach(function (botao) {
   var salvarOriginal = Servidor.salvarResultado;
   Servidor.salvarResultado = function (r) {
     guardaRanking = {};
-    return salvarOriginal.apply(Servidor, arguments).then(function (x) { guardaRanking = {}; return x; });
+    // quem acabou de jogar vê o ranking daquele modo, já com a partida nova
+    if (r && r.modo) modoRanking = r.modo;
+    return salvarOriginal.apply(Servidor, arguments).then(function (x) {
+      guardaRanking = {};
+      if (!pegar("ranking").classList.contains("escondido")) mostrarRanking();
+      return x;
+    });
   };
 })();
