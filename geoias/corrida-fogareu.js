@@ -385,8 +385,8 @@ var CF_TIPOS = [
 
 // dificuldade da tocha: de 0 (começo, velocidade 4) a 1 (velocidade máxima, 11)
 function cfDificuldade() { return Math.min(1, Math.max(0, (CF.velocidade - 4) / 7)); }
-function cfChanceChaminha() { return 1 - 0.4 * cfDificuldade(); }
-function cfRecarga() { return 0.3 - 0.1 * cfDificuldade(); }
+function cfChanceChaminha() { return 1 - 0.2 * cfDificuldade(); }
+function cfRecarga() { return 0.3 - 0.05 * cfDificuldade(); }
 
 function cfNovoObstaculo() {
   // os de 2 andares só aparecem depois dos primeiros 40 m (começo tranquilo)
@@ -399,7 +399,7 @@ function cfNovoObstaculo() {
   // pra pegar depois de aterrissar do pulo (o pulo dura uns 26 quadros)
   // (o pulo alto fica mais tempo no ar, então a chaminha vai mais longe)
   var noAr = tipo.andares === 2 ? 50 : 32;
-  // quanto mais rápido, mais rara a chaminha (de sempre até 6 em cada 10)
+  // quanto mais rápido, mais rara a chaminha (de sempre até 8 em cada 10)
   if (Math.random() > cfChanceChaminha()) return;
   var v = CF.velocidade, fim = x + tipo.w + v * noAr;
   // depois dos primeiros 40 m, algumas chaminhas ficam no ar:
@@ -706,7 +706,8 @@ function cfAtualizar() {
     if (CF.y <= 0) { CF.y = 0; CF.vy = 0; CF.noChao = true; }
 
     // a tocha vai apagando aos poucos, e mais rápido quanto mais rápido se corre
-    CF.chama = Math.max(0, CF.chama - 0.0014 - CF.velocidade * 0.0001);
+    // (ajustado para os 10.000 m da Chama do Fogaréu serem difíceis, mas possíveis)
+    CF.chama = Math.max(0, CF.chama - 0.0013 - CF.velocidade * 0.00008);
 
     // obstáculos
     CF.proxObstaculo -= 1;
