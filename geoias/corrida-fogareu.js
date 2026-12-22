@@ -793,7 +793,7 @@ function cfDesenharChegada(ctx, x, frente) {
     ctx.fillStyle = "#fff0b8";
     ctx.beginPath(); ctx.ellipse(px + larg / 2, chao - alto - 13, 2.4 * t, 5 * t, 0, 0, Math.PI * 2); ctx.fill();
   };
-  var esq = x - 46, dir = x + 30;
+  var esq = x - 58, dir = x + 42, meio = (esq + larg + dir) / 2;
   if (!frente) {
     pilar(dir);
     // faixa entre os pilares, com pontas em V
@@ -803,13 +803,13 @@ function cfDesenharChegada(ctx, x, frente) {
     ctx.beginPath(); ctx.moveTo(dir + larg + 14, fy + 4); ctx.lineTo(dir + larg - 6, fy + 4); ctx.lineTo(dir + larg - 6, fy + fh + 4); ctx.lineTo(dir + larg + 14, fy + fh + 4); ctx.lineTo(dir + larg + 7, fy + fh / 2 + 4); ctx.closePath(); ctx.fill();
     ctx.fillStyle = "#a8452b";
     ctx.beginPath();
-    ctx.moveTo(esq, fy); ctx.quadraticCurveTo(x - 8, fy + 8, dir + larg, fy);
-    ctx.lineTo(dir + larg, fy + fh); ctx.quadraticCurveTo(x - 8, fy + fh + 8, esq, fy + fh);
+    ctx.moveTo(esq, fy); ctx.quadraticCurveTo(meio, fy + 8, dir + larg, fy);
+    ctx.lineTo(dir + larg, fy + fh); ctx.quadraticCurveTo(meio, fy + fh + 8, esq, fy + fh);
     ctx.closePath(); ctx.fill();
     ctx.fillStyle = "#f4ebdd";
     ctx.font = "900 15px Nunito, Arial, sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("CHEGADA", x - 8 + larg / 2, fy + 21);
+    ctx.fillText("CHEGADA", meio, fy + 23);
     ctx.textAlign = "left";
     // risco da linha no chão
     ctx.fillStyle = "rgba(244,235,221,0.55)";
