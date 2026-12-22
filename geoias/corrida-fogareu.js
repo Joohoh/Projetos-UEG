@@ -867,7 +867,7 @@ function cfConferirMeta() {
 // medalha no estilo da medalha de vitória do site: fitinha em V, disco com degradê, aro e brilho
 var CF_TONS_MEDALHA = {
   bronze: { claro: "#f0b07f", meio: "#c97a45", escuro: "#7e4420", fita: "#a8452b" },
-  prata:  { claro: "#ffffff", meio: "#c9d0d6", escuro: "#7b858d", fita: "#3f5e3a" },
+  prata:  { claro: "#ffffff", meio: "#c9d0d6", escuro: "#7b858d", fita: "#a8452b" },
   ouro:   { claro: "#fde08a", meio: "#f2c230", escuro: "#b07c0c", fita: "#a8452b" }
 };
 function cfDesenharMedalha(ctx, x, y, r, nivel) {
