@@ -17,6 +17,9 @@ var CF = {
   recorde: 0, animacao: null, ultimoTempo: 0
 };
 
+// linha de chegada: aos 10.000 m a procissão termina e a corrida vira vitória
+var CF_CHEGADA_M = 10000;
+
 // recorde salvo no navegador (se o navegador deixar)
 try { CF.recorde = Number(localStorage.getItem("geoias-recorde-fogareu")) || 0; } catch (e) {}
 
@@ -711,7 +714,17 @@ function cfAtualizar() {
 
     // obstáculos
     CF.proxObstaculo -= 1;
-    if (CF.proxObstaculo <= 0 && cfLivreDeChaminha()) {
+    // reta final: depois de 9.900 m não aparecem mais obstáculos, só o pórtico da chegada
+    var retaFinal = CF.distancia >= CF_CHEGADA_M * 10 - (CF.L - 90) - 300;
+    if (!CF.chegada && CF.distancia >= CF_CHEGADA_M * 10 - (CF.L + 20 - 110)) {
+      CF.chegada = { x: CF.L + 20 };
+      if (typeof Efeito !== "undefined") Efeito.final();
+    }
+    if (CF.chegada) {
+      CF.chegada.x -= CF.velocidade;
+      if (CF.chegada.x <= 110) { CF.distancia = CF_CHEGADA_M * 10; cfFim("Fim da procissão!", true); return; }
+    }
+    if (!retaFinal && CF.proxObstaculo <= 0 && cfLivreDeChaminha()) {
       cfNovoObstaculo();
       CF.proxObstaculo = 65 + Math.random() * 70 - CF.velocidade * 2;
     }
@@ -747,11 +760,86 @@ function cfDesenhar() {
   cfDesenharCenario(ctx);
   CF.chaminhas.forEach(function (c) { cfDesenharChaminha(ctx, c); });
   CF.obstaculos.forEach(function (o) { cfDesenharObstaculo(ctx, o); });
+  if (CF.chegada) cfDesenharChegada(ctx, CF.chegada.x, false);
   cfDesenharFarricoco(ctx);
+  if (CF.chegada) cfDesenharChegada(ctx, CF.chegada.x, true);
   cfDesenharPlacar(ctx);
   cfDesenharAviso(ctx);
   if (CF.estado === "parado") cfDesenharMensagem(ctx, "Corrida do Fogaréu", "Toque na tela ou aperte espaço para começar");
-  if (CF.estado === "fim") cfDesenharMensagem(ctx, CF.motivo, "Toque na tela ou aperte espaço para correr de novo", Math.floor(CF.distancia / 10) + " m");
+  if (CF.estado === "fim" && CF.venceu) cfDesenharVitoria(ctx);
+  else if (CF.estado === "fim") cfDesenharMensagem(ctx, CF.motivo, "Toque na tela ou aperte espaço para correr de novo", Math.floor(CF.distancia / 10) + " m");
+}
+
+// pórtico da chegada: dois pilares de pedra com tochas acesas e uma faixa terracota "CHEGADA"
+// (frente = false desenha o pilar de trás e a faixa; frente = true, o pilar da frente por cima do farricoco)
+function cfDesenharChegada(ctx, x, frente) {
+  var chao = CF.CHAO, alto = 150, larg = 16;
+  var pilar = function (px) {
+    var g = ctx.createLinearGradient(px, 0, px + larg, 0);
+    g.addColorStop(0, "#8c7a66"); g.addColorStop(1, "#5e5044");
+    ctx.fillStyle = g;
+    ctx.fillRect(px, chao - alto, larg, alto);
+    ctx.fillStyle = "#3e342c";
+    ctx.fillRect(px - 3, chao - 8, larg + 6, 8);          // base
+    ctx.fillRect(px - 3, chao - alto - 6, larg + 6, 6);   // capitel
+    // tocha no alto do pilar
+    var t = 0.85 + Math.sin(CF.quadro * 0.3 + px) * 0.15;
+    var luz = ctx.createRadialGradient(px + larg / 2, chao - alto - 18, 2, px + larg / 2, chao - alto - 18, 46);
+    luz.addColorStop(0, "rgba(255,179,71,0.55)"); luz.addColorStop(1, "rgba(255,179,71,0)");
+    ctx.fillStyle = luz;
+    ctx.beginPath(); ctx.arc(px + larg / 2, chao - alto - 18, 46, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#f2a33a";
+    ctx.beginPath(); ctx.ellipse(px + larg / 2, chao - alto - 16, 5 * t, 11 * t, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#fff0b8";
+    ctx.beginPath(); ctx.ellipse(px + larg / 2, chao - alto - 13, 2.4 * t, 5 * t, 0, 0, Math.PI * 2); ctx.fill();
+  };
+  var esq = x - 46, dir = x + 30;
+  if (!frente) {
+    pilar(dir);
+    // faixa entre os pilares, com pontas em V
+    var fy = chao - alto + 8, fh = 30;
+    ctx.fillStyle = "#86351f";
+    ctx.beginPath(); ctx.moveTo(esq - 14, fy + 4); ctx.lineTo(esq + 6, fy + 4); ctx.lineTo(esq + 6, fy + fh + 4); ctx.lineTo(esq - 14, fy + fh + 4); ctx.lineTo(esq - 7, fy + fh / 2 + 4); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(dir + larg + 14, fy + 4); ctx.lineTo(dir + larg - 6, fy + 4); ctx.lineTo(dir + larg - 6, fy + fh + 4); ctx.lineTo(dir + larg + 14, fy + fh + 4); ctx.lineTo(dir + larg + 7, fy + fh / 2 + 4); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#a8452b";
+    ctx.beginPath();
+    ctx.moveTo(esq, fy); ctx.quadraticCurveTo(x - 8, fy + 8, dir + larg, fy);
+    ctx.lineTo(dir + larg, fy + fh); ctx.quadraticCurveTo(x - 8, fy + fh + 8, esq, fy + fh);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#f4ebdd";
+    ctx.font = "900 15px Nunito, Arial, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("CHEGADA", x - 8 + larg / 2, fy + 21);
+    ctx.textAlign = "left";
+    // risco da linha no chão
+    ctx.fillStyle = "rgba(244,235,221,0.55)";
+    for (var k = 0; k < 6; k++) ctx.fillRect(x - 6, chao + 2 + k * 8, 4, 5);
+  } else {
+    pilar(esq);
+  }
+}
+
+// tela de vitória: passou a linha de chegada
+function cfDesenharVitoria(ctx) {
+  ctx.fillStyle = "rgba(20,15,31,0.6)";
+  ctx.fillRect(0, 0, CF.L, CF.A);
+  // brilhinhos subindo
+  for (var i = 0; i < 26; i++) {
+    var bx = (i * 97 + CF.quadro * 0.6) % CF.L, by = CF.A - ((i * 53 + CF.quadro * 1.2) % CF.A);
+    ctx.fillStyle = i % 3 ? "rgba(255,179,71,0.75)" : "rgba(244,235,221,0.75)";
+    ctx.beginPath(); ctx.arc(bx, by, 1.5 + (i % 3), 0, Math.PI * 2); ctx.fill();
+  }
+  cfDesenharMedalha(ctx, CF.L / 2, 64, 20, "ouro");
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#ffb347";
+  ctx.font = "800 44px Nunito, Arial, sans-serif";
+  ctx.fillText(CF_CHEGADA_M.toLocaleString("pt-BR") + " m", CF.L / 2, 140);
+  ctx.fillStyle = "#f4ebdd";
+  ctx.font = "800 24px Nunito, Arial, sans-serif";
+  ctx.fillText("Você chegou ao fim da procissão!", CF.L / 2, 178);
+  ctx.fillStyle = "#c9a77f";
+  ctx.font = "700 16px Nunito, Arial, sans-serif";
+  ctx.fillText("A tocha ficou acesa até o fim · toque para correr de novo", CF.L / 2, 208);
 }
 
 function cfMostrarRecorde() {
@@ -819,11 +907,12 @@ function cfDesenharAviso(ctx) {
   ctx.restore();
 }
 
-function cfFim(motivo) {
+function cfFim(motivo, venceu) {
   if (CF.estado !== "correndo") return;
   CF.estado = "fim";
   CF.motivo = motivo;
-  if (typeof Efeito !== "undefined" && motivo !== "Pausa!") Efeito.tropeco();
+  CF.venceu = !!venceu;
+  if (typeof Efeito !== "undefined" && motivo !== "Pausa!") { if (venceu) Efeito.final(); else Efeito.tropeco(); }
   var metros = Math.floor(CF.distancia / 10);
   if (metros > CF.recorde) {
     CF.recorde = metros;
@@ -853,6 +942,7 @@ function cfComecar() {
   CF.obstaculos = []; CF.chaminhas = [];
   CF.proxObstaculo = 90; CF.proxChaminha = 100;
   CF.metasAvisadas = []; CF.aviso = null; CF.medalha = null;
+  CF.chegada = null; CF.venceu = false;
   CF.corManto = CF_CORES_MANTO[Math.floor(Math.random() * CF_CORES_MANTO.length)];
   cancelAnimationFrame(CF.animacao);
   CF.animacao = requestAnimationFrame(cfPasso);
