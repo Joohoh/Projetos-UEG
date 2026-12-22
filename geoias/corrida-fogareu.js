@@ -853,18 +853,55 @@ function cfConferirMeta() {
   });
 }
 
+// medalha no estilo da medalha de vitória do site: fitinha em V, disco com degradê, aro e brilho
+var CF_TONS_MEDALHA = {
+  bronze: { claro: "#f0b07f", meio: "#c97a45", escuro: "#7e4420", fita: "#a8452b" },
+  prata:  { claro: "#ffffff", meio: "#c9d0d6", escuro: "#7b858d", fita: "#3f5e3a" },
+  ouro:   { claro: "#fde08a", meio: "#f2c230", escuro: "#b07c0c", fita: "#a8452b" }
+};
 function cfDesenharMedalha(ctx, x, y, r, nivel) {
-  var cor = CF_COR_MEDALHA[nivel];
-  ctx.fillStyle = "#c0392b";
-  ctx.beginPath(); ctx.moveTo(x - r * 0.7, y - r * 2); ctx.lineTo(x - r * 0.1, y - r * 0.6); ctx.lineTo(x - r * 0.9, y - r * 0.6); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = "#2f5a8a";
-  ctx.beginPath(); ctx.moveTo(x + r * 0.7, y - r * 2); ctx.lineTo(x + r * 0.9, y - r * 0.6); ctx.lineTo(x + r * 0.1, y - r * 0.6); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = cor[1];
+  var t = CF_TONS_MEDALHA[nivel] || CF_TONS_MEDALHA.ouro;
+  ctx.save();
+  // fitinhas saindo de cima, com o corte em V na ponta
+  var fita = function (lado) {
+    ctx.fillStyle = t.fita;
+    ctx.beginPath();
+    ctx.moveTo(x + lado * r * 0.15, y - r * 0.5);
+    ctx.lineTo(x + lado * r * 0.95, y - r * 0.5);
+    ctx.lineTo(x + lado * r * 0.75, y - r * 1.9);
+    ctx.lineTo(x + lado * r * 0.45, y - r * 1.65);
+    ctx.lineTo(x + lado * r * 0.15, y - r * 1.9);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "rgba(0,0,0,0.18)";
+    ctx.beginPath();
+    ctx.moveTo(x + lado * r * 0.15, y - r * 0.5); ctx.lineTo(x + lado * r * 0.35, y - r * 0.5);
+    ctx.lineTo(x + lado * r * 0.25, y - r * 1.8); ctx.lineTo(x + lado * r * 0.15, y - r * 1.9);
+    ctx.closePath(); ctx.fill();
+  };
+  fita(-1); fita(1);
+  // sombra embaixo e disco com degradê
+  ctx.fillStyle = "rgba(0,0,0,0.3)";
+  ctx.beginPath(); ctx.arc(x, y + r * 0.1, r, 0, Math.PI * 2); ctx.fill();
+  var g = ctx.createLinearGradient(x - r, y - r, x + r * 0.6, y + r);
+  g.addColorStop(0, t.claro); g.addColorStop(0.55, t.meio); g.addColorStop(1, t.escuro);
+  ctx.fillStyle = g;
   ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = cor[0];
-  ctx.beginPath(); ctx.arc(x, y, r * 0.78, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = "rgba(255,255,255,0.35)";
-  ctx.beginPath(); ctx.arc(x - r * 0.25, y - r * 0.25, r * 0.3, 0, Math.PI * 2); ctx.fill();
+  // aro de dentro
+  ctx.strokeStyle = t.escuro; ctx.globalAlpha = 0.55; ctx.lineWidth = Math.max(1, r * 0.09);
+  ctx.beginPath(); ctx.arc(x, y, r * 0.72, 0, Math.PI * 2); ctx.stroke();
+  ctx.globalAlpha = 1;
+  // estrelinha no meio
+  ctx.fillStyle = t.claro;
+  ctx.beginPath();
+  for (var i = 0; i < 10; i++) {
+    var raio = i % 2 === 0 ? r * 0.42 : r * 0.18, ang = -Math.PI / 2 + i * Math.PI / 5;
+    ctx.lineTo(x + Math.cos(ang) * raio, y + Math.sin(ang) * raio);
+  }
+  ctx.closePath(); ctx.fill();
+  // reflexo no canto
+  ctx.strokeStyle = "rgba(255,255,255,0.75)"; ctx.lineWidth = Math.max(1, r * 0.12); ctx.lineCap = "round";
+  ctx.beginPath(); ctx.arc(x, y, r * 0.86, Math.PI * 1.08, Math.PI * 1.42); ctx.stroke();
+  ctx.restore();
 }
 
 function cfDesenharAviso(ctx) {
@@ -883,18 +920,25 @@ function cfDesenharAviso(ctx) {
       ctx.beginPath(); ctx.arc(bx, by, 1.5 + (i % 3), 0, Math.PI * 2); ctx.fill();
     }
   }
+  // a caixa cresce conforme o texto, pra frase nunca sair do contorno
+  var linha2 = CF.aviso.festa ? "Você chegou! Continue correndo" : "Você passou de " + CF.aviso.sub;
+  ctx.font = "900 18px Nunito, Arial, sans-serif";
+  var l1 = ctx.measureText(CF.aviso.texto).width;
+  ctx.font = "700 13px Nunito, Arial, sans-serif";
+  var l2 = ctx.measureText(linha2).width;
+  var largura = Math.max(240, 74 + Math.max(l1, l2) + 22), esq = CF.L / 2 - largura / 2;
   ctx.fillStyle = "rgba(20,15,25,0.72)";
   ctx.beginPath();
-  if (ctx.roundRect) ctx.roundRect(CF.L / 2 - 120, 58, 240, 56, 16); else ctx.rect(CF.L / 2 - 120, 58, 240, 56);
+  if (ctx.roundRect) ctx.roundRect(esq, 56, largura, 60, 16); else ctx.rect(esq, 56, largura, 60);
   ctx.fill();
-  cfDesenharMedalha(ctx, CF.L / 2 - 82, 90, 14, CF.aviso.nivel);
+  cfDesenharMedalha(ctx, esq + 36, 92, 14, CF.aviso.nivel);
   ctx.textAlign = "left";
-  ctx.fillStyle = CF_COR_MEDALHA[CF.aviso.nivel][0];
+  ctx.fillStyle = CF_TONS_MEDALHA[CF.aviso.nivel].claro;
   ctx.font = "900 18px Nunito, Arial, sans-serif";
-  ctx.fillText(CF.aviso.texto, CF.L / 2 - 58, 84);
+  ctx.fillText(CF.aviso.texto, esq + 64, 84);
   ctx.fillStyle = "#f4ebdd";
   ctx.font = "700 13px Nunito, Arial, sans-serif";
-  ctx.fillText(CF.aviso.festa ? "Você chegou! Continue correndo" : "Você passou de " + CF.aviso.sub, CF.L / 2 - 58, 103);
+  ctx.fillText(linha2, esq + 64, 104);
   ctx.restore();
 }
 
