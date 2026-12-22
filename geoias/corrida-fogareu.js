@@ -388,8 +388,19 @@ var CF_TIPOS = [
 
 // dificuldade da tocha: de 0 (começo, velocidade 4) a 1 (velocidade máxima, 11)
 function cfDificuldade() { return Math.min(1, Math.max(0, (CF.velocidade - 4) / 7)); }
-function cfChanceChaminha() { return 1 - 0.2 * cfDificuldade(); }
-function cfRecarga() { return 0.3 - 0.05 * cfDificuldade(); }
+// depois da chegada (10.000 m) a procissão aperta o passo em etapas:
+// 10.000–13.000 m vai de 11 a 12,2; 13.000–15.000 m vai a 13; depois de 15.000 m para de aumentar
+function cfVelocidade(distancia) {
+  var m = distancia / 10;
+  if (m < 10000) return Math.min(11, 4 + distancia / 9000);
+  if (m < 13000) return 11 + (m - 10000) / 3000 * 1.2;
+  if (m < 15000) return 12.2 + (m - 13000) / 2000 * 0.8;
+  return 13;
+}
+// dificuldade extra depois da chegada: de 0 (velocidade 11) a 1 (velocidade 13)
+function cfDificuldadeExtra() { return Math.min(1, Math.max(0, (CF.velocidade - 11) / 2)); }
+function cfChanceChaminha() { return 1 - 0.2 * cfDificuldade() - 0.05 * cfDificuldadeExtra(); }
+function cfRecarga() { return 0.3 - 0.05 * cfDificuldade() - 0.02 * cfDificuldadeExtra(); }
 
 function cfNovoObstaculo() {
   // os de 2 andares só aparecem depois dos primeiros 40 m (começo tranquilo)
@@ -699,7 +710,7 @@ function cfAtualizar() {
   CF.quadro++;
   if (CF.estado === "correndo") {
     // começa devagarinho e vai acelerando aos poucos
-    CF.velocidade = Math.min(11, 4 + CF.distancia / 9000);
+    CF.velocidade = cfVelocidade(CF.distancia);
     CF.distancia += CF.velocidade;
 
     // pulo (segurar deixa a gravidade mais leve na subida = pulo mais alto)
