@@ -726,7 +726,7 @@ function cfAtualizar() {
         CF.passouChegada = true;
         CF.medalha = "ouro";
         cfMetas().forEach(function (t) { if (t.meta <= CF_CHEGADA_M && CF.metasAvisadas.indexOf(t.id) === -1) CF.metasAvisadas.push(t.id); });
-        CF.aviso = { texto: "Fim da procissão!", sub: CF_CHEGADA_M.toLocaleString("pt-BR") + " m", ate: CF.quadro + 210, nivel: "ouro", festa: true };
+        CF.aviso = { texto: "Fim da procissão!", sub: CF_CHEGADA_M.toLocaleString("pt-BR") + " m", ate: CF.quadro + 210, dur: 210, nivel: "ouro", festa: true };
         if (typeof Efeito !== "undefined") Efeito.final();
       }
       if (CF.chegada.x < -120) CF.chegada = null;
@@ -872,7 +872,8 @@ function cfDesenharAviso(ctx) {
   if (CF.medalha && CF.estado === "correndo") cfDesenharMedalha(ctx, CF.L - 130, 25, 8, CF.medalha);
   if (!CF.aviso || CF.quadro > CF.aviso.ate) return;
   var falta = CF.aviso.ate - CF.quadro;
-  var alfa = Math.max(0, Math.min(1, falta / 30, (150 - falta) / 15 + 0.2));
+  var dur = CF.aviso.dur || 150;
+  var alfa = Math.max(0, Math.min(1, falta / 30, (dur - falta) / 15 + 0.2));
   ctx.save();
   ctx.globalAlpha = alfa;
   if (CF.aviso.festa) {
