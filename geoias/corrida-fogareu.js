@@ -714,15 +714,22 @@ function cfAtualizar() {
 
     // obstáculos
     CF.proxObstaculo -= 1;
-    // reta final: depois de 9.900 m não aparecem mais obstáculos, só o pórtico da chegada
-    var retaFinal = CF.distancia >= CF_CHEGADA_M * 10 - (CF.L - 90) - 300;
-    if (!CF.chegada && CF.distancia >= CF_CHEGADA_M * 10 - (CF.L + 20 - 110)) {
+    // reta final: perto dos 10.000 m param os obstáculos e aparece o pórtico da chegada.
+    // passar por ele é festa, mas a corrida continua (dá pra seguir somando metros)
+    var retaFinal = !CF.passouChegada && CF.distancia >= CF_CHEGADA_M * 10 - (CF.L - 90) - 300;
+    if (!CF.chegada && !CF.passouChegada && CF.distancia >= CF_CHEGADA_M * 10 - (CF.L + 20 - 110)) {
       CF.chegada = { x: CF.L + 20 };
-      if (typeof Efeito !== "undefined") Efeito.final();
     }
     if (CF.chegada) {
       CF.chegada.x -= CF.velocidade;
-      if (CF.chegada.x <= 110) { CF.distancia = CF_CHEGADA_M * 10; cfFim("Fim da procissão!", true); return; }
+      if (!CF.passouChegada && CF.chegada.x <= 110) {
+        CF.passouChegada = true;
+        CF.medalha = "ouro";
+        cfMetas().forEach(function (t) { if (t.meta <= CF_CHEGADA_M && CF.metasAvisadas.indexOf(t.id) === -1) CF.metasAvisadas.push(t.id); });
+        CF.aviso = { texto: "Fim da procissão!", sub: CF_CHEGADA_M.toLocaleString("pt-BR") + " m", ate: CF.quadro + 210, nivel: "ouro", festa: true };
+        if (typeof Efeito !== "undefined") Efeito.final();
+      }
+      if (CF.chegada.x < -120) CF.chegada = null;
     }
     if (!retaFinal && CF.proxObstaculo <= 0 && cfLivreDeChaminha()) {
       cfNovoObstaculo();
@@ -766,8 +773,7 @@ function cfDesenhar() {
   cfDesenharPlacar(ctx);
   cfDesenharAviso(ctx);
   if (CF.estado === "parado") cfDesenharMensagem(ctx, "Corrida do Fogaréu", "Toque na tela ou aperte espaço para começar");
-  if (CF.estado === "fim" && CF.venceu) cfDesenharVitoria(ctx);
-  else if (CF.estado === "fim") cfDesenharMensagem(ctx, CF.motivo, "Toque na tela ou aperte espaço para correr de novo", Math.floor(CF.distancia / 10) + " m");
+  if (CF.estado === "fim") cfDesenharMensagem(ctx, CF.motivo, "Toque na tela ou aperte espaço para correr de novo", Math.floor(CF.distancia / 10) + " m");
 }
 
 // pórtico da chegada: dois pilares de pedra com tochas acesas e uma faixa terracota "CHEGADA"
@@ -817,29 +823,6 @@ function cfDesenharChegada(ctx, x, frente) {
   } else {
     pilar(esq);
   }
-}
-
-// tela de vitória: passou a linha de chegada
-function cfDesenharVitoria(ctx) {
-  ctx.fillStyle = "rgba(20,15,31,0.6)";
-  ctx.fillRect(0, 0, CF.L, CF.A);
-  // brilhinhos subindo
-  for (var i = 0; i < 26; i++) {
-    var bx = (i * 97 + CF.quadro * 0.6) % CF.L, by = CF.A - ((i * 53 + CF.quadro * 1.2) % CF.A);
-    ctx.fillStyle = i % 3 ? "rgba(255,179,71,0.75)" : "rgba(244,235,221,0.75)";
-    ctx.beginPath(); ctx.arc(bx, by, 1.5 + (i % 3), 0, Math.PI * 2); ctx.fill();
-  }
-  cfDesenharMedalha(ctx, CF.L / 2, 64, 20, "ouro");
-  ctx.textAlign = "center";
-  ctx.fillStyle = "#ffb347";
-  ctx.font = "800 44px Nunito, Arial, sans-serif";
-  ctx.fillText(CF_CHEGADA_M.toLocaleString("pt-BR") + " m", CF.L / 2, 140);
-  ctx.fillStyle = "#f4ebdd";
-  ctx.font = "800 24px Nunito, Arial, sans-serif";
-  ctx.fillText("Você chegou ao fim da procissão!", CF.L / 2, 178);
-  ctx.fillStyle = "#c9a77f";
-  ctx.font = "700 16px Nunito, Arial, sans-serif";
-  ctx.fillText("A tocha ficou acesa até o fim · toque para correr de novo", CF.L / 2, 208);
 }
 
 function cfMostrarRecorde() {
@@ -892,6 +875,13 @@ function cfDesenharAviso(ctx) {
   var alfa = Math.max(0, Math.min(1, falta / 30, (150 - falta) / 15 + 0.2));
   ctx.save();
   ctx.globalAlpha = alfa;
+  if (CF.aviso.festa) {
+    for (var i = 0; i < 24; i++) {
+      var bx = (i * 97 + CF.quadro * 2) % CF.L, by = CF.A - ((i * 53 + CF.quadro * 2.6) % CF.A);
+      ctx.fillStyle = i % 3 ? "rgba(255,179,71,0.8)" : "rgba(244,235,221,0.8)";
+      ctx.beginPath(); ctx.arc(bx, by, 1.5 + (i % 3), 0, Math.PI * 2); ctx.fill();
+    }
+  }
   ctx.fillStyle = "rgba(20,15,25,0.72)";
   ctx.beginPath();
   if (ctx.roundRect) ctx.roundRect(CF.L / 2 - 120, 58, 240, 56, 16); else ctx.rect(CF.L / 2 - 120, 58, 240, 56);
@@ -903,7 +893,7 @@ function cfDesenharAviso(ctx) {
   ctx.fillText(CF.aviso.texto, CF.L / 2 - 58, 84);
   ctx.fillStyle = "#f4ebdd";
   ctx.font = "700 13px Nunito, Arial, sans-serif";
-  ctx.fillText("Você passou de " + CF.aviso.sub, CF.L / 2 - 58, 103);
+  ctx.fillText(CF.aviso.festa ? "Você chegou! Continue correndo" : "Você passou de " + CF.aviso.sub, CF.L / 2 - 58, 103);
   ctx.restore();
 }
 
@@ -942,7 +932,7 @@ function cfComecar() {
   CF.obstaculos = []; CF.chaminhas = [];
   CF.proxObstaculo = 90; CF.proxChaminha = 100;
   CF.metasAvisadas = []; CF.aviso = null; CF.medalha = null;
-  CF.chegada = null; CF.venceu = false;
+  CF.chegada = null; CF.venceu = false; CF.passouChegada = false;
   CF.corManto = CF_CORES_MANTO[Math.floor(Math.random() * CF_CORES_MANTO.length)];
   cancelAnimationFrame(CF.animacao);
   CF.animacao = requestAnimationFrame(cfPasso);
