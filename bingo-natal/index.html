@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bingo de Natal</title>
+<meta name="claude:search" content="Jogo de bingo de Natal em português, com 1 a 40 cartelas e números de 0 a 100. Quem conduz escolhe quantas cartelas usar, escreve o nome de quem ficou com cada cartela, sorteia os números e a página marca tudo sozinha, mostrando quem tem cada número até alguém completar a cartela. Visual vermelho e verde em desenho de linha fina, com uma grande bola de Natal, luzinhas e desenhos em sombra no fundo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--red:#b5152b;--deep:#8d0c20;--green:#0f4a35;--paper:#fffaf0;--ink:#2a1215;--gold:#ffcb45}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--red);color:var(--ink);font:500 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big,.n{font-family:"Josefin Sans","Century Gothic",system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0}
+.band{padding:clamp(24px,4vw,48px) max(16px,calc((100% - 1240px)/2))}
+@media(min-width:700px){.band{padding-inline:max(32px,calc((100% - 1240px)/2))}}
+button,input{font:inherit}
+button{min-height:44px;border:0;border-radius:12px;padding:8px 16px;font-weight:800;cursor:pointer;background:#fff;color:var(--green)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #1c6fd1;outline-offset:2px}
+
+.hero{color:#fff;padding-top:92px;overflow:hidden}
+.lights{position:absolute;top:0;left:50%;width:2400px;height:84px;margin-left:-1200px}
+.top{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:clamp(20px,5vw,64px);align-items:center}
+.ball{width:100%;display:block;overflow:visible}
+.friends{display:none}.friends svg{display:block;width:100%;overflow:visible}
+@media(min-width:960px){.top{grid-template-columns:minmax(0,280px) minmax(0,1fr) minmax(0,330px)}.friends{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-self:end}}
+/* desenhos em sombra no fundo, feitos pelo script em --sombra */
+.band{position:relative;isolation:isolate}
+.band::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--sombra) center top/420px;opacity:var(--forca,.13);pointer-events:none}
+.div{position:absolute;bottom:calc(100% - 1px);left:0;width:100%;height:46px;overflow:hidden;pointer-events:none}
+#win:not([hidden])+.cards .div [stroke]{stroke:var(--ink)}
+.div svg{position:absolute;left:50%;margin-left:-1500px;width:3000px;height:46px}
+.hero,#win,.cards{padding-bottom:clamp(68px,7vw,92px)}
+.ball text{font-family:"Josefin Sans","Century Gothic",system-ui,sans-serif}
+h1{font-size:clamp(32px,5vw,46px)}
+#status{font-size:clamp(20px,3vw,28px);line-height:1.25;margin:14px 0 0;font-weight:800;overflow-wrap:anywhere}
+#who{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tag{background:var(--gold);color:var(--ink);border-radius:99px;padding:4px 14px;font-weight:800;overflow-wrap:anywhere}
+.tag.none{background:var(--deep);color:#fff}
+#last{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#last .n{width:44px;height:44px;border-radius:50%;--cor:#dc5262;--linha:#fff;color:#fff;display:grid;place-items:center;font-size:19px}
+@media(max-width:560px){.top{grid-template-columns:minmax(0,1fr);gap:10px}.ball{width:190px;margin:auto}.hero{padding-top:80px}}
+
+#win{background:var(--gold);padding-top:22px;--forca:.09}
+#win h2{font-size:clamp(28px,5vw,46px);overflow-wrap:anywhere}
+#win p{margin:6px 0 0;font-weight:700}
+
+.cards{background:var(--green);color:#fff}
+.cards h2,.reg h2{font-size:clamp(26px,3.4vw,34px)}
+.qtd{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.qtd div{display:flex;border:1.5px solid #fff;border-radius:14px;overflow:hidden}
+.qtd button{width:52px;min-height:48px;padding:0;border-radius:0;background:none;color:#fff;font-size:26px;line-height:1}
+.qtd button:focus-visible{outline-offset:-4px;outline-color:var(--gold)}
+.qtd input{width:64px;border:0;background:var(--paper);color:var(--ink);text-align:center;font:700 24px/1 "Josefin Sans","Century Gothic",system-ui,sans-serif;appearance:textfield;-moz-appearance:textfield}
+.qtd input::-webkit-inner-spin-button{appearance:none}
+.cards>p{margin:8px 0 20px;max-width:65ch}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:24px}
+@media(min-width:1150px){#grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{position:relative;background:var(--paper);color:var(--ink);border-radius:16px;padding:14px}
+.card::after{content:"";position:absolute;inset:-6px 6px 6px -6px;border:1.5px solid #fff;border-radius:16px;pointer-events:none}
+.card.off::after{opacity:.45}.card.won::after{border-color:var(--gold)}
+.card.off{background:#cfdcd2}
+.card.won{background:var(--gold)}
+.card header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card h3{font-size:22px;color:var(--red)}
+.card.off h3{color:var(--green)}
+.left{font-weight:800;font-size:15px}
+.card input{width:100%;min-height:44px;font-size:16px;font-weight:700;border:1.5px solid #94777a;border-radius:10px;padding:6px 10px;margin:8px 0 10px;background:#fff;color:var(--ink)}
+.card input::placeholder{color:#75595c;font-weight:500}
+.cells{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.cells .n{aspect-ratio:1;display:grid;place-items:center;border-radius:9px;background:#fff;box-shadow:inset 0 0 0 1px #dcc9b4;font-size:21px}
+.card.off .n{background:#e3ebe4;box-shadow:none}
+/* marcação: anel fino com a cor fora do lugar */
+.cells .n.hit,#log .n,#last .n,#board .n.hit{position:relative;isolation:isolate;background:none;box-shadow:none}
+.cells .n.hit::before,#log .n::before,#last .n::before,#board .n.hit::before{content:"";position:absolute;inset:10% 2% 2% 10%;border-radius:50%;background:var(--cor,#f08a94);z-index:-1}
+.cells .n.hit::after,#log .n::after,#last .n::after,#board .n.hit::after{content:"";position:absolute;inset:3% 9% 9% 3%;border-radius:50%;border:1.5px solid var(--linha,var(--ink))}
+.cells .n.now{--cor:var(--gold)}
+.cells .n.now::after{border-width:3px}
+.card.won .n.now{--cor:#fff}
+.cells .star{background:var(--green)!important;box-shadow:none}
+.star svg{width:62%;fill:var(--gold)}
+
+.reg{padding-bottom:130px;--forca:.05;background:var(--paper);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:36px;align-items:start}
+#log{list-style:none;margin:16px 0 0;padding:0;max-height:560px;overflow-y:auto}
+#log li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;padding:8px 0;border-bottom:1px solid #e5d3bd}
+#log .n{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:21px}
+#log b{overflow-wrap:anywhere}#log small{display:block;font-size:14px;color:#6a4d50}
+#board{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-top:16px}
+#board .n{aspect-ratio:1;display:grid;place-items:center;border-radius:8px;box-shadow:inset 0 0 0 1px #dcc9b4;color:#75595c;font-size:clamp(14px,2vw,18px)}
+#board .n.hit{--cor:#8fcbaa;color:var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.tools button{background:var(--green);color:#fff}
+
+.bar{position:fixed;inset:auto 0 0;background:var(--deep);color:#fff;display:flex;gap:10px;align-items:center;padding:12px max(16px,calc((100% - 1240px)/2));z-index:2}
+#draw{background:var(--gold);color:var(--ink);font:700 22px/1 "Josefin Sans","Century Gothic",system-ui,sans-serif;min-height:56px;padding-inline:26px;flex:none}
+#undo,#clear{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff;min-height:56px}
+#mini{flex:1;font-weight:800;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+@media(max-width:560px){#draw{font-size:19px;padding-inline:18px}#undo,#clear{padding-inline:12px}#mini{display:none}.bar{justify-content:space-between}}
+
+dialog{border:0;border-radius:18px;background:var(--paper);color:var(--ink);padding:24px;width:min(440px,calc(100% - 32px))}
+dialog::backdrop{background:#2a1215b3}
+dialog h2{font-size:28px}
+dialog div{display:grid;gap:10px}
+dialog button{background:var(--green);color:#fff}
+dialog button:last-child{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+
+/* a janela ocupa a tela toda; os confetes caem atrás do cartão, longe das letras */
+#festa{background:none;color:#fff;text-align:center;overflow:hidden;padding:16px;border-radius:0;width:100%;height:100%;max-width:none;max-height:none}
+#festa[open]{display:grid;place-items:center}
+#festa div::before{content:"";position:absolute;inset:10px;border:1.5px solid #fff;border-radius:12px;pointer-events:none}
+#festa div{position:relative;z-index:1;width:min(480px,100%);max-height:100%;overflow-y:auto;padding:36px;border-radius:18px;background:var(--red)}
+#festa svg{width:130px;margin:auto}
+#festa p{margin:0;font-weight:700}
+#lugar{font-size:20px}
+#festa h2{font-size:clamp(32px,8vw,46px);overflow-wrap:anywhere;outline:0}
+#festa button{background:var(--gold);color:var(--ink);min-height:52px;margin-top:6px}
+#festa button:last-child{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #fff;margin-top:0}
+#confete{position:absolute;inset:0}#confete i{position:absolute;width:12px;height:17px;border:1.5px solid #fff;border-radius:3px}
+@media(prefers-reduced-motion:no-preference){#confete i{top:-24px!important;animation:cai 5s linear infinite}@keyframes cai{to{transform:translateY(calc(100vh + 60px)) rotate(540deg)}}.halo{animation:pisca 3.2s ease-in-out infinite alternate}.halo:nth-of-type(3n){animation-delay:-1.1s}.halo:nth-of-type(3n+1){animation-delay:-2.2s}@keyframes pisca{from{opacity:.25}to{opacity:1}}.pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:scale(.4)}}}
+@media print{.div,.band::before,.card::after,.cells .n::before,.cells .n::after{display:none!important}body{background:#fff;padding:0}.hero,#win,.reg,.bar,.qtd,.cards>p,.left{display:none!important}.cards{background:#fff;padding:0}#grid{grid-template-columns:1fr 1fr}.card,.card.off,.card.won{background:#fff;border:2px solid #000;break-inside:avoid}.cells .n,.cells .n.hit,.card.off .n{background:#fff;color:#000;border-radius:9px;outline:0;box-shadow:inset 0 0 0 1px #000}}
+</style>
+</head>
+<body>
+<section class="band hero">
+  <svg class="lights" id="lights" viewBox="0 0 2400 84" aria-hidden="true"></svg>
+  <div class="top">
+    <svg class="ball" id="ball" viewBox="0 -8 204 222" aria-hidden="true"></svg>
+    <div>
+      <h1>Bingo de Natal</h1>
+      <p id="status" aria-live="polite"></p>
+      <div id="who"></div>
+      <div id="last"></div>
+    </div>
+    <div class="friends" id="friends" aria-hidden="true"></div>
+  </div>
+</section>
+<section class="band" id="win" hidden><h2 id="winner"></h2><p id="winsub"></p></section>
+<section class="band cards">
+  <div class="qtd">
+    <h2 id="qt">Quantas cartelas?</h2>
+    <div role="group" aria-labelledby="qt"><button id="menos" aria-label="Tirar uma cartela">−</button><input id="count" type="number" inputmode="numeric" min="1" max="40" aria-label="Quantidade de cartelas, de 1 a 40"><button id="mais" aria-label="Adicionar uma cartela">+</button></div>
+  </div>
+  <p>Escreva o nome de quem ficou com cada cartela. Cartela sem nome fica fora do jogo.</p>
+  <div id="grid"></div>
+</section>
+<section class="band reg">
+  <div>
+    <h2>Números que já saíram</h2>
+    <ol id="log"></ol>
+  </div>
+  <div>
+    <h2>De 0 a 100</h2>
+    <div id="board"></div>
+    <div class="tools"><button id="print">Imprimir cartelas</button></div>
+  </div>
+</section>
+<div class="bar"><button id="draw">Sortear</button><span id="mini"></span><button id="undo">Desfazer</button><button id="clear">Limpar</button></div>
+<dialog id="dlg" aria-labelledby="dt"><div>
+  <h2 id="dt">Limpar o jogo?</h2>
+  <span id="warn"></span>
+  <button id="same">Limpar só os números</button>
+  <button id="all">Limpar números e nomes</button>
+  <button id="fresh">Limpar números e trocar as cartelas</button>
+  <button id="cancel" autofocus>Cancelar, continuar jogando</button>
+</div></dialog>
+<dialog id="festa" aria-labelledby="fn"><div>
+  <svg id="estrela" viewBox="60 -4 86 66" aria-hidden="true"></svg>
+  <p id="lugar"></p>
+  <h2 id="fn" tabindex="-1" autofocus></h2>
+  <p id="fsub"></p>
+  <button id="seguir">Continuar o jogo</button>
+  <button id="outro">Começar outro jogo</button>
+</div><span id="confete" aria-hidden="true"></span></dialog>
+<script>
+{
+const $ = id => document.getElementById(id), KEY = 'bingo-natal-v1', MAX = 40;
+const fresh = () => ({seed: 2412, count: 8, names: Array(MAX).fill(''), draws: []});
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' e ' + a.at(-1);
+let S = fresh(), cards = [];
+
+// Sorteio justo: todos os números restantes têm a mesma chance
+function pick(n) {
+  const max = 2 ** 32 - 2 ** 32 % n, b = new Uint32Array(1);
+  do crypto.getRandomValues(b); while (b[0] >= max);
+  return b[0] % n;
+}
+// A mesma "seed" sempre gera as mesmas cartelas, em grupos de 8.
+// Assim, aumentar a quantidade não muda as cartelas que já existem.
+function makeCards(seed) {
+  const rnd = () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 2 ** 32; };
+  const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const cols = [[0, 20], [21, 40], [41, 60], [61, 80], [81, 100]].map(([a, b], c) => {
+    const per = c === 2 ? 4 : 5, all = Array.from({length: b - a + 1}, (_, i) => a + i);
+    for (;;) {
+      const pool = mix(all.concat(mix([...all]).slice(0, per * 8 - all.length)));
+      const parts = Array.from({length: 8}, (_, i) => pool.slice(i * per, i * per + per).sort((x, y) => x - y));
+      if (parts.every(p => new Set(p).size === per)) return parts;
+    }
+  });
+  return Array.from({length: 8}, (_, k) => {
+    const col = cols.map(c => [...c[k]]); col[2].splice(2, 0, null);
+    return Array.from({length: 25}, (_, i) => col[i % 5][Math.floor(i / 5)]);
+  });
+}
+const valid = d => d && Number.isInteger(d.seed) && Array.isArray(d.names) && d.names.length <= MAX && d.names.every(n => typeof n === 'string') && Array.isArray(d.draws)
+  && new Set(d.draws).size === d.draws.length && d.draws.every(n => Number.isInteger(n) && n >= 0 && n <= 100);
+const fix = d => { // completa jogos salvos antes de existir a escolha de quantidade
+  const c = Number.isInteger(d.count) ? d.count : 8;
+  return {...d, count: Math.min(MAX, Math.max(1, c)), names: Array.from({length: MAX}, (_, i) => d.names[i] || '')};
+};
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+const load = () => { try { const d = JSON.parse(localStorage.getItem(KEY)); if (valid(d)) return fix(d); } catch {} };
+const active = () => S.names.slice(0, S.count).map((n, i) => ({name: n.trim(), i})).filter(p => p.name);
+const holders = n => active().filter(p => cards[p.i].includes(n));
+// Rodada em que cada cartela ficou completa (0 = ainda não)
+const doneAt = i => { const t = cards[i].filter(n => n !== null).map(n => S.draws.indexOf(n) + 1); return t.includes(0) ? 0 : Math.max(...t); };
+
+function build() {
+  cards = Array.from({length: Math.ceil(S.count / 8)}, (_, b) => makeCards(S.seed + b * 7919)).flat().slice(0, S.count);
+  $('count').value = S.count; $('menos').disabled = S.count <= 1; $('mais').disabled = S.count >= MAX;
+  $('grid').replaceChildren(...cards.map((c, i) => {
+    const a = el('article', 'card'), h = el('header'), inp = el('input'), cells = el('div', 'cells');
+    h.append(el('h3', '', 'Cartela ' + (i + 1)), el('span', 'left'));
+    inp.id = 'nome' + i; inp.maxLength = 24; inp.autocomplete = 'off'; inp.placeholder = 'Quem ficou com esta?';
+    inp.setAttribute('aria-label', 'Nome de quem ficou com a cartela ' + (i + 1)); inp.value = S.names[i];
+    inp.oninput = () => { S.names[i] = inp.value; save(); render(); };
+    inp.onkeydown = e => { if (e.key === 'Enter') ($('nome' + (i + 1)) || $('draw')).focus(); };
+    cells.append(...c.map(n => {
+      const d = el('div', n === null ? 'n star' : 'n', n === null ? undefined : n);
+      if (n === null) d.innerHTML = '<svg viewBox="0 0 24 24" role="img" aria-label="Livre"><path d="M12 1l3.2 7.2 7.8.8-5.900 5.200L18.800 22 12 18l-6.800 4 1.700-7.800L1 9l7.800-.8z"/></svg>';
+      return d;
+    }));
+    a.append(h, inp, cells); return a;
+  }));
+}
+function render(pop) {
+  const drawn = new Set(S.draws), cur = S.draws.at(-1), players = active(), any = S.draws.length > 0;
+  const has = any ? holders(cur) : [], over = drawn.size === 101;
+  const label = p => `${p.name} (cartela ${p.i + 1})`;
+  $('num').textContent = any ? cur : '?';
+  $('num').setAttribute('font-size', cur === 100 ? 40 : 52);
+  if (pop) { const b = $('num').ownerSVGElement; b.classList.remove('pop'); b.getBoundingClientRect(); b.classList.add('pop'); }
+  $('status').textContent = any ? `Saiu o ${cur}! ${has.length ? 'Quem tem:' : ''}`
+    : players.length ? `${players.length} ${players.length === 1 ? 'pessoa' : 'pessoas'} no jogo. Pode sortear!` : 'Coloque os nomes nas cartelas para começar.';
+  $('who').replaceChildren(...!any ? [] : has.length ? has.map(p => el('span', 'tag', label(p))) : [el('span', 'tag none', 'Ninguém tem esse número')]);
+  $('last').replaceChildren(...S.draws.slice(-7, -1).reverse().map(n => el('span', 'n', n)));
+
+  [...$('grid').children].forEach((a, i) => {
+    const on = !!S.names[i].trim(), miss = cards[i].filter(n => n !== null && !drawn.has(n)).length;
+    a.className = 'card' + (on ? miss ? '' : ' won' : ' off');
+    a.querySelector('.left').textContent = !on ? 'Fora do jogo' : !miss ? 'Bingo!' : miss === 1 ? 'Falta 1' : 'Faltam ' + miss;
+    [...a.querySelector('.cells').children].forEach((d, k) => {
+      const n = cards[i][k]; if (n === null) return;
+      d.className = 'n' + (on && drawn.has(n) ? ' hit' : '') + (on && n === cur ? ' now' : '');
+    });
+  });
+
+  const wins = players.map(p => ({...p, at: doneAt(p.i)})).filter(p => p.at).sort((a, b) => a.at - b.at);
+  $('win').hidden = !wins.length;
+  if (wins.length) {
+    const first = wins.filter(w => w.at === wins[0].at), rest = wins.filter(w => w.at !== wins[0].at);
+    $('winner').textContent = first.length > 1 ? `Bingo! Empate entre ${list(first.map(label))}` : `Bingo! ${label(first[0])} ganhou!`;
+    $('winsub').textContent = `Completou com ${wins[0].at} números sorteados.` + (rest.length ? ` Depois: ${list(rest.map(label))}.` : over ? '' : ' Se quiserem o próximo lugar, é só continuar sorteando.');
+  }
+
+  $('log').replaceChildren(...S.draws.length ? S.draws.map((n, i) => {
+    const li = el('li'), t = el('div'), h = holders(n);
+    t.append(el('b', '', h.length ? list(h.map(label)) : 'Ninguém tem'), el('small', '', `${i + 1}º número`));
+    li.append(el('span', 'n', n), t); return li;
+  }).reverse() : [el('p', '', 'Os números aparecem aqui, com o nome de quem tem cada um.')]);
+  $('board').replaceChildren(...Array.from({length: 101}, (_, n) => el('div', 'n' + (drawn.has(n) ? ' hit' : ''), n)));
+
+  $('draw').disabled = !players.length || over;
+  $('draw').textContent = wins.length ? 'Continuar' : 'Sortear';
+  $('undo').disabled = !any;
+  $('clear').disabled = !any && !S.names.some(n => n.trim());
+  $('mini').textContent = wins.length && wins.at(-1).at === S.draws.length ? 'Bingo! ' + list(wins.filter(w => w.at === S.draws.length).map(w => w.name))
+    : any ? `${cur}: ${has.length ? list(has.map(p => p.name)) : 'ninguém tem'}` : players.length ? '' : 'Falta colocar os nomes';
+}
+// Popup: só abre no sorteio em que alguém completa a cartela
+function party() {
+  const now = S.draws.length, wins = active().map(p => ({...p, at: doneAt(p.i)})).filter(p => p.at), here = wins.filter(w => w.at === now);
+  if (!here.length) return;
+  const pos = wins.filter(w => w.at < now).length + 1, who = list(here.map(w => w.name));
+  $('lugar').textContent = (pos === 1 ? 'Bingo!' : `${pos}º lugar`) + (here.length > 1 ? ' Deu empate!' : '');
+  $('fn').textContent = pos === 1 ? `${who} ${here.length > 1 ? 'ganharam' : 'ganhou'}!` : `${who}!`;
+  $('fsub').textContent = `${here.length > 1 ? 'Cartelas' : 'Cartela'} ${list(here.map(w => w.i + 1))}, com ${now} números sorteados.`;
+  $('festa').showModal();
+}
+$('seguir').onclick = () => $('festa').close();
+$('outro').onclick = () => { $('festa').close(); $('clear').click(); };
+let wait = 0;
+$('draw').onclick = () => {
+  if (Date.now() < wait) return; // evita sortear dois números num clique duplo
+  wait = Date.now() + 500;
+  const left = Array.from({length: 101}, (_, i) => i).filter(n => !S.draws.includes(n));
+  if (!left.length || !active().length) return;
+  S.draws.push(left[pick(left.length)]); save(); render(true);
+  scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); // volta para a bola
+  party();
+};
+const setCount = n => { S.count = Math.min(MAX, Math.max(1, Number.isFinite(n) ? Math.round(n) : S.count)); save(); build(); render(); };
+$('menos').onclick = () => setCount(S.count - 1);
+$('mais').onclick = () => setCount(S.count + 1);
+$('count').onchange = e => setCount(e.target.value === '' ? S.count : +e.target.value);
+$('undo').onclick = () => { S.draws.pop(); save(); render(); };
+$('clear').onclick = () => {
+  const n = S.draws.length;
+  $('warn').textContent = (n ? `${n === 1 ? 'O número sorteado será apagado' : `Os ${n} números sorteados serão apagados`}. ` : '') + 'Depois de limpar, não dá para voltar atrás.';
+  $('dlg').showModal();
+};
+$('cancel').onclick = () => $('dlg').close();
+const restart = seed => { S.draws = []; S.seed = seed; save(); build(); render(); $('dlg').close(); scrollTo(0, 0); };
+$('same').onclick = () => restart(S.seed);
+$('all').onclick = () => { S.names = Array(MAX).fill(''); restart(S.seed); };
+$('fresh').onclick = () => restart(pick(2 ** 31));
+$('print').hidden = window.self !== window.top;
+$('print').onclick = () => print();
+
+// Desenhos em linha fina: a cor vai um pouco para o lado e o traço por cima
+const C = {main: '#ffcb45', tree: '#1d7a52', red: '#e2485a', acc: '#ffcb45', paper: '#fffaf0', dark: ''};
+const circ = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0z`;
+const box = (x, y, w, h) => `M${x} ${y}h${w}v${h}h${-w}z`;
+const STAR = 'M100 4l7 15 17 2-13 11 4 17-15-9-15 9 4-17-13-11 17-2z';
+const ART = {
+  bola: [['acc', box(84, 24, 32, 20)], ['main', circ(100, 122, 80)], ['tree', 'M25 94L43 112 62 92 81 112 100 92 119 112 138 92 157 112 175 94 168 80Q100 64 32 80z'], ['tree', 'M26 153L43 142 62 160 81 142 100 160 119 142 138 160 157 142 174 153 162 172Q100 190 38 172z']],
+  arvore: [['dark', box(88, 178, 24, 26)], ['tree', 'M100 92Q130 146 178 170Q100 194 22 170Q70 146 100 92z'], ['tree', 'M100 56Q124 104 160 124Q100 144 40 124Q76 104 100 56z'], ['tree', 'M100 26Q116 62 142 80Q100 96 58 80Q84 62 100 26z'], ['acc', STAR], ['red', circ(84, 112, 8)], ['paper', circ(120, 116, 8)], ['red', circ(136, 162, 8)], ['acc', circ(66, 160, 8)], ['paper', circ(102, 164, 8)]],
+  presente: [['red', box(32, 106, 136, 98)], ['paper', box(86, 106, 28, 98)], ['red', box(20, 72, 160, 34)], ['paper', box(86, 72, 28, 34)], ['acc', 'M100 70C70 74 38 60 48 36C58 16 92 38 100 70z'], ['acc', 'M100 70C130 74 162 60 152 36C142 16 108 38 100 70z'], ['acc', circ(100, 66, 10)]],
+  boneco: [['paper', 'M75 112A54 54 0 1 0 125 112'], ['paper', 'M65 88A37 37 0 1 1 135 88'], ['tree', 'M62 98Q100 122 138 98L142 114Q100 138 58 114z'], ['tree', 'M120 122L140 116 150 160 128 162z'], ['dark', box(74, 0, 52, 40)], ['red', box(74, 28, 52, 12)], ['dark', box(56, 40, 88, 9)], ['dark', circ(87, 72, 3)], ['dark', circ(113, 72, 3)], ['main', 'M97 80L132 89 98 93z'], ['dark', circ(100, 150, 4)], ['dark', circ(100, 174, 4)]]};
+const line = k => ART[k].map(([c, d]) => C[c] ? `<path d="${d}" fill="${C[c]}" opacity=".85" transform="translate(8 6)"/>` : '').join('')
+  + `<g fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${ART[k].map(([, d]) => `<path d="${d}"/>`).join('')}</g>`;
+$('ball').innerHTML = line('bola') + `<path d="M100 14V-8" stroke="#fff" stroke-width="2"/><path d="${circ(100, 19, 5)}" fill="none" stroke="#fff" stroke-width="2"/><path d="${circ(100, 126, 42)}" fill="#fffaf0" stroke="#2a1215" stroke-width="1.5"/>`
+  + '<text id="num" x="100" y="130" text-anchor="middle" dominant-baseline="central" font-size="52" font-weight="700" fill="#b5152b">?</text>';
+$('friends').innerHTML = ['arvore', 'presente', 'boneco'].map(k => `<svg viewBox="0 -8 204 222">${line(k)}</svg>`).join('');
+
+$('estrela').innerHTML = `<path d="${STAR}" fill="#ffcb45" transform="translate(5 4)"/><path d="${STAR}" fill="none" stroke="#fff" stroke-width="1.200" stroke-linejoin="round"/>`;
+$('confete').innerHTML = Array.from({length: 48}, (_, i) => `<i style="left:${(i * 37 + 4) % 100}%;top:${(i * i * 53 + 3) % 97}%;background:${['#ffcb45', '#1d7a52', '#e2485a', '#fffaf0'][i % 4]};animation-delay:-${(i * i * 1.37 % 5).toFixed(2)}s"></i>`).join('');
+
+// Fundo: os mesmos desenhos, só a sombra
+const FLOCO = '<g fill="none" stroke="#000" stroke-width="9" stroke-linecap="round">' + [0, 60, 120].map(a => `<path transform="rotate(${a} 100 100)" d="M100 15V185M78 32l22 20 22-20M78 168l22-20 22 20"/>`).join('') + '</g>';
+const sil = k => k === 'floco' ? FLOCO : ART[k].map(([, d]) => `<path d="${d}"/>`).join('');
+const tile = [['arvore', 20, 18, .5, -10], ['floco', 165, 30, .3, 12], ['bola', 285, 10, .46, 12], ['presente', 150, 135, .46, 9], ['floco', 40, 175, .36, 0], ['boneco', 300, 165, .48, -8], ['bola', 30, 300, .42, -14], ['floco', 235, 285, .3, 20], ['arvore', 145, 295, .42, 8], ['presente', 310, 310, .4, -12]]
+  .map(([k, x, y, z, a]) => `<g transform="translate(${x} ${y}) scale(${z}) rotate(${a} 100 100)">${sil(k)}</g>`).join('');
+document.documentElement.style.setProperty('--sombra', `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="420" height="420">${tile}</svg>`)}")`);
+
+// Luzinhas: fio fino em curvas, lâmpadas com brilho suave
+const LUZ = ['#ffcb45', '#fff3d6', '#5cc394', '#ff9aa6'], VAO = 300, luzes = [];
+for (let i = 0; i < 40; i++) {
+  const u = (i % 5 + .5) / 5, x = (Math.floor(i / 5) + u) * VAO, y = 8 + 104 * u * (1 - u), a = (u - .5) * -22, c = LUZ[i % 4];
+  luzes.push(`<g transform="translate(${x} ${y}) rotate(${a})"><circle class="halo" cx="1" cy="21" r="26" fill="url(#luz${i % 4})" opacity=".8"/><path d="M-6 10C-12 20-6 31 0 36C6 31 12 20 6 10z" fill="${c}" transform="translate(2.500 2)"/><path d="M-6 10C-12 20-6 31 0 36C6 31 12 20 6 10zM-4.500 2h9v8h-9zM-4.500 6h9" fill="none" stroke="#fff" stroke-width="1.500" stroke-linejoin="round"/></g>`);
+}
+$('lights').innerHTML = `<defs>${LUZ.map((c, i) => `<radialGradient id="luz${i}"><stop offset=".2" stop-color="${c}" stop-opacity=".6"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('')}</defs><path d="M0 8${`q${VAO / 2} 52 ${VAO} 0`.repeat(8)}" fill="none" stroke="#fff" stroke-width="1.500"/>` + luzes.join('');
+
+// Divisórias: onda de neve com um fio paralelo e estrelinhas
+const wave = y => `M0 ${y}` + 'q50 -26 100 0t100 0'.repeat(15);
+const faixa = (cor, fio, est) => `<div class="div" aria-hidden="true"><svg viewBox="0 0 3000 46"><path d="${wave(33)}V46H0z" fill="${cor}"/><path d="${wave(24)}" fill="none" stroke="${fio}" stroke-width="1.500"/>`
+  + Array.from({length: 15}, (_, i) => `<g transform="translate(${i * 200 + 150} 14) scale(.32) translate(-100 -27)"><path d="${STAR}" fill="${est}" transform="translate(7 6)"/><path d="${STAR}" fill="none" stroke="${fio}" stroke-width="4" stroke-linejoin="round"/></g>`).join('') + '</svg></div>';
+$('win').insertAdjacentHTML('afterbegin', faixa('#ffcb45', '#fff', '#ffcb45'));
+document.querySelector('.cards').insertAdjacentHTML('afterbegin', faixa('#0f4a35', '#fff', '#ffcb45'));
+document.querySelector('.reg').insertAdjacentHTML('afterbegin', faixa('#fffaf0', '#fff', '#ffcb45'));
+
+const start = d => { S = valid(d) ? fix(d) : load() || fresh(); build(); render(); };
+window.claude?.hot?.snapshot?.(() => S);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start();
+}
+</script>
+</body>
+</html>

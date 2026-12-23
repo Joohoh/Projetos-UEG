@@ -13,6 +13,7 @@ Abaixo estão os projetos organizados por tecnologia e natureza:
 | **Portal de Projetos** | HTML, Tailwind, JS | Web / Institucional | ON |
 | **Assistente de Edital UEG** | Python, Gemini API, ChromaDB | IA / RAG | ON |
 | **Chuvisco Bot** | Python, Telegram API | Automação / Clima | OFF |
+| **Bingo de Natal** | HTML, CSS, JS | Jogo | PROVISÓRIO |
 
 ---
 
